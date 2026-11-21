@@ -55,3 +55,18 @@ Counts: 44 Windy markers read, 5 matched, 8 added as Pro, 31 left out. Our spots
 Gap: Windy shows 31 markers we don't have. About 20 are 1–2 star markers (Calabrian Ionian coast, Strait of Messina), most with no kite
 source I could find in a 25-search budget. The rest are rated 3 stars with a school listed but no kite-specific guide (Chiatona, Lizzano,
 Le Castella, Capo Rizzuto, Steccato). A second pass on Calabria and the Taranto gulf is worth a card.
+
+## Second pass: Calabria and the Gulf of Taranto (WHE-253, 2026-11-21)
+
+Windy re-browsed as a visitor (zoom 9, Ionian Calabria): markers Steccato di Cutro, Le Castella, Selene / Capo Bianco, Sellia Marina and one by Crotone (Gabella) match the first pass; no new ones. Overpass was failing again, so pins use cached elements.
+Build on the whole `IT.csv`: no PROBLEMS, Apple Maps agrees on 51 of 51.
+
+| Marker | Decision |
+|---|---|
+| Contrada Gabella | **added (Pro)** `osm:w137318176`, faces E, agrees. Wind Life Sport Center school at the Gabella beaches (yumping, tripaligner), calabriadascoprire and kite-and-windsurfing-guide spot pages. The school sits in a beach club; the pin is the beach element 2 km NE of the Gabella suburb node, launch not confirmed on the ground. |
+| Steccato di Cutro | **added (Pro)** `osm:w209808163` (long beach west of the village), faces S (171°), agrees. Schools Ninnedusa Kite and Kitesurf Calabria (spiagge.it, school pages); calabriastraordinaria.it, kite-and-windsurfing-guide, Unplug. Hint changed from the first idea SW to S to match the build. |
+| Le Castella, Capo Bianco, Sellia Marina | **left out**: only beach-club listings that mention courses; one guide says Capo Rizzuto east coast works in strong S–SW, no school or club page naming a launch. |
+| Chiatona, Marina di Lizzano | **left out**: spiagge.it lists kite courses without naming a school; no spot guide gives a kite wind direction (the first pass already found them described as surf reef). |
+| Ostuni, Lido Denise, Calabria strait and Ionian 1–2 star markers | not re-searched: no new source in this pass. |
+
+Counts for the second pass: 2 Pro added, 4 more markers examined and left out. Zone totals: 16 → 18 spots (7 free, 11 Pro, 0 archived).
