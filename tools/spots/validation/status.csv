@@ -61,5 +61,5 @@ ie-west,todo,val-ie-west,,,,,,,
 be-all,review,WHE-195,4,0,0,0,7,docs/validation/be-all.md,2026-11-18
 se-no,todo,val-se-no,,,,,,,
 small-med-black-sea,todo,val-small-med-black-sea,,,,,,,
-baltic-finland,todo,val-baltic-finland,,,,,,,
+baltic-finland,review,WHE-198,14,15,6,2,5,docs/validation/baltic-finland.md,2026-11-21
 central-lakes,todo,val-central-lakes,,,,,,,
