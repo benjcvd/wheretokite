@@ -1,9 +1,10 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned
 # Ireland — format: tools/spots/README.md
-IE,Dublin,Dollymount Strand,sea,osm:w16137892,SE,"Designated set-up/launch/land area at the wooden bridge end; stay 200 m from swimmers. Flat at low tide, best in southerlies. Alternatives: Poolbeg / Shelly Banks (flat ~4 h around high tide), Sutton – Burrow Beach (N–NE), Portmarnock (SE or N–NE), Rush South Beach (waves in S–SW).",,,,
-IE,Wexford,Lady's Island Lake,lake,q:Lady's Island Lake,,"Brackish lagoon, standing depth, butter flat; best in southerlies. Keep away from the tern islands and the northern reserve (summer breeding). Alternative: Rosslare Strand (S–SE, groynes every ~300 m).",,,,
-IE,Waterford,Tramore,sea,q:Tramore Beach,S,Open beach for all levels; lagoon behind the dunes at high tide. Surfers at the town end.,,,,
-IE,Cork,Garrylucas,sea,q:Garrylucas Beach,S,"Cork's main kite beach (Garrettstown/Garrylucas), kite school; kickers in swell. SW best.",,,,
+IE,Dublin,Dollymount Strand,sea,osm:w16137892,SE,"Designated set-up/launch/land area at the wooden bridge end (IKSA code, dated 2008: leash compulsory, stay 200 m from swimmers and clear of lifeguard huts in summer). North Bull Island is a bird protection area; cars reported banned on the strand, so expect a walk. Flat at low tide, best in southerlies. Alternatives: Poolbeg / Shelly Banks (flat ~4 h around high tide), Sutton – Burrow Beach (N–NE), Portmarnock (SE or N–NE), Rush South Beach (waves in S–SW).",,,,
+IE,Wexford,Lady's Island Lake,lake,q:Lady's Island Lake,,"Brackish lagoon, standing depth, butter flat; best in southerlies. Keep away from the tern islands and the northern reserve (summer breeding). A kiter was badly hurt on rocks here in May (reported): check the water before riding; the lake is sometimes drained, so depth varies. Alternative: Rosslare Strand (S–SE, groynes every ~300 m).",,,,
+# pro: no kite school or kite source found for Tramore (WHE-193, 21 Nov 2026)
+IE,Waterford,Tramore,sea,q:Tramore Beach,S,"Open beach; lagoon behind the dunes at high tide. Surfers at the town end. No kite school found, so conditions are unconfirmed: ask locally.",,,pro,
+IE,Cork,Garrylucas,sea,q:Garrylucas Beach,S,"Cork's main kite beach (Garrettstown/Garrylucas), Kite Sport Centre for lessons and rental; big open beach, kickers in swell, suits S–W winds.",,,,
 IE,Kerry,Inch Beach,sea,q:Inch Beach Kerry,SW,"Wide sandy beach, flat to freeride.",,,,
 IE,Kerry,Brandon Bay (Castlegregory),sea,osm:r6344659,NW,17 km bay from Fermoyle to the Maharees: world-class waves in W–NW; gusty near the mountains. Experienced riders.,,,,
 IE,Kerry,Maharees – Sandy Bay,sea,q:Sandy Bay Castlegregory,E,"Tralee Bay side of the Castlegregory isthmus: sheltered flat water, Jamie Knox watersports centre.",,,,
@@ -30,7 +31,7 @@ IE,Wicklow,Brittas Bay,sea,osm:w16313794,E,Clean cross-shore in S wind; busy in 
 # pro: within ~10 km of a better-known kept spot (Lady's Island Lake)
 IE,Wexford,Rosslare Strand,sea,q:Rosslare Strand,E,S–SE winds; rock groynes every ~300 m.,,,pro,
 # pro: secondary local beach
-IE,Wexford,Duncannon,sea,q:Duncannon Beach,W,"Shallow flat water, kite school on the beach; choppy at high tide. W–S winds.",,,pro,
+IE,Wexford,Duncannon,sea,q:Duncannon Beach,W,"Shallow flat water, Hooked Kitesurfing teaches from the beach (the usual place to learn in Wexford); choppy at high tide. W–S winds.",,,pro,
 # pro: secondary Kerry beach near Brandon Bay
 IE,Kerry,Banna Strand,sea,q:Banna Strand,W,"Wide sandy beach, broad wind window; often choppy.",,,pro,
 # pro: secondary local beach
@@ -58,3 +59,5 @@ IE,Donegal,Ballyliffin – Pollan Bay,sea,q:Pollan Bay,NW,"3 km Inishowen beach,
 # pro: secondary local beach
 # archived: no note or source recorded, minor Inishowen beach (WHE-214, 16 Nov 2026)
 IE,Donegal,Culdaff,sea,q:Culdaff Bay,NE,,,,archived,
+# archived: Ballynamona (East Cork), added WHE-193: only kite guides (Unplug, Kitesurf and Windsurfing Guide) say E winds, shallow, lagoon at high tide; no local school or club page checked, so kept out until one is found
+IE,Cork,Ballynamona,sea,q:Ballynamona Strand,E,"East Cork, 20 min from Cork city: shallow water, lagoon at high tide, E winds (guides). Beginner to intermediate.",,,archived,
