@@ -319,11 +319,11 @@ Questions:
 
 ## Baltics / Poland / Central Europe (EE, LV, LT, PL, AT, CH, CZ, HU, DE Bavarian lakes)
 - Czarnocin (Szczecin Lagoon): really an established spot?
-- Nové Mlýny: is Pasohlávky (upper reservoir) where kiters launch?
-- Urnersee – Flüelen: kiting allowed, and is the Strandbad the launch?
+- Nové Mlýny: settled 21 Nov (WHE-199): Pasohlávky is the upper-reservoir side with the big campsite; two tourism pages name kiting there, no school or official zone found. Kept free.
+- Urnersee – Flüelen: settled 21 Nov (WHE-199): NO. Strandbad Flüelen and Gruonbachstrand are ban zones in the Uri regulation 50.2115; the only legal launch is Isleten (closed 15 Jun–31 Aug). Flüelen archived, Isleten added (pin = OSM car park of the Seegarten Isleten, Overpass was down: re-pin on a beach or kite feature when possible).
 - Chałupy, Kuźnica: exact kite-camp beaches (pins are the villages).
 - Liepāja: pin is the town centre, moved to the beach by the build.
-- Neusiedl am See: zone rules. Siófok: only Hungarian spot (Velence, other Balaton launches?).
+- Neusiedl am See: settled 21 Nov (WHE-199): no source for a kite zone at the Seebad; kept as Pro on one 2017 guide. Siófok: archived (no kite source for Ezüstpart, a windsurf guide says kiting is prohibited there); Hungary now has no active spot. Open: a Balaton launch with a school (Zamárdi, Balatonfenyves) or Lake Velence. Yvonand: archived (no source says kiting is allowed; south shore is a reserve with a 50 m closed strip).
 - Left out: Walchensee, Kochelsee, Ammersee, Lipno (kite rules unclear), Slovakia, Slovenia.
 
 ## Settled: Tarifa levante (WHE-85, 3 Nov, no change to the catalogue)

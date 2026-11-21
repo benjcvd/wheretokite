@@ -1,5 +1,8 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned
 # Switzerland — format: tools/spots/README.md
-CH,Graubünden,Silvaplana,lake,osm:w620080833,SSE,"Alpine lake at 1800 m: reliable Maloja thermal wind from the SW in the afternoon in summer. Cold water, wetsuit all year; kite school.",,,,
-CH,Uri,Urnersee – Flüelen,lake,q:Strandbad Flüelen,WSW,"Föhn spot: strong, gusty S wind between steep mountains. Experienced riders only.",,,,
-CH,Vaud,Lac de Neuchâtel – Yvonand,lake,osm:w156002725,NW,"Plage des Pins on the south shore: works in NE (bise) and SW winds; shallow near shore.",,,,
+CH,Graubünden,Silvaplana,lake,osm:w620080833,SSE,"Alpine lake at 1800 m: reliable Maloja thermal wind from the SW in the afternoon, best May–September. Cold water, wetsuit all year; kite school (Swiss Kitesurf) at the spot. Kiting only in the marked kite zone, launch and landing at marked points, and a 2021 school flyer says membership with an IKO or VDWS card and insurance is required.",,,,
+# archived: wrong place: the Strandbad Flüelen and the Gruonbach beach are kite ban zones in the Uri boating regulation (50.2115); the legal launch is Isleten (next row)
+CH,Uri,Urnersee – Flüelen,lake,q:Strandbad Flüelen,WSW,"Föhn spot: strong, gusty S wind between steep mountains. Experienced riders only.",,,archived,
+CH,Uri,Urnersee – Isleten,lake,osm:w49024737,E,"The only legal launch on the lake: the delta north of the Isenthaler stream, by the Seegarten Isleten restaurant (use the official car park). Closed 15 June to 31 August by cantonal rule. Demanding, for experienced riders only; best in N and S wind with thermals, and foehn storms are very dangerous. No launching while a lake steamer passes, stay 200 m from boats, nothing inside 150 m of the shore. Since 2021 launching is for club or day members of the Kitesurf Club.",,,pro,06-15..08-31
+# archived: no source says kiting is allowed at Yvonand; the south shore is a nature reserve with a 50 m no-navigation strip and a summer-only zone
+CH,Vaud,Lac de Neuchâtel – Yvonand,lake,osm:w156002725,NW,"Plage des Pins on the south shore: works in NE (bise) and SW winds; shallow near shore.",,,archived,
