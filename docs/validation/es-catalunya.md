@@ -19,7 +19,7 @@ This pass: Windy read again (both ways), a fresh source check on the spots whose
 | Vilassar de Mar, Montgat, Badalona (Pro) | ok (earlier) | No kite zone; Pro on Windy 4–5 stars. Vilassar guide page: garbí works at Premià's Llevant beach next door. |
 | Barcelona – Nova Mar Bella (Pro) | ok | City page: kiting banned in the bathing zones 1 Jun–30 Sep, and in boat channels ([barcelona.cat](https://barcelona.cat/en/what-to-do-in-bcn/bathing-and-beaches/sport-beach/surfing)). Ban encoded. |
 | Castelldefels (free) | ok (earlier), hours unconfirmed | Weekday 15–19 h zone from WHE-66. Searched the council again: no 2026 page found; hours must be re-checked each spring. |
-| Segur de Calafell, Cambrils, Vilanova (free) | ok (earlier) | No summer zone found (WHE-2); ban kept. |
+| Segur de Calafell, Cambrils (free) | ok (earlier) | No summer zone found (WHE-2); ban kept. |
 | L'Hospitalet de l'Infant (Pro) | ok | Guide says kiting is banned in high season and the council opened a marked zone on the Arenal beach (undated, [salou.com](https://www.salou.com/en_GB/news/art/council-enables-area-practice-kite-beach-el-arenal-lhospitalet)); 2025 council pages mention no kite zone. Ban kept. |
 | Riumar, El Trabucador, Eucaliptus, Sant Carles de la Ràpita (free) | ok | Ebre Surfers school at Riumar and Trabucador ([CheckYeti](https://www.checkyeti.com/en/d/3662/27872)); 3Cat: Riumar gets the morning mestral, Trabucador the afternoon garbí ([3Cat](https://www.3cat.cat/3catinfo/la-barra-del-trabucador-un-paradis-per-surfejar-i-gaudir-de-la-posta-de-sol/noticia/3366781/)). No official summer rule found (searched again); notes say check the signs. |
 | Sant Antoni de Calonge (**added**, Pro) | added | Windy 5 stars. Beach `osm:r8277307`, faces 141°, Apple Maps agrees. Spot guide: freeride in light garbí, cross-onshore when it backs south, beach-break above 15 kt ([guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/sant-antoni-costa-brava-barcelona-spain.html)). No school or zone found; ban 1 Jun–30 Sep like its neighbours. 4 km from La Fosca (archived). |
@@ -38,7 +38,7 @@ This pass: Windy read again (both ways), a fresh source check on the spots whose
 | Blanes (5) | **left out**: the spot guide's Blanes page says the beach is only good for a quick windsurf, kite sessions are better next door; 1.5 km from Malgrat – La Pomareda |
 | Malgrat (5) | Malgrat de Mar – La Pomareda |
 | Premià (5), Vilassar (5) | Vilassar de Mar; **Premià left out**: same beach, Llevant beach 884 m from Vilassar (the pipeline flags it) |
-| Montgat, Badalona, Mar Bella, Barceloneta, Castelldefels, Vilanova | match (Barceloneta archived) |
+| Montgat, Badalona, Mar Bella, Barceloneta, Castelldefels, Vilanova | match (Barceloneta and Vilanova archived) |
 | Segur de Calafell, Calafell, Creixell, Altafulla | match (last three archived) |
 | La Pineda, Salou | match (both archived) |
 | Cambrils, L'Hospitalet de l'Infant | match |
