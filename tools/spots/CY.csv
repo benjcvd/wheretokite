@@ -1,4 +1,8 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned
 # Cyprus — format: tools/spots/README.md
-CY,Limassol,Lady's Mile,sea,q:Lady's Mile beach,SE,"Long beach south of Limassol; afternoon SW–W thermal side-onshore, flat to choppy. Schools on site.",,,,
-CY,Larnaca,Pervolia (Faros),sea,q:Faros beach Pervolia,SE,"South of Larnaca; W–SW thermal side-shore, chop. Kite centre on site.",,,,
+CY,Limassol,Lady's Mile,sea,q:Lady's Mile beach,SE,"Long sandy beach on the Akrotiri side of Limassol; Blue Tent school teaches here. Guides say it works best with east winds (SE or NE), with waves in winter; one guide warns summer wind can be offshore, so check the day. Checked 21 Nov 2026 (Blue Tent, kiteboardingcyprus, Kite Jungle).",,,,
+CY,Larnaca,Pervolia (Faros),sea,q:Faros beach Pervolia,SE,"Open-coast beach at Kiti, south of Larnaca; sandy launch, mixed flat and chop, best with SW-type sea breeze, all levels. Kitemed (Kiti) and Kahuna Surfhouse (next to Perivolia) teach here. Checked 21 Nov 2026 (Lohera, wiotto, Kite Jungle).",,,,
+
+# ---- Pro / archived spots
+# pro: Windguru marker "Avdimou Beach, Kiteflex Club" (21 Nov 2026) + Blue Tent school page; guides disagree on level (beginners vs experienced)
+CY,Limassol,Avdimou Bay,sea,osm:w805486431,S,"Sandy bay west of Limassol with kite schools (Blue Tent teaches at Avdimou and Lady's Mile, Kiteflex Club is based here). Guides disagree: popular with beginners per some, for experienced riders per others. Checked 21 Nov 2026.",,,pro,
