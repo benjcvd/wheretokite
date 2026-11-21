@@ -59,7 +59,7 @@ gb-scotland,review,WHE-192,23,0,0,0,0,docs/validation/gb-scotland.md,2026-11-18
 ie-east-south,todo,val-ie-east-south,,,,,,,
 ie-west,todo,val-ie-west,,,,,,,
 be-all,review,WHE-195,4,0,0,0,7,docs/validation/be-all.md,2026-11-18
-se-no,todo,val-se-no,,,,,,,
+se-no,review,WHE-196,14,0,0,0,3,docs/validation/se-no.md,2026-11-21
 small-med-black-sea,todo,val-small-med-black-sea,,,,,,,
 baltic-finland,todo,val-baltic-finland,,,,,,,
 central-lakes,todo,val-central-lakes,,,,,,,

@@ -419,3 +419,7 @@ Questions:
 - No official kite-zone text found for any of the 16 spots, so no `banned` rule encoded; summer swim zones (Warnemünde) in notes only.
 - Chiemsee – Chieming: no new source; kept Pro (old KBC source). Kreptitz not added (kiting prohibited per one listing).
 - Not added, no Windguru marker: Born, Dierhagen, Loissin, Boiensdorf (school on site each). Add if wanted.
+
+## Sweden and Norway (WHE-196, 21 Nov 2026) — settled, worst case
+- Skanör and Kämpinge archived: Falsterbohalvöns havsområde reserve bans kitesurfing all year in marked zones (Länsstyrelsen Skåne), Skanör-Höll bans it in all its marine parts. Maps 1a–1f not read past the overview; revive if a zone map shows open water at the pin.
+- Jæren (Sola, Borestranda, Brusand, Hellestø): `11-01..03-31` encoded from Statsforvalteren i Rogaland (bird-protection areas, 1 Nov–31 Mar). Beach list and Byberg come from a tourism page; read the Lovdata regulation (2003-12-12-16750) to confirm. Orrestranda archived: not on the list of kite beaches.
