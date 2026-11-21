@@ -77,3 +77,10 @@ Method: [step 2](../../tools/spots/validation/README.md#the-method-slowly-one-sp
 Gap line: Windy shows 47 markers against our 24 rows after this pass. Most of the 27 left out are 1 to 3 star village markers that no school, club or town page names as a kite spot, or have no OSM beach at the place; they are listed above so a second pass can pick them up when Overpass is back.
 
 Build check (`build_spots.py` on `DE.csv`, 15 Nov): exit 0, no PROBLEMS, Apple Maps agrees on 61 rows. One `uncertain` among ours: Rügen – Schaprode (OSM beach faces N 9°, Apple water at 320°, 49° apart): the pin is the ferry-port beach on a sheltered Bodden inlet, so the exact facing is loose; the spot is flat-water whichever way it faces. Second look worth a satellite check.
+
+## Recheck on 21 Nov 2026 (WHE-251)
+
+The card asked for a Windy comparison "because only Windguru was done". It was already done: the Windy pass above (WHE-206, 15 Nov) is merged. Nothing was redone.
+- State of the zone's 24 rows now: 8 free, 8 Pro, 8 archived (WHE-214, 16 Nov, archived 8 doubtful rows: Wiek, Gahlkow, Peenemünde, Ückeritz, Brombachsee, Chieming, Kägsdorf, Ammersee). The archived rows are kept and easy to revive.
+- The left-out Windy markers (27) stand as written above. Overpass was still down on 21 Nov (all endpoints refused or timed out), so the "second pass" candidates that need a new OSM pin (Dierhagen, Starnberger See, Rosengarten, Pritzwald, Rerik) can't be pinned yet. Nominatim finds only a village and a car park for Dierhagen Strand, not a Bodden beach.
+- Nothing changed in the CSV, so no new `spot-check` was needed.
