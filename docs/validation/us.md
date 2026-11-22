@@ -30,4 +30,4 @@ Rules: Cape Hatteras National Seashore is NPS land; kiteboarding is listed by [N
 Gap: 13 Windy markers against 3 of our rows. Most of the gap is unrated or low-rated markers and ocean-side spots I did not source this session (search budget), plus Avon and Frisco, which need a second pass. Corolla (Whalehead Club, Currituck Sound) is in KOA and a school page, but the school may be closed: not added.
 
 ## Build
-See card note.
+`spot-check`: no PROBLEMS, Apple Maps agrees 3/3. All three come out `access: ferry` (no car route): false flag, the road check is Europe-only (WHE-255). Jockey's Ridge: the pipeline snaps the pin to the sound shore about 2 km south of the beach element (facing SW, hint changed W to SW); same shore, position within a couple of km.
