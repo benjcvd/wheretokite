@@ -425,6 +425,10 @@ Questions:
 - No official kite-zone text found for any of the 16 spots, so no `banned` rule encoded; summer swim zones (Warnemünde) in notes only.
 - Chiemsee – Chieming: no new source; kept Pro (old KBC source). Kreptitz not added (kiting prohibited per one listing).
 - Not added, no Windguru marker: Born, Dierhagen, Loissin, Boiensdorf (school on site each). Add if wanted.
+- Southern Italy second pass (WHE-253, 2026-11-21, docs/validation/it-south.md): settled without Ben. Added Gabella (Crotone) and
+  Steccato di Cutro as Pro (schools on site, two sources each). Left out Le Castella, Capo Bianco, Sellia Marina, Chiatona and
+  Marina di Lizzano: no school or club page naming a kite launch / wind. Steccato and Gabella pins are the nearest cached beach
+  elements (Overpass down): check launch on satellite when it recovers.
 
 ## Sweden and Norway (WHE-196, 21 Nov 2026) — settled, worst case
 - Skanör and Kämpinge archived: Falsterbohalvöns havsområde reserve bans kitesurfing all year in marked zones (Länsstyrelsen Skåne), Skanör-Höll bans it in all its marine parts. Maps 1a–1f not read past the overview; revive if a zone map shows open water at the pin.
