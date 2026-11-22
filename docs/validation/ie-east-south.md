@@ -3,7 +3,7 @@
 Date: 2026-11-21. Method: [validation method](../../tools/spots/validation/README.md#windguru-instead-of-windy-from-14-nov) (Windguru instead of Windy).
 Zone = 19 spots (12 in `IE.csv`, 7 in `GB.csv`). Counts: live 19 → 19 (free 10 → 9, Pro 9 → 10), archived +1 (Ballynamona, new). No spot removed.
 
-Limits (said plainly): 6 web searches, snippets only, no page reads. Pins are the unchanged OSM elements, **not re-checked on satellite**; Apple Maps agrees on every spot except Tramore (uncertain: OSM faces SW, Apple 183°, our hint `S` matches Apple). No `banned` encoded: no official page found. Only the Dollymount and Northern Ireland spots got a dedicated source check; the Northern Ireland spots (Portstewart, Newtownards, Tyrella, Ballyholme, Cranfield) were **not re-verified one by one** and keep their earlier notes. Stopping point: the card stays in `doing` for that second pass.
+Limits (said plainly): 6 web searches, snippets only, no page reads. Pins are the unchanged OSM elements, **not re-checked on satellite**; Apple Maps agrees on every spot except Tramore (uncertain: OSM faces SW, Apple 183°, our hint `S` matches Apple). No `banned` encoded: no official page found. Second pass (22 Nov, 3 more searches) covered Newtownards, Portstewart and Cranfield; Tyrella and Ballyholme rest on the first pass (Kitesurf Academy lists Ballyholme; Tyrella taken by a Newtownards school). Total 9 searches. Not done: satellite pin check.
 
 | Spot | Verdict | Sources | Notes |
 |---|---|---|---|
@@ -17,14 +17,17 @@ Limits (said plainly): 6 web searches, snippets only, no page reads. Pins are th
 | Duncannon | fixed (notes) | [Discover Ireland: Hooked Kitesurfing](https://www.discoverireland.ie/wexford/hooked-kitesurfing) | School teaches from the beach: best sourced of the east coast |
 | Tramore | fixed (free → Pro) | none | No kite school or kite source found; only surf and forecast sites. Moved to Pro, noted unconfirmed |
 | Garrylucas | fixed (notes) | [Kite and Windsurfing Guide](https://www.kite-and-windsurfing-guide.com/en/continents/countries/regions/the-south--east) | Kite Sport Centre lessons and rental, S–W winds |
-| Portstewart, Newtownards, Tyrella, Ballyholme, Cranfield | kept, not re-verified | [Kite and Windsurfing Guide: Northern Ireland](https://kite-and-windsurfing-guide.com/en/continents/countries/regions/northern-ireland); [Strangford Lough](https://strangfordlough.org/things-to-do/activities/on-water/kitesurfing-windsurfing/) | Portstewart W–SW and Ballyholme launch from yacht club/car park match guides |
+| Newtownards (Strangford Lough) | fixed (notes) | [Strangford Lough site](https://strangfordlough.org/things-to-do/activities/on-water/kitesurfing-windsurfing/); [IKSA update](https://iksa.ie/events/recent-news/54-strangford-lough-update); [Unplug](https://www.unplug-kitesurf.com/spots/newtownards-sailing-club-ireland) | Club kite community, council car park next door. Bird-season restrictions (Brent geese), access talks with National Trust and NIEA, page undated: no official ban found, so none encoded |
+| Portstewart Strand | fixed (notes, weak) | [National Trust](https://www.nationaltrust.org.uk/portstewart-strand); [Kite and Windsurfing Guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/portstewart-northern-ireland-ireland.html) | Only surf schools on site; kite use rests on guides. No kite rule found |
+| Cranfield | fixed (notes, weak) | [Kite and Windsurfing Guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/cranfield-northern-ireland-ireland.html) | Launch by the caravan park; one guide, no school |
+| Tyrella, Ballyholme | ok (kept) | [Kite and Windsurfing Guide: Ballyholme](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/bangor-ballyholme-northern-ireland-ireland.html); [Visit Ards and North Down](https://www.visitardsandnorthdown.com/things-to-do/the-kitesurf-academy-p756651) | Ballyholme yacht club / car park launch; school uses both |
 | Benone | fixed (notes) | same guide | Empty note filled: long beach shared with Castlerock, W–N winds; no school |
 | Cloughey | fixed (notes) | [Visit Ards and North Down: The Kitesurf Academy](https://www.visitardsandnorthdown.com/things-to-do/the-kitesurf-academy-p756651) | IKO school teaches here and at Ballyholme, Millisle, Wardens Bay |
 
 ## Windguru, both ways (browsed as a visitor, 21 Nov, map)
 
 Windguru markers in the zone named or tagged as a kite beach: **0 readable**. Matched: 0. Added: 0. Left out: 0.
-Dublin to Wexford map: plain forecast points (South Drogheda, Portmarnock, Killiney Beach, Bray, Greystones), none kite-tagged. Clusters were not expanded one by one, and the south coast and Northern Ireland were **not browsed**: this is not a full sweep.
+Belfast to County Down map (22 Nov): Bangor/Ballyholme, Millisle, Kearney, Larne Browns Bay, Lough Neagh points, none kite-tagged (Millisle and Wardens Bay are school venues but not added: forecast points, no separate local source for a pin). Dublin to Wexford map: plain forecast points (South Drogheda, Portmarnock, Killiney Beach, Bray, Greystones), none kite-tagged. Clusters were not expanded one by one, and the Cork/Waterford coast and the north coast were **not browsed**: this is not a full sweep.
 
 | Windguru marker we don't have | Result |
 |---|---|
