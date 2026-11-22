@@ -42,3 +42,10 @@ Gap: after this pass we have 8 rows against about 21 Windy markers; the main gap
 
 ## Build
 See the commit message / card note for whether `spot-check` finished. Direction notes (hints E / W) are expectations; the pipeline decides.
+
+## Build check (2026-11-22)
+
+`build_spots.py` ran with Overpass back: no PROBLEMS, Apple Maps directions agree on all 7 built spots.
+- **Dahab – Kite Lagoon archived.** Every OSM pin for the lagoon (Laguna, Baby Bay, Laguna Beach) lands on a shore facing N or W, not the sea side. No safe pin without a hand-checked kite-zone map, so it is archived rather than guessed.
+- **Ferry flag is wrong** for El Gouna-area spots (Hurghada, Soma Bay, Wadi Lahami, El Naaba): the road router has no Egypt data, so they read as "needs a ferry". Needs a pipeline fix (Lead card).
+- Ras Sudr pin is still a resort polygon on the kite strip (97 m from shore).
