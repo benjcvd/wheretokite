@@ -1,0 +1,23 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+# Australia — format: tools/spots/README.md
+AU,Perth,Safety Bay,sea,osm:r6934651,NW,"Flat water behind a sandbar ('The Pond', experienced riders) with the ocean side for others; cross-onshore sea breeze, season about Nov-Mar. Keep 50 m from Penguin Island and pass behind the ferry. Shoalwater next door suits beginners.",,,,
+AU,Perth,Lancelin Bay,sea,osm:w370184625,W,"Lancelin, about 1.5-2 h north of Perth: flat water inside the bay to big wave riding outside, depending on swell. Parking limited at weekends.",,,,
+# archived: build check failed (OSM says the shore at this pin faces ESE, hint W) and the spot is onshore, small and not for beginners; direction unresolved
+AU,Perth,Pelican Point,lagoon,osm:n2082925103,W,"Swan River shore in the city. Prevailing wind is onshore and the beach is small: not for beginners. Rig on the grass, never launch or land from the wall, and stay out of the yellow-buoy zone (nesting birds).",,,archived,
+# pro: wave-riding beach, shared with swimmers on weekends
+AU,Perth,Leighton Beach,sea,osm:w30832296,W,"Metro beach, good for learning wave riding. Crowded at weekends: watch other beach users.",,,pro,
+# pro: Windy marker, school beach in the bay
+AU,Melbourne,St Kilda West Beach,sea,osm:w45767258,W,"Main beginner hub on Port Phillip: wide obstacle-free water, schools on the beach (Kite Republic, The Zu). Best in S to SW wind, season Oct-Apr.",,,,
+AU,Melbourne,Altona Beach,sea,osm:w488787815,S,"Flat water, more wind than most of the bay; best in afternoon sea breeze or easterlies. Tight launch area (trees, power lines): intermediate and above, beginners with help. School on site (AUSWatersports).",,,,
+# pro: advanced riders, windier in strong northerlies
+AU,Melbourne,Frankston Beach,sea,osm:w43975790,W,"For advanced riders. Best in NW and SW wind; in a strong northerly it is often windier than the north of the bay.",,,pro,
+AU,Sydney,Dolls Point,sea,osm:n910343398,E,"Botany Bay west shore, consistent 12-20 kt wind; strong current and crowded Dec-Feb. School on site (Kitepower). Kite exclusion zone near the airport: other Botany Bay launches (Le Sands, Sans Souci, Kurnell) are not separate rows.",,,,
+AU,Adelaide,North Haven,sea,osm:w81624060,W,"The Wall: seawall gives flat water on one side, 15-25 kt, mostly NW. Breakwater is a risk in southerlies. Kiting is banned near the airport between Henley and Glenelg.",,,pro,
+# pro: Windy marker for Goolwa area only 'Murray Mouth', 1 star; guides only, no kite school found
+AU,Adelaide,Goolwa Beach,sea,osm:w120287154,SW,"Fallback when other Adelaide beaches are offshore; messier waves, gustier. Busy with swimmers and surfers: riders move east along the beach. Lake Alexandrina behind is windier and quieter but choppy.",,,pro,
+AU,Queensland,Sandgate,sea,osm:w1498428299,E,"Moreton Bay: shallow water, no rocks, lots of room at half to low tide; the easiest place to learn near Brisbane. Season Sep-Apr. Kite shop on site.",,,,
+# pro: intermediate to advanced, council rule on rigging
+AU,Queensland,Wellington Point,sea,osm:w51252574,E,"Moreton Bay, gusty, rocks and mud; intermediate to advanced. Council rule: no rigging above the high tide mark (not encoded: no official page found).",,,pro,
+AU,Queensland,Cotton Tree (Maroochy River mouth),sea,osm:w30142439,E,"Sunshine Coast: flat water in the river mouth to waves out front, big sandbar. Best NE-N with the outgoing tide. Busy with swimmers inside the mouth; stay clear of the flags. Hosts national freestyle and big air events.",,,,
+# pro: single school, Windy 5 stars
+AU,Queensland,Yeppoon (Farnborough Beach),sea,osm:w304165539,E,"Capricorn Coast: long beach north of the surf club, quiet. Best in SE or NE wind. Local IKO school (Yeppoon Kitesurfing School).",,,pro,
