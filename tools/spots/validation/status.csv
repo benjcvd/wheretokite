@@ -60,6 +60,6 @@ ie-east-south,todo,val-ie-east-south,,,,,,,
 ie-west,review,val-ie-west,21,0,0,0,2,docs/validation/ie-west.md,2026-11-21
 be-all,review,WHE-195,4,0,0,0,7,docs/validation/be-all.md,2026-11-18
 se-no,review,WHE-196,14,0,0,0,3,docs/validation/se-no.md,2026-11-21
-small-med-black-sea,todo,val-small-med-black-sea,,,,,,,
+small-med-black-sea,review,WHE-197,9,6,3,1,0,docs/validation/small-med-black-sea.md,2026-11-21
 baltic-finland,review,WHE-198,14,15,6,2,5,docs/validation/baltic-finland.md,2026-11-21
 central-lakes,todo,val-central-lakes,,,,,,,

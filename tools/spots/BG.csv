@@ -1,4 +1,4 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned
 # Bulgaria — format: tools/spots/README.md
-BG,Varna,Shkorpilovtsi,sea,q:Shkorpilovtsi,E,"Long sandy beach; works with NE–SE onshore winds, waves. Schools in summer.",,,,
-BG,Dobrich,Krapets,sea,osm:w109876540,E,"North Black Sea coast; open beach exposed to NE winds, waves. Kite camps in summer.",,,,
+BG,Varna,Shkorpilovtsi,sea,q:Shkorpilovtsi,E,"Long sandy beach, Bulgaria's best-known kite spot per guides (spots.guru, Unplug Varna, a local Varna kite site); schools and rental in summer, small waves, stronger wind brings bigger waves. Checked 21 Nov 2026.",,,,
+BG,Dobrich,Krapets,sea,osm:w109876540,E,"Long sandy beach near Durankulak lake, mostly undeveloped; NE, E and SE winds, June to August. Spots4Kite says a few local schools give lessons in summer; the only one named is Harry Kitesurf (Facebook page, undated). Checked 21 Nov 2026.",,,,
