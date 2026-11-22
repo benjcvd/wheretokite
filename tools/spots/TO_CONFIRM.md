@@ -348,6 +348,11 @@ Questions:
   (Castiglione, Baratti, Donoratico, Punta Ala banned on some beaches per one guide), Veneto (Punta Sabbioni, Cortellazzo, Bibione),
   Friuli (Marina Julia / Monfalcone, Barcola). Windy markers and reasons in docs/validation/it-north-centre.md.
 
+## Liguria, Tuscany, Romagna, Marche second pass (WHE-252, settled without Ben, 2026-11-21, rule of 2 Nov)
+- Added as Pro (8): Andora, Diano Marina, Arma di Taggia, Imperia (Spiaggia d'Oro), Voltri, Marina di Ravenna (Porto Corsini), Castiglione della Pescaia, Porto Potenza. Sources in docs/validation/it-north-pass2.md.
+- Weakest (spot-guide mentions only, no school): Porto Potenza, Imperia, Arma di Taggia, Diano Marina. No official kite-zone text found for any, so no ban encoded; Marina Romea (next to Ravenna) has a summer corridor rule, not checked for Marina di Ravenna.
+- Left out: Loano (school at the port only), Sestri Levante, Noli, Ventimiglia, San Remo, Cesenatico and Cervia (no OSM element for the launch), Feniglia (nature reserve, one guide), Marche beyond Porto Potenza.
+
 ## Gap pass Italy / Greece / Germany (WHE-91, settled without Ben, 2026-11-03)
 - Added: Kos – Psalidi (GR, basic; sportif.travel Kos Kitesurf Centre + greeka/Kos guides), Prerow (DE, pro; visit-mv.com
   Kiteschule Darss + Surfspot Prerow; 8 km from Zingst; Nordstrand lies in the national park, zoning not checked).
