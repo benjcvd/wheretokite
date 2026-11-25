@@ -280,6 +280,7 @@ public struct Recommender: Sendable {
         }
 
         let forecasts = try await forecast.forecasts(for: reach.map(\.spot), day: request.day)
+            .mapValues { $0.pinned(to: request.windModel) }
         let scorer = Scorer(profile: profile, intensity: request.intensity, rules: rules)
 
         // Step 3: score everything with provisional drive times.
@@ -419,7 +420,7 @@ public struct Recommender: Sendable {
             r.day = day
             var best: SpotRecommendation?
             for c in reach {
-                guard let f = forecasts[day]?[c.spot.id] else { continue }
+                guard let f = forecasts[day]?[c.spot.id]?.pinned(to: r.windModel) else { continue }
                 var hours = f.hours.filter { r.hours.contains($0.hour) }.map { scorer.score($0, sides: c.spot.allSides) }
                 hours = Self.applySafety(c.spot, to: hours, day: day)
                 hours = Self.applyStormBuffer(hours, day: f.hours, rules: rules)

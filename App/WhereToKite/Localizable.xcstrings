@@ -7593,6 +7593,239 @@
           }
         }
       }
+    },
+    "Forecast model" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo de previsión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle de prévision"
+          }
+        }
+      }
+    },
+    "Grade spots on the forecast model you trust" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntúa los spots con el modelo en el que confías"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note les spots avec le modèle auquel tu fais confiance"
+          }
+        }
+      }
+    },
+    "Free scores use our tested mix of models" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La versión gratuita usa nuestra mezcla probada de modelos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La version gratuite utilise notre mélange de modèles testé"
+          }
+        }
+      }
+    },
+    "WhereToKite mix (recommended)" : {
+      "comment" : "Forecast model choice: our blend of Météo-France, ECMWF and GFS",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mezcla WhereToKite (recomendada)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélange WhereToKite (recommandé)"
+          }
+        }
+      }
+    },
+    "Météo-France only (AROME, ARPEGE)" : {
+      "comment" : "Forecast model choice",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo Météo-France (AROME, ARPEGE)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Météo-France seul (AROME, ARPEGE)"
+          }
+        }
+      }
+    },
+    "ECMWF only" : {
+      "comment" : "Forecast model choice",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo ECMWF"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ECMWF seul"
+          }
+        }
+      }
+    },
+    "GFS only" : {
+      "comment" : "Forecast model choice",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo GFS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GFS seul"
+          }
+        }
+      }
+    },
+    "One model alone read the real wind less well than our mix in our tests. The confidence badge still compares every model." : {
+      "comment" : "Under the forecast model picker (WHE-240)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En nuestras pruebas, un solo modelo acertó menos el viento real que nuestra mezcla. El indicador de fiabilidad sigue comparando todos los modelos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans nos tests, un modèle seul a moins bien prévu le vent réel que notre mélange. Le badge de fiabilité compare toujours tous les modèles."
+          }
+        }
+      }
+    },
+    "Météo-France goes 3 days ahead: further out, the mix stands in." : {
+      "comment" : "Under the forecast model picker when Météo-France is chosen",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Météo-France llega a 3 días vista: más allá se usa la mezcla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Météo-France va jusqu'à 3 jours : au-delà, le mélange prend le relais."
+          }
+        }
+      }
+    },
+    "Wind: %@ only, your choice in Me. The grey band still shows every model." : {
+      "comment" : "Under the wind chart when the rider picked one forecast model (WHE-240)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento: solo %@, tu elección en Yo. La banda gris sigue mostrando todos los modelos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent : %@ seul, ton choix dans Moi. La bande grise montre toujours tous les modèles."
+          }
+        }
+      }
+    },
+    "Wind: %@ only where it reaches, your choice in Me; our mix elsewhere." : {
+      "comment" : "Under the wind chart when the rider's model covers only some hours (WHE-240)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento: solo %@ donde llega, tu elección en Yo; nuestra mezcla en el resto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent : %@ seul là où il va, ton choix dans Moi ; notre mélange ailleurs."
+          }
+        }
+      }
+    },
+    "Your forecast model" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu modelo de previsión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton modèle de prévision"
+          }
+        }
+      }
+    },
+    "Grade spots on Météo-France, ECMWF or GFS alone instead of our mix." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntúa los spots solo con Météo-France, ECMWF o GFS en lugar de nuestra mezcla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note les spots avec Météo-France, ECMWF ou GFS seul au lieu de notre mélange."
+          }
+        }
+      }
+    },
+    "Bars: wind (kn) · Dots: gusts" : {
+      "comment" : "Wind chart legend when the bars are one model, not an average (WHE-240)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barras: viento (kn) · Puntos: rachas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barres : vent (kn) · Points : rafales"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

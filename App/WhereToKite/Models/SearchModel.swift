@@ -233,7 +233,8 @@ final class SearchModel {
     private(set) var nextWindow: (day: String, recommendation: SpotRecommendation)?
 
     /// `lookaheadDays` 0 = no next-window search (a Pro feature).
-    func run(_ options: SearchOptions, profile: RiderProfile, userSpots: [Spot], proSpots: Bool = true,
+    func run(_ options: SearchOptions, profile: RiderProfile, windModel: WindModel = .mix, userSpots: [Spot],
+             proSpots: Bool = true,
              lookaheadDays: Int = 7) async {
         // `Entitlements.proSpots` off: famous spots only (tier "pro" = secondary ones). On for every plan today.
         let available = proSpots ? catalog : catalog.filter { $0.tier != "pro" }
@@ -260,6 +261,7 @@ final class SearchModel {
             req.water = options.water ?? .either
             req.weather = options.weather ?? .any
             req.customHours = options.customHours
+            req.windModel = windModel
             // Today: only the hours still reachable count (WHE-161).
             if req.day == DayOption.today.id { req.now = Date() }
             let result = try await recommender.search(req, profile: profile, today: DayOption.today.id)

@@ -24,6 +24,7 @@ struct SearchView: View {
     private struct SearchKey: Equatable {
         var options: SearchOptions
         var profile: RiderProfile?
+        var windModel: WindModel
         var userSpots: [Spot]
         var refresh: Int
     }
@@ -55,7 +56,8 @@ struct SearchView: View {
                     refresh += 1   // an hour-old answer: forecasts may have moved
                 }
             }
-            .task(id: SearchKey(options: options, profile: profiles.profile, userSpots: userSpots.spots,
+            .task(id: SearchKey(options: options, profile: profiles.profile,
+                                windModel: plan.windModel(profiles.windModel), userSpots: userSpots.spots,
                                 refresh: refresh)) {
                 // Short debounce so a burst of taps triggers one search.
                 if model.result != nil {
@@ -94,7 +96,8 @@ struct SearchView: View {
         // Options saved under another plan (e.g. a 10 h drive) are brought within this one.
         let allowed = plan.clamp(options)
         if allowed != options { options = allowed }
-        await model.run(allowed, profile: plan.scoringProfile(profile), userSpots: userSpots.spots,
+        await model.run(allowed, profile: plan.scoringProfile(profile), windModel: plan.windModel(profiles.windModel),
+                        userSpots: userSpots.spots,
                         proSpots: plan.entitlements.proSpots,
                         lookaheadDays: plan.entitlements.nextWindow ? plan.entitlements.forecastDays : 0)
     }
