@@ -601,3 +601,7 @@ Ben said "ready to release 1.3". I merged WHE-243 (one arrow plus a ≠ badge pe
 
 ## Lead, 21 Nov 13:40: back to 1.2
 Ben corrected the version number: it is 1.2, not 1.3. I re-archived it as 1.2 (1), deleted the 1.3 archive, and renamed the release doc to docs/store/RELEASE_1.2.md. Ben uploads it from the Organizer (WHE-235).
+
+## Product, 25 Nov: WHE-240 Pro picks one forecast model
+
+Built on WHE-239 (one model set everywhere). Me > Forecast model lets a Pro rider grade on Météo-France, ECMWF or GFS alone. Only the hour's wind is swapped (`HourlyWind.pinned`); the spread, the direction doubt rule, storms and the chance badge keep all three models, so disagreement still holds the grade back. There are no extra requests, and old caches without per-model gusts just keep the mix. Hidden on the free plan, so v1 is unchanged. In review: docs/review/whe240-model-choice.md. Side fix: `-resetProfile` now clears the saved development Pro unlock, which was making the free-plan UI test fail after any Pro test.
