@@ -146,19 +146,12 @@ struct SpotDetailView: View {
                 center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
                 Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
                     .tint(ScoreStyle.color(rec.finalScore))
-                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, showsTags: false) }
+                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models) }
             }
             .mapStyle(.hybrid(elevation: .realistic))
-            // This still map drops annotations, so each arrow's tag (model and speed, WHE-243)
-            // is drawn over it at the arrow's tail.
+            // Each arrow's tag (model and speed) drawn at its tail, as on the full-screen map.
             .overlay {
-                if let wind {
-                    ForEach(Array(SpotWindOverlay.tags(spot: rec.spot, wind: wind, modelArrows: models).enumerated()), id: \.offset) { _, t in
-                        if let p = proxy.convert(CLLocationCoordinate2D(latitude: t.at.latitude, longitude: t.at.longitude), to: .local) {
-                            SpotWindOverlay.tag(t.label, t.color).position(p)
-                        }
-                    }
-                }
+                if let wind { SpotWindTags(proxy: proxy, spot: rec.spot, wind: wind, modelArrows: models) }
             }
         }
         .frame(height: 210)
@@ -167,7 +160,7 @@ struct SpotDetailView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Label(ShoreAngleStyle.label(wind), systemImage: "wind")
                     // WHE-243: say why there are several arrows.
-                    if MapWind.modelArrows(hours, spot: rec.spot, side: wind.side) != nil {
+                    if SpotWindOverlay.splits(models) {
                         Text("Models disagree: one arrow per model", comment: "Spot map: the weather models blow different ways, so each gets its own arrow (WHE-243)")
                             .font(.caption2)
                             .foregroundStyle(.secondary)

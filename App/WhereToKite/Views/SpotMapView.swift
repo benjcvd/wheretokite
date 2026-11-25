@@ -26,13 +26,11 @@ enum ShoreAngleStyle {
 struct SpotWindOverlay: MapContent {
     let spot: Spot
     let wind: MapWind.Summary
-    /// One arrow per weather model when they are 45°+ apart (`MapWind.modelArrows`), each
-    /// coloured by its own angle to the beach, instead of the single arrow (WHE-243). nil = agree.
+    /// One arrow per weather model (`MapWind.modelArrows`), those within 20° sharing one, each
+    /// coloured by its own angle to the beach, instead of the single arrow (WHE-243). nil = no model split.
     var modelArrows: [MapWind.ModelArrow]? = nil
     /// Arrow length on the ground; sized for the spot page's 4 km map.
     var lengthM: Double = 1100
-    /// Tags as map annotations. Off where the map can't show them and draws them itself.
-    var showsTags = true
 
     private var at: Coordinate { Coordinate(latitude: spot.latitude, longitude: spot.longitude) }
     private func cl(_ c: [Coordinate]) -> [CLLocationCoordinate2D] {
@@ -54,18 +52,12 @@ struct SpotWindOverlay: MapContent {
         } else {
             arrow(from: wind.directionDeg, color: ShoreAngleStyle.color(wind.relativeAngle), width: 6)
         }
-        // Annotations stay in the body: built inside a helper they don't show (WHE-243).
-        if showsTags {
-            ForEach(Array(Self.tags(spot: spot, wind: wind, modelArrows: modelArrows, lengthM: lengthM).enumerated()), id: \.offset) { _, t in
-                Annotation("", coordinate: CLLocationCoordinate2D(latitude: t.at.latitude, longitude: t.at.longitude), anchor: .center) {
-                    Self.tag(t.label, t.color)
-                }
-                .annotationTitles(.hidden)
-            }
-        }
+        // Tags are drawn over the map by `SpotWindTags`: map annotations showed only some of
+        // the time (WHE-268).
     }
 
-    /// The tag at each arrow's tail: "GFS 10" per model, or the wind speed for a single arrow.
+    /// The tag at each arrow's tail, one format everywhere (WHE-268): "GFS 10 kn" per model,
+    /// "ECMWF 14 kn · GFS 13 kn" for models sharing an arrow, "14 kn" when there's no model split.
     static func tags(spot: Spot, wind: MapWind.Summary, modelArrows: [MapWind.ModelArrow]?, lengthM: Double = 1100)
         -> [(at: Coordinate, label: String, color: Color)] {
         let at = Coordinate(latitude: spot.latitude, longitude: spot.longitude)
@@ -74,13 +66,21 @@ struct SpotWindOverlay: MapContent {
             // Models within 20° share one arrow and one tag: "ECMWF 14 · GFS 13".
             return MapWind.group(models).map { g in
                 (tail(direction(g)),
-                 g.map { "\(ModelWindsDetail.shortName($0.model)) \(Int($0.speedKn.rounded()))" }.joined(separator: " · "),
+                 g.map { "\(ModelWindsDetail.shortName($0.model)) \(knots($0.speedKn))" }.joined(separator: " · "),
                  ShoreAngleStyle.color(worstAngle(g)))
             }
         }
-        return [(tail(wind.directionDeg),
-                 String(localized: "\(Int(wind.speedKn.rounded())) kn", comment: "Wind speed at the tail of the map's wind arrow"),
-                 ShoreAngleStyle.color(wind.relativeAngle))]
+        return [(tail(wind.directionDeg), knots(wind.speedKn), ShoreAngleStyle.color(wind.relativeAngle))]
+    }
+
+    static func knots(_ kn: Double) -> String {
+        String(localized: "\(Int(kn.rounded())) kn", comment: "Wind speed at the tail of the map's wind arrow")
+    }
+
+    /// True when the models are more than 20° apart, so the map draws more than one arrow:
+    /// the "Models disagree" note follows the arrows, not a separate threshold (WHE-268).
+    static func splits(_ modelArrows: [MapWind.ModelArrow]?) -> Bool {
+        (modelArrows.map { MapWind.group($0).count } ?? 0) > 1
     }
 
     static func direction(_ g: [MapWind.ModelArrow]) -> Double { Geo.circularStats(g.map(\.directionDeg)).mean }
@@ -109,6 +109,26 @@ struct SpotWindOverlay: MapContent {
     }
 }
 
+/// The arrows' tags drawn over a map at each arrow's tail, through the map's `MapProxy`.
+/// Map annotations were dropped on the still preview and only sometimes shown full screen
+/// (WHE-268), so both maps use this. `camera` is passed only to redraw when the map moves.
+struct SpotWindTags: View {
+    let proxy: MapProxy
+    let spot: Spot
+    let wind: MapWind.Summary
+    let modelArrows: [MapWind.ModelArrow]?
+    var camera: MapCamera? = nil
+
+    var body: some View {
+        ForEach(Array(SpotWindOverlay.tags(spot: spot, wind: wind, modelArrows: modelArrows).enumerated()), id: \.offset) { _, t in
+            if let p = proxy.convert(CLLocationCoordinate2D(latitude: t.at.latitude, longitude: t.at.longitude), to: .local) {
+                SpotWindOverlay.tag(t.label, t.color).position(p)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 /// Full-screen spot map: pan, zoom, map / satellite, and an hour slider over the session
 /// that turns the arrow.
 struct SpotMapScreen: View {
@@ -117,6 +137,8 @@ struct SpotMapScreen: View {
     @State private var index: Double
     @State private var satellite = true
     @State private var position: MapCameraPosition
+    /// Follows the camera as the rider pans and zooms, so the tags move with the arrows.
+    @State private var camera: MapCamera?
 
     init(rec: SpotRecommendation) {
         self.rec = rec
@@ -131,13 +153,25 @@ struct SpotMapScreen: View {
         rec.hours.indices.contains(Int(index)) ? rec.hours[Int(index)] : nil
     }
 
+    private func models(_ h: HourScore) -> [MapWind.ModelArrow]? {
+        MapWind.modelArrows([h], spot: rec.spot, side: h.side, onlyWhenApart: false)
+    }
+
     var body: some View {
-        Map(position: $position) {
-            Marker(rec.spot.name, systemImage: "wind",
-                   coordinate: CLLocationCoordinate2D(latitude: rec.spot.latitude, longitude: rec.spot.longitude))
-                .tint(ScoreStyle.color(rec.finalScore))
-            if let h = hour, let wind = MapWind.summary([h]) {
-                SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: MapWind.modelArrows([h], spot: rec.spot, side: h.side, onlyWhenApart: false))
+        MapReader { proxy in
+            Map(position: $position) {
+                Marker(rec.spot.name, systemImage: "wind",
+                       coordinate: CLLocationCoordinate2D(latitude: rec.spot.latitude, longitude: rec.spot.longitude))
+                    .tint(ScoreStyle.color(rec.finalScore))
+                if let h = hour, let wind = MapWind.summary([h]) {
+                    SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models(h))
+                }
+            }
+            .onMapCameraChange(frequency: .continuous) { camera = $0.camera }
+            .overlay {
+                if let h = hour, let wind = MapWind.summary([h]) {
+                    SpotWindTags(proxy: proxy, spot: rec.spot, wind: wind, modelArrows: models(h), camera: camera)
+                }
             }
         }
         .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
@@ -196,7 +230,7 @@ struct SpotMapScreen: View {
                     }
                     .font(.subheadline.weight(.semibold))
                 }
-                if MapWind.modelArrows([h], spot: rec.spot, side: h.side) != nil {
+                if SpotWindOverlay.splits(models(h)) {
                     Text("Models disagree: one arrow per model", comment: "Spot map: the weather models blow different ways, so each gets its own arrow (WHE-243)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
