@@ -292,10 +292,14 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "spot-map-full")
         let slider = app.sliders["spotMapHourSlider"]
         if slider.exists {
-            let before = hour.label
-            slider.adjust(toNormalizedSliderPosition: 0)
-            slider.adjust(toNormalizedSliderPosition: 1)
-            XCTAssertNotEqual(hour.label, before, "moving the slider should change the hour")
+            // Drag end to end: adjust(toNormalizedSliderPosition:) reads the slider's value as
+            // a fraction, and ours reads "14:00", so it sometimes didn't move (WHE-233).
+            let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5))
+            let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5))
+            end.press(forDuration: 0.1, thenDragTo: start)
+            let first = hour.label
+            start.press(forDuration: 0.1, thenDragTo: end)
+            XCTAssertNotEqual(hour.label, first, "moving the slider should change the hour")
             sleep(1)
             snapshot(app, "spot-map-full-last-hour")
         }
