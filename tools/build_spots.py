@@ -900,14 +900,27 @@ def _orient(lat, lon, water, hint):
     return res
 
 
+# One Overpass query per region (a single worldwide query times out). The first box is
+# Europe + Morocco + Egypt, kept as is so its cache stays valid; add a box per new region.
+KITE_OBJECT_BOXES = [
+    (20, -20, 62, 36),      # Europe, Morocco, Egypt / Red Sea
+    (14, -130, 50, -60),    # USA, Mexico
+    (-35, -75, 14, -30),    # Brazil, Caribbean coast of South America
+    (-36, 10, -20, 36),     # South Africa
+    (-45, 110, -10, 155),   # Australia
+]
+
+
 def load_kite_objects():
-    q = '[out:json][timeout:180];nwr["sport"~"kitesurf|kiteboard",i](20,-20,62,36);out center tags;'
     out = []
-    for el in overpass(q, "kite-objects").get("elements", []):
-        ll = (el.get("lat"), el.get("lon")) if "lat" in el else (
-            el.get("center", {}).get("lat"), el.get("center", {}).get("lon"))
-        if ll[0] is not None:
-            out.append(ll)
+    for box in KITE_OBJECT_BOXES:
+        q = '[out:json][timeout:180];nwr["sport"~"kitesurf|kiteboard",i](%s);out center tags;' % (
+            ",".join(str(v) for v in box))
+        for el in overpass(q, "kite-objects %s" % (box,)).get("elements", []):
+            ll = (el.get("lat"), el.get("lon")) if "lat" in el else (
+                el.get("center", {}).get("lat"), el.get("center", {}).get("lon"))
+            if ll[0] is not None:
+                out.append(ll)
     return out
 
 
@@ -1015,7 +1028,22 @@ ANCHORS = [(48.857, 2.352), (40.417, -3.704), (38.722, -9.139), (37.389, -5.984)
            (36.013, -5.606)]
 # Africa is a mainland of its own: Moroccan spots route from Moroccan cities (Casablanca,
 # Agadir, Laâyoune), otherwise the Strait of Gibraltar marks every one as a ferry spot.
-ANCHORS_BY_COUNTRY = {"MA": [(33.573, -7.589), (30.428, -9.598), (27.154, -13.199)]}
+# Same for every country outside Europe: without its own cities, every spot reads as a ferry.
+# Islands with no road link (Hawaii, Tasmania, Isla Mujeres…) still come out as ferry spots.
+ANCHORS_BY_COUNTRY = {
+    "MA": [(33.573, -7.589), (30.428, -9.598), (27.154, -13.199)],
+    "EG": [(30.044, 31.236), (27.257, 33.812), (27.916, 34.330)],          # Cairo, Hurghada, Sharm
+    "ZA": [(-33.925, 18.424), (-33.961, 25.602), (-29.858, 31.022)],       # Cape Town, Gqeberha, Durban
+    "AU": [(-31.950, 115.860), (-37.814, 144.963), (-33.869, 151.209),     # Perth, Melbourne, Sydney
+           (-34.929, 138.601), (-27.470, 153.026), (-12.463, 130.842)],    # Adelaide, Brisbane, Darwin
+    "BR": [(-3.732, -38.527), (-5.795, -35.209), (-27.595, -48.548),       # Fortaleza, Natal, Florianópolis
+           (-22.907, -43.173), (-12.971, -38.501)],                        # Rio, Salvador
+    # La Paz covers Baja California (no road to mainland Mexico without crossing the US).
+    "MX": [(24.142, -110.313), (21.161, -86.851), (19.433, -99.133)],     # La Paz, Cancún, Mexico City
+    "US": [(36.851, -76.286), (25.762, -80.192), (27.801, -97.396),        # Norfolk, Miami, Corpus Christi
+           (37.775, -122.419), (34.052, -118.244), (45.523, -122.676),     # San Francisco, Los Angeles, Portland
+           (40.713, -74.006), (41.878, -87.630)],                          # New York, Chicago
+}
 
 
 def anchors_for(country):
