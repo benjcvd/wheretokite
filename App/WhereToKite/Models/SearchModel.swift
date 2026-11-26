@@ -171,6 +171,9 @@ final class SearchModel {
     private(set) var generation = 0
     /// When `result` arrived.
     private(set) var finishedAt: Date?
+    /// Ticket of the latest `run`. Pull-to-refresh and Retry run outside the view's search task,
+    /// so an older run can finish after a newer one: only the latest may touch the screen (WHE-275).
+    private var latestRun = 0
 
     private let location = LocationService()
     private let catalog: [Spot]
@@ -236,6 +239,10 @@ final class SearchModel {
     func run(_ options: SearchOptions, profile: RiderProfile, windModel: WindModel = .mix, userSpots: [Spot],
              proSpots: Bool = true,
              lookaheadDays: Int = 7) async {
+        latestRun += 1
+        let ticket = latestRun
+        /// False once a newer run has started: this one's answer, error and spinner are stale.
+        var isLatest: Bool { ticket == latestRun }
         // `Entitlements.proSpots` off: famous spots only (tier "pro" = secondary ones). On for every plan today.
         let available = proSpots ? catalog : catalog.filter { $0.tier != "pro" }
         recommender.spots = UserSpotStore.merged(catalog: available, user: userSpots)
@@ -252,6 +259,7 @@ final class SearchModel {
                 progress = String(localized: "Finding your location…")
                 origin = try await location.currentCoordinate()
             }
+            guard isLatest else { return }
             progress = String(localized: "Checking the wind at nearby spots…")
             let request = SearchRequest(
                 origin: origin, maxDriveMinutes: options.maxDriveMinutes,
@@ -278,6 +286,7 @@ final class SearchModel {
                                                         today: DayOption.today.id)
             }
             try Task.checkCancellation()
+            guard isLatest else { return }
             self.result = result
             self.nextWindow = next
             finishedAt = Date()
@@ -286,7 +295,7 @@ final class SearchModel {
         } catch is CancellationError {
             // Superseded by a newer search, or the view went away.
         } catch {
-            if Task.isCancelled { return }   // e.g. URLError.cancelled from a superseded search
+            if Task.isCancelled || !isLatest { return }   // e.g. URLError.cancelled from a superseded search
             appLog.error("search failed: \(String(describing: error), privacy: .public)")
             self.error = Vocab.error(error)
             // The old answer was for other settings (day, drive, session): leaving it under the

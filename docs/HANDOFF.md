@@ -616,3 +616,6 @@ Merged WHE-246 (Catalonia validated against Windy: 31 live spots, all free) and 
 
 ## Lead, 26 Nov: road anchors outside Europe (WHE-265)
 The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-object search runs one Overpass box per region (a single worldwide query times out; the Europe box is unchanged so its cache still holds). ZA, EG, BR, US and AU rebuilt with 0 ferry spots; Morocco unchanged. Committed on main (4d06ba4), not pushed. A new country needs its own anchors and, if outside the boxes, a new box. Next for the Lead: WHE-266 (arcs).
+
+## Product, 26 Nov: stale searches can't overwrite newer ones (WHE-275)
+Pull-to-refresh and Retry still call `run()` directly (so the system spinner waits for the answer), but `SearchModel.run` now takes a ticket and a run that is no longer the latest drops its result, error and spinner change. Chose this over bumping the refresh key because `.refreshable` would return at once and lose its spinner.
