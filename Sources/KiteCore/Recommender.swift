@@ -352,7 +352,8 @@ public struct Recommender: Sendable {
         }
         recs.sort(by: Self.ranks)
         if let confidence {
-            recs = await checkChance(recs, confidence: confidence, scorer: scorer, request: request, today: today)
+            recs = await checkChance(recs, confidence: confidence, scorer: scorer, request: request, today: today,
+                                     forecasts: forecasts)
         }
 
         var result = SearchResult(request: request, recommendations: recs, excluded: excluded, stats: stats)
@@ -365,7 +366,8 @@ public struct Recommender: Sendable {
     /// chance to kite, cap the grade where wind is uncertain / unlikely and re-rank. Repeats for
     /// spots that move up into the top. A failed check changes nothing.
     func checkChance(_ ranked: [SpotRecommendation], confidence: ConfidenceProvider, scorer: Scorer,
-                     request: SearchRequest, today: String) async -> [SpotRecommendation] {
+                     request: SearchRequest, today: String,
+                     forecasts: [String: DayForecast] = [:]) async -> [SpotRecommendation] {
         var out = ranked
         var checked = Set<String>()
         for _ in 0..<max(0, chanceRounds) {
@@ -373,7 +375,10 @@ public struct Recommender: Sendable {
             guard !todo.isEmpty else { break }
             checked.formUnion(todo.map(\.id))
             // Each model's best 2 h is looked for over the searched hours, as in the tuning.
-            let queries = todo.map { ConfidenceQuery(coordinate: $0.spot.coordinate, hours: request.hours) }
+            // The models' winds come with the forecast already fetched: no second request (WHE-285).
+            let queries = todo.map {
+                ConfidenceQuery(coordinate: $0.spot.coordinate, hours: request.hours, forecast: forecasts[$0.id])
+            }
             guard let confs = try? await confidence.estimates(for: queries, day: request.day, today: today),
                   confs.count == queries.count else { break }
             for (rec, c) in zip(todo, confs) {
