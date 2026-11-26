@@ -619,3 +619,6 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 
 ## Product, 26 Nov: stale searches can't overwrite newer ones (WHE-275)
 Pull-to-refresh and Retry still call `run()` directly (so the system spinner waits for the answer), but `SearchModel.run` now takes a ticket and a run that is no longer the latest drops its result, error and spinner change. Chose this over bumping the refresh key because `.refreshable` would return at once and lose its spinner.
+
+## Product, 26 Nov: wave height only when asked (WHE-286)
+The marine wave request now runs only when the rider picked flat or wavy water (`waves:` flag from the Recommender down to `OpenMeteoProvider`). The forecast cache keeps "with waves" entries apart, so switching to flat or wavy costs one refetch of sea spots; an entry with waves still serves an "either" search. The CLI and any caller without the flag keep fetching waves.
