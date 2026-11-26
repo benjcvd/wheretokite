@@ -120,8 +120,10 @@ the last good copy keeps being served, so a broken push can't break the app.
   (`REPORT_LIMITER`; 60 s is the shortest window Cloudflare offers). On top of that, at most
   `REPORT_ISSUES_PER_DAY` (default 15) reports become GitHub issues per rolling 24 h, all users
   together: before filing, the Worker counts today's `report` issues, and if the ceiling is
-  reached or GitHub can't answer, the report is only logged (`github_issue_skipped`). The app
-  still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+  reached or GitHub can't answer, the report is only logged (`github_issue_skipped`). A report
+  that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing,
+  punctuation, country and app version) is dropped before counting (`reason: "duplicate"`), so
+  one phone resending the same text can't use up the day. The app still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
 
 ## Deploying (owner)
 

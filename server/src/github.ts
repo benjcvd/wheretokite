@@ -63,14 +63,32 @@ const ghHeaders = (token: string): Record<string, string> => ({
 });
 
 /**
- * Number of `report` issues created in the last 24 h, or undefined if GitHub can't say.
- * Lists issues updated since then (a superset) and counts those created since then.
+ * What makes two reports the same: kind, spot and message, ignoring case, spacing,
+ * punctuation and the lines that vary per phone (country, app version, footer).
  */
-export async function reportsFiledLastDay(
+export function reportFingerprint(title: string, body: string): string {
+  const kept = body
+    .split("\n")
+    .filter((l) => !/^- (Reported from|App):/.test(l) && !l.startsWith("<sub>"))
+    .join(" ");
+  return `${title} ${kept}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+interface RecentReport {
+  created_at?: string;
+  title?: string;
+  body?: string | null;
+}
+
+/**
+ * `report` issues touched in the last 24 h (one GitHub call), or undefined if GitHub
+ * can't say. `filed` counts those created in that window.
+ */
+export async function recentReports(
   env: { GITHUB_TOKEN?: string; GITHUB_REPO?: string },
   doFetch: typeof fetch,
   now: number,
-): Promise<number | undefined> {
+): Promise<{ filed: number; items: RecentReport[] } | undefined> {
   if (!env.GITHUB_TOKEN) return undefined;
   const repo = env.GITHUB_REPO || "benjcvd/wheretokite";
   const since = new Date(now - 24 * 3600 * 1000).toISOString();
@@ -80,16 +98,18 @@ export async function reportsFiledLastDay(
       { headers: ghHeaders(env.GITHUB_TOKEN) },
     );
     if (!res.ok) return undefined;
-    const items = (await res.json()) as { created_at?: string }[];
-    return items.filter((i) => i.created_at && i.created_at >= since).length;
+    const items = (await res.json()) as RecentReport[];
+    return { filed: items.filter((i) => i.created_at && i.created_at >= since).length, items };
   } catch {
     return undefined;
   }
 }
 
 /**
- * Files a report issue unless today's ceiling is reached. Fails closed: if GitHub can't
- * tell how many were filed, nothing is filed (the report is still in Workers Logs).
+ * Files a report issue unless the same report is already open from the last 24 h, or
+ * today's ceiling is reached. Duplicates are dropped before counting, so one phone
+ * resending the same text can't use up the day's ceiling (WHE-287). Fails closed: if
+ * GitHub can't tell how many were filed, nothing is filed (the report is still in Workers Logs).
  */
 export async function fileReportIssue(
   draft: IssueDraft,
@@ -99,11 +119,15 @@ export async function fileReportIssue(
 ): Promise<string | undefined> {
   if (!env.GITHUB_TOKEN) return undefined;
   const cap = Number(env.REPORT_ISSUES_PER_DAY) || DEFAULT_REPORT_ISSUES_PER_DAY;
-  const filed = await reportsFiledLastDay(env, doFetch, now);
-  if (filed === undefined || filed >= cap) {
-    console.log(JSON.stringify({ kind: "github_issue_skipped", reason: filed === undefined ? "count_failed" : "daily_cap", filed, cap }));
+  const recent = await recentReports(env, doFetch, now);
+  const skip = (reason: string) => {
+    console.log(JSON.stringify({ kind: "github_issue_skipped", reason, filed: recent?.filed, cap }));
     return undefined;
-  }
+  };
+  if (recent === undefined) return skip("count_failed");
+  const print = reportFingerprint(draft.title, draft.body);
+  if (recent.items.some((i) => reportFingerprint(i.title ?? "", i.body ?? "") === print)) return skip("duplicate");
+  if (recent.filed >= cap) return skip("daily_cap");
   return fileIssue(draft, env, doFetch);
 }
 
