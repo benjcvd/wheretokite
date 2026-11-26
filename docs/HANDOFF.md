@@ -622,3 +622,6 @@ Pull-to-refresh and Retry still call `run()` directly (so the system spinner wai
 
 ## Product, 26 Nov: repeated app reports (WHE-287)
 A report that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing, punctuation, country and app version) is now dropped before the daily ceiling of 15 is counted, logged as `github_issue_skipped` with `reason: "duplicate"`. It reuses the listing the Worker already fetched to count, so no extra subrequest. One phone can still send 15 different texts (2 a minute per IP): device attestation (App Attest) is the real fix, left for later. Needs a Worker deploy on Ben's word to go live.
+
+## Product, 26 Nov: wave height only when asked (WHE-286)
+The marine wave request now runs only when the rider picked flat or wavy water (`waves:` flag from the Recommender down to `OpenMeteoProvider`). The forecast cache keeps "with waves" entries apart, so switching to flat or wavy costs one refetch of sea spots; an entry with waves still serves an "either" search. The CLI and any caller without the flag keep fetching waves.
