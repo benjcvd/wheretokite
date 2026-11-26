@@ -12,6 +12,8 @@ struct SpotDetailView: View {
     /// Kite whose range the wind chart shows (nil = the suggested kite).
     @State private var chartKiteSize: Double?
     @State private var showMap = false
+    /// Hours whose model winds are open (WHE-243: tap a row with the badge).
+    @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
 
     private var coordinate: CLLocationCoordinate2D {
@@ -135,22 +137,46 @@ struct SpotDetailView: View {
 
     /// Not draggable inside the scrolling page: a tap opens the full-screen map (WHE-156).
     private var heroMap: some View {
-        let wind = MapWind.summary(MapWind.highlightedHours(rec))
-        return Map(initialPosition: .region(MKCoordinateRegion(
-            center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
-            Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
-                .tint(ScoreStyle.color(rec.finalScore))
-            if let wind { SpotWindOverlay(spot: rec.spot, wind: wind) }
+        let hours = MapWind.highlightedHours(rec)
+        let wind = MapWind.summary(hours)
+        // Always one arrow per model, so the preview names them (Ben, WHE-243).
+        let models = wind.flatMap { MapWind.modelArrows(hours, spot: rec.spot, side: $0.side, onlyWhenApart: false) }
+        return MapReader { proxy in
+            Map(initialPosition: .region(MKCoordinateRegion(
+                center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
+                Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
+                    .tint(ScoreStyle.color(rec.finalScore))
+                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, showsTags: false) }
+            }
+            .mapStyle(.hybrid(elevation: .realistic))
+            // This still map drops annotations, so each arrow's tag (model and speed, WHE-243)
+            // is drawn over it at the arrow's tail.
+            .overlay {
+                if let wind {
+                    ForEach(Array(SpotWindOverlay.tags(spot: rec.spot, wind: wind, modelArrows: models).enumerated()), id: \.offset) { _, t in
+                        if let p = proxy.convert(CLLocationCoordinate2D(latitude: t.at.latitude, longitude: t.at.longitude), to: .local) {
+                            SpotWindOverlay.tag(t.label, t.color).position(p)
+                        }
+                    }
+                }
+            }
         }
-        .mapStyle(.hybrid(elevation: .realistic))
         .frame(height: 210)
         .overlay(alignment: .topLeading) {
             if let wind {
-                Label(ShoreAngleStyle.label(wind), systemImage: "wind")
+                VStack(alignment: .leading, spacing: 1) {
+                    Label(ShoreAngleStyle.label(wind), systemImage: "wind")
+                    // WHE-243: say why there are several arrows.
+                    if MapWind.modelArrows(hours, spot: rec.spot, side: wind.side) != nil {
+                        Text("Models disagree: one arrow per model", comment: "Spot map: the weather models blow different ways, so each gets its own arrow (WHE-243)")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, 9)
                     .padding(.vertical, 5)
-                    .background(.ultraThinMaterial, in: Capsule())
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .padding(10)
                     .accessibilityIdentifier("spotMapWind")
             }
@@ -298,13 +324,23 @@ struct SpotDetailView: View {
                 }
             }
             .frame(height: 190)
-            WindFitLegend(fits: Set(rec.hours.map { $0.windFit(for: chartKite) }))
-            Group {
-                if hasModelBand {
-                    Text("Bars: average wind (kn) · Dots: gusts · Shade: lowest to highest model")
-                } else {
-                    Text("Bars: average wind (kn) · Dots: gusts")
+            WindFitLegend(fits: Set(rec.hours.map { $0.windFit(for: chartKite) }), noGoLabel: noGoLegend)
+            if modelBandCount > 1 {
+                // WHE-242: the band says what it is where it's drawn.
+                HStack(spacing: 4) {
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                        .fill(Color.gray.opacity(0.3))
+                        .frame(width: 12, height: 8)
+                    Text("Grey band: lowest to highest of the \(modelBandCount) models",
+                         comment: "Wind chart legend: the grey band behind each bar spans the weather models' winds")
                 }
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("modelBandLegend")
+            }
+            Group {
+                Text("Bars: average wind (kn) · Dots: gusts")
                 if let source = ForecastSource.summary(rec.hours.map(\.wind)) {
                     Group {
                         if rec.hours.contains(where: { ($0.wind.models?.count ?? 0) > 1 }) {
@@ -341,7 +377,18 @@ struct SpotDetailView: View {
         rec.hours.isEmpty ? 0 : rec.hours.map(\.wind.speedKn).reduce(0, +) / Double(rec.hours.count)
     }
 
-    private var hasModelBand: Bool { rec.hours.contains { $0.wind.modelSpeedRangeKn != nil } }
+    /// How many models the grey band spans (0 when there's no band).
+    private var modelBandCount: Int {
+        rec.hours.filter { $0.wind.modelSpeedRangeKn != nil }.map { $0.wind.modelSpeedsKn?.count ?? 0 }.max() ?? 0
+    }
+
+    /// "No go: storm, dark": the chart legend names why its grey hours can't be ridden.
+    private var noGoLegend: String {
+        let words = WindFit.noGoWords(rec.hours.filter { $0.windFit(for: chartKite) == .noGo })
+        return words.isEmpty ? WindFit.noGo.label
+            : String(localized: "No go: \(words.joined(separator: ", "))",
+                     comment: "Wind chart legend: grey hours and why, e.g. 'No go: storm, dark'")
+    }
 
     /// Covers the gusts and the suggested kite's range; grows only when the picked kite's range
     /// starts above that, so its band stays visible (the top of a tall band is clipped).
@@ -359,6 +406,19 @@ struct SpotDetailView: View {
     @ScaledMetric(relativeTo: .headline) private var windColumn: CGFloat = 46
     @ScaledMetric(relativeTo: .subheadline) private var gustColumn: CGFloat = 46
     @ScaledMetric(relativeTo: .footnote) private var kiteColumn: CGFloat = 44
+    @ScaledMetric(relativeTo: .footnote) private var arrowSlot: CGFloat = 17
+
+    @ScaledMetric(relativeTo: .caption2) private var badgeSlot: CGFloat = 22
+
+    /// Whether this hour gets the badge: the models 45°+ apart (WHE-242 / WHE-243).
+    private func modelsSplit(_ h: HourScore) -> Bool {
+        h.wind.modelDirectionArcDeg != nil && (h.wind.modelDirectionsDeg?.count ?? 0) > 1
+    }
+
+    /// Room for the arrow, plus the badge when any hour has one, so the words line up.
+    private var directionSlot: CGFloat {
+        arrowSlot + (rec.hours.contains(where: modelsSplit) ? badgeSlot : 0)
+    }
 
     /// WHE-225: one aligned line per hour (time, wind, gusts, direction, kite), the wind tinted by
     /// what it means for your kites; a second line only when something needs saying.
@@ -377,6 +437,17 @@ struct SpotDetailView: View {
                 ForEach(Array(rec.hours.enumerated()), id: \.element.wind.localTime) { i, h in
                     hourRow(h)
                     if i < rec.hours.count - 1 { Divider().padding(.leading, 14) }
+                }
+                if rec.hours.contains(where: modelsSplit) {
+                    Divider()
+                    Text("≠ The weather models disagree on direction: tap the hour to see each one. Red ≠: one of them says offshore.",
+                         comment: "Legend under the wind hour by hour (WHE-243)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .accessibilityIdentifier("modelDoubtLegend")
                 }
             }
             .card()
@@ -426,8 +497,18 @@ struct SpotDetailView: View {
                     .foregroundStyle(gustRuled ? fit.color : .secondary)
                     .frame(width: gustColumn)
                 HStack(spacing: 6) {
-                    WindArrow(directionDeg: h.wind.directionDeg)
-                        .font(.footnote)
+                    // WHE-243: one arrow, the direction the score used; a badge when the models
+                    // are 45°+ apart, red when one of them is offshore. Tap opens each model.
+                    HStack(spacing: 4) {
+                        WindArrow(directionDeg: h.shownDirectionDeg)
+                            .frame(width: arrowSlot, alignment: .leading)
+                        if modelsSplit(h) {
+                            ModelDoubtBadge(offshore: modelOffshore(h, h.wind.modelDirectionsDeg ?? []).contains(true),
+                                            open: openHours.contains(h.wind.localTime))
+                        }
+                    }
+                    .font(.footnote)
+                    .frame(width: directionSlot, alignment: .leading)
                     Text(hourDirection(h))
                         .font(.footnote)
                         .lineLimit(1)
@@ -447,33 +528,60 @@ struct SpotDetailView: View {
                 .frame(width: kiteColumn, alignment: .trailing)
             }
             .monospacedDigit()
+            if openHours.contains(h.wind.localTime), let side = hourSide(h), let winds = h.wind.modelWinds {
+                ModelWindsDetail(winds: winds, scorer: scorer, side: side)
+                    .padding(.leading, timeColumn + 8)
+            }
             if let note = hourNote(h) {
                 Text(note)
                     .font(.caption)
-                    .foregroundStyle(h.flags.isEmpty ? Color.secondary : fit == .noGo ? Color.red : Color.orange)
+                    .foregroundStyle(h.flags.isEmpty && !modelsSplit(h) ? Color.secondary : fit == .noGo ? Color.red : Color.orange)
                     .padding(.leading, timeColumn + 8)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            guard modelsSplit(h) else { return }
+            withAnimation(.snappy) {
+                if !openHours.insert(h.wind.localTime).inserted { openHours.remove(h.wind.localTime) }
+            }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(hourAccessibility(h, speed: speed, gust: gust))
         .accessibilityIdentifier("hourRow")
     }
 
-    /// "SE side-onshore": where the wind comes from and how it meets the beach.
+    /// Whether each model's direction is offshore on the side this hour was scored on.
+    private func modelOffshore(_ h: HourScore, _ dirs: [Double]) -> [Bool] {
+        guard let side = hourSide(h) else { return dirs.map { _ in false } }
+        return dirs.map { scorer.isOffshore(directionDeg: $0, side: side) }
+    }
+
+    /// The side this hour was scored on (the only side for most spots).
+    private func hourSide(_ h: HourScore) -> SpotSide? {
+        let sides = rec.spot.allSides
+        return sides.first(where: { $0.name != nil && $0.name == h.side }) ?? sides.first
+    }
+
+    private var scorer: Scorer { Scorer(profile: profile, intensity: nil) }
+
+    /// "side-onshore": how the wind meets the beach; the compass point only when that's unknown.
     private func hourDirection(_ h: HourScore) -> String {
-        var text = Vocab.compass(h.wind.directionDeg)
-        if let a = h.relativeAngle { text += " " + Vocab.angle(a) }
-        return text
+        h.relativeAngle.map(Vocab.angle) ?? Vocab.compass(h.wind.directionDeg)
     }
 
     /// Warnings (safety first, as applySafety orders them) and the side of a multi-side spot.
     private func hourNote(_ h: HourScore) -> String? {
-        var parts = h.flags.map { flag in
+        // The ≠ badge says the models disagree (WHE-243, Ben: no extra words for it).
+        var parts = h.flags.filter { $0 != Scorer.directionDisagreementFlag }.map { flag in
             flag == "too strong for level" && h.gustOverLimit
                 ? String(localized: "gusts too strong for your level", comment: "Hour ruled out: the gusts, not the mean wind, are over the rider's limit")
                 : Vocab.term(flag)
+        }
+        if modelsSplit(h) {
+            parts.append(String(localized: "models disagree", comment: "Hour note beside the ≠ badge: the weather models' directions are 45°+ apart"))
         }
         if let side = h.side, h.score > 0 { parts.append(side) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
@@ -488,6 +596,9 @@ struct SpotDetailView: View {
             parts.append(String(localized: "\(k.size.formatted()) m kite"))
         } else if h.windFit != .rideable {
             parts.append(String(localized: "Can't ride", comment: "Hour with no rideable wind or unsafe"))
+        }
+        if modelsSplit(h), let side = hourSide(h), let winds = h.wind.modelWinds {
+            parts.append(ModelWindsDetail(winds: winds, scorer: scorer, side: side).spoken)
         }
         if let note = hourNote(h) { parts.append(note) }
         return parts.joined(separator: ", ")
@@ -758,8 +869,31 @@ enum WindFit: Hashable, CaseIterable {
         case .rideable: String(localized: "Rideable", comment: "Chart legend: wind fits your kite")
         case .tooLight: String(localized: "Too light", comment: "Chart legend: not enough wind")
         case .tooStrong: String(localized: "Too strong", comment: "Chart legend: too much wind")
-        case .noGo: String(localized: "Ruled out", comment: "Chart legend: storm, dark, offshore, ban or tide")
+        case .noGo: String(localized: "No go", comment: "Verdict: grade under 20")
         }
+    }
+
+    /// Why these no-go hours can't be ridden, short and safety first ("storm", "dark"…), each
+    /// word once. Empty when none of them has a named reason.
+    static func noGoWords(_ hours: [HourScore]) -> [String] {
+        let flags = Set(hours.flatMap(\.flags))
+        var words: [String] = []
+        if flags.contains("thunderstorm risk") { words.append(String(localized: "storm", comment: "Chart legend reason: thunderstorm risk")) }
+        if flags.contains("kiting banned") { words.append(String(localized: "ban", comment: "Chart legend reason: kiting is banned then")) }
+        if flags.contains("too late") { words.append(String(localized: "too late", comment: "This hour is over, or over before you can get there")) }
+        if flags.contains("dark") { words.append(String(localized: "dark", comment: "Before sunrise or after sunset")) }
+        // An offshore hour that only one model sees offshore (WHE-231) says so.
+        let offshore = hours.filter { $0.flags.contains("offshore component") }
+        if offshore.contains(where: { $0.flags.contains(Scorer.directionDisagreementFlag) }) {
+            words.append(String(localized: "unsure direction", comment: "Chart legend reason: the weather models disagree on the direction, one says offshore"))
+        }
+        if offshore.contains(where: { !$0.flags.contains(Scorer.directionDisagreementFlag) }) {
+            words.append(String(localized: "offshore", comment: "Wind angle to the beach"))
+        }
+        if flags.contains("tide too low") || flags.contains("tide too high") {
+            words.append(String(localized: "tide", comment: "Chart legend reason: wrong tide for this spot"))
+        }
+        return words
     }
 }
 
@@ -790,18 +924,29 @@ extension HourScore {
 
 private struct WindFitLegend: View {
     let fits: Set<WindFit>
+    /// The no-go item's text, with its reasons ("No go: storm, dark").
+    let noGoLabel: String
 
     var body: some View {
-        HStack(spacing: 12) {
-            ForEach(WindFit.allCases.filter(fits.contains), id: \.self) { f in
-                HStack(spacing: 4) {
-                    Circle().fill(f.color).frame(width: 8, height: 8)
-                    Text(f.label)
-                }
+        // A long no-go reason moves to its own line rather than squeezing the others.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { items(WindFit.allCases) }
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 12) { items(WindFit.allCases.filter { $0 != .noGo }) }
+                items([.noGo])
             }
         }
         .font(.caption2)
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .combine)
+    }
+
+    private func items(_ list: [WindFit]) -> some View {
+        ForEach(list.filter(fits.contains), id: \.self) { f in
+            HStack(spacing: 4) {
+                Circle().fill(f.color).frame(width: 8, height: 8)
+                Text(f == .noGo ? noGoLabel : f.label)
+            }
+        }
     }
 }

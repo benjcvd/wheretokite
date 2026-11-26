@@ -372,6 +372,29 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     /// Each blended model's mean wind this hour, kn, in the same order as `models` (WHE-238:
     /// the spot page's low–high band). nil for a single model and in old caches.
     public var modelSpeedsKn: [Double]?
+    /// Every requested model's own wind this hour, by Open-Meteo model id ("ecmwf_ifs"), models
+    /// past their `lastDayByModel` included; implausible values left out. The model check
+    /// (`ConfidenceEstimator`) reads it instead of fetching the same wind again (WHE-285).
+    /// nil for a single model and in old caches.
+    public var modelReadings: [String: ModelReading]?
+
+    /// Each blended model's wind this hour, in blend order: its id, speed and direction
+    /// (nil when it blows under `directionMinKn`, too light to tell). nil for a single model,
+    /// old caches, or arrays that don't line up (WHE-243: the hour list's per-model detail).
+    public var modelWinds: [(model: String, speedKn: Double, directionDeg: Double?)]? {
+        guard let ids = models, let speeds = modelSpeedsKn, ids.count == speeds.count, ids.count > 1 else { return nil }
+        var dirs = (modelDirectionsDeg ?? [])[...]
+        var out: [(model: String, speedKn: Double, directionDeg: Double?)] = []
+        for (id, kn) in zip(ids, speeds) {
+            if kn >= Self.directionMinKn {
+                guard let d = dirs.popFirst() else { return nil }
+                out.append((id, kn, d))
+            } else {
+                out.append((id, kn, nil))
+            }
+        }
+        return dirs.isEmpty ? out : nil
+    }
 
     /// Lowest to highest blended model wind this hour, kn. nil without at least two models.
     public var modelSpeedRangeKn: ClosedRange<Double>? {
@@ -396,6 +419,28 @@ public struct HourlyWind: Codable, Hashable, Sendable {
 
     /// The models blow more than 90° apart: the blended direction can't be trusted.
     public var modelsDisagreeOnDirection: Bool { directionSpreadDeg > Self.directionDisagreementDeg }
+
+    /// From this spread the spot page shows the models' direction range ("NE–E", WHE-242):
+    /// two compass points, so a few degrees either side of a point boundary stay quiet.
+    public static let directionRangeShownDeg = 45.0
+
+    /// The smallest clockwise arc holding every model's direction (`from` → `to`, compass
+    /// degrees, across north when needed), or nil when the models are within
+    /// `directionRangeShownDeg` of each other (display only, WHE-242).
+    public var modelDirectionArcDeg: (from: Double, to: Double)? {
+        Self.directionArc(modelDirectionsDeg ?? [])
+    }
+
+    /// The smallest clockwise arc holding these directions, nil under `directionRangeShownDeg`.
+    public static func directionArc(_ raw: [Double]) -> (from: Double, to: Double)? {
+        guard raw.count > 1 else { return nil }
+        let d = raw.map { ($0.truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360) }.sorted()
+        // The arc is everything but the largest gap between neighbours (the wrap gap included).
+        var gapAfter = d.count - 1, widest = d[0] + 360 - d[d.count - 1]
+        for i in 0..<(d.count - 1) where d[i + 1] - d[i] > widest { widest = d[i + 1] - d[i]; gapAfter = i }
+        guard 360 - widest >= directionRangeShownDeg else { return nil }
+        return (d[(gapAfter + 1) % d.count], d[gapAfter])
+    }
 
     /// Thunderstorm forecast, or unstable air (high CAPE) with showers / rain in the same hour:
     /// never a kite hour. High CAPE alone is common on calm summer afternoons and doesn't
@@ -432,11 +477,25 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     }
 }
 
-public struct DayForecast: Codable, Sendable {
+/// One model's wind for one hour (`HourlyWind.modelReadings`).
+public struct ModelReading: Codable, Hashable, Sendable {
+    public var speedKn: Double
+    public var directionDeg: Double
+
+    public init(speedKn: Double, directionDeg: Double) {
+        self.speedKn = speedKn
+        self.directionDeg = directionDeg
+    }
+}
+
+public struct DayForecast: Codable, Equatable, Sendable {
     public var day: String
     public var hours: [HourlyWind]
     /// The spot's UTC offset that day (hours are the spot's local time). nil in old caches.
     public var utcOffsetSeconds: Int?
+    /// The Open-Meteo models requested for these hours (`modelReadings`' keys can only be these),
+    /// with the cell each was read on ("ecmwf_ifs" -> "sea"). nil for a single model and in old caches.
+    public var modelCells: [String: String]?
 
     public init(day: String, hours: [HourlyWind], utcOffsetSeconds: Int? = nil) {
         self.day = day
