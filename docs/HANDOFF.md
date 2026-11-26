@@ -619,3 +619,6 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 
 ## Product, 26 Nov: stale searches can't overwrite newer ones (WHE-275)
 Pull-to-refresh and Retry still call `run()` directly (so the system spinner waits for the answer), but `SearchModel.run` now takes a ticket and a run that is no longer the latest drops its result, error and spinner change. Chose this over bumping the refresh key because `.refreshable` would return at once and lose its spinner.
+
+## Product, 26 Nov: repeated app reports (WHE-287)
+A report that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing, punctuation, country and app version) is now dropped before the daily ceiling of 15 is counted, logged as `github_issue_skipped` with `reason: "duplicate"`. It reuses the listing the Worker already fetched to count, so no extra subrequest. One phone can still send 15 different texts (2 a minute per IP): device attestation (App Attest) is the real fix, left for later. Needs a Worker deploy on Ben's word to go live.
