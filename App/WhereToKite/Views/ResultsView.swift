@@ -48,8 +48,9 @@ struct ResultsSection: View {
     @ViewBuilder
     private func content(_ result: SearchResult) -> some View {
         let allGood = result.recommendations.filter { $0.finalScore > 0 }
-        // Free plan: the top spots only; the rest is a Pro line.
-        let good = plan.entitlements.maxResults.map { Array(allGood.prefix($0)) } ?? allGood
+        // Free plan with Pro visible: the top spots only, the rest is a Pro line.
+        // While Pro is hidden (v1) every kiteable spot shows, in the list and on the map.
+        let good = plan.resultCap.map { Array(allGood.prefix($0)) } ?? allGood
         let hiddenCount = allGood.count - good.count
         let noGo = result.recommendations.filter { $0.finalScore == 0 }
         // Only a real session earns the big "go" card; below that the options are marginal.

@@ -1,0 +1,4 @@
+isolate A (cold): 10 locations -> X-Cache MISS 0/10, edge lookups 10, edge writes 10, entries in shared cache 10
+isolate B (cold, same colo, after A): 10 locations -> X-Cache HIT 10/10, edge lookups 10, edge writes 0, entries in shared cache 10
+isolate A (cold): 100 locations -> X-Cache MISS 0/100, edge lookups 40, edge writes 0, entries in shared cache 0
+isolate B (cold, same colo, after A): 100 locations -> X-Cache MISS 0/100, edge lookups 40, edge writes 0, entries in shared cache 0

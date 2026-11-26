@@ -27,7 +27,7 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 
 ## What exists
 - **App** (`App/`, SwiftUI, XcodeGen): version 1.0, `PaywallMode.freeOnly` (Pro hidden).
-  Free plan: 1 own spot, 3 h drive, top 5, 4 days ahead; water sector, second side and tide
+  Free plan: 1 own spot, 3 h drive, top 5 (only once Pro is visible: in v1 free riders see every kiteable spot, WHE-272), 4 days ahead; water sector, second side and tide
   rule are free; "Next good window" and score weights are Pro.
 - **Engine** (`Sources/KiteCore`): scoring, safety (thunderstorm, dark, seasonal bans = score 0;
   rain −15% from 2 mm/h, −40% from 5 mm/h), tides, next good window. CLI in `Sources/kite`.
@@ -602,6 +602,15 @@ Ben said "ready to release 1.3". I merged WHE-243 (one arrow plus a ≠ badge pe
 ## Lead, 21 Nov 13:40: back to 1.2
 Ben corrected the version number: it is 1.2, not 1.3. I re-archived it as 1.2 (1), deleted the 1.3 archive, and renamed the release doc to docs/store/RELEASE_1.2.md. Ben uploads it from the Organizer (WHE-235).
 
-## Product, 25 Nov: WHE-240 Pro picks one forecast model
+## Lead, 25 Nov: Catalonia and the pin fix published
+Merged WHE-246 (Catalonia validated against Windy: 31 live spots, all free) and cherry-picked only the re-pin commit of WHE-247: the two Catalonia branches overlapped, and WHE-246 is the later one. The pin fix (WHE-245) moves a pin onto the shore when it sits 100-300 m inland, but only if the beach direction holds within 10° and the pin moves less than 500 m. Pushed on Ben's OK; the catalogue build published 754 spots (891917f). The live /v1/catalog still showed 741 right after, because of the server cache (about 1 h). Arc count (WHE-266): 70 % of sea spots are straight, 81 clearly are not. Ben approved storing arcs for the non-straight ones (<150° or >210°), with a report before publishing; not started yet.
 
-Built on WHE-239 (one model set everywhere). Me > Forecast model lets a Pro rider grade on Météo-France, ECMWF or GFS alone. Only the hour's wind is swapped (`HourlyWind.pinned`); the spread, the direction doubt rule, storms and the chance badge keep all three models, so disagreement still holds the grade back. There are no extra requests, and old caches without per-model gusts just keep the mix. Hidden on the free plan, so v1 is unchanged. In review: docs/review/whe240-model-choice.md. Side fix: `-resetProfile` now clears the saved development Pro unlock, which was making the free-plan UI test fail after any Pro test.
+## Lead, 25 Nov 19:50: resume point
+- 1.2 is live on the App Store. Spot changes reach 1.1+ apps through the server catalogue (about 1 h after the GitHub rebuild), with no app release. 1.0 refuses new catalogues (its ban gate).
+- Main is pushed and clean. Catalogue 891917f: 754 spots, Catalonia 31.
+- Decisions: the paid Open-Meteo plan is on hold (Ben, 23 Nov); domain first when it matters. Expansion order: USA, Brazil, Australia, then South Africa, Egypt, Mexico ([EXPANSION.md](EXPANSION.md)), all waiting on WHE-265 (road anchors), WHE-255 (open the app outside Europe) and WHE-256 (models outside Europe). Map arrows split at 20° (WHE-268, Product); the hour-list ≠ badge stays at 45°; the 90° safety rule is unchanged.
+- In flight: App reviewer is auditing the backend/scalability (WHE-269) and UX/bugs (WHE-270). Product's WHE-240 (Pro picks one model) waits on Ben's OK of the wording. Lead's next steps: WHE-266 (arcs, approved, report before publishing), then WHE-265.
+- Gotchas: two workstream branches on the same zone conflict in the CSV; take the later one and cherry-pick fixes (that's what was done for WHE-246/247). `gh run watch` can die on a GitHub 500: poll `gh run view` instead. `.atlas/` is gitignored, so commit board changes never.
+
+## Lead, 26 Nov: road anchors outside Europe (WHE-265)
+The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-object search runs one Overpass box per region (a single worldwide query times out; the Europe box is unchanged so its cache still holds). ZA, EG, BR, US and AU rebuilt with 0 ferry spots; Morocco unchanged. Committed on main (4d06ba4), not pushed. A new country needs its own anchors and, if outside the boxes, a new box. Next for the Lead: WHE-266 (arcs).
