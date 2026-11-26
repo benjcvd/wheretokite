@@ -8,9 +8,18 @@ public protocol ForecastProvider: Sendable {
     /// date range in one request (Open-Meteo counts a location once whatever the number of
     /// days) override this; the default asks day by day.
     func forecasts(for spots: [Spot], days: [String]) async throws -> [String: [String: DayForecast]]
+
+    /// Same, saying whether wave height is wanted. It only matters for the flat / wavy choice
+    /// and costs a marine request per batch (about a quarter of Open-Meteo calls, WHE-286), so
+    /// the recommender asks for it only then. Providers without waves ignore the flag.
+    func forecasts(for spots: [Spot], days: [String], waves: Bool) async throws -> [String: [String: DayForecast]]
 }
 
 extension ForecastProvider {
+    public func forecasts(for spots: [Spot], days: [String], waves: Bool) async throws -> [String: [String: DayForecast]] {
+        try await forecasts(for: spots, days: days)
+    }
+
     public func forecasts(for spots: [Spot], days: [String]) async throws -> [String: [String: DayForecast]] {
         var out: [String: [String: DayForecast]] = [:]
         for day in days { out[day] = try await forecasts(for: spots, day: day) }
@@ -197,6 +206,8 @@ public struct OpenMeteoProvider: ForecastProvider {
     public var session: URLSession = .shared
     /// When set, `server` is ignored: the failover picks the server for each request.
     public var failover: ServerFailover?
+    /// Ask the marine API for wave height (sea spots only). Off saves a request per batch.
+    public var fetchWaves = true
 
     /// Mean of Météo-France seamless (AROME 1.3 → AROME 2.5 → ARPEGE) on the beach cell and
     /// ECMWF 9 km + GFS on their sea cell. Against 32 trusted masts and buoys over 84 days it
@@ -251,6 +262,12 @@ public struct OpenMeteoProvider: ForecastProvider {
     /// Batches that fail (e.g. HTTP 429 when over quota) are skipped — their spots are just
     /// missing from the result — as long as one batch succeeds; if all fail, the first error
     /// is thrown. `days` must be consecutive (one date range per request).
+    public func forecasts(for spots: [Spot], days: [String], waves: Bool) async throws -> [String: [String: DayForecast]] {
+        var p = self
+        p.fetchWaves = waves
+        return try await p.forecasts(for: spots, days: days)
+    }
+
     public func forecasts(for spots: [Spot], days: [String]) async throws -> [String: [String: DayForecast]] {
         if let failover {
             return try await failover.run { server in
@@ -304,7 +321,7 @@ public struct OpenMeteoProvider: ForecastProvider {
             : ((try? await fetchSeaLevels(tideSpots, from: from, to: to)) ?? [:])
         // Waves for the flat / wavy choice (WHE-221): a request of their own, so a server that
         // doesn't know `wave_height` yet can't cost the tides.
-        let waveSpots = batch.filter(Self.wantsWaves)
+        let waveSpots = fetchWaves ? batch.filter(Self.wantsWaves) : []
         async let waveFetch = waveSpots.isEmpty ? [:]
             : ((try? await fetchWaveHeights(waveSpots, from: from, to: to)) ?? [:])
         let (tides, waves) = await (tideFetch, waveFetch)
@@ -629,17 +646,24 @@ public struct CachedForecastProvider: ForecastProvider {
         var forecast: DayForecast
     }
 
-    private func file(for spot: Spot, day: String) -> URL {
+    private func file(for spot: Spot, day: String, waves: Bool) -> URL {
         // Tides are only fetched for spots with a tide rule: keep those entries apart, or a
         // spot that just got a rule (user spot edited) would reuse a tideless entry. "v3":
         // AROME + ICON on the beach cell, ECMWF on its sea cell (v3 had ECMWF on land).
         let key = String(format: "v5_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
             + (spot.tide == nil ? "" : "_tide")
+            + (waves && OpenMeteoProvider.wantsWaves(spot) ? "_waves" : "")
         return directory.appendingPathComponent(key + ".json")
     }
 
-    private func cached(_ spot: Spot, day: String) -> DayForecast? {
-        guard let data = try? Data(contentsOf: file(for: spot, day: day)),
+    /// An entry fetched with waves also serves a search without them, not the other way round.
+    private func cached(_ spot: Spot, day: String, waves: Bool) -> DayForecast? {
+        if !waves, let f = cached(file(for: spot, day: day, waves: false)) { return f }
+        return cached(file(for: spot, day: day, waves: true))
+    }
+
+    private func cached(_ file: URL) -> DayForecast? {
+        guard let data = try? Data(contentsOf: file),
               let entry = try? JSONDecoder().decode(Entry.self, from: data),
               (0..<ttl).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
               entry.forecast.hours.allSatisfy(\.isPlausible) else { return nil }
@@ -661,6 +685,10 @@ public struct CachedForecastProvider: ForecastProvider {
     }
 
     public func forecasts(for spots: [Spot], days: [String]) async throws -> [String: [String: DayForecast]] {
+        try await forecasts(for: spots, days: days, waves: true)
+    }
+
+    public func forecasts(for spots: [Spot], days: [String], waves: Bool) async throws -> [String: [String: DayForecast]] {
         // The day is part of the cache file name: never let "../" or the like through.
         for day in days { guard DayForecast.isValidDay(day) else { throw ForecastError.invalidDay(day) } }
         guard let firstDay = days.min() else { return [:] }
@@ -669,14 +697,14 @@ public struct CachedForecastProvider: ForecastProvider {
         for spot in spots {
             var complete = true
             for day in days {
-                if let f = cached(spot, day: day) { result[day, default: [:]][spot.id] = f } else { complete = false }
+                if let f = cached(spot, day: day, waves: waves) { result[day, default: [:]][spot.id] = f } else { complete = false }
             }
             if !complete { missing.append(spot) }
         }
         guard !missing.isEmpty else { return result }
 
         let fetchDays = Array(Set(window(for: firstDay)).union(days)).sorted()
-        let fresh = try await upstream.forecasts(for: missing, days: fetchDays)
+        let fresh = try await upstream.forecasts(for: missing, days: fetchDays, waves: waves)
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         let now = Date()
@@ -685,7 +713,7 @@ public struct CachedForecastProvider: ForecastProvider {
                 guard let forecast = perSpot[spot.id] else { continue }
                 if days.contains(day) { result[day, default: [:]][spot.id] = forecast }
                 if let data = try? encoder.encode(Entry(fetchedAt: now, forecast: forecast)) {
-                    try? data.write(to: file(for: spot, day: day))
+                    try? data.write(to: file(for: spot, day: day, waves: waves))
                 }
             }
         }

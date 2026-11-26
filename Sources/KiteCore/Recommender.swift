@@ -279,7 +279,9 @@ public struct Recommender: Sendable {
             estimates.merge(await driveTime.driveMinutes(from: request.origin, to: reach.map(\.spot))) { _, b in b }
         }
 
-        let forecasts = try await forecast.forecasts(for: reach.map(\.spot), day: request.day)
+        // Wave height only when the rider picked flat or wavy water (WHE-286).
+        let forecasts = (try await forecast.forecasts(for: reach.map(\.spot), days: [request.day],
+                                                      waves: request.water != .either)[request.day] ?? [:])
             .mapValues { $0.pinned(to: request.windModel) }
         let scorer = Scorer(profile: profile, intensity: request.intensity, rules: rules)
 
@@ -413,7 +415,8 @@ public struct Recommender: Sendable {
         let (reach, _) = reachable(from: request.origin, maxDriveMinutes: request.maxDriveMinutes,
                                    estimator: estimator, slack: 1)
         guard !reach.isEmpty, !days.isEmpty,
-              let forecasts = try? await forecast.forecasts(for: reach.map(\.spot), days: days) else { return nil }
+              let forecasts = try? await forecast.forecasts(for: reach.map(\.spot), days: days,
+                                                          waves: request.water != .either) else { return nil }
         let scorer = Scorer(profile: profile, intensity: request.intensity, rules: rules)
         for day in days.sorted() {
             var r = request
