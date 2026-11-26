@@ -574,6 +574,8 @@ enum Blend {
         if winds.count > 1 {
             w.modelSpeedsKn = winds.map(\.speed)
             w.modelDirectionsDeg = winds.filter { $0.speed >= HourlyWind.directionMinKn }.map(\.dir)
+            w.modelGustsKn = winds.map(\.gust)
+            w.modelAllDirectionsDeg = winds.map(\.dir)
         }
         let codes = values("weather_code").filter { (0...99).contains($0) }.sorted()
         w.weatherCode = codes.last.map { Int($0) }

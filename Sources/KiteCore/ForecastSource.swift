@@ -106,7 +106,34 @@ public enum ForecastSource {
     }
 }
 
+/// The forecast a rider builds the grade on (WHE-240, Pro): our tested blend, or one of the
+/// models in it. Only models every search already fetches, so switching costs no request.
+public enum WindModel: String, Codable, CaseIterable, Sendable {
+    case mix, meteoFrance, ecmwf, gfs
+
+    /// True for the Open-Meteo ids this choice stands for (Météo-France: seamless, AROME,
+    /// ARPEGE, whichever runs that hour).
+    public func matches(_ id: String) -> Bool {
+        switch self {
+        case .mix: false
+        case .meteoFrance: ForecastSource.family(id) == "meteofrance"
+        case .ecmwf: ForecastSource.family(id) == "ecmwf"
+        case .gfs: ForecastSource.family(id) == "gfs"
+        }
+    }
+}
+
 extension SpotRecommendation {
+    /// Hours whose wind is one model's, not the blend (WHE-240), and that model's name
+    /// ("ECMWF 9 km", "AROME 1.3 km → ARPEGE 11 km"). nil when every hour is the blend.
+    public var pinnedSource: (name: String, allHours: Bool)? {
+        let ids = hours.compactMap(\.wind.pinnedModel)
+        guard !ids.isEmpty else { return nil }
+        var names: [String] = []
+        for n in ids.map(ForecastSource.name) where !names.contains(n) { names.append(n) }
+        return (names.joined(separator: " → "), ids.count == hours.count)
+    }
+
     /// The models behind the hours this spot's score comes from (best window, else all its
     /// hours), for the spot detail screen. nil for old caches.
     public var forecastSource: String? {

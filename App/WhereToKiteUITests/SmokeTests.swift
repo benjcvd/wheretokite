@@ -457,6 +457,47 @@ final class SmokeTests: XCTestCase {
         app.buttons["Cancel"].tap()
     }
 
+    /// WHE-240: a Pro rider picks one forecast model in Me; the spot page says so under the chart.
+    @MainActor
+    func testWindModelChoice() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchDay", "2026-10-03",
+                                "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.tabBars.buttons["Me"].tap()
+        let gfs = app.buttons["windModel-gfs"]
+        var tries = 0
+        while !gfs.isHittable && tries < 5 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(gfs.exists, "model picker missing")
+        gfs.tap()
+        sleep(1)
+        snapshot(app, "model-picker")
+
+        app.tabBars.buttons["Kite"].tap()
+        app.buttons["driveChip"].tap()
+        let slider = app.sliders["driveSlider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 3))
+        slider.adjust(toNormalizedSliderPosition: 1)
+        app.buttons["Done"].tap()
+        let topSpot = app.buttons["topSpot"], row = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        if !topSpot.exists && !row.exists { app.swipeUp(); _ = row.waitForExistence(timeout: 5) }
+        (topSpot.exists ? topSpot : row).tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let caption = app.staticTexts["chartModels"]
+        tries = 0
+        while !caption.isHittable && tries < 6 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(caption.label.contains("GFS only"), caption.label)
+        snapshot(app, "model-spot-page")
+    }
+
     @MainActor
     private func snapshot(_ app: XCUIApplication, _ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot())

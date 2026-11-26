@@ -14,6 +14,7 @@ import KiteCore
 //   --style X             chill | intense | all | 0…1 (default all)
 //   --water W             flat | wavy | either (default either)
 //   --weather W           fair | any (default any)
+//   --model M             mix | meteoFrance | ecmwf | gfs: the grade's wind (default mix, WHE-240)
 //   --distance-matters    penalise far spots (default off)
 //   --weight KG --kites 9,12 --level L   update the saved rider profile
 //   --offshore side-shore|side-offshore  rider's offshore choice, capped by level (a new
@@ -133,6 +134,7 @@ var request = SearchRequest(
     distanceMatters: flags.contains("distance-matters"))
 request.water = WaterPreference(rawValue: args["water"] ?? "either") ?? fail("water: flat|wavy|either")
 request.weather = WeatherPreference(rawValue: args["weather"] ?? "any") ?? fail("weather: fair|any")
+request.windModel = WindModel(rawValue: args["model"] ?? "mix") ?? fail("model: mix|meteoFrance|ecmwf|gfs")
 if let h = args["hours"] {
     let p = h.split(separator: "-").compactMap { Int($0) }
     guard p.count == 2, (0...23).contains(p[0]), p[0] < p[1], p[1] <= 24 else { fail("--hours: e.g. 17-20") }
@@ -205,6 +207,7 @@ let elapsed = Date().timeIntervalSince(started)
 
 let styleText = (intensity.map { $0 == 0 ? "chill" : $0 == 1 ? "intense" : String(format: "%.1f", $0) } ?? "all types")
     + " · water \(request.water.rawValue) · weather \(request.weather.rawValue)"
+    + (request.windModel == .mix ? "" : " · wind from \(request.windModel.rawValue)")
 let kitesText = profile.kites.map { String(format: "%g", $0) }.joined(separator: "/")
 print("""
 

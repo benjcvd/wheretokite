@@ -104,6 +104,20 @@ struct MeView: View {
                         }
                     }
                     }
+                    if plan.entitlements.pickModel || plan.showsPro {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("Forecast model").font(.headline)
+                            if plan.entitlements.pickModel {
+                                WindModelPicker(choice: Binding(get: { profiles.windModel },
+                                                                set: { profiles.windModel = $0 }))
+                            } else {
+                                ProLockRow(title: String(localized: "Grade spots on the forecast model you trust"),
+                                           detail: String(localized: "Free scores use our tested mix of models"))
+                                    .padding(16)
+                                    .card()
+                            }
+                        }
+                    }
                     #if DEBUG
                     Toggle("Unlock Pro (development builds only)",
                            isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
@@ -140,6 +154,57 @@ struct MeView: View {
             .navigationTitle("Me")
             .sheet(isPresented: $showReport) { ReportIssueSheet() }
         }
+    }
+}
+
+// MARK: - Forecast model (WHE-240, Pro)
+
+extension WindModel {
+    /// Name in the picker and on the spot page.
+    var title: String {
+        switch self {
+        case .mix: String(localized: "WhereToKite mix (recommended)", comment: "Forecast model choice: our blend of Météo-France, ECMWF and GFS")
+        case .meteoFrance: String(localized: "Météo-France only (AROME, ARPEGE)", comment: "Forecast model choice")
+        case .ecmwf: String(localized: "ECMWF only", comment: "Forecast model choice")
+        case .gfs: String(localized: "GFS only", comment: "Forecast model choice")
+        }
+    }
+}
+
+struct WindModelPicker: View {
+    @Binding var choice: WindModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(WindModel.allCases, id: \.self) { m in
+                Button { choice = m } label: {
+                    HStack {
+                        Text(m.title).foregroundStyle(.primary)
+                        Spacer(minLength: 8)
+                        if m == choice {
+                            Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(Color.accentColor)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(m == choice ? .isSelected : [])
+                .accessibilityIdentifier("windModel-\(m.rawValue)")
+                if m != WindModel.allCases.last { Divider() }
+            }
+            Text("One model alone read the real wind less well than our mix in our tests. The confidence badge still compares every model.",
+                 comment: "Under the forecast model picker (WHE-240)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if choice == .meteoFrance {
+                Text("Météo-France goes 3 days ahead: further out, the mix stands in.",
+                     comment: "Under the forecast model picker when Météo-France is chosen")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(16)
+        .card()
     }
 }
 

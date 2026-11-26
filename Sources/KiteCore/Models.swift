@@ -313,6 +313,8 @@ public struct SearchRequest: Sendable {
     public var water: WaterPreference = .either
     /// Good weather only, or any weather (WHE-221). `.any` changes nothing.
     public var weather: WeatherPreference = .any
+    /// The forecast the grade's wind comes from (WHE-240, Pro). `.mix` = the tested blend.
+    public var windModel: WindModel = .mix
     public var distanceMatters: Bool
     /// The moment of the search. When the searched day is today at a spot, only the hours the
     /// rider can reach (now + drive, rounded up to the hour) are scored; earlier ones score 0,
@@ -372,6 +374,14 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     /// Each blended model's mean wind this hour, kn, in the same order as `models` (WHE-238:
     /// the spot page's low–high band). nil for a single model and in old caches.
     public var modelSpeedsKn: [Double]?
+    /// Each blended model's gusts and direction this hour, in the same order as `models`
+    /// (direction kept even under `directionMinKn`), so a rider's own model choice can replace
+    /// the blend (WHE-240). nil for a single model and in old caches.
+    public var modelGustsKn: [Double]?
+    public var modelAllDirectionsDeg: [Double]?
+    /// Set when speed, gusts and direction are this one model's (the rider picked it, WHE-240)
+    /// instead of the blend. Every other field still holds all the models.
+    public var pinnedModel: String?
 
     /// Each blended model's wind this hour, in blend order: its id, speed and direction
     /// (nil when it blows under `directionMinKn`, too light to tell). nil for a single model,
@@ -451,6 +461,24 @@ public struct HourlyWind: Codable, Hashable, Sendable {
 
     public var hour: Int { Int(localTime.dropFirst(11).prefix(2)) ?? 0 }
 
+    /// This hour with speed, gusts and direction from the rider's model (WHE-240). The models'
+    /// spread (`modelSpeedsKn`, `modelDirectionsDeg`), storm signals and the 'chance you'll
+    /// kite' check keep using every model, so disagreement still holds the grade back.
+    /// Unchanged for `.mix`, or when that model isn't in this hour (Météo-France past day 3,
+    /// old caches): the blend stands in.
+    public func pinned(to choice: WindModel) -> HourlyWind {
+        guard choice != .mix, let ids = models, let speeds = modelSpeedsKn, let gusts = modelGustsKn,
+              let dirs = modelAllDirectionsDeg, ids.count == speeds.count, ids.count == gusts.count,
+              ids.count == dirs.count, let i = ids.firstIndex(where: choice.matches) else { return self }
+        guard Self.isPlausible(speedKn: speeds[i], gustKn: gusts[i], directionDeg: dirs[i]) else { return self }
+        var w = self
+        w.speedKn = speeds[i]
+        w.gustKn = max(gusts[i], speeds[i])
+        w.directionDeg = dirs[i]
+        w.pinnedModel = ids[i]
+        return w
+    }
+
     /// False for values no real forecast produces (non-finite, negative, absurdly strong,
     /// direction outside 0…360). Network responses and cache files are checked with this, so
     /// a corrupt or hostile payload can't reach the scoring or the UI's Int conversions.
@@ -482,6 +510,14 @@ public struct DayForecast: Codable, Sendable {
         self.day = day
         self.hours = hours
         self.utcOffsetSeconds = utcOffsetSeconds
+    }
+
+    /// Every hour's wind from the rider's model where it has one (`HourlyWind.pinned`).
+    public func pinned(to choice: WindModel) -> DayForecast {
+        guard choice != .mix else { return self }
+        var f = self
+        f.hours = hours.map { $0.pinned(to: choice) }
+        return f
     }
 
     /// True for a local calendar day "yyyy-MM-dd" (digits and dashes only). The day goes

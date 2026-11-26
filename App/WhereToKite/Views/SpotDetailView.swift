@@ -340,8 +340,24 @@ struct SpotDetailView: View {
                 .accessibilityIdentifier("modelBandLegend")
             }
             Group {
-                Text("Bars: average wind (kn) · Dots: gusts")
-                if let source = ForecastSource.summary(rec.hours.map(\.wind)) {
+                if rec.pinnedSource?.allHours == true {
+                    Text("Bars: wind (kn) · Dots: gusts", comment: "Wind chart legend when the bars are one model, not an average (WHE-240)")
+                } else {
+                    Text("Bars: average wind (kn) · Dots: gusts")
+                }
+                if let pinned = rec.pinnedSource {
+                    Group {
+                        if pinned.allHours {
+                            Text("Wind: \(pinned.name) only, your choice in Me. The grey band still shows every model.",
+                                 comment: "Under the wind chart when the rider picked one forecast model (WHE-240)")
+                        } else {
+                            Text("Wind: \(pinned.name) only where it reaches, your choice in Me; our mix elsewhere.",
+                                 comment: "Under the wind chart when the rider's model covers only some hours (WHE-240)")
+                        }
+                    }
+                    .foregroundStyle(.orange)
+                    .accessibilityIdentifier("chartModels")
+                } else if let source = ForecastSource.summary(rec.hours.map(\.wind)) {
                     Group {
                         if rec.hours.contains(where: { ($0.wind.models?.count ?? 0) > 1 }) {
                             Text("Forecast: average of \(source)",
