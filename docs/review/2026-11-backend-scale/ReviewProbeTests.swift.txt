@@ -1,0 +1,46 @@
+import XCTest
+@testable import KiteCore
+
+/// Throwaway review probe (WHE-269), never committed.
+final class ReviewProbeTests: XCTestCase {
+    struct DayWind: ForecastProvider {
+        let kn: Double
+        func forecasts(for spots: [Spot], day: String) async throws -> [String: DayForecast] {
+            Dictionary(uniqueKeysWithValues: spots.map { spot in
+                (spot.id, DayForecast(day: day, hours: (9...17).map {
+                    HourlyWind(localTime: String(format: "\(day)T%02d:00", $0), speedKn: kn, gustKn: kn * 1.15, directionDeg: 210)
+                }))
+            })
+        }
+    }
+    struct Models: ConfidenceProvider {
+        let kn: Double
+        func estimates(for queries: [ConfidenceQuery], day: String, today: String) async throws -> [ForecastConfidence] {
+            let hours = (0...23).map { ModelWind(hour: $0, speedKn: kn, directionDeg: 210) }
+            return queries.map { _ in ForecastConfidence(score: 80, rating: .high, leadDays: 5, speedSpreadKn: 0, directionSpreadDeg: 0,
+                modelsCompared: ["a","b","c"], modelHours: ["a": hours, "b": hours, "c": hours]) }
+        }
+    }
+    struct Down: ConfidenceProvider {
+        func estimates(for queries: [ConfidenceQuery], day: String, today: String) async throws -> [ForecastConfidence] {
+            throw URLError(.notConnectedToInternet)
+        }
+    }
+
+    func testProbe() async throws {
+        let spot = Spot(id: "s", name: "S", latitude: 45, longitude: 0.2, seaFacingDeg: 165)
+        let rider = RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate)
+        let req = SearchRequest(origin: Coordinate(latitude: 45, longitude: 0), maxDriveMinutes: 60, day: "2026-12-01",
+                                slot: .fullDay, intensity: nil, distanceMatters: false)
+        for (label, conf, wind) in [("check ok, models agree 18 kn", Models(kn: 18) as ConfidenceProvider, 18.0),
+                                    ("check FAILED (offline/429)", Down() as ConfidenceProvider, 18.0),
+                                    ("check ok, models see 6 kn", Models(kn: 6) as ConfidenceProvider, 18.0),
+                                    ("check FAILED, models would see 6 kn", Down() as ConfidenceProvider, 18.0)] {
+            let r = Recommender(spots: [spot], forecast: DayWind(kn: wind), driveTime: StraightLineDriveTime(), confidence: conf)
+            let out = try await r.search(req, profile: rider, today: "2026-11-26")
+            let top = out.recommendations.first!
+            print("PROBE +5 days |", label, "| grade", top.finalScore, "|", KiteVerdict(grade: top.finalScore).rawValue,
+                  "| outlook", top.chance?.outlook.rawValue ?? "none", "| heldBack", top.chance?.goHeldBack.map { "\($0)" } ?? "none")
+        }
+    }
+}
