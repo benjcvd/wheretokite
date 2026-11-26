@@ -1,0 +1,24 @@
+import { handleForecast } from "/Users/ben/Documents/claude_projects/atlas/data/worktrees/wheretokite-22959feecfb9/tickets/whe-269/server/src/forecast.ts";
+import { TieredCache } from "/Users/ben/Documents/claude_projects/atlas/data/worktrees/wheretokite-22959feecfb9/tickets/whe-269/server/src/util.ts";
+import { EDGE_OPS_PER_REQUEST } from "/Users/ben/Documents/claude_projects/atlas/data/worktrees/wheretokite-22959feecfb9/tickets/whe-269/server/src/index.ts";
+let matches = 0, puts = 0;
+const store = new Map<string, Response>();
+const edge = { async match(r: Request) { matches++; const x = store.get(r.url); return x?.clone(); },
+               async put(r: Request, res: Response) { puts++; store.set(r.url, res); } } as any;
+const n = Number(process.env.N ?? 100);
+const fakeFetch = async (_u: any, init: any) => {
+  const lats = new URLSearchParams(init.body).get("latitude")!.split(",");
+  return new Response(JSON.stringify(lats.map((_, i) => ({ latitude: 40 + i / 1000, hourly: { time: [] } }))));
+};
+const lats = Array.from({ length: n }, (_, i) => (40 + i / 100).toFixed(2)).join(",");
+const lons = Array.from({ length: n }, () => "2.00").join(",");
+const url = `https://api.example.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=wind_speed_10m&start_date=2026-11-26&end_date=2026-12-02&timezone=auto`;
+const pending: Promise<unknown>[] = [];
+for (const isolate of ["isolate A (cold)", "isolate B (cold, same colo, after A)"]) {
+  matches = 0; puts = 0;
+  const base = new TieredCache(edge); // fresh in-memory tier = another Worker instance
+  const res = await handleForecast(new Request(url), "forecast", { cache: base.forRequest(EDGE_OPS_PER_REQUEST), fetch: fakeFetch as any,
+    now: () => Date.parse("2026-11-26T10:00:00Z"), waitUntil: (p) => pending.push(p) });
+  await Promise.all(pending);
+  console.log(`${isolate}: ${n} locations -> X-Cache ${res.headers.get("x-cache")} ${res.headers.get("x-cache-hits")}, edge lookups ${matches}, edge writes ${puts}, entries in shared cache ${store.size}`);
+}
