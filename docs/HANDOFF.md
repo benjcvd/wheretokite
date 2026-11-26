@@ -37,12 +37,14 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
   column; Catalan beaches banned 1 Jun–30 Sep outside authorised zones, applied by default).
 - **Server** (`server/`, Cloudflare Worker) — live at
   `https://wheretokite-api.wheretokite-api.workers.dev` and used by the app (`AppConfig.serverURL`).
-  Forecast / archive / marine proxy with a per-location cache, `/v1/catalog` (from GitHub
+  Forecast / archive / marine proxy with a per-location cache (memory per location, shared
+  Cache API per 2-degree tile since WHE-284), `/v1/catalog` (from GitHub
   `main`), `/v1/report` → GitHub issue, `/v1/feedback`, `/v1/diagnostics`, `/privacy`,
   `/support`. Deploy: `cd server && PATH=~/.local/node/bin:$PATH npx wrangler deploy`.
   Secrets set: `GITHUB_TOKEN` (Issues on the repo). Not set yet: `OPEN_METEO_API_KEY`,
   `OPERATOR_NAME` / `CONTACT_EMAIL` vars. Free plan limit: 50 subrequests per request →
-  the cache makes at most 40 Cache API calls per request (none on workers.dev).
+  the cache makes at most 20 Cache API lookups + 20 stores per request (none on workers.dev);
+  a 100-spot search touches 10-12 tiles. Per-location entries starved the stores (WHE-284).
 - **GitHub automation** (`.github/`):
   - `report-triage.yml`: a `report` issue (filed by the server as Ben) → Claude checks the claim
     with sources → PR editing `tools/spots/` only, or a comment (closed / needs-human /
