@@ -126,8 +126,12 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   }
 }
 
-/** Cache API calls allowed per request (subrequest limit 50 on the free plan). */
-export const EDGE_OPS_PER_REQUEST = 40;
+/**
+ * Cache API calls allowed per request (subrequest limit 50 on the free plan), lookups and
+ * stores apart so lookups never starve the stores (WHE-284). Forecasts use one call per
+ * 2-degree tile, about 4 to 12 for a 100-spot search.
+ */
+export const EDGE_BUDGET = { reads: 20, writes: 20 } as const;
 
 // One per isolate, so the in-memory tier is shared by all requests the isolate serves.
 let cache: TieredCache | undefined;
@@ -140,7 +144,7 @@ export default {
     // forecast rate limit (<= 3 calls).
     const onWorkersDev = new URL(request.url).hostname.endsWith(".workers.dev");
     return handle(request, env, {
-      cache: cache.forRequest(onWorkersDev ? 0 : EDGE_OPS_PER_REQUEST),
+      cache: cache.forRequest(onWorkersDev ? { reads: 0, writes: 0 } : EDGE_BUDGET),
       fetch: (input, init) => fetch(input, init),
       now: Date.now,
       waitUntil: (p) => ctx.waitUntil(p.catch((e) => console.error(JSON.stringify({ kind: "cache_put_error", error: String(e) })))),

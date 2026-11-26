@@ -56,10 +56,15 @@ How the cache works:
    coordinates rounded to 4 decimals (about 11 m). Per-location values of `timezone` and
    `elevation` are part of that location's key.
 2. Each key is looked up in an in-memory LRU, which belongs to one Worker instance and is
-   instant. On a miss it is then looked up in the Cloudflare Cache API, which is shared by
-   every instance in a data centre.
+   instant. Locations still missing are then looked up in the Cloudflare Cache API, which is
+   shared by every instance in a data centre. There the locations are grouped by 2-degree
+   square ("tile"): one entry per tile holds all its cached locations, so a 100-spot search
+   costs about 4 to 12 Cache API calls instead of 100. Every Cache API call is a subrequest
+   (50 per request on the free plan): a request may make 20 lookups and 20 stores, counted
+   apart so lookups never use up the stores.
 3. Only the missing locations go to Open-Meteo, at most 100 locations per upstream request,
-   with the requests sent in parallel. Each location's JSON is stored separately.
+   with the requests sent in parallel. Each location is kept in memory, and each tile that
+   gained a location is stored again with what it already held plus this request's locations.
 4. The response is put back together in the caller's order.
 
 Each location stays cached for **1 hour** on forecast and marine, because Open-Meteo updates
