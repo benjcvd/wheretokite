@@ -268,7 +268,7 @@ struct VerdictCard: View {
                     Text(w)
                         .font(.system(.largeTitle, design: .rounded, weight: .heavy))
                         .monospacedDigit()
-                    if let speed = rec.windRange {
+                    if let speed = rec.windRangeWithGusts {
                         Text(speed).font(.title3.weight(.semibold)).opacity(0.9)
                     }
                 }
@@ -548,6 +548,15 @@ extension SpotRecommendation {
         guard let lo = hs.map(\.wind.speedKn).min(), let hi = hs.map(\.wind.speedKn).max() else { return nil }
         let l = Int(lo.rounded()), h = Int(hi.rounded())
         return l == h ? "\(h) kn" : "\(l)–\(h) kn"
+    }
+
+    /// "15–18 kn · gusts 22", for the top card, which shows the direction elsewhere (WHE-277:
+    /// without the gusts the best spot looked calmer than the rows under it).
+    var windRangeWithGusts: String? {
+        guard let speed = windRange else { return nil }
+        guard let gust = windowHours.map(\.wind.gustKn).max() else { return speed }
+        return String(localized: "\(speed) · gusts \(Int(gust.rounded()))",
+                      comment: "Top spot card: wind range in the best window, then the strongest gust in knots")
     }
 
     /// "side-onshore" (the compass point, "SSW", only when the beach angle is unknown).
