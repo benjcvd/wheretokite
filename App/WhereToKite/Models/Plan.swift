@@ -81,6 +81,15 @@ final class PlanStore {
     /// Pro is visible in the UI (locks, Pro sheet, "+N more" line).
     var showsPro: Bool { Self.mode == .proComingSoon || Self.mode == .proForSale }
 
+    /// How many kiteable spots the results list and map show; nil = all of them.
+    /// The plan's cap only applies while Pro is visible: with Pro hidden (v1, `.freeOnly`)
+    /// there is no "+N more" line, so a cap would silently drop good spots (WHE-272).
+    var resultCap: Int? { Self.resultCap(entitlements, showsPro: showsPro) }
+
+    nonisolated static func resultCap(_ e: Entitlements, showsPro: Bool) -> Int? {
+        showsPro ? e.maxResults : nil
+    }
+
     /// Search options within the plan: drive capped, day kept within the plan's forecast days.
     func clamp(_ options: SearchOptions) -> SearchOptions {
         var o = options
