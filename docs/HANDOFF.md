@@ -646,3 +646,7 @@ appears in it as soon as its spots ship. The road check has separate mainlands f
 Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
 ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
 confidence outside Europe (Forecast accuracy), and the US spots themselves.
+
+## Product, 27 Nov: onboarding Start button (WHE-282)
+
+On iOS 26 the glass Start button is see-through, so the disclaimer showed behind it while scrolling. Bottom accept buttons now sit on a solid strip (`acceptBar()`), also used by the terms sheet. The "No spot in reach" text names the start point the result was searched from (`SearchModel.resultStart`), not one picked since. In review.
