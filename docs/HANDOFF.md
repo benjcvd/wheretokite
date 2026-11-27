@@ -646,3 +646,8 @@ appears in it as soon as its spots ship. The road check has separate mainlands f
 Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
 ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
 confidence outside Europe (Forecast accuracy), and the US spots themselves.
+
+Catalogue gate (WHE-234, in review): a ban now counts as lost only on a spot that is still
+in the new list, so archiving a banned spot no longer blocks the online rebuild. A banned
+spot that vanishes entirely is left to the 10% drop rule. The app gets the same rule with
+its next release; 1.0/1.1 phones still refuse lists where an archived spot had a ban.
