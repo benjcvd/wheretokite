@@ -392,26 +392,31 @@ private struct LoadingCard: View {
 
 struct SpotCard: View {
     let rec: SpotRecommendation
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// The score column grows with the text so the verdict ("Long shot") isn't cut (WHE-273).
+    @ScaledMetric(relativeTo: .caption2) private var column: CGFloat = 70
 
     var body: some View {
+        let big = typeSize > .large
         HStack(spacing: 12) {
             VStack(spacing: 6) {
                 ScoreBadge(score: rec.finalScore)
-                VerdictPill(rec: rec, maxWidth: 70)
+                VerdictPill(rec: rec, maxWidth: min(column, 96))
             }
-            .frame(width: 70)
+            .frame(width: min(column, 96))
             VStack(alignment: .leading, spacing: 4) {
                 Text(rec.spot.name)
                     .font(.headline)
-                    .lineLimit(1)
+                    .lineLimit(big ? 2 : 1)
                 Text(rec.windSummary ?? rec.verdict)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                HStack(spacing: 10) {
-                    if let w = rec.windowLabel { Label(w, systemImage: "clock") }
-                    Label(rec.driveLabel, systemImage: "car")
-                    if let k = rec.suggestedKite { Label("\(k.size.formatted()) m", systemImage: "wind") }
+                    .lineLimit(big ? 3 : 2)
+                // One line when it fits; with large text, one item per line rather than
+                // "17– / 18h" broken inside an item.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { meta }
+                    VStack(alignment: .leading, spacing: 2) { meta }
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -442,6 +447,16 @@ struct SpotCard: View {
         .padding(14)
         .card()
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var meta: some View {
+        Group {
+            if let w = rec.windowLabel { Label(w, systemImage: "clock") }
+            Label(rec.driveLabel, systemImage: "car")
+            if let k = rec.suggestedKite { Label("\(k.size.formatted()) m", systemImage: "wind") }
+        }
+        .lineLimit(1)
+        .fixedSize()
     }
 }
 

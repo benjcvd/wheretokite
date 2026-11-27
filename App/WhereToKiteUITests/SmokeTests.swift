@@ -384,6 +384,10 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(topSpot.exists || spotRow.exists, "no spots on 3 Oct")
         sleep(1)
         snapshot(app, "xl-kite")
+        app.swipeUp()
+        sleep(1)
+        snapshot(app, "xl-rows")   // the spot rows: score, name and meta line readable (WHE-273)
+        app.swipeDown()
         let row = topSpot.exists ? topSpot : spotRow
         if !row.isHittable { app.swipeUp() }
         row.tap()
