@@ -646,3 +646,5 @@ appears in it as soon as its spots ship. The road check has separate mainlands f
 Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
 ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
 confidence outside Europe (Forecast accuracy), and the US spots themselves.
+
+**WHE-237 (27 Nov):** Xcode 27 (27.2) is out and Apple requires the iOS 27 SDK for uploads from April 2027. CI's macOS jobs now run on GitHub's `xcode-27` runner label (labels are per Xcode version, not per macOS); the first push proves it. Ben's Mac still has Xcode 26.6: release archives keep using it until he installs Xcode 27, then the local build, UI tests and any deprecation fixes follow.
