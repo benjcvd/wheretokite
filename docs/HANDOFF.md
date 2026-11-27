@@ -625,3 +625,6 @@ A report that repeats one from the last 24 h (same kind, spot and text, ignoring
 
 ## Product, 26 Nov: wave height only when asked (WHE-286)
 The marine wave request now runs only when the rider picked flat or wavy water (`waves:` flag from the Recommender down to `OpenMeteoProvider`). The forecast cache keeps "with waves" entries apart, so switching to flat or wavy costs one refetch of sea spots; an entry with waves still serves an "either" search. The CLI and any caller without the flag keep fetching waves.
+
+## Product, 27 Nov: one wind figure on the spot page (WHE-276)
+The spot page's map pill now shows the best window's range, the same numbers as the verdict under it, instead of a mean speed. The small preview map keeps its arrows but drops the model names and speeds (the full-screen map still has them), and the "Forecast: average of AROME…" line moved from under the chart into the ⓘ sheet. When a Pro rider picked one model (WHE-240), its orange line stays under the chart. Waiting on Ben's look in review.
