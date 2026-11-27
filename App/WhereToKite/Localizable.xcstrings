@@ -134,7 +134,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Direction** : le side-on est idéal, l'onshore pur passe, le side-shore est plus exigeant, l'offshore vaut 0."
+            "value" : "**Direction** : le side-onshore est idéal, l'onshore pur passe, le side-shore est plus exigeant, l'offshore vaut 0."
           }
         }
       }
@@ -5074,7 +5074,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "side-on"
+            "value" : "side-onshore"
           }
         }
       }
@@ -5090,7 +5090,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Side-on plutôt qu'onshore ou side-shore"
+            "value" : "Side-onshore plutôt qu'onshore ou side-shore"
           }
         }
       }
