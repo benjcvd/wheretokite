@@ -650,3 +650,8 @@ confidence outside Europe (Forecast accuracy), and the US spots themselves.
 ## Product, 27 Nov: forecast timeout (WHE-290)
 
 Forecast, wave and model-check requests now carry a 20 s timeout (`requestTimeout`, idle time without data). The 3 s hedge already covers a slow Worker; this covers a hung Open-Meteo once the phone is on the direct route. The Worker's own upstream timeout stays 25 s: a Worker slower than 20 s is already raced by Open-Meteo direct from 3 s.
+
+Catalogue gate (WHE-234, in review): a ban now counts as lost only on a spot that is still
+in the new list, so archiving a banned spot no longer blocks the online rebuild. A banned
+spot that vanishes entirely is left to the 10% drop rule. The app gets the same rule with
+its next release; 1.0/1.1 phones still refuse lists where an archived spot had a ban.
