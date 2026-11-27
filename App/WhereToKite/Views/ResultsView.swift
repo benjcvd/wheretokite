@@ -57,20 +57,9 @@ struct ResultsSection: View {
         let hasVerdict = (good.first?.finalScore ?? 0) >= Self.verdictMinimum
         let listed = hasVerdict ? Array(good.dropFirst()) : good
 
+        // No summary sentence above the answer: it repeated the tiles and pushed the wind under
+        // the tab bar on small iPhones (WHE-274). The "updating" spinner lives in the nav bar.
         VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 6) {
-                Text(summary(result))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                Spacer(minLength: 0)
-                if model.progress != nil {
-                    ProgressView().controlSize(.small)
-                        .accessibilityLabel("Updating")
-                        .accessibilityIdentifier("searching")
-                }
-            }
-
             if let error = model.error {
                 Label(error, systemImage: Self.errorSymbol(model.errorIsLocation))
                     .font(.footnote)
@@ -212,15 +201,6 @@ struct ResultsSection: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 4)
         }
-    }
-
-    private func summary(_ result: SearchResult) -> String {
-        let day = DayOption.with(id: result.request.day)
-        let session = "\(day.longLabel) · \(result.request.slot.label) \(SessionSlot.label(result.request.hours))"
-        let drive = DriveSteps.label(result.request.maxDriveMinutes)
-        return options.start.isCurrentLocation
-            ? String(localized: "\(session) · within \(drive) of you")
-            : String(localized: "\(session) · within \(drive) of \(options.start.name)")
     }
 
     /// Location problems get a location icon, everything else (network, forecast) wifi.

@@ -18,6 +18,9 @@ struct SearchView: View {
     @State private var refresh = 0
     @Environment(\.scenePhase) private var scenePhase
     @Namespace private var zoom
+    /// iPhone SE-sized screen: the large title gives way to an inline one so the top spot's
+    /// hours and wind clear the tab bar (WHE-274).
+    @State private var shortScreen = false
 
     enum Sheet: String, Identifiable {
         case profile, start, drive, conditions
@@ -70,6 +73,16 @@ struct SearchView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Where to kite?")
+            .navigationBarTitleDisplayMode(shortScreen ? .inline : .automatic)
+            .toolbar {
+                if model.progress != nil && model.result != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        ProgressView().controlSize(.small)
+                            .accessibilityLabel("Updating")
+                            .accessibilityIdentifier("searching")
+                    }
+                }
+            }
             .refreshable { await run() }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
@@ -119,7 +132,15 @@ struct SearchView: View {
                 }
             }
         }
+        // Full height (size plus bars), so switching the title style can't flip the answer.
+        .onGeometryChange(for: Bool.self) { proxy in
+            proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom < Self.shortScreenHeight
+        } action: { shortScreen = $0 }
     }
+
+    /// Under this height (points) the screen counts as small: iPhone SE is 667, the smallest
+    /// current iPhones about 812.
+    static let shortScreenHeight: CGFloat = 700
 
     private func run() async {
         guard let profile = profiles.profile else { return }
@@ -189,15 +210,17 @@ struct SearchView: View {
     }
 }
 
-/// One search choice on the Kite tab: a small caption over the current value, with a tinted icon
-/// and a chevron so it reads as tappable. Same card look as the day strip.
+/// One search choice on the Kite tab: a small caption over the current value, with a tinted icon.
+/// Same card look as the day strip.
 private struct OptionTile: View {
     let caption: String
     let value: String
     let systemImage: String
 
     var body: some View {
-        HStack(spacing: 10) {
+        // No chevron: its room goes to the text, so "Trayecto máximo" and "75 kg · 9 · 12 m" fit
+        // on an iPhone SE (WHE-274). The card look already reads as a button.
+        HStack(spacing: 8) {
             Image(systemName: systemImage)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.tint)
@@ -213,9 +236,6 @@ private struct OptionTile: View {
                     .minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.down")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(.tertiary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
@@ -223,6 +243,7 @@ private struct OptionTile: View {
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
+
 }
 
 // MARK: - Day strip

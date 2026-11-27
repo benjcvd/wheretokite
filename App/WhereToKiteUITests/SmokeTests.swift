@@ -365,7 +365,8 @@ final class SmokeTests: XCTestCase {
     }
 
     /// An archived day is labelled with its own date (it used to say "Today"), and the Kite
-    /// screen and spot detail hold up at an accessibility text size.
+    /// screen and spot detail hold up at an accessibility text size. The date is checked on the
+    /// spot page: the Kite tab no longer repeats the search in a sentence (WHE-274).
     @MainActor
     func testSearchedDayLabelAndLargeText() throws {
         let app = XCUIApplication()
@@ -377,19 +378,22 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "xl-onboarding")
         acceptTerms(app)
         start.tap()
-        let summary = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Afternoon 13:00'")).firstMatch
-        XCTAssertTrue(summary.waitForExistence(timeout: 60))
-        XCTAssertFalse(summary.label.hasPrefix("Today"), summary.label)
-        XCTAssertTrue(summary.label.contains("3"), summary.label)
+        let topSpot = app.buttons["topSpot"], spotRow = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !spotRow.exists && Date() < deadline { _ = spotRow.waitForExistence(timeout: 1) }
+        XCTAssertTrue(topSpot.exists || spotRow.exists, "no spots on 3 Oct")
         sleep(1)
         snapshot(app, "xl-kite")
-        let row = app.buttons["topSpot"].exists ? app.buttons["topSpot"] : app.buttons["spotRow"].firstMatch
-        if row.waitForExistence(timeout: 5) {
-            row.tap()
-            XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
-            sleep(2)
-            snapshot(app, "xl-detail")
-        }
+        let row = topSpot.exists ? topSpot : spotRow
+        if !row.isHittable { app.swipeUp() }
+        row.tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let header = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Oct'")).firstMatch
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        XCTAssertFalse(header.label.contains("Today"), header.label)
+        XCTAssertTrue(header.label.contains("3"), header.label)
+        sleep(2)
+        snapshot(app, "xl-detail")
     }
 
     /// v1 free plan (no visible Pro): terms must be accepted, four days, drives up to 3 h,
