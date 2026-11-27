@@ -25,8 +25,8 @@ import KiteCore
 //                         today only): hours you can't reach by then + drive score 0
 //   --hourly N            print the hourly breakdown for the top N spots
 //   --all                 also list spots scoring 0, and every excluded spot
-//   --check-catalog NEW --against OLD   CI gate: exit 1 if NEW drops over 10% of OLD's spots, a
-//                         banned spot or a country (the same rule as the app's download check)
+//   --check-catalog NEW --against OLD   CI gate: exit 1 if NEW drops over 10% of OLD's spots, a ban on a
+//                         spot it keeps, or a country (the same rule as the app's download check)
 //   --replay FILE         past forecasts instead of Open-Meteo: {"yyyy-MM-dd": {spot id: DayForecast}}
 //                         (tools/backtest/replay.py writes it). Ranks every day in the file, or
 //                         --day; no model-agreement check; prints one JSON line per day.
