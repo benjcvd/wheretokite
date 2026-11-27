@@ -44,6 +44,40 @@ final class SeaCrossingTests: XCTestCase {
         XCTAssertEqual(c(23.700, -15.950), .africa)  // Dakhla
     }
 
+    /// WHE-255: the rest of the world gets its own mainlands.
+    func testOtherMainlands() {
+        func c(_ lat: Double, _ lon: Double) -> Continent { Continent.of(Coordinate(latitude: lat, longitude: lon)) }
+        XCTAssertEqual(c(27.260, 33.810), .africa)     // Hurghada
+        XCTAssertEqual(c(28.490, 34.510), .africa)     // Dahab (Sinai)
+        XCTAssertEqual(c(31.200, 29.900), .africa)     // Alexandria
+        XCTAssertEqual(c(33.800, 10.900), .africa)     // Djerba
+        XCTAssertEqual(c(35.240, 24.800), .europe)     // Crete, south coast
+        XCTAssertEqual(c(35.500, 12.600), .europe)     // Lampedusa
+        XCTAssertEqual(c(35.900, 14.400), .europe)     // Malta
+        XCTAssertEqual(c(34.700, 33.000), .europe)     // Cyprus
+        XCTAssertEqual(c(36.880, 30.700), .europe)     // Antalya
+        XCTAssertEqual(c(29.550, 34.950), .europe)     // Eilat
+        XCTAssertEqual(c(37.740, -25.670), .europe)    // Azores, São Miguel
+        XCTAssertEqual(c(35.900, -75.600), .americas)  // Outer Banks
+        XCTAssertEqual(c(24.000, -109.800), .americas) // La Ventana
+        XCTAssertEqual(c(-3.700, -38.650), .americas)  // Cumbuco
+        XCTAssertEqual(c(-31.950, 115.860), .australia) // Perth
+        XCTAssertEqual(c(-38.150, 144.360), .australia) // Geelong
+        XCTAssertEqual(c(-33.820, 18.480), .europe)    // Cape Town: no other mainland in reach
+    }
+
+    /// A Pro rider with no drive cap in Antalya doesn't get Egypt, and the reverse.
+    func testNoRoadFromTurkeyToEgypt() async throws {
+        let rider = RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate)
+        let hurghada = Spot(id: "eg-hurghada", name: "Hurghada", latitude: 27.26, longitude: 33.81, seaFacingDeg: 90)
+        let r = Recommender(spots: [hurghada], forecast: FakeForecast { _ in 16 },
+                            driveTime: StraightLineDriveTime(), confidence: nil)
+        let req = SearchRequest(origin: Coordinate(latitude: 36.88, longitude: 30.70), maxDriveMinutes: 60 * 48,
+                                day: "2026-10-02", slot: .fullDay, intensity: nil, distanceMatters: false)
+        let result = try await r.search(req, profile: rider, today: "2026-10-01")
+        XCTAssertTrue(result.recommendations.isEmpty)
+    }
+
     func testFromAnIslandBackToTheMainland() {
         let london = Coordinate(latitude: 51.507, longitude: -0.128)
         let wissant = Coordinate(latitude: 50.885, longitude: 1.66)

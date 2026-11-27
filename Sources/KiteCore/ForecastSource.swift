@@ -16,15 +16,25 @@ public enum ForecastSource {
     static let seamless = "meteofrance_seamless"
     static let arome = "meteofrance_arome_france_hd"
     static let arpege = "meteofrance_arpege_europe"
+    static let arpegeWorld = "meteofrance_arpege_world"
+
+    /// ARPEGE Europe's domain (Open-Meteo docs). Outside it, seamless reads ARPEGE World
+    /// 25 km, and AROME (France and its neighbours) never applies.
+    static func inArpegeEurope(_ p: Coordinate) -> Bool {
+        (20...72).contains(p.latitude) && (-32...42).contains(p.longitude)
+    }
 
     /// `ids` with Météo-France seamless replaced by the model behind it for this hour.
     /// Unknown coverage (spot added after `AromeCoverage` was generated) stays "seamless"
     /// within the AROME horizon.
-    static func resolve(_ ids: [String], spotId: String, localTime: String, utcOffsetSeconds: Int,
-                        now: Date) -> [String] {
+    /// `at` nil = unknown position, treated as inside Europe (old callers).
+    static func resolve(_ ids: [String], spotId: String, at position: Coordinate? = nil, localTime: String,
+                        utcOffsetSeconds: Int, now: Date) -> [String] {
         guard ids.contains(seamless) else { return ids }
         let resolved: String
-        if AromeCoverage.outside.contains(spotId) {
+        if let position, !inArpegeEurope(position) {
+            resolved = arpegeWorld
+        } else if AromeCoverage.outside.contains(spotId) {
             resolved = arpege
         } else if let start = utcStart(localTime, offsetSeconds: utcOffsetSeconds),
                   start.timeIntervalSince(now) > aromeHorizon {

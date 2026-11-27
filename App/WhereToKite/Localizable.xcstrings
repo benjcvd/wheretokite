@@ -1,6 +1,38 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Europe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Europa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Europe"
+          }
+        }
+      }
+    },
+    "No kite spot near this start point yet. Pick another start point to see where to ride." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay spots de kite cerca de este punto de salida. Elige otro para ver dónde navegar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de spot de kite près de ce point de départ. Choisis-en un autre pour voir où rider."
+          }
+        }
+      }
+    },
     " · %@ yours" : {
       "comment" : "The window in the phone's time zone",
       "localizations" : {
@@ -6753,18 +6785,18 @@
         }
       }
     },
-    "WhereToKite covers kite spots in Europe and Morocco. Pick a start point there to see where to ride." : {
+    "WhereToKite covers kite spots in %@. Pick a start point there to see where to ride." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WhereToKite cubre los spots de kite de Europa y Marruecos. Elige un punto de salida allí para ver dónde navegar."
+            "value" : "WhereToKite cubre los spots de kite de %@. Elige un punto de salida allí para ver dónde navegar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WhereToKite couvre les spots de kite d'Europe et du Maroc. Choisis un point de départ dans cette zone pour voir où rider."
+            "value" : "Zones couvertes par WhereToKite : %@. Choisis un point de départ dans cette zone pour voir où rider."
           }
         }
       }

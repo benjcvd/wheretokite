@@ -638,3 +638,11 @@ The top card now reads "13–18 kn · gusts 25", the strongest gust in the best 
 
 ## Product, 27 Nov: one wind figure on the spot page (WHE-276)
 The spot page's map pill now shows the best window's range, the same numbers as the verdict under it, instead of a mean speed. The small preview map keeps its arrows but drops the model names and speeds (the full-screen map still has them), and the "Forecast: average of AROME…" line moved from under the chart into the ⓘ sheet. When a Pro rider picked one model (WHE-240), its orange line stays under the chart. Waiting on Ben's look in review.
+
+## Product, 27 Nov: app open outside Europe (WHE-255)
+The engine and app no longer assume Europe and Morocco. The out-of-coverage message lists
+what the catalogue covers (Europe as one area, then each other country), so a new country
+appears in it as soon as its spots ship. The road check has separate mainlands for the
+Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
+ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
+confidence outside Europe (Forecast accuracy), and the US spots themselves.
