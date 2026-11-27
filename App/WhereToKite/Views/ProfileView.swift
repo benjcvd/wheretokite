@@ -473,8 +473,8 @@ struct ProfileFields: View {
     private var levelFooter: String {
         let limits = ScoringRules().limits(profile.level)
         return switch profile.level {
-        case .beginner: String(localized: "Up to \(Int(limits.wind)) kn. Wind: onshore or side-onshore only.")
-        case .intermediate, .advanced: String(localized: "Up to \(Int(limits.wind)) kn.", comment: "Level limit: maximum mean wind")
+        case .beginner: String(localized: "Mean wind up to \(Int(limits.wind)) kn. Wind: onshore or side-onshore only.")
+        case .intermediate, .advanced: String(localized: "Mean wind up to \(Int(limits.wind)) kn.", comment: "Level limit: maximum mean wind (gusts can go higher)")
         }
     }
 

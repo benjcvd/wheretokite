@@ -281,9 +281,7 @@ struct VerdictCard: View {
                     .font(.footnote.weight(.semibold))
             }
 
-            Text("Forecast-based estimate. Check conditions on site; you ride at your own risk.")
-                .font(.caption2)
-                .opacity(0.75)
+            // The terms live in onboarding and About, not in every top card (WHE-283).
         }
         .foregroundStyle(.white)
         .padding(20)

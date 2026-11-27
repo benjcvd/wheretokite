@@ -2302,22 +2302,6 @@
         }
       }
     },
-    "Forecast-based estimate. Check conditions on site; you ride at your own risk." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimación basada en la previsión. Comprueba las condiciones en el spot; navegas bajo tu propia responsabilidad."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimation fondée sur les prévisions. Vérifie les conditions sur place ; tu navigues à tes risques."
-          }
-        }
-      }
-    },
     "Forecast" : {
       "comment" : "Score info sheet: section naming the weather models behind the wind (WHE-276)",
       "localizations" : {
@@ -6238,22 +6222,6 @@
         }
       }
     },
-    "Up to %lld kn. Wind: onshore or side-onshore only." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hasta %lld kn. Viento: onshore o side-onshore solamente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu'à %lld kn. Vent : onshore ou side-onshore uniquement."
-          }
-        }
-      }
-    },
     "Updating" : {
       "localizations" : {
         "es" : {
@@ -7258,23 +7226,6 @@
         }
       }
     },
-    "Up to %lld kn." : {
-      "comment" : "Level limit: maximum mean wind",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hasta %lld kn."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu'à %lld kn."
-          }
-        }
-      }
-    },
     "Where the wind may come from" : {
       "localizations" : {
         "es" : {
@@ -7810,23 +7761,6 @@
         }
       }
     },
-    "Wind: %@ only, your choice in Me. The grey band still shows every model." : {
-      "comment" : "Under the wind chart when the rider picked one forecast model (WHE-240)",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viento: solo %@, tu elección en Yo. La banda gris sigue mostrando todos los modelos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vent : %@ seul, ton choix dans Moi. La bande grise montre toujours tous les modèles."
-          }
-        }
-      }
-    },
     "Wind: %@ only where it reaches, your choice in Me; our mix elsewhere." : {
       "comment" : "Under the wind chart when the rider's model covers only some hours (WHE-240)",
       "localizations" : {
@@ -7889,6 +7823,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Barres : vent (kn) · Points : rafales"
+          }
+        }
+      }
+    },
+    "Mean wind up to %lld kn. Wind: onshore or side-onshore only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento medio hasta %lld kn. Viento: onshore o side-onshore solamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent moyen jusqu'à %lld kn. Vent : onshore ou side-onshore uniquement."
+          }
+        }
+      }
+    },
+    "Mean wind up to %lld kn." : {
+      "comment" : "Level limit: maximum mean wind (gusts can go higher)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento medio hasta %lld kn."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent moyen jusqu'à %lld kn."
+          }
+        }
+      }
+    },
+    "Shown" : {
+      "comment" : "VoiceOver: the wind chart is open",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiché"
+          }
+        }
+      }
+    },
+    "Hidden" : {
+      "comment" : "VoiceOver: the wind chart is folded",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oculto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masqué"
+          }
+        }
+      }
+    },
+    "Wind: %@ only, your choice in Me." : {
+      "comment" : "Under the hour table when the rider picked one forecast model (WHE-240)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento: solo %@, tu elección en Yo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent : %@ seul, ton choix dans Moi."
           }
         }
       }

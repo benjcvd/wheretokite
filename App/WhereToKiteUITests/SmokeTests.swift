@@ -245,6 +245,11 @@ final class SmokeTests: XCTestCase {
         if !topSpot.exists && !row.exists { app.swipeUp(); _ = row.waitForExistence(timeout: 5) }
         (topSpot.exists ? topSpot : row).tap()
         XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        // WHE-283: the chart is folded under the hour table; a tap opens it.
+        let toggle = app.buttons["windChartToggle"]
+        var swipes = 0
+        while !toggle.isHittable && swipes < 6 { app.swipeUp(); swipes += 1 }
+        if !app.segmentedControls["chartKitePicker"].exists { toggle.tap() }
         app.swipeUp()
         let picker = app.segmentedControls["chartKitePicker"]
         XCTAssertTrue(picker.waitForExistence(timeout: 3))

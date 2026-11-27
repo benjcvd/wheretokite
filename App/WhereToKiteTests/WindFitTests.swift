@@ -51,3 +51,19 @@ final class TopCardWindTests: XCTestCase {
         XCTAssertNil(try rec([(14, 15, 20)], window: nil).windRangeWithGusts)
     }
 }
+
+/// The spot page drops the verdict banner when it only repeats the hero (WHE-283).
+final class VerdictBannerTests: XCTestCase {
+    private func rec(score: Int) throws -> SpotRecommendation {
+        let spot = try JSONDecoder().decode(Spot.self, from: Data(#"{"id":"x","name":"X","latitude":0,"longitude":0}"#.utf8))
+        return SpotRecommendation(spot: spot, driveMinutes: 60, driveIsEstimate: false, windScore: score, finalScore: score,
+                                  window: (14, 16), hours: [], reason: "")
+    }
+
+    func testGoBannerHiddenOthersShown() throws {
+        let b = ScoringRules().verdictFromGrade
+        XCTAssertTrue(VerdictBanner.repeatsHero(try rec(score: b.go)))
+        XCTAssertFalse(VerdictBanner.repeatsHero(try rec(score: b.go - 1)))
+        XCTAssertFalse(VerdictBanner.repeatsHero(try rec(score: 0)))
+    }
+}
