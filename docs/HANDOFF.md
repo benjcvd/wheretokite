@@ -614,3 +614,6 @@ Merged WHE-246 (Catalonia validated against Windy: 31 live spots, all free) and 
 
 ## Lead, 26 Nov: road anchors outside Europe (WHE-265)
 The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-object search runs one Overpass box per region (a single worldwide query times out; the Europe box is unchanged so its cache still holds). ZA, EG, BR, US and AU rebuilt with 0 ferry spots; Morocco unchanged. Committed on main (4d06ba4), not pushed. A new country needs its own anchors and, if outside the boxes, a new box. Next for the Lead: WHE-266 (arcs).
+
+## Lead, 27 Nov: open water per spot (WHE-266)
+`tools/measure_sectors.py` measures each sea spot's open water from the shoreline in front of the pin. The first count, made from the pin itself, was badly wrong: pins sit inland, so slanted rays hit the beach and straight beaches read as coves. Breakwaters were making straight beaches look like coves too, so land under 80 m across is see-through. That same rule breaks estuary jetties (Ouistreham, Saint-Brevin), which is why points aren't proposed automatically: they relax safety. Report in docs/validation/sectors.md; nothing written to the CSVs until Ben chooses (`tools/apply_sectors.py`).
