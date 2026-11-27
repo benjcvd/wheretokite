@@ -332,23 +332,6 @@
         }
       }
     },
-    "%@ rider" : {
-      "comment" : "Rider level, e.g. Intermediate rider",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nivel %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Niveau %@"
-          }
-        }
-      }
-    },
     "%@ square metre kite" : {
       "localizations" : {
         "es" : {
@@ -7157,6 +7140,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tes propres poids avec Pro"
+          }
+        }
+      }
+    },
+    "Your profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu perfil"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton profil"
           }
         }
       }

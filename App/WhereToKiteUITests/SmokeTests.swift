@@ -123,6 +123,9 @@ final class SmokeTests: XCTestCase {
         app.tabBars.buttons["Me"].tap()
         XCTAssertTrue(app.navigationBars["Me"].waitForExistence(timeout: 3))
         snapshot(app, "8-me")
+        // WHE-280: Me is a short list; the profile editor sits behind "Your profile".
+        app.buttons["meProfile"].tap()
+        XCTAssertTrue(app.navigationBars["Rider profile"].waitForExistence(timeout: 3))
         app.swipeUp()
         sleep(1)
         snapshot(app, "8b-me-weights")
@@ -484,6 +487,7 @@ final class SmokeTests: XCTestCase {
         if allow.waitForExistence(timeout: 4) { allow.tap() }
 
         app.tabBars.buttons["Me"].tap()
+        app.buttons["meProfile"].tap()
         let gfs = app.buttons["windModel-gfs"]
         var tries = 0
         while !gfs.isHittable && tries < 5 { app.swipeUp(); tries += 1 }
