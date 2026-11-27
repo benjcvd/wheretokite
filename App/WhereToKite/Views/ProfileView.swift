@@ -80,6 +80,8 @@ struct OnboardingView: View {
 
 // MARK: - "Me" tab
 
+/// Short settings list (WHE-280): the profile editor itself lives behind the rider chip
+/// and the "Your profile" row, so it exists in one place.
 struct MeView: View {
     @Environment(ProfileStore.self) private var profiles
     @Environment(PlanStore.self) private var plan
@@ -87,11 +89,68 @@ struct MeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    RiderHero(profile: profiles.profile ?? .starter)
-                    ProfileFields(profile: profiles.editable)
-                    if plan.entitlements.scoreWeights || plan.showsPro {
+            List {
+                Section {
+                    NavigationLink {
+                        ProfileEditor()
+                            .navigationTitle("Rider profile")
+                            .navigationBarTitleDisplayMode(.inline)
+                    } label: {
+                        let profile = profiles.profile ?? .starter
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Your profile")
+                                Text(verbatim: "\(profile.level.label) · \(profile.shortSummary)")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "figure.surfing")
+                        }
+                    }
+                    .accessibilityIdentifier("meProfile")
+                } footer: {
+                    Text("Changes are saved automatically and used for your next search.")
+                }
+                Section {
+                    LanguageRow()
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Label("About, safety & privacy", systemImage: "info.circle")
+                    }
+                    .accessibilityIdentifier("about")
+                    Button { showReport = true } label: {
+                        Label("Report an issue or a missing spot", systemImage: "flag")
+                    }
+                    .accessibilityIdentifier("meReportIssue")
+                }
+                #if DEBUG
+                Section {
+                    Toggle("Unlock Pro (development builds only)",
+                           isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
+                        .font(.footnote)
+                        .accessibilityIdentifier("debugUnlockPro")
+                }
+                #endif
+            }
+            .navigationTitle("Me")
+            .sheet(isPresented: $showReport) { ReportIssueSheet() }
+        }
+    }
+}
+
+/// The one rider profile editor: gear, level, wind side, and the Pro scoring choices.
+/// Shown by the rider chip (sheet) and by Me → Your profile.
+struct ProfileEditor: View {
+    @Environment(ProfileStore.self) private var profiles
+    @Environment(PlanStore.self) private var plan
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                ProfileFields(profile: profiles.editable)
+                if plan.entitlements.scoreWeights || plan.showsPro {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("What matters to you").font(.headline)
                         if plan.entitlements.scoreWeights {
@@ -103,57 +162,26 @@ struct MeView: View {
                                 .card()
                         }
                     }
-                    }
-                    if plan.entitlements.pickModel || plan.showsPro {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("Forecast model").font(.headline)
-                            if plan.entitlements.pickModel {
-                                WindModelPicker(choice: Binding(get: { profiles.windModel },
-                                                                set: { profiles.windModel = $0 }))
-                            } else {
-                                ProLockRow(title: String(localized: "Grade spots on the forecast model you trust"),
-                                           detail: String(localized: "Free scores use our tested mix of models"))
-                                    .padding(16)
-                                    .card()
-                            }
+                }
+                if plan.entitlements.pickModel || plan.showsPro {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Forecast model").font(.headline)
+                        if plan.entitlements.pickModel {
+                            WindModelPicker(choice: Binding(get: { profiles.windModel },
+                                                            set: { profiles.windModel = $0 }))
+                        } else {
+                            ProLockRow(title: String(localized: "Grade spots on the forecast model you trust"),
+                                       detail: String(localized: "Free scores use our tested mix of models"))
+                                .padding(16)
+                                .card()
                         }
                     }
-                    #if DEBUG
-                    Toggle("Unlock Pro (development builds only)",
-                           isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
-                        .font(.footnote)
-                        .accessibilityIdentifier("debugUnlockPro")
-                    #endif
-                    LanguageRow()
-                    NavigationLink {
-                        AboutView()
-                    } label: {
-                        Label("About, safety & privacy", systemImage: "info.circle")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(14)
-                            .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("about")
-                    Button { showReport = true } label: {
-                        Label("Report an issue or a missing spot", systemImage: "flag")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(14)
-                            .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("meReportIssue")
-                    Text("Changes are saved automatically and used for your next search.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
                 }
-                .padding(.horizontal)
-                .padding(.bottom, 24)
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Me")
-            .sheet(isPresented: $showReport) { ReportIssueSheet() }
+            .padding(.horizontal)
+            .padding(.bottom, 24)
         }
+        .background(Color(.systemGroupedBackground))
     }
 }
 
@@ -257,21 +285,16 @@ private struct LanguageRow: View {
     @State private var showReopen = false
 
     var body: some View {
-        HStack {
-            Label("Language", systemImage: "globe")
-            Spacer(minLength: 8)
-            Picker("Language", selection: Binding(get: { chosen ?? "" }, set: { pick($0.isEmpty ? nil : $0) })) {
-                Text("Same as iPhone").tag("")
-                ForEach(AppLanguage.available, id: \.self) { code in
-                    Text(verbatim: AppLanguage.name(code)).tag(code)
-                }
+        Picker(selection: Binding(get: { chosen ?? "" }, set: { pick($0.isEmpty ? nil : $0) })) {
+            Text("Same as iPhone").tag("")
+            ForEach(AppLanguage.available, id: \.self) { code in
+                Text(verbatim: AppLanguage.name(code)).tag(code)
             }
-            .pickerStyle(.menu)
-            .accessibilityIdentifier("languagePicker")
+        } label: {
+            Label("Language", systemImage: "globe")
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 6)
-        .card()
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("languagePicker")
         .alert("Reopen WhereToKite", isPresented: $showReopen) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -288,49 +311,17 @@ private struct LanguageRow: View {
 
 /// Opened from the rider chip on the search screen.
 struct ProfileSheet: View {
-    @Environment(ProfileStore.self) private var profiles
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                ProfileFields(profile: profiles.editable)
-                    .padding(.horizontal)
-                    .padding(.bottom, 24)
-            }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Rider profile")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
+            ProfileEditor()
+                .navigationTitle("Rider profile")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                }
         }
-    }
-}
-
-private struct RiderHero: View {
-    let profile: RiderProfile
-
-    var body: some View {
-        HStack(spacing: 16) {
-            Image(systemName: "figure.surfing")
-                .font(.system(size: 30, weight: .semibold))
-                .frame(width: 60, height: 60)
-                .background(.white.opacity(0.2), in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("\(profile.level.label) rider", comment: "Rider level, e.g. Intermediate rider")
-                    .font(.title3.bold())
-                Text(profile.shortSummary)
-                    .font(.subheadline)
-                    .opacity(0.9)
-            }
-            Spacer(minLength: 0)
-        }
-        .foregroundStyle(.white)
-        .padding(20)
-        .background(ScoreStyle.gradient(90), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .accessibilityElement(children: .combine)
     }
 }
 
