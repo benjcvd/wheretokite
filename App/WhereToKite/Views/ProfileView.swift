@@ -72,9 +72,21 @@ struct OnboardingView: View {
             .controlSize(.large)
             .disabled(!accepted)
             .padding(.horizontal)
+            .padding(.top, 10)
             .padding(.bottom, 8)
             .sensoryFeedback(.success, trigger: profiles.profile != nil)
+            .acceptBar()
         }
+    }
+}
+
+extension View {
+    /// Solid strip behind a bottom accept button, so the text being accepted never shows
+    /// through the see-through (glass) button while it scrolls (WHE-282).
+    func acceptBar(_ color: Color = Color(.systemGroupedBackground)) -> some View {
+        frame(maxWidth: .infinity)
+            .background(color)
+            .overlay(alignment: .top) { Divider() }
     }
 }
 

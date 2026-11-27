@@ -670,3 +670,7 @@ its next release; 1.0/1.1 phones still refuse lists where an archived spot had a
 The top card lost its disclaimer line (the terms stay in onboarding and About). On the spot page, a Go no longer gets the "Everything lines up" banner under the hero; softer verdicts keep theirs because their sentence adds something. The wind chart sits under the hour table, folded, and remembers if the rider opens it. The profile says "Mean wind up to 28 kn" so gusts of 30 on a Go don't look like a contradiction. In review for Ben's look.
 
 - WHE-280 (27 Nov): Me is a short settings list; the rider profile editor (`ProfileEditor`) is shared by the Rider chip and Me → Your profile. In review for the look.
+
+## Product, 27 Nov: onboarding Start button (WHE-282)
+
+On iOS 26 the glass Start button is see-through, so the disclaimer showed behind it while scrolling. Bottom accept buttons now sit on a solid strip (`acceptBar()`), also used by the terms sheet. The "No spot in reach" text names the start point the result was searched from (`SearchModel.resultStart`), not one picked since. In review.

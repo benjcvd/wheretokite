@@ -38,6 +38,7 @@ struct DisclaimerSheet: View {
                 .controlSize(.large)
                 .padding()
                 .accessibilityIdentifier("acceptDisclaimer")
+                .acceptBar(Color(.systemBackground))
             }
         }
         .interactiveDismissDisabled()

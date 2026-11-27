@@ -110,4 +110,31 @@ final class SearchModelTests: XCTestCase {
         XCTAssertEqual(model.result?.request.day, days[2])
         XCTAssertNil(model.progress)
     }
+
+    /// WHE-282: while a search from a new town runs, the shown result keeps the town it was
+    /// searched from, and the "no spot in reach" text names that town.
+    func testResultKeepsTheStartItWasSearchedFrom() async {
+        let spot = Spot.userSpot(id: "s", name: "S", latitude: 45, longitude: 0.2, seaFacingDeg: 165)
+        let days = DayOption.next(2).map(\.id)
+        let recommender = Recommender(spots: [spot], forecast: SlowForecast(delays: [:]),
+                                      driveTime: StraightLineDriveTime(), confidence: nil)
+        let model = SearchModel(recommender: recommender, catalog: [spot])
+        let rider = RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate)
+        var options = SearchOptions()
+        options.start = StartPoint(name: "Here", coordinate: Coordinate(latitude: 45, longitude: 0))
+        options.slot = .fullDay
+        options.day = days[1]
+        await model.run(options, profile: rider, userSpots: [], lookaheadDays: 0)
+        XCTAssertEqual(model.resultStart?.name, "Here")
+
+        // The rider picks another town: until that search finishes, the old answer keeps "Here".
+        options.start = StartPoint(name: "Elsewhere", coordinate: Coordinate(latitude: 40, longitude: 0))
+        XCTAssertEqual(model.resultStart?.name, "Here")
+        let text = ResultsSection.noSpotMessage(start: model.resultStart ?? options.start, maxDriveMinutes: 60)
+        XCTAssertTrue(text.contains("Here"))
+        XCTAssertFalse(text.contains("Elsewhere"))
+
+        await model.run(options, profile: rider, userSpots: [], lookaheadDays: 0)
+        XCTAssertEqual(model.resultStart?.name, "Elsewhere")
+    }
 }
