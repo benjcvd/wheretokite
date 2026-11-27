@@ -646,3 +646,5 @@ appears in it as soon as its spots ship. The road check has separate mainlands f
 Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
 ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
 confidence outside Europe (Forecast accuracy), and the US spots themselves.
+
+- WHE-280 (27 Nov): Me is a short settings list; the rider profile editor (`ProfileEditor`) is shared by the Rider chip and Me → Your profile. In review for the look.
