@@ -162,6 +162,9 @@ final class SearchModel {
     /// Last successful result; stays on screen while a newer search runs, and is dropped when
     /// that search fails, so it can't be read as the answer for the new day or drive (WHE-164).
     private(set) var result: SearchResult?
+    /// The start point `result` was searched from: the results text names it, not a start point
+    /// picked since while the new search runs (WHE-282).
+    private(set) var resultStart: StartPoint?
     /// Non-nil while a search is running.
     private(set) var progress: String?
     private(set) var error: String?
@@ -249,9 +252,10 @@ final class SearchModel {
         if nextWindow.map({ $0.day <= (Self.testDay ?? options.day) }) ?? false { nextWindow = nil }
         error = nil
         errorIsLocation = false
+        let start = options.start
         do {
             let origin: Coordinate
-            if let c = options.start.coordinate {
+            if let c = start.coordinate {
                 origin = c
             } else if let pinned = Self.testOrigin {
                 origin = pinned
@@ -288,6 +292,7 @@ final class SearchModel {
             try Task.checkCancellation()
             guard isLatest else { return }
             self.result = result
+            self.resultStart = start
             self.nextWindow = next
             finishedAt = Date()
             progress = nil
@@ -301,6 +306,7 @@ final class SearchModel {
             // The old answer was for other settings (day, drive, session): leaving it under the
             // new ones would show, say, Saturday's Go as Sunday's. The error card stands alone.
             self.result = nil
+            self.resultStart = nil
             self.nextWindow = nil
             finishedAt = nil
             errorIsLocation = error is LocationError || error is CLError

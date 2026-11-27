@@ -100,9 +100,8 @@ struct ResultsSection: View {
                            message: Self.outsideCoverageMessage(result.coverage))
             } else if result.recommendations.isEmpty {
                 NoSpotCard(title: String(localized: "No spot in reach"),
-                           message: options.start.isCurrentLocation
-                               ? String(localized: "No known spot within \(DriveSteps.label(result.request.maxDriveMinutes)) of you. Allow a longer drive or pick another start point.")
-                               : String(localized: "No known spot within \(DriveSteps.label(result.request.maxDriveMinutes)) of \(options.start.name). Allow a longer drive or pick another start point."))
+                           message: Self.noSpotMessage(start: model.resultStart ?? options.start,
+                                                       maxDriveMinutes: result.request.maxDriveMinutes))
             } else if !good.isEmpty {
                 NoSpotCard(title: String(localized: "No good spot"),
                            message: String(localized: "Nothing better than a long shot, listed below. Try another day or session, or allow a longer drive."))
@@ -201,6 +200,13 @@ struct ResultsSection: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 4)
         }
+    }
+
+    /// "No spot in reach" text, naming the start point the shown result was searched from (WHE-282).
+    static func noSpotMessage(start: StartPoint, maxDriveMinutes: Double) -> String {
+        start.isCurrentLocation
+            ? String(localized: "No known spot within \(DriveSteps.label(maxDriveMinutes)) of you. Allow a longer drive or pick another start point.")
+            : String(localized: "No known spot within \(DriveSteps.label(maxDriveMinutes)) of \(start.name). Allow a longer drive or pick another start point.")
     }
 
     /// Location problems get a location icon, everything else (network, forecast) wifi.
