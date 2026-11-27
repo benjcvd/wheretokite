@@ -12,6 +12,9 @@ struct SpotDetailView: View {
     /// Kite whose range the wind chart shows (nil = the suggested kite).
     @State private var chartKiteSize: Double?
     @State private var showMap = false
+    /// The wind chart repeats the hour table's hours, so it opens on a tap (WHE-283); a rider
+    /// who opens it keeps it open on the next spot.
+    @AppStorage("showWindChart") private var showChart = false
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
@@ -62,9 +65,12 @@ struct SpotDetailView: View {
                     modelDoubtNote(doubt, chance: chance)
                 }
                 facts
-                VerdictBanner(rec: rec)
-                chart
+                // A Go banner only repeats the hero's "Go · 81" (WHE-283).
+                if !VerdictBanner.repeatsHero(rec) {
+                    VerdictBanner(rec: rec)
+                }
                 hourly
+                chart
 
                 if let bans = rec.spot.bans, !bans.isEmpty {
                     Label(String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))"),
@@ -259,7 +265,32 @@ struct SpotDetailView: View {
 
     private var chart: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Wind vs your kite").font(.headline)
+            Button {
+                withAnimation(.snappy) { showChart.toggle() }
+            } label: {
+                HStack {
+                    Text("Wind vs your kite").font(.headline)
+                    Spacer()
+                    Image(systemName: "chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .rotationEffect(.degrees(showChart ? 180 : 0))
+                        .foregroundStyle(.secondary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(showChart ? Text("Shown", comment: "VoiceOver: the wind chart is open") : Text("Hidden", comment: "VoiceOver: the wind chart is folded"))
+            .accessibilityIdentifier("windChartToggle")
+            if showChart {
+                chartBody
+            }
+        }
+        .padding(16)
+        .card()
+    }
+
+    private var chartBody: some View {
+        VStack(alignment: .leading, spacing: 8) {
             if quiver.count > 1 {
                 Picker("Kite", selection: Binding(get: { chartKite?.size ?? 0 }, set: { chartKiteSize = $0 })) {
                     ForEach(quiver, id: \.size) { k in Text(verbatim: "\(k.size.formatted()) m").tag(k.size) }
@@ -333,26 +364,30 @@ struct SpotDetailView: View {
                 } else {
                     Text("Bars: average wind (kn) · Dots: gusts")
                 }
-                if let pinned = rec.pinnedSource {
-                    Group {
-                        if pinned.allHours {
-                            Text("Wind: \(pinned.name) only, your choice in Me. The grey band still shows every model.",
-                                 comment: "Under the wind chart when the rider picked one forecast model (WHE-240)")
-                        } else {
-                            Text("Wind: \(pinned.name) only where it reaches, your choice in Me; our mix elsewhere.",
-                                 comment: "Under the wind chart when the rider's model covers only some hours (WHE-240)")
-                        }
-                    }
-                    .foregroundStyle(.orange)
-                    .accessibilityIdentifier("chartModels")
-                }
-                // Which models the mix averages lives in the ⓘ sheet (WHE-276).
+                // Which models the mix averages lives in the ⓘ sheet (WHE-276); the Pro model
+                // choice (WHE-240) sits under the hour table, which stays open.
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
         }
-        .padding(16)
-        .card()
+    }
+
+    /// WHE-240: a Pro rider who picked one model sees it named, in orange, under the hours.
+    @ViewBuilder private var pinnedModelNote: some View {
+        if let pinned = rec.pinnedSource {
+            Group {
+                if pinned.allHours {
+                    Text("Wind: \(pinned.name) only, your choice in Me.",
+                         comment: "Under the hour table when the rider picked one forecast model (WHE-240)")
+                } else {
+                    Text("Wind: \(pinned.name) only where it reaches, your choice in Me; our mix elsewhere.",
+                         comment: "Under the wind chart when the rider's model covers only some hours (WHE-240)")
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.orange)
+            .accessibilityIdentifier("chartModels")
+        }
     }
 
     /// The rider's kites, smallest first, as the chart's switch shows them.
@@ -446,6 +481,7 @@ struct SpotDetailView: View {
                 }
             }
             .card()
+            pinnedModelNote
         }
     }
 
