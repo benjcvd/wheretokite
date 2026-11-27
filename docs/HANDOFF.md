@@ -632,3 +632,11 @@ The spot page used to be looked up by id in the live result, so a failed hourly 
 clears `model.result` on purpose, so old answers never show under new settings) blanked it.
 `SearchView` now keeps a copy of each open page's recommendation, refreshed on every successful
 search, and falls back to it. The main screen still shows the error card alone.
+
+## Product, 27 Nov: app open outside Europe (WHE-255)
+The engine and app no longer assume Europe and Morocco. The out-of-coverage message lists
+what the catalogue covers (Europe as one area, then each other country), so a new country
+appears in it as soon as its spots ship. The road check has separate mainlands for the
+Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
+ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
+confidence outside Europe (Forecast accuracy), and the US spots themselves.
