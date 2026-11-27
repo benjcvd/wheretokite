@@ -1,7 +1,7 @@
 import XCTest
 @testable import KiteCore
 
-/// WHE-156: the wind arrow and beach line on the spot map.
+/// WHE-156: the wind arrow and open water on the spot map.
 final class MapWindTests: XCTestCase {
     private func hour(_ h: Int, kn: Double, from: Double, angle: Double?, side: String? = nil) -> HourScore {
         HourScore(wind: HourlyWind(localTime: String(format: "2026-07-01T%02d:00", h), speedKn: kn,
@@ -30,12 +30,31 @@ final class MapWindTests: XCTestCase {
         XCTAssertLessThan(a.head[2].latitude, spot.latitude)
     }
 
-    func testShoreLineIsAcrossTheWayTheBeachFaces() {
+    func testWaterWedgeFollowsTheBeachShape() {
         let spot = Coordinate(latitude: 41, longitude: 2)
-        let line = MapWind.shoreLine(at: spot, seaFacingDeg: 180, halfLengthM: 500)   // south-facing beach
-        XCTAssertEqual(line[0].latitude, spot.latitude, accuracy: 1e-4)                // runs east-west
-        XCTAssertEqual(line[1].latitude, spot.latitude, accuracy: 1e-4)
-        XCTAssertEqual(Geo.distanceKm(line[0], line[1]), 1, accuracy: 0.01)
+        func bearings(_ ring: [Coordinate]) -> [Double] {
+            ring.filter { $0 != spot }.map { p in
+                let dy = p.latitude - spot.latitude, dx = (p.longitude - spot.longitude) * cos(41 * .pi / 180)
+                return (atan2(dx, dy) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+            }
+        }
+        // Straight south-facing beach: half a disc from east round to west, starting on the spot.
+        let beach = MapWind.waterWedge(at: spot, seaFacingDeg: 180, sectorDeg: nil, radiusM: 800)
+        XCTAssertEqual(beach.first, spot)
+        XCTAssertEqual(bearings(beach).first!, 90, accuracy: 0.5)
+        XCTAssertEqual(bearings(beach).last!, 270, accuracy: 0.5)
+        XCTAssertEqual(Geo.distanceKm(spot, beach[1]), 0.8, accuracy: 0.001)
+        // A cove is narrower, a point wider.
+        let cove = bearings(MapWind.waterWedge(at: spot, seaFacingDeg: 180, sectorDeg: 90, radiusM: 800))
+        XCTAssertEqual(cove.first!, 135, accuracy: 0.5)
+        XCTAssertEqual(cove.last!, 225, accuracy: 0.5)
+        let point = bearings(MapWind.waterWedge(at: spot, seaFacingDeg: 0, sectorDeg: 270, radiusM: 800))
+        XCTAssertEqual(point.first!, 225, accuracy: 0.5)
+        XCTAssertEqual(point.last!, 135, accuracy: 0.5)
+        // A small lake: a full disc around the spot, no centre point.
+        let lake = MapWind.waterWedge(at: spot, seaFacingDeg: 0, sectorDeg: 360, radiusM: 800)
+        XCTAssertFalse(lake.contains(spot))
+        XCTAssertEqual(lake.count, 60)
     }
 
     func testSummaryAveragesDirectionAcrossNorth() {
@@ -68,8 +87,10 @@ final class MapWindTests: XCTestCase {
         spot.sides = [SpotSide(name: "sea", seaFacingDeg: 150), SpotSide(name: "lagoon", seaFacingDeg: 320)]
         XCTAssertEqual(MapWind.seaFacing(spot, side: "lagoon"), 320)
         XCTAssertEqual(MapWind.seaFacing(spot, side: nil), 150)
+        XCTAssertEqual(MapWind.waterSide(spot, side: "lagoon")?.seaFacingDeg, 320)
         spot.sides = nil
         spot.waterSectorDeg = 360
         XCTAssertNil(MapWind.seaFacing(spot, side: nil))
+        XCTAssertEqual(MapWind.waterSide(spot, side: nil)?.waterSectorDeg, 360)   // still drawn, as a disc
     }
 }

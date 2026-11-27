@@ -2,7 +2,7 @@ import MapKit
 import SwiftUI
 import KiteCore
 
-/// The spot's wind drawn on a map (WHE-156): the beach line from the catalogue and one arrow
+/// The spot's wind drawn on a map (WHE-156): the open water from the catalogue and one arrow
 /// for the wind, tip on the launch, tail upwind. No animated flow: one forecast point per spot.
 enum ShoreAngleStyle {
     /// Green when the wind comes from the water or along the beach, orange when it turns
@@ -43,12 +43,12 @@ struct SpotWindOverlay: MapContent {
     }
 
     var body: some MapContent {
-        if let facing = MapWind.seaFacing(spot, side: wind.side) {
-            let shore = cl(MapWind.shoreLine(at: at, seaFacingDeg: facing, halfLengthM: lengthM * 0.8))
-            MapPolyline(coordinates: shore)
-                .stroke(.black.opacity(0.55), style: StrokeStyle(lineWidth: 7, lineCap: .round))
-            MapPolyline(coordinates: shore)
-                .stroke(.white, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+        // The open water as a blue wedge, the My spots dial's look (WHE-267), under the arrows.
+        if let side = MapWind.waterSide(spot, side: wind.side) {
+            MapPolygon(coordinates: cl(MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg,
+                                                          sectorDeg: side.waterSectorDeg, radiusM: lengthM * 0.8)))
+                .foregroundStyle(Color.blue.opacity(0.32))
+                .stroke(.white.opacity(0.75), lineWidth: 1.5)
         }
         if let models = modelArrows {
             ForEach(Array(MapWind.group(models).enumerated()), id: \.offset) { _, g in

@@ -44,12 +44,17 @@ public enum MapWind {
         return slice.isEmpty ? rec.hours : slice
     }
 
-    /// Which way the beach faces for this side (compass bearing out to the water), nil when
-    /// unknown or when the spot has water all around (a small lake: no beach line to draw).
-    public static func seaFacing(_ spot: Spot, side: String?) -> Double? {
+    /// The side drawn on the map: the one the hours were scored on, else the spot's first.
+    /// nil when the beach direction is unknown.
+    public static func waterSide(_ spot: Spot, side: String?) -> SpotSide? {
         let sides = spot.allSides
-        let chosen = sides.first { $0.name != nil && $0.name == side } ?? sides.first
-        guard let chosen, (chosen.waterSectorDeg ?? 180) < 360 else { return nil }
+        return sides.first { $0.name != nil && $0.name == side } ?? sides.first
+    }
+
+    /// Which way the beach faces for this side (compass bearing out to the water), nil when
+    /// unknown or when the spot has water all around (a small lake: no single direction).
+    public static func seaFacing(_ spot: Spot, side: String?) -> Double? {
+        guard let chosen = waterSide(spot, side: side), (chosen.waterSectorDeg ?? 180) < 360 else { return nil }
         return chosen.seaFacingDeg
     }
 
@@ -88,8 +93,7 @@ public enum MapWind {
         if onlyWhenApart, modelArc(hours) == nil { return nil }
         let winds = hours.compactMap(\.wind.modelWinds)
         guard let ids = winds.first?.map(\.model) else { return nil }
-        let sides = spot.allSides
-        let chosen = sides.first { $0.name != nil && $0.name == side } ?? sides.first
+        let chosen = waterSide(spot, side: side)
         let arrows: [ModelArrow] = ids.compactMap { id in
             let mine = winds.flatMap { $0.filter { $0.model == id } }
             let dirs = mine.compactMap(\.directionDeg)
@@ -126,10 +130,22 @@ public enum MapWind {
         return groups
     }
 
-    /// The beach line through the spot: perpendicular to the way it faces, `halfLengthM` each side.
-    public static func shoreLine(at spot: Coordinate, seaFacingDeg: Double, halfLengthM: Double) -> [Coordinate] {
-        [Geo.destination(spot, bearingDeg: seaFacingDeg - 90, distanceM: halfLengthM),
-         Geo.destination(spot, bearingDeg: seaFacingDeg + 90, distanceM: halfLengthM)]
+    /// The open water as a wedge on the map, like the My spots dial (WHE-267): a pie slice
+    /// `sectorDeg` wide centred on the way the beach faces, `radiusM` long. Half a disc for a
+    /// straight beach (nil = 180), narrower for a cove, wider for a point, a full disc for a
+    /// small lake. Closed ring: the spot, the arc, back to the spot (no centre point for a disc).
+    public static func waterWedge(at spot: Coordinate, seaFacingDeg: Double, sectorDeg: Double?,
+                                  radiusM: Double) -> [Coordinate] {
+        let sector = min(360, max(10, sectorDeg ?? 180))
+        if sector >= 359.9 {
+            return stride(from: 0.0, to: 360, by: 6).map { Geo.destination(spot, bearingDeg: $0, distanceM: radiusM) }
+        }
+        let steps = max(4, Int((sector / 6).rounded(.up)))
+        let start = seaFacingDeg - sector / 2
+        let arc = (0...steps).map { i in
+            Geo.destination(spot, bearingDeg: start + sector * Double(i) / Double(steps), distanceM: radiusM)
+        }
+        return [spot] + arc
     }
 }
 
