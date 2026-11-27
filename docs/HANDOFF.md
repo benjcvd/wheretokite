@@ -635,3 +635,6 @@ search, and falls back to it. The main screen still shows the error card alone.
 
 ## Product, 26 Nov: gusts on the top card (WHE-277)
 The top card now reads "13–18 kn · gusts 25", the strongest gust in the best window, the same number the rows and spot page show (`windRangeWithGusts` in `ResultsView.swift`, FR/ES strings added). In review: Ben checks it still fits on one line on a small iPhone. Don't run `xcodegen` unless files were added: it drops `DEVELOPMENT_TEAM`.
+
+## Product, 27 Nov: one wind figure on the spot page (WHE-276)
+The spot page's map pill now shows the best window's range, the same numbers as the verdict under it, instead of a mean speed. The small preview map keeps its arrows but drops the model names and speeds (the full-screen map still has them), and the "Forecast: average of AROME…" line moved from under the chart into the ⓘ sheet. When a Pro rider picked one model (WHE-240), its orange line stays under the chart. Waiting on Ben's look in review.

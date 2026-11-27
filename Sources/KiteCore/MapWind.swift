@@ -15,6 +15,9 @@ public enum MapWind {
         public var relativeAngle: Double?
         /// The side of a multi-sided spot (nil = the only side).
         public var side: String?
+        /// Lightest and strongest hour, rounded to whole knots: the spot page's map shows this
+        /// range, the same numbers as the verdict under it (WHE-276).
+        public var speedRangeKn: ClosedRange<Int> = 0...0
     }
 
     /// nil for no hours.
@@ -23,12 +26,14 @@ public enum MapWind {
         let n = Double(hours.count)
         let angles = hours.compactMap(\.relativeAngle)
         let sides = Dictionary(grouping: hours.compactMap(\.side), by: { $0 })
+        let speeds = hours.map { Int($0.wind.speedKn.rounded()) }
         return Summary(
             speedKn: hours.map(\.wind.speedKn).reduce(0, +) / n,
             gustKn: hours.map(\.wind.gustKn).reduce(0, +) / n,
             directionDeg: Geo.circularStats(hours.map(\.shownDirectionDeg)).mean,
             relativeAngle: angles.isEmpty ? nil : angles.reduce(0, +) / Double(angles.count),
-            side: sides.max { $0.value.count < $1.value.count }?.key)
+            side: sides.max { $0.value.count < $1.value.count }?.key,
+            speedRangeKn: speeds.min()!...speeds.max()!)
     }
 
     /// The hours the spot page's map shows: the best window, else the hours the score comes

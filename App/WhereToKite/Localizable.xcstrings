@@ -2286,6 +2286,23 @@
         }
       }
     },
+    "Forecast" : {
+      "comment" : "Score info sheet: section naming the weather models behind the wind (WHE-276)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévision"
+          }
+        }
+      }
+    },
     "Forecast: %@" : {
       "comment" : "Under the wind chart: the one weather model behind the bars",
       "localizations" : {
