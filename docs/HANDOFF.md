@@ -625,3 +625,10 @@ A report that repeats one from the last 24 h (same kind, spot and text, ignoring
 
 ## Product, 26 Nov: wave height only when asked (WHE-286)
 The marine wave request now runs only when the rider picked flat or wavy water (`waves:` flag from the Recommender down to `OpenMeteoProvider`). The forecast cache keeps "with waves" entries apart, so switching to flat or wavy costs one refetch of sea spots; an entry with waves still serves an "either" search. The CLI and any caller without the flag keep fetching waves.
+
+## Product, 27 Nov: spot page survives a failed refresh (WHE-281)
+
+The spot page used to be looked up by id in the live result, so a failed hourly refresh (which
+clears `model.result` on purpose, so old answers never show under new settings) blanked it.
+`SearchView` now keeps a copy of each open page's recommendation, refreshed on every successful
+search, and falls back to it. The main screen still shows the error card alone.

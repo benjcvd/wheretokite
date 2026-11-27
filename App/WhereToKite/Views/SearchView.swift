@@ -10,6 +10,9 @@ struct SearchView: View {
     @State private var options = SearchOptions.load()
     @State private var model = SearchModel()
     @State private var path: [String] = []
+    /// The spot pages on the stack, as last shown. A refresh that fails (offline on the beach)
+    /// clears `model.result`; the open page keeps this copy instead of going blank (WHE-281).
+    @State private var shown: [String: ShownSpot] = [:]
     @State private var sheet: Sheet?
     /// Bumped to re-run the search with unchanged options (back in the foreground later on).
     @State private var refresh = 0
@@ -19,6 +22,24 @@ struct SearchView: View {
     enum Sheet: String, Identifiable {
         case profile, start, drive, conditions
         var id: String { rawValue }
+    }
+
+    struct ShownSpot {
+        var rec: SpotRecommendation
+        var day: String
+    }
+
+    private func spot(_ id: String) -> ShownSpot? {
+        Self.spot(id, live: model.result?.recommendations, day: model.result?.request.day, shown: shown)
+    }
+
+    /// The spot as the live result has it, else as it was last shown.
+    static func spot(_ id: String, live: [SpotRecommendation]?, day: String?,
+                     shown: [String: ShownSpot]) -> ShownSpot? {
+        if let day, let rec = live?.first(where: { $0.id == id }) {
+            return ShownSpot(rec: rec, day: day)
+        }
+        return shown[id]
     }
 
     private struct SearchKey: Equatable {
@@ -36,7 +57,10 @@ struct SearchView: View {
                     controls
                     if let profile = profiles.profile {
                         ResultsSection(model: model, options: options, profile: profile, zoom: zoom,
-                                       open: { path.append($0) },
+                                       open: { id in
+                                           if let s = spot(id) { shown[id] = s }
+                                           path.append(id)
+                                       },
                                        retry: { Task { await run() } },
                                        goToDay: { day in withAnimation(.snappy) { options.day = day } })
                     }
@@ -68,11 +92,17 @@ struct SearchView: View {
                 await run()
             }
             .navigationDestination(for: String.self) { id in
-                if let result = model.result, let profile = profiles.profile,
-                   let rec = result.recommendations.first(where: { $0.id == id }) {
-                    SpotDetailView(rec: rec, day: DayOption.with(id: result.request.day), profile: profile)
+                if let s = spot(id), let profile = profiles.profile {
+                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile)
                         .zoomDestination(id, in: zoom)
                 }
+            }
+            .onChange(of: model.generation) {
+                // A fresh answer: open pages follow it; spots that dropped out keep their last copy.
+                for id in path { if let s = spot(id) { shown[id] = s } }
+            }
+            .onChange(of: path) { _, ids in
+                shown = shown.filter { ids.contains($0.key) }
             }
             .sheet(item: $sheet) { sheet in
                 switch sheet {
