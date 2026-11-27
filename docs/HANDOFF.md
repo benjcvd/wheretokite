@@ -632,3 +632,6 @@ The spot page used to be looked up by id in the live result, so a failed hourly 
 clears `model.result` on purpose, so old answers never show under new settings) blanked it.
 `SearchView` now keeps a copy of each open page's recommendation, refreshed on every successful
 search, and falls back to it. The main screen still shows the error card alone.
+
+## Product, 26 Nov: gusts on the top card (WHE-277)
+The top card now reads "13–18 kn · gusts 25", the strongest gust in the best window, the same number the rows and spot page show (`windRangeWithGusts` in `ResultsView.swift`, FR/ES strings added). In review: Ben checks it still fits on one line on a small iPhone. Don't run `xcodegen` unless files were added: it drops `DEVELOPMENT_TEAM`.
