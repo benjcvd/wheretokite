@@ -646,3 +646,7 @@ appears in it as soon as its spots ship. The road check has separate mainlands f
 Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
 ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
 confidence outside Europe (Forecast accuracy), and the US spots themselves.
+
+## Product, 27 Nov: forecast timeout (WHE-290)
+
+Forecast, wave and model-check requests now carry a 20 s timeout (`requestTimeout`, idle time without data). The 3 s hedge already covers a slow Worker; this covers a hung Open-Meteo once the phone is on the direct route. The Worker's own upstream timeout stays 25 s: a Worker slower than 20 s is already raced by Open-Meteo direct from 3 s.
