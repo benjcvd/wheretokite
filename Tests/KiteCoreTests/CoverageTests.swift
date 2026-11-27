@@ -5,7 +5,11 @@ import XCTest
 /// outside the coverage, so the app explains instead of showing a bare empty list.
 final class CoverageTests: XCTestCase {
     let rider = RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate)
-    let tarifa = Spot(id: "tarifa", name: "Tarifa", latitude: 36.01, longitude: -5.60, seaFacingDeg: 180)
+    let tarifa: Spot = {
+        var s = Spot(id: "tarifa", name: "Tarifa", latitude: 36.01, longitude: -5.60, seaFacingDeg: 180)
+        s.country = "ES"
+        return s
+    }()
 
     func search(from origin: Coordinate, drive: Double = 60, spots: [Spot]? = nil) async throws -> SearchResult {
         let r = Recommender(spots: spots ?? [tarifa], forecast: FakeForecast { _ in 16 },
@@ -20,6 +24,33 @@ final class CoverageTests: XCTestCase {
         XCTAssertTrue(result.recommendations.isEmpty)
         XCTAssertTrue(result.outsideCoverage)
         XCTAssertGreaterThan(result.nearestSpotKm ?? 0, 9000)
+        XCTAssertEqual(result.coverage, [.europe])
+    }
+
+    /// WHE-255: the message lists what the catalogue covers, so a new country shows up in it
+    /// with the catalogue, not with an app release. Europe first, then countries by size.
+    func testCoverageAreasFollowTheCatalogue() {
+        func s(_ id: String, _ country: String?) -> Spot {
+            var spot = Spot(id: id, name: id, latitude: 0, longitude: 0, seaFacingDeg: 0)
+            spot.country = country
+            return spot
+        }
+        XCTAssertEqual(CoverageArea.areas(of: [s("a", "FR"), s("b", "ES"), s("c", "MA"), s("d", "tr")]),
+                       [.europe, .country("MA")])
+        XCTAssertEqual(CoverageArea.areas(of: [s("a", "FR"), s("b", "MA"), s("c", "US"), s("d", "US"), s("e", nil)]),
+                       [.europe, .country("US"), .country("MA")])
+        XCTAssertEqual(CoverageArea.areas(of: [s("a", "BR")]), [.country("BR")])
+        XCTAssertEqual(CoverageArea.areas(of: []), [])
+    }
+
+    /// A rider on the Outer Banks with US spots in the catalogue gets results, not the coverage message.
+    func testStartNearNewCountryIsCovered() async throws {
+        var capeHatteras = Spot(id: "us-hatteras", name: "Cape Hatteras", latitude: 35.25, longitude: -75.53, seaFacingDeg: 90)
+        capeHatteras.country = "US"
+        let result = try await search(from: Coordinate(latitude: 35.9, longitude: -75.6), drive: 120,
+                                      spots: [tarifa, capeHatteras])
+        XCTAssertFalse(result.outsideCoverage)
+        XCTAssertEqual(result.recommendations.map(\.spot.id), ["us-hatteras"])
     }
 
     func testEmptyListInsideCoverageIsNotFlagged() async throws {

@@ -132,9 +132,12 @@ public struct SearchResult: Sendable {
     /// (user spots included), nil when there is no spot at all.
     public var nearestSpotKm: Double?
     /// No result because the start point is far from every spot, e.g. in the US where App
-    /// Review tests: the app says WhereToKite covers Europe and Morocco (WHE-151), instead of
+    /// Review tests: the app says where WhereToKite has spots (WHE-151), instead of
     /// "allow a longer drive". Set from `Recommender.coverageKm`.
     public var outsideCoverage = false
+    /// Where the catalogue has spots, for the out-of-coverage message (WHE-255). Set only
+    /// when `outsideCoverage`.
+    public var coverage: [CoverageArea] = []
     /// Today, and no spot has an hour left that the rider can reach in time: the session is
     /// over (WHE-161). The app says so and points to tomorrow.
     public var sessionOver: Bool {
@@ -196,7 +199,8 @@ public struct Recommender: Sendable {
     public var goPolicy = GoPolicy()
     /// A start point with no spot within this distance is outside the coverage (WHE-151).
     /// 500 km: every big city of the EU, Norway and Morocco has a spot nearer (Warsaw 317,
-    /// Belgrade 303, Ouarzazate 277); Kyiv (674), Moscow, Iceland and America don't.
+    /// Belgrade 303, Ouarzazate 277); Kyiv (674), Moscow and Iceland don't. Works the same in
+    /// any country the catalogue adds: the check is distance only, never a region list.
     public var coverageKm = 500.0
 
     public init(spots: [Spot], forecast: ForecastProvider, driveTime: DriveTimeProvider,
@@ -361,6 +365,7 @@ public struct Recommender: Sendable {
         var result = SearchResult(request: request, recommendations: recs, excluded: excluded, stats: stats)
         result.nearestSpotKm = spots.lazy.map { Geo.distanceKm(request.origin, $0.coordinate) }.min()
         result.outsideCoverage = recs.isEmpty && (result.nearestSpotKm ?? .infinity) > coverageKm
+        if result.outsideCoverage { result.coverage = CoverageArea.areas(of: spots) }
         return result
     }
 

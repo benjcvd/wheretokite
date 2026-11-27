@@ -349,7 +349,7 @@ public struct OpenMeteoProvider: ForecastProvider {
                 let skip = Set(lastDayByModel.filter { models.count > 1 && ahead > $0.value }.keys)
                 guard var w = Blend.hour(h.series, index: i, models: models, localTime: time, skip: skip) else { continue }
                 w.models = w.models.map {
-                    ForecastSource.resolve($0, spotId: spot.id, localTime: time, utcOffsetSeconds: offset ?? 0, now: now())
+                    ForecastSource.resolve($0, spotId: spot.id, at: spot.coordinate, localTime: time, utcOffsetSeconds: offset ?? 0, now: now())
                 }
                 w.seaLevelM = levels[time]
                 w.waveHeightM = waveHeights[time]
