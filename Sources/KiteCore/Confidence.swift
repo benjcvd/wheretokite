@@ -83,6 +83,8 @@ public struct ConfidenceEstimator: ConfidenceProvider {
     /// day 4 the check compares ECMWF and GFS only, like the wind shown.
     public var lastDayByModel: [String: Int] = ["meteofrance_seamless": 3]
     public var session: URLSession = .shared
+    /// Seconds without data before the check gives up, as the forecasts (WHE-290).
+    public var requestTimeout: TimeInterval = OpenMeteoProvider.defaultRequestTimeout
     public var server: ForecastServer
     /// When set, `server` is ignored: the failover picks the server for each request.
     public var failover: ServerFailover?
@@ -209,6 +211,7 @@ public struct ConfidenceEstimator: ConfidenceProvider {
         ]
         var req = URLRequest(url: server.endpoint(for: day))
         req.httpMethod = "POST"
+        req.timeoutInterval = requestTimeout
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         req.httpBody = Data((form.percentEncodedQuery ?? "").utf8)
         let (data, response) = try await session.data(for: req)
