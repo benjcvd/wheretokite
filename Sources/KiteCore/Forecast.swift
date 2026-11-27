@@ -204,6 +204,10 @@ public struct OpenMeteoProvider: ForecastProvider {
     /// Requests in flight at once (400 spots = 4 requests = one round trip).
     public var maxConcurrent = 4
     public var session: URLSession = .shared
+    /// Seconds without data before a request gives up (URLSession's default is 60). The hedge
+    /// covers a slow server; this covers a hung Open-Meteo on the fallback route (WHE-290).
+    public var requestTimeout: TimeInterval = OpenMeteoProvider.defaultRequestTimeout
+    public static let defaultRequestTimeout: TimeInterval = 20
     /// When set, `server` is ignored: the failover picks the server for each request.
     public var failover: ServerFailover?
     /// Ask the marine API for wave height (sea spots only). Off saves a request per batch.
@@ -439,7 +443,9 @@ public struct OpenMeteoProvider: ForecastProvider {
             .init(name: "start_date", value: from),
             .init(name: "end_date", value: to),
         ]
-        let (data, response) = try await session.data(from: c.url!)
+        var request = URLRequest(url: c.url!)
+        request.timeoutInterval = requestTimeout
+        let (data, response) = try await session.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
             throw ForecastError.badResponse(String(data: data, encoding: .utf8) ?? "HTTP error")
         }
@@ -535,6 +541,7 @@ public struct OpenMeteoProvider: ForecastProvider {
     private func fetch(_ spots: [Spot], from: String, to: String, models: String, cell: String) async throws -> [Response] {
         var request = URLRequest(url: server.endpoint(for: from))
         request.httpMethod = "POST"
+        request.timeoutInterval = requestTimeout
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         request.httpBody = Data(formBody(spots, from: from, to: to, models: models, cell: cell).utf8)
         let (data, response) = try await session.data(for: request)
