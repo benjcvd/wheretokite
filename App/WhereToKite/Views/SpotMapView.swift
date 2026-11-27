@@ -16,10 +16,15 @@ enum ShoreAngleStyle {
         }
     }
 
-    /// "18 kn · side-onshore", or "18 kn · SW" when the beach direction is unknown.
+    /// "13–18 kn · side-onshore", or "13–18 kn · SW" when the beach direction is unknown: the
+    /// lightest to strongest hour, the same range as the verdict under the map (WHE-276).
     static func label(_ s: MapWind.Summary) -> String {
         let how = s.relativeAngle.map(Vocab.angle) ?? Vocab.compass(s.directionDeg)
-        return String(localized: "\(Int(s.speedKn.rounded())) kn · \(how)", comment: "Wind on the spot map: speed and angle to the beach")
+        let r = s.speedRangeKn
+        if r.lowerBound == r.upperBound {
+            return String(localized: "\(r.upperBound) kn · \(how)", comment: "Wind on the spot map: speed and angle to the beach")
+        }
+        return "\(r.lowerBound)–\(r.upperBound) kn · \(how)"
     }
 }
 

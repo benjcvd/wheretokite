@@ -136,24 +136,19 @@ struct SpotDetailView: View {
     }
 
     /// Not draggable inside the scrolling page: a tap opens the full-screen map (WHE-156).
+    /// One wind figure only, the pill's range (WHE-276): the arrows stay, one per model when
+    /// they blow different ways, but without model names or speeds; the full-screen map has them.
     private var heroMap: some View {
         let hours = MapWind.highlightedHours(rec)
         let wind = MapWind.summary(hours)
-        // Always one arrow per model, so the preview names them (Ben, WHE-243).
         let models = wind.flatMap { MapWind.modelArrows(hours, spot: rec.spot, side: $0.side, onlyWhenApart: false) }
-        return MapReader { proxy in
-            Map(initialPosition: .region(MKCoordinateRegion(
-                center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
-                Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
-                    .tint(ScoreStyle.color(rec.finalScore))
-                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models) }
-            }
-            .mapStyle(.hybrid(elevation: .realistic))
-            // Each arrow's tag (model and speed) drawn at its tail, as on the full-screen map.
-            .overlay {
-                if let wind { SpotWindTags(proxy: proxy, spot: rec.spot, wind: wind, modelArrows: models) }
-            }
+        return Map(initialPosition: .region(MKCoordinateRegion(
+            center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
+            Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
+                .tint(ScoreStyle.color(rec.finalScore))
+            if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models) }
         }
+        .mapStyle(.hybrid(elevation: .realistic))
         .frame(height: 210)
         .overlay(alignment: .topLeading) {
             if let wind {
@@ -350,17 +345,8 @@ struct SpotDetailView: View {
                     }
                     .foregroundStyle(.orange)
                     .accessibilityIdentifier("chartModels")
-                } else if let source = ForecastSource.summary(rec.hours.map(\.wind)) {
-                    Group {
-                        if rec.hours.contains(where: { ($0.wind.models?.count ?? 0) > 1 }) {
-                            Text("Forecast: average of \(source)",
-                                 comment: "Under the wind chart: the weather models the bars average, e.g. AROME 1.3 km · ECMWF 9 km · GFS")
-                        } else {
-                            Text("Forecast: \(source)", comment: "Under the wind chart: the one weather model behind the bars")
-                        }
-                    }
-                    .accessibilityIdentifier("chartModels")
                 }
+                // Which models the mix averages lives in the ⓘ sheet (WHE-276).
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
@@ -750,6 +736,22 @@ struct ScoreInfoSheet: View {
                              : explained.map { String(localized: "This spot, \($0.start)–\($0.end)h") } ?? String(localized: "This spot"))
                     } footer: {
                         Text("Averages over the window's hours. The score multiplies them, raised to your weights.")
+                    }
+                }
+
+                if rec.pinnedSource == nil, let source = ForecastSource.summary(rec.hours.map(\.wind)) {
+                    // Moved here from under the chart (WHE-276): model names are for the curious.
+                    Section("Forecast") {
+                        Group {
+                            if rec.hours.contains(where: { ($0.wind.models?.count ?? 0) > 1 }) {
+                                Text("Forecast: average of \(source)",
+                                     comment: "Under the wind chart: the weather models the bars average, e.g. AROME 1.3 km · ECMWF 9 km · GFS")
+                            } else {
+                                Text("Forecast: \(source)", comment: "Under the wind chart: the one weather model behind the bars")
+                            }
+                        }
+                        .font(.subheadline)
+                        .accessibilityIdentifier("infoModels")
                     }
                 }
 

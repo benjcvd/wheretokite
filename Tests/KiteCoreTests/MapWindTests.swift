@@ -44,6 +44,8 @@ final class MapWindTests: XCTestCase {
         XCTAssertEqual(s.gustKn, 24)
         XCTAssertEqual(Geo.angleDiff(s.directionDeg, 0), 0, accuracy: 0.01)   // not 180
         XCTAssertEqual(s.relativeAngle, 20)
+        XCTAssertEqual(s.speedRangeKn, 16...20)   // WHE-276: the map shows the verdict's range
+        XCTAssertEqual(MapWind.summary([hour(14, kn: 12.6, from: 0, angle: nil)])!.speedRangeKn, 13...13)
         XCTAssertNil(MapWind.summary([]))
     }
 
