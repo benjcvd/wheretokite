@@ -655,3 +655,6 @@ confidence outside Europe (Forecast accuracy), and the US spots themselves.
 - Ready to merge: atlas/t/whe-285 (Forecast accuracy: one fetch per spot) and Product's branch (WHE-255 world opening, WHE-276, WHE-277, WHE-281…). Use merge-workstream. Merge 285 before working on WHE-271.
 - New card: Waze in the Directions menu (Product, todo). Ben writes in French at times; Atlas wants replies in English.
 - Gotchas: Overpass needs a User-Agent (406 otherwise), and a single worldwide query times out: use one box per region. Long builds: run them in the background, the 10-minute foreground limit kills them.
+
+## Product, 27 Nov: fewer repeats (WHE-283)
+The top card lost its disclaimer line (the terms stay in onboarding and About). On the spot page, a Go no longer gets the "Everything lines up" banner under the hero; softer verdicts keep theirs because their sentence adds something. The wind chart sits under the hour table, folded, and remembers if the rider opens it. The profile says "Mean wind up to 28 kn" so gusts of 30 on a Go don't look like a contradiction. In review for Ben's look.
