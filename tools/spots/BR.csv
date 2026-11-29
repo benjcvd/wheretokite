@@ -2,9 +2,13 @@ country,region,name,water,locate,hint,notes,sector,tide,tier,banned
 # Brazil — format: tools/spots/README.md. Season: July–January (NE trade wind). Ceará coast faces north.
 BR,Ceará,Cumbuco,sea,osm:r9248967,N,"Brazil's best-known kite beach, 30 km from Fortaleza: steady E-NE wind, flat water at the sandbars and lagoon at low tide, chop and small waves on the open beach. Many schools; busy in high season.",,,,
 BR,Ceará,Preá,sea,osm:r10219944,N,"Flat-water lagoon and shallow bays in front of the village, the learner and freestyle favourite near Jericoacoara. Strong steady E wind in season; long downwinders to Jericoacoara.",,,,
-BR,Ceará,Jericoacoara,sea,osm:w365384275,N,"Famous kite destination inside the national park, strong E-NE wind (25+ kt) in season. Waves and chop in front of the village; the flat Lagoa do Paraíso is a day trip. Intermediate to advanced.",,,,
+BR,Ceará,Jericoacoara,sea,osm:r5431770,N,"Famous kite destination inside the national park, strong E-NE wind (25+ kt) in season. Waves and chop in front of the village; the flat Lagoa do Paraíso is a day trip. Intermediate to advanced.",,,,
 BR,Ceará,Icaraí de Amontada,sea,osm:r10220225,N,"Long quiet beach with very steady wind and flat water near the river mouths, less crowded than Cumbuco. Kite lodges and schools on the beach.",,,,
 BR,Ceará,Paracuru,sea,osm:r10242282,N,"River mouth of the Rio Curu: flat water inside the bar and waves on the outside, wind stronger than at Cumbuco. Intermediate and up.",,,,
 BR,Rio Grande do Norte,São Miguel do Gostoso,sea,osm:r2115895,N,"Main kite town of Rio Grande do Norte: reef-sheltered flat water and waves at Santo Cristo, steady E-NE wind from September to January. Several schools.",,,,
 BR,Santa Catarina,Lagoa da Conceição (Florianópolis),lake,osm:r2466466,NE,"Large shallow lagoon with flat water and easy access, ridden in NE and S winds. Best from October to March. Popular with learners.",360,,,
 BR,Rio de Janeiro,Praia do Foguete (Cabo Frio),sea,osm:w293327504,E,"Long wide beach south of Cabo Frio, strong NE wind in summer, chop and small waves. Intermediate and up.",,,,
+BR,Piauí,Barra Grande,sea,osm:r13291390,N,"Kite village of Piauí, 4 km beach with steady E wind July to December, shallow flat water at low tide and the Barrinha beach nearby. Many schools (BGK, Kite Escola Paraíso). Start of the Barra Grande to Atins downwind.",,,,
+BR,Ceará,Taíba (Lagoa do Kite),sea,osm:w240859165,ENE,"Flat-water kite lagoon behind the beach, freestyle and learner favourite, steady wind July to January; hosted GKA Kite World Cup stages in 2025. Waves outside on the open beach.",,,,
+# pro: secondary beach near Trairi, no second source yet
+BR,Ceará,Guajiru,sea,osm:w1017387353,N,"Wide beach with a flat-water river-mouth lagoon, between Taíba and Preá on the downwind route; steady E wind July to January.",,,pro,
