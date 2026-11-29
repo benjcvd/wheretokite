@@ -617,3 +617,13 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 
 ## Forecast accuracy, 26 Nov: one fetch per spot (WHE-285)
 The forecast now always asks for today to +6 whatever day is searched, so every rider hits the same server cache key per spot, and each hour keeps every model's own wind (`HourlyWind.modelReadings`, tagged with the cells in `DayForecast.modelCells`). The model check (`ConfidenceEstimator.estimates`) reads that instead of fetching again; it only goes to the network for a query without a usable forecast (other provider, other cells). Live at real size (100 spots near Barcelona, d0–5): identical score, models and chance on all 600 spot-days, zero check requests; the old check alone hit Open-Meteo's per-minute cap when run back to back. Phone cache key bumped to v6. Not pushed. WHE-271 (Go when the check fails) builds on it: the check can now only fail where there is no forecast at all.
+
+## Lead, 27 Nov: open water per spot (WHE-266)
+`tools/measure_sectors.py` measures each sea spot's open water from the shoreline in front of the pin. The first count, made from the pin itself, was badly wrong: pins sit inland, so slanted rays hit the beach and straight beaches read as coves. Breakwaters were making straight beaches look like coves too, so land under 80 m across is see-through. That same rule breaks estuary jetties (Ouistreham, Saint-Brevin), which is why points aren't proposed automatically: they relax safety. Report in docs/validation/sectors.md; nothing written to the CSVs until Ben chooses (`tools/apply_sectors.py`).
+
+## Lead, 27 Nov 10:35: resume point
+- Main has 9+ local commits, not pushed: WHE-265 (road anchors and kite-object boxes outside Europe), the reviewer reports merged, and WHE-266 (sector tools and report). Push only on Ben's OK.
+- Waiting on Ben: WHE-266 (apply the 89 coves, skip the 5 points: recommended) and WHE-271 (confirm the cap when the model check can't run).
+- Ready to merge: atlas/t/whe-285 (Forecast accuracy: one fetch per spot) and Product's branch (WHE-255 world opening, WHE-276, WHE-277, WHE-281…). Use merge-workstream. Merge 285 before working on WHE-271.
+- New card: Waze in the Directions menu (Product, todo). Ben writes in French at times; Atlas wants replies in English.
+- Gotchas: Overpass needs a User-Agent (406 otherwise), and a single worldwide query times out: use one box per region. Long builds: run them in the background, the 10-minute foreground limit kills them.
