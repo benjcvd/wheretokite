@@ -1,0 +1,4 @@
+PROBE +5 days | check ok, models agree 18 kn | grade 69 | Worth a try | outlook uncertain | heldBack none
+PROBE +5 days | check FAILED (offline/429) | grade 100 | Go | outlook none | heldBack none
+PROBE +5 days | check ok, models see 6 kn | grade 39 | Long shot | outlook unlikely | heldBack none
+PROBE +5 days | check FAILED, models would see 6 kn | grade 100 | Go | outlook none | heldBack none
