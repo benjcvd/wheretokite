@@ -627,3 +627,6 @@ The forecast now always asks for today to +6 whatever day is searched, so every 
 - Ready to merge: atlas/t/whe-285 (Forecast accuracy: one fetch per spot) and Product's branch (WHE-255 world opening, WHE-276, WHE-277, WHE-281…). Use merge-workstream. Merge 285 before working on WHE-271.
 - New card: Waze in the Directions menu (Product, todo). Ben writes in French at times; Atlas wants replies in English.
 - Gotchas: Overpass needs a User-Agent (406 otherwise), and a single worldwide query times out: use one box per region. Long builds: run them in the background, the 10-minute foreground limit kills them.
+
+## Forecast accuracy, 30 Nov: Go in Morocco (WHE-241)
+WHE-239's poor Morocco Go rate came from the airports, not the forecast. Against satellite wind over the sea (Copernicus ASCAT, free, no account), Dakhla airport reads 3.6 kn above the sea and Essaouira 3.5 kn below. At the spots Morocco ties Spain/France. Over open sea the models read about 1.5 kn high off Morocco, partly the satellite's own bias over cold water. Recommendation: change nothing, keeping Ben's one-model-set rule. Report: docs/MODEL_BACKTEST.md (WHE-241 section). Tools: tools/backtest/ascat.py (reads single cells remotely through netCDF4; use processes, not threads) and whe241.py.

@@ -126,35 +126,36 @@ def box(product, day, spot, half=0.6):
     return out
 
 
+def _pick_one(job):
+    product, sid = job
+    s = load_spots()[sid]
+    tally = {}
+    for day in SAMPLE_DAYS:
+        b = box(product, day, s)
+        for c, (seen, good) in (b or {}).items():
+            t = tally.setdefault(c, [0, 0])
+            t[0] += seen
+            t[1] += good
+    best = None
+    for (i, j), (seen, good) in tally.items():
+        if seen >= 3 and good >= 0.5 * seen:
+            la, lo = centre(product, i, j)
+            d = km(s["latitude"], s["longitude"], la, lo)
+            if best is None or d < best["km"]:
+                best = {"i": i, "j": j, "lat": round(la, 4), "lon": round(lo, 4), "km": round(d, 1),
+                        "good": good, "seen": seen}
+    return job, best
+
+
 def pick():
     path = os.path.join(CACHE, "cells.json")
     cells = json.load(open(path)) if os.path.exists(path) else {}
-    spots = load_spots()
     os.makedirs(CACHE, exist_ok=True)
     jobs = [(p, sid) for p in PRODUCTS if p != "metopc" for sid in SPOTS if f"{p}|{sid}" not in cells]
 
-    def one(job):
-        product, sid = job
-        s = spots[sid]
-        tally = {}
-        for day in SAMPLE_DAYS:
-            b = box(product, day, s)
-            for c, (seen, good) in (b or {}).items():
-                t = tally.setdefault(c, [0, 0])
-                t[0] += seen
-                t[1] += good
-        best = None
-        for (i, j), (seen, good) in tally.items():
-            if seen >= 3 and good >= 0.5 * seen:
-                la, lo = centre(product, i, j)
-                d = km(s["latitude"], s["longitude"], la, lo)
-                if best is None or d < best["km"]:
-                    best = {"i": i, "j": j, "lat": round(la, 4), "lon": round(lo, 4), "km": round(d, 1),
-                            "good": good, "seen": seen}
-        return job, best
-
-    with cf.ThreadPoolExecutor(6) as ex:
-        for (product, sid), best in ex.map(one, jobs):
+    # Processes, not threads: the netCDF/HDF5 C library crashes when shared between threads.
+    with cf.ProcessPoolExecutor(6) as ex:
+        for (product, sid), best in ex.map(_pick_one, jobs):
             cells[f"{product}|{sid}"] = best
             print(product, sid, best, file=sys.stderr)
             json.dump(cells, open(path, "w"), indent=1)
@@ -202,20 +203,17 @@ def days(start, end):
         d += dt.timedelta(days=1)
 
 
+def _read_one(job):
+    return read_day(*job) is not None
+
+
 def fetch(start, end):
     cells = pick()
     jobs = [(p, day) for p in PRODUCTS for day in days(start, end)]
-    done = [0]
-
-    def one(job):
-        r = read_day(job[0], job[1], cells)
-        done[0] += 1
-        if done[0] % 25 == 0:
-            print(f"{done[0]}/{len(jobs)}", file=sys.stderr)
-        return job, r
-
-    with cf.ThreadPoolExecutor(8) as ex:
-        list(ex.map(one, jobs))
+    with cf.ProcessPoolExecutor(8) as ex:
+        for n, _ in enumerate(ex.map(_read_one, [(p, d, cells) for p, d in jobs]), 1):
+            if n % 25 == 0:
+                print(f"{n}/{len(jobs)}", file=sys.stderr, flush=True)
 
 
 def readings(start, end):

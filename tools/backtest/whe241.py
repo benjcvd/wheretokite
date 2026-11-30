@@ -70,14 +70,16 @@ def collect():
         s = spots[sid]
         fc_spot = {k: prev_runs(s["latitude"], s["longitude"], k[0], k[1], START, END) for k in APP}
         fc_cell = {}
-        for p in ("metopb", "hy2c-asc"):
+        for p in ("metopb", "hy2c-asc", "hy2c-des"):
             c = cells.get(f"{p}|{sid}")
             if c:
                 fc_cell[p] = {k: prev_runs(c["lat"], c["lon"], k[0], k[1], START, END) for k in AT_CELL}
         for product, t, kn, _ in obs.get(sid, []):
             if not (7 <= t.hour < 17):
                 continue
-            fam = "metopb" if product.startswith("metop") else "hy2c-asc"
+            fam = "metopb" if product.startswith("metop") else product
+            if not cells.get(f"{fam}|{sid}"):
+                continue
             for lead in LEADS:
                 f = mix(fc_spot, APP, lead, t)
                 if f is None:
@@ -137,8 +139,8 @@ def region_table(rows, family, leads):
     rs = [r for r in rows if r["family"] == family and r["lead"] in leads]
     print(f"\n#### {family}, days ahead {leads[0]}–{leads[-1]}\n")
     print("| Region | passes (dates) | median km to sea cell | Bias at spot (kn) | MAE | Bias at sea cell | "
-          "Forecast ≥ 15 → sea ≥ 12 | Sea ≥ 15 → forecast ≥ 12 |")
-    print("|---|---|---|---|---|---|---|---|")
+          "Forecast ≥ 15 → sea ≥ 12 | Sea ≥ 15 → forecast ≥ 12 | Same two, models read at the sea cell |")
+    print("|---|---|---|---|---|---|---|---|---|")
     for g in ("Morocco", "Canaries", "Spain/France"):
         sub = [r for r in rs if r["group"] == g]
         sc = score(sub)
@@ -149,9 +151,12 @@ def region_table(rows, family, leads):
         h = boot(sub, lambda x: (score(x) or {}).get("hit"))
         c = boot(sub, lambda x: (score(x) or {}).get("caught"))
         kms = statistics.median(r["km"] for r in sub)
+        hc = boot(sub, lambda x: (score(x, "fc_cell") or {}).get("hit"))
+        same = (f"{pc(cell['hit'])}{iv(hc, pc)} of {cell['n_said']}; {pc(cell['caught'])} of {cell['n_real']}"
+                if cell else "–")
         print(f"| {g} | {sc['n']} ({sc['days']}) | {kms:.0f} | {f1(sc['bias'])}{iv(b, f1)} | {sc['mae']:.1f} | "
               f"{f1(cell['bias']) if cell else '–'} | {pc(sc['hit'])}{iv(h, pc)} of {sc['n_said']} | "
-              f"{pc(sc['caught'])}{iv(c, pc)} of {sc['n_real']} |")
+              f"{pc(sc['caught'])}{iv(c, pc)} of {sc['n_real']} | {same} |")
     return rs
 
 
