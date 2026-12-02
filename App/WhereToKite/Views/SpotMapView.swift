@@ -36,6 +36,8 @@ struct SpotWindOverlay: MapContent {
     var modelArrows: [MapWind.ModelArrow]? = nil
     /// Arrow length on the ground; sized for the spot page's 4 km map.
     var lengthM: Double = 1100
+    /// Shaft width on the ground: wider on the small spot-page map so it reads at a glance.
+    var shaftWidthM: Double = 80
 
     private var at: Coordinate { Coordinate(latitude: spot.latitude, longitude: spot.longitude) }
     private func cl(_ c: [Coordinate]) -> [CLLocationCoordinate2D] {
@@ -50,36 +52,28 @@ struct SpotWindOverlay: MapContent {
                 .foregroundStyle(Color.blue.opacity(0.32))
                 .stroke(.white.opacity(0.75), lineWidth: 1.5)
         }
-        if let models = modelArrows {
+        if let models = modelArrows, Self.splits(models) {
             ForEach(Array(MapWind.group(models).enumerated()), id: \.offset) { _, g in
-                arrow(from: Self.direction(g), color: ShoreAngleStyle.color(Self.worstAngle(g)), width: 5)
+                arrow(from: Self.direction(g), color: ShoreAngleStyle.color(Self.worstAngle(g)), width: shaftWidthM * 0.8)
             }
         } else {
-            arrow(from: wind.directionDeg, color: ShoreAngleStyle.color(wind.relativeAngle), width: 6)
+            arrow(from: wind.directionDeg, color: ShoreAngleStyle.color(wind.relativeAngle), width: shaftWidthM)
         }
-        // Tags are drawn over the map by `SpotWindTags`: map annotations showed only some of
-        // the time (WHE-268).
+        // Model names are drawn over the map by `SpotWindTags`: map annotations showed only
+        // some of the time (WHE-268).
     }
 
-    /// The tag at each arrow's tail, one format everywhere (WHE-268): "GFS 10 kn" per model,
-    /// "ECMWF 14 kn · GFS 13 kn" for models sharing an arrow, "14 kn" when there's no model split.
-    static func tags(spot: Spot, wind: MapWind.Summary, modelArrows: [MapWind.ModelArrow]?, lengthM: Double = 1100)
-        -> [(at: Coordinate, label: String, color: Color)] {
+    /// The tags over the map (WHE-294): none when the models agree (one arrow, its speed and
+    /// angle are in the card), else each arrow's model names at its tail ("ECMWF", "GFS · ICON").
+    static func tags(spot: Spot, modelArrows: [MapWind.ModelArrow]?, lengthM: Double = 1100)
+        -> [(tail: Coordinate, label: String, color: Color)] {
+        guard let models = modelArrows, splits(models) else { return [] }
         let at = Coordinate(latitude: spot.latitude, longitude: spot.longitude)
-        func tail(_ deg: Double) -> Coordinate { MapWind.arrow(at: at, fromDeg: deg, lengthM: lengthM).shaft[0] }
-        if let models = modelArrows {
-            // Models within 20° share one arrow and one tag: "ECMWF 14 · GFS 13".
-            return MapWind.group(models).map { g in
-                (tail(direction(g)),
-                 g.map { "\(ModelWindsDetail.shortName($0.model)) \(knots($0.speedKn))" }.joined(separator: " · "),
-                 ShoreAngleStyle.color(worstAngle(g)))
-            }
+        return MapWind.group(models).map { g in
+            (Geo.destination(at, bearingDeg: direction(g), distanceM: lengthM),
+             g.map { ModelWindsDetail.shortName($0.model) }.joined(separator: " · "),
+             ShoreAngleStyle.color(worstAngle(g)))
         }
-        return [(tail(wind.directionDeg), knots(wind.speedKn), ShoreAngleStyle.color(wind.relativeAngle))]
-    }
-
-    static func knots(_ kn: Double) -> String {
-        String(localized: "\(Int(kn.rounded())) kn", comment: "Wind speed at the tail of the map's wind arrow")
     }
 
     /// True when the models are more than 20° apart, so the map draws more than one arrow:
@@ -92,46 +86,80 @@ struct SpotWindOverlay: MapContent {
     static func worstAngle(_ g: [MapWind.ModelArrow]) -> Double? { g.compactMap(\.relativeAngle).max() }
 
     static func tag(_ label: String, _ color: Color) -> some View {
-        Text(verbatim: label)
-            .font(.caption.weight(.bold))
-            .monospacedDigit()
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
-            .background(color, in: Capsule())
-            .foregroundStyle(.black)
+        HStack(spacing: 4) {
+            Circle().fill(color).frame(width: 7, height: 7)
+            Text(verbatim: label)
+        }
+        .font(.caption2.weight(.semibold))
+        .padding(.horizontal, 7)
+        .padding(.vertical, 3)
+        .background(.ultraThinMaterial, in: Capsule())
+        .environment(\.colorScheme, .dark)
+        .foregroundStyle(.white)
+        .fixedSize()
     }
 
-    /// An arrow whose tip is on the launch and tail upwind, outlined, with a label at the tail.
+    /// The arrow as one filled shape (WHE-294): rounded tail, swept-back head, tip on the launch,
+    /// coloured by the angle to the beach, with a thin dark rim so it reads on sand and sea.
     @MapContentBuilder
-    private func arrow(from deg: Double, color: Color, width: CGFloat) -> some MapContent {
-        let arrow = MapWind.arrow(at: at, fromDeg: deg, lengthM: lengthM)
-        let outline = StrokeStyle(lineWidth: width + 4, lineCap: .round, lineJoin: .round)
-        let stroke = StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round)
-        MapPolyline(coordinates: cl(arrow.shaft)).stroke(.black.opacity(0.45), style: outline)
-        MapPolyline(coordinates: cl(arrow.head)).stroke(.black.opacity(0.45), style: outline)
-        MapPolyline(coordinates: cl(arrow.shaft)).stroke(color, style: stroke)
-        MapPolyline(coordinates: cl(arrow.head)).stroke(color, style: stroke)
+    private func arrow(from deg: Double, color: Color, width: Double) -> some MapContent {
+        let shape = MapWind.arrowShape(at: at, fromDeg: deg, lengthM: lengthM, shaftWidthM: width)
+        MapPolygon(coordinates: cl(shape.outline))
+            .foregroundStyle(color)
+            .stroke(.black.opacity(0.4), lineWidth: 1)
     }
 }
 
-/// The arrows' tags drawn over a map at each arrow's tail, through the map's `MapProxy`.
-/// Map annotations were dropped on the still preview and only sometimes shown full screen
-/// (WHE-268), so both maps use this. `camera` is passed only to redraw when the map moves.
+/// The arrows' model names drawn over a map, just beyond each arrow's tail, through the map's
+/// `MapProxy`. Map annotations were dropped on the still preview and only sometimes shown full
+/// screen (WHE-268), so both maps use this. `camera` is passed only to redraw when the map moves;
+/// `laidOut` redraws once the map has its size, so the names are there from the first frame
+/// rather than after the first touch (WHE-294).
 struct SpotWindTags: View {
     let proxy: MapProxy
     let spot: Spot
-    let wind: MapWind.Summary
     let modelArrows: [MapWind.ModelArrow]?
     var camera: MapCamera? = nil
+    @State private var laidOut = 0
 
     var body: some View {
-        ForEach(Array(SpotWindOverlay.tags(spot: spot, wind: wind, modelArrows: modelArrows).enumerated()), id: \.offset) { _, t in
-            if let p = proxy.convert(CLLocationCoordinate2D(latitude: t.at.latitude, longitude: t.at.longitude), to: .local) {
-                SpotWindOverlay.tag(t.label, t.color).position(p)
+        let tip = CLLocationCoordinate2D(latitude: spot.latitude, longitude: spot.longitude)
+        GeometryReader { geo in
+            ForEach(Array(SpotWindOverlay.tags(spot: spot, modelArrows: modelArrows).enumerated()), id: \.offset) { _, t in
+                if let tail = proxy.convert(CLLocationCoordinate2D(latitude: t.tail.latitude, longitude: t.tail.longitude), to: .local),
+                   let head = proxy.convert(tip, to: .local) {
+                    SpotWindOverlay.tag(t.label, t.color)
+                        .position(Self.inside(Self.beyond(tail, from: head, label: t.label), geo.size, label: t.label))
+                }
             }
         }
+        .id(laidOut)
         .allowsHitTesting(false)
+        .task {
+            for _ in 0..<4 {
+                try? await Task.sleep(for: .milliseconds(200))
+                laidOut += 1
+            }
+        }
     }
+
+    /// Just past the tail, along the arrow, so the name never sits on the shaft: the gap grows
+    /// with the tag's half width or height, whichever the arrow points through.
+    static func beyond(_ tail: CGPoint, from tip: CGPoint, label: String) -> CGPoint {
+        let dx = tail.x - tip.x, dy = tail.y - tip.y, n = max(1, (dx * dx + dy * dy).squareRoot())
+        let ux = dx / n, uy = dy / n
+        let d = 4 + abs(ux) * halfWidth(label) + abs(uy) * 10
+        return CGPoint(x: tail.x + ux * d, y: tail.y + uy * d)
+    }
+
+    /// Keeps the whole tag on the map, clear of the Apple Maps logo and Legal link at the bottom.
+    static func inside(_ p: CGPoint, _ size: CGSize, label: String) -> CGPoint {
+        let hw = halfWidth(label) + 6, top: CGFloat = 16, bottom = size.height - 40
+        return CGPoint(x: min(max(p.x, hw), max(hw, size.width - hw)), y: min(max(p.y, top), max(top, bottom)))
+    }
+
+    /// The tag's rough half width: caption2 letters plus the dot and padding.
+    static func halfWidth(_ label: String) -> CGFloat { CGFloat(label.count) * 3.3 + 13 }
 }
 
 /// Full-screen spot map: pan, zoom, map / satellite, and an hour slider over the session
@@ -169,13 +197,13 @@ struct SpotMapScreen: View {
                        coordinate: CLLocationCoordinate2D(latitude: rec.spot.latitude, longitude: rec.spot.longitude))
                     .tint(ScoreStyle.color(rec.finalScore))
                 if let h = hour, let wind = MapWind.summary([h]) {
-                    SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models(h))
+                    SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models(h), shaftWidthM: 70)
                 }
             }
             .onMapCameraChange(frequency: .continuous) { camera = $0.camera }
             .overlay {
-                if let h = hour, let wind = MapWind.summary([h]) {
-                    SpotWindTags(proxy: proxy, spot: rec.spot, wind: wind, modelArrows: models(h), camera: camera)
+                if let h = hour {
+                    SpotWindTags(proxy: proxy, spot: rec.spot, modelArrows: models(h), camera: camera)
                 }
             }
         }
