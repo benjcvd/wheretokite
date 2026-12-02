@@ -636,7 +636,7 @@ struct SpotDetailView: View {
     }
 
     /// Directions asks which maps app to use on every tap (Ben's call: no remembered choice).
-    /// Google's link opens the Google Maps app when installed, the website otherwise.
+    /// Google and Waze links open their app when installed, the website otherwise.
     private var directionsButton: some View {
         Menu {
             Section("Get directions with") {

@@ -2500,6 +2500,22 @@
         }
       }
     },
+    "Waze" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waze"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waze"
+          }
+        }
+      }
+    },
     "Got it" : {
       "localizations" : {
         "es" : {
