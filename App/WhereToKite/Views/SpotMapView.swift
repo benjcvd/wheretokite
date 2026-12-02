@@ -43,12 +43,16 @@ struct SpotWindOverlay: MapContent {
     }
 
     var body: some MapContent {
-        // The open water as a blue wedge, the My spots dial's look (WHE-267), under the arrows.
+        // The open water as a soft white glow fanning out from the launch (WHE-267, WHE-295):
+        // three nested wedges with no outline, so it fades out towards the open sea and the
+        // beach edge never reads as a hard line longer than the spot. Under the arrows.
         if let side = MapWind.waterSide(spot, side: wind.side) {
-            MapPolygon(coordinates: cl(MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg,
-                                                          sectorDeg: side.waterSectorDeg, radiusM: lengthM * 0.8)))
-                .foregroundStyle(Color.blue.opacity(0.32))
-                .stroke(.white.opacity(0.75), lineWidth: 1.5)
+            ForEach(Self.glowBands, id: \.self) { share in
+                MapPolygon(coordinates: cl(MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg,
+                                                              sectorDeg: side.waterSectorDeg,
+                                                              radiusM: lengthM * 0.7 * share)))
+                    .foregroundStyle(Color.white.opacity(0.16))
+            }
         }
         if let models = modelArrows {
             ForEach(Array(MapWind.group(models).enumerated()), id: \.offset) { _, g in
@@ -77,6 +81,10 @@ struct SpotWindOverlay: MapContent {
         }
         return [(tail(wind.directionDeg), knots(wind.speedKn), ShoreAngleStyle.color(wind.relativeAngle))]
     }
+
+    /// Radii of the water glow's bands as a share of its full radius: overlapping, they stack
+    /// to about 40 % opacity near the launch and 16 % at the rim (WHE-295).
+    static let glowBands: [Double] = [1, 0.66, 0.33]
 
     static func knots(_ kn: Double) -> String {
         String(localized: "\(Int(kn.rounded())) kn", comment: "Wind speed at the tail of the map's wind arrow")
