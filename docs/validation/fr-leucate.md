@@ -56,3 +56,7 @@ Counts: 11 markers, 8 matched or added (7 + Aqualand), 3 left out. Ours → Wind
 Windguru was not checked this session.
 
 Before → after in the area: 6 live (4 free, 2 Pro) + Le Goulet archived → 7 live (4 free, 3 Pro, Aqualand new) + Le Goulet archived.
+
+
+## Update 3 Dec: Ben's pins kept
+Ben's 23 Nov choices (WHE-247) stay: Dosses on the SurfOne shore (`w739431500`, hint NW) and La Palme hint WNW. My two re-pins (south shore, 192°) overrode them and looked off to Ben; reverted. Build with these pins: Apple Maps agrees 54/54, no PROBLEMS. Notes no longer claim a south-shore launch or an offshore tramontane for Dosses.
