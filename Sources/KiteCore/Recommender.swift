@@ -33,6 +33,9 @@ public struct SpotRecommendation: Sendable, Identifiable {
     public var chance: KiteChance? = nil
     /// The grade before uncertain / unlikely wind capped it (nil = not capped).
     public var scoreBeforeChance: Int? = nil
+    /// The model check couldn't run here (offline, server down, quota hit): the grade is capped
+    /// at Worth a try, since a Go can't be promised without comparing the models (WHE-271).
+    public var chanceUnchecked = false
     /// Go / Worth a try / Long shot / No go, read off the final grade.
     public var kiteVerdict: KiteVerdict { KiteVerdict(grade: finalScore) }
     /// Set when this spot would be a Go but the day is too far ahead to promise one: the grade
@@ -363,7 +366,8 @@ public struct Recommender: Sendable {
 
     /// Step 6: compare the models at the top spots that score, turn their agreement into a
     /// chance to kite, cap the grade where wind is uncertain / unlikely and re-rank. Repeats for
-    /// spots that move up into the top. A failed check changes nothing.
+    /// spots that move up into the top. A failed check caps those spots at Worth a try and flags
+    /// them (`chanceUnchecked`): no Go without the models compared (WHE-271).
     func checkChance(_ ranked: [SpotRecommendation], confidence: ConfidenceProvider, scorer: Scorer,
                      request: SearchRequest, today: String) async -> [SpotRecommendation] {
         var out = ranked
@@ -375,7 +379,18 @@ public struct Recommender: Sendable {
             // Each model's best 2 h is looked for over the searched hours, as in the tuning.
             let queries = todo.map { ConfidenceQuery(coordinate: $0.spot.coordinate, hours: request.hours) }
             guard let confs = try? await confidence.estimates(for: queries, day: request.day, today: today),
-                  confs.count == queries.count else { break }
+                  confs.count == queries.count else {
+                for rec in todo {
+                    guard let i = out.firstIndex(where: { $0.id == rec.id }) else { continue }
+                    out[i].chanceUnchecked = true
+                    if out[i].finalScore > rules.uncertainWindMaxScore {
+                        out[i].scoreBeforeChance = out[i].finalScore
+                        out[i].finalScore = rules.uncertainWindMaxScore
+                    }
+                }
+                out.sort(by: Self.ranks)
+                break
+            }
             for (rec, c) in zip(todo, confs) {
                 guard let i = out.firstIndex(where: { $0.id == rec.id }) else { continue }
                 out[i].confidence = c
