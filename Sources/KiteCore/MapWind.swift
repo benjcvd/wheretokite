@@ -130,6 +130,15 @@ public enum MapWind {
         return groups
     }
 
+    /// Radius of the open-water glow on the spot map (WHE-295): half the beach's length, so a
+    /// half disc spans the beach and no more, kept between 200 m (still visible on the 4 km map)
+    /// and `fallbackM`. `fallbackM` when the beach length is unknown or the spot is a small lake
+    /// (a full disc, no beach to fit).
+    public static func glowRadius(_ spot: Spot, sectorDeg: Double?, fallbackM: Double) -> Double {
+        guard let length = spot.beachLengthM, length > 0, (sectorDeg ?? 180) < 360 else { return fallbackM }
+        return min(fallbackM, max(200, length / 2))
+    }
+
     /// The open water as a wedge on the map, like the My spots dial (WHE-267): a pie slice
     /// `sectorDeg` wide centred on the way the beach faces, `radiusM` long. Half a disc for a
     /// straight beach (nil = 180), narrower for a cove, wider for a point, a full disc for a

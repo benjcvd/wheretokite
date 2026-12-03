@@ -46,11 +46,13 @@ struct SpotWindOverlay: MapContent {
         // The open water as a soft white glow fanning out from the launch (WHE-267, WHE-295):
         // three nested wedges with no outline, so it fades out towards the open sea and the
         // beach edge never reads as a hard line longer than the spot. Under the arrows.
+        // Sized to the beach when its length is known (WHE-295).
         if let side = MapWind.waterSide(spot, side: wind.side) {
+            let radius = MapWind.glowRadius(spot, sectorDeg: side.waterSectorDeg, fallbackM: lengthM * 0.7)
             ForEach(Self.glowBands, id: \.self) { share in
                 MapPolygon(coordinates: cl(MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg,
                                                               sectorDeg: side.waterSectorDeg,
-                                                              radiusM: lengthM * 0.7 * share)))
+                                                              radiusM: radius * share)))
                     .foregroundStyle(Color.white.opacity(0.16))
             }
         }
@@ -82,7 +84,7 @@ struct SpotWindOverlay: MapContent {
         return [(tail(wind.directionDeg), knots(wind.speedKn), ShoreAngleStyle.color(wind.relativeAngle))]
     }
 
-    /// Radii of the water glow's bands as a share of its full radius: overlapping, they stack
+    /// Radii of the water glow's bands as a share of its radius (`MapWind.glowRadius`): overlapping, they stack
     /// to about 40 % opacity near the launch and 16 % at the rim (WHE-295).
     static let glowBands: [Double] = [1, 0.66, 0.33]
 

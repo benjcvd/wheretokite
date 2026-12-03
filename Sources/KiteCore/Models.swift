@@ -57,6 +57,9 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// Beach direction cross-checked against Apple Maps: "agrees" | "uncertain" |
     /// "disagrees" | "unchecked". nil for user spots.
     public var directionCheck: String?
+    /// Length of the beach along the shore, from its OpenStreetMap outline (WHE-295). Sizes the
+    /// open-water glow on the spot map so it spans the beach, not more. nil = unknown.
+    public var beachLengthM: Double?
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
 
