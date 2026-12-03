@@ -114,3 +114,34 @@ machine-written and leak raw numbers: if we write notes (point 2), keep them to 
 - Walkthrough swipes panned the inline map instead of scrolling the page (screenshots of the
   spot page didn't open): a test artefact here, but riders scrolling with a thumb on the map hit
   the same thing.
+
+## Ben's questions (3 Dec)
+
+**How hard is their wind-sector map, and spot details for every spot?**
+- *Sector wedges on the spot map*: **S–M, about a day of Product work.** Our spot map is already
+  satellite (`App/WhereToKite/Views/SpotDetailView.swift:151`), and every spot has a beach
+  direction (`seaFacingDeg`, 754 of 754). A wedge can be drawn from that today. Better data is
+  coming: WHE-266 (in review) proposes measured open-water sectors for 676 sea spots; only 5 have
+  one in the catalogue now (`waterSectorDeg`). Risk: a wedge looks authoritative, so it must
+  match exactly what the scoring accepts, or it's a second, contradicting answer.
+- *Spot details* (level, flat/waves, school, parking, hazards, excluded winds, summer zones):
+  **L, catalogue work, not code.** The app part is S (a "Before you go" box). The cost is writing
+  sourced notes for 754 spots: Spot improvement does about 30–50 spots per session, so 15–25
+  sessions. Start with France and Spain (~300 spots, where Croissant competes and you ride).
+  Croissant's 198 texts are partly machine-written and leak raw numbers: copy their format, not their method.
+
+**How can they be free on Open-Meteo's free plan?** (Inference: I can't see their bill.)
+- They have a **fixed list of 198 spots in one country**. They can fetch each spot on a schedule
+  (say every 3 h) on their server and serve every user that same copy. Cost scales with spots,
+  not users: roughly 198 spots × ~3 calls × 8 refreshes ≈ 5,000 calls a day, under the 10,000
+  free limit whether they have 10 users or 10,000. The page footer says they use Open-Meteo
+  (AROME, GFS, ensembles). A free app without subscriptions also fits the free plan's
+  non-commercial rule.
+- **We fetch per search, per rider**: a cold search is ~150–250 calls, and the shared cache is
+  never written for a normal 100-spot request
+  ([backend audit, finding 2](2026-11-backend-scale.md#2-the-shared-cache-is-never-written-for-a-normal-app-request-even-on-a-custom-domain--bug--sure-reproduced)).
+  So our cost grows with riders.
+- **Their trick works for us too, with limits**: pre-fetch all 754 spots on a timer in the
+  Worker. At ~3.2 calls a spot that's ~2,400 calls a refresh: 4 refreshes a day fits the free
+  plan (tight), 8 doesn't. Selling Pro makes us commercial anyway, so a paid plan comes with Pro
+  whatever we do. Cost: M (Worker cron + storage), and forecasts are up to 6 h old instead of fresh.
