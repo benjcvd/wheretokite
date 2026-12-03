@@ -33,6 +33,9 @@ public struct SpotRecommendation: Sendable, Identifiable {
     public var chance: KiteChance? = nil
     /// The grade before uncertain / unlikely wind capped it (nil = not capped).
     public var scoreBeforeChance: Int? = nil
+    /// The model check couldn't run here (offline, server down, quota hit): the grade is capped
+    /// at Worth a try, since a Go can't be promised without comparing the models (WHE-271).
+    public var chanceUnchecked = false
     /// Go / Worth a try / Long shot / No go, read off the final grade.
     public var kiteVerdict: KiteVerdict { KiteVerdict(grade: finalScore) }
     /// Set when this spot would be a Go but the day is too far ahead to promise one: the grade
@@ -44,12 +47,12 @@ public struct SpotRecommendation: Sendable, Identifiable {
     }
 
     /// For a "No go": the safety rule behind it, when there is one ("thunderstorm risk",
-    /// "kiting banned", "dark", "offshore"), from the hours the score is made of.
+    /// "kiting banned", "dark", "offshore", "models disagree on direction"), from the hours the score is made of.
     public var safetyReason: String? {
         guard kiteVerdict == .noGo else { return nil }
         let slice = scoredHours.map { s in hours.filter { $0.wind.hour >= s.start && $0.wind.hour < s.end } } ?? hours
         let problem = Recommender.mainProblem(slice.isEmpty ? hours : slice)
-        return ["too late", "thunderstorm risk", "kiting banned", "dark", "offshore"].contains(problem) ? problem : nil
+        return ["too late", "thunderstorm risk", "kiting banned", "dark", "offshore", Scorer.directionDisagreementFlag].contains(problem) ? problem : nil
     }
     /// For a not-kiteable row: the one-word reason, from the hours the score is made of
     /// (WHE-219). Same priority as `Recommender.mainProblem`: safety first.
@@ -363,7 +366,8 @@ public struct Recommender: Sendable {
 
     /// Step 6: compare the models at the top spots that score, turn their agreement into a
     /// chance to kite, cap the grade where wind is uncertain / unlikely and re-rank. Repeats for
-    /// spots that move up into the top. A failed check changes nothing.
+    /// spots that move up into the top. A failed check caps those spots at Worth a try and flags
+    /// them (`chanceUnchecked`): no Go without the models compared (WHE-271).
     func checkChance(_ ranked: [SpotRecommendation], confidence: ConfidenceProvider, scorer: Scorer,
                      request: SearchRequest, today: String) async -> [SpotRecommendation] {
         var out = ranked
@@ -375,7 +379,18 @@ public struct Recommender: Sendable {
             // Each model's best 2 h is looked for over the searched hours, as in the tuning.
             let queries = todo.map { ConfidenceQuery(coordinate: $0.spot.coordinate, hours: request.hours) }
             guard let confs = try? await confidence.estimates(for: queries, day: request.day, today: today),
-                  confs.count == queries.count else { break }
+                  confs.count == queries.count else {
+                for rec in todo {
+                    guard let i = out.firstIndex(where: { $0.id == rec.id }) else { continue }
+                    out[i].chanceUnchecked = true
+                    if out[i].finalScore > rules.uncertainWindMaxScore {
+                        out[i].scoreBeforeChance = out[i].finalScore
+                        out[i].finalScore = rules.uncertainWindMaxScore
+                    }
+                }
+                out.sort(by: Self.ranks)
+                break
+            }
             for (rec, c) in zip(todo, confs) {
                 guard let i = out.firstIndex(where: { $0.id == rec.id }) else { continue }
                 out[i].confidence = c
@@ -525,7 +540,7 @@ public struct Recommender: Sendable {
         let flags = Set(reachable.flatMap(\.flags))
         return flags.contains("thunderstorm risk") ? "thunderstorm risk"
             : flags.contains("kiting banned") ? "kiting banned"
-            : flags.contains("offshore component") ? "offshore"
+            : flags.contains("offshore component") ? (onlyDisagreementOffshore(reachable) ? Scorer.directionDisagreementFlag : "offshore")
             : flags.contains("dark") && !flags.contains("too light") ? "dark"
             : flags.contains("too light") ? "too light"
             : flags.contains("too strong for level") ? "too strong for level"
@@ -533,6 +548,13 @@ public struct Recommender: Sendable {
             : flags.contains("tide too low") ? "tide too low"
             : flags.contains("tide too high") ? "tide too high"
             : reachable.flatMap(\.flags).first ?? "poor conditions"
+    }
+
+    /// Every offshore hour is offshore only on one model's direction (WHE-231): the row says
+    /// the direction is unclear rather than "offshore" under a wind arrow that points onshore.
+    static func onlyDisagreementOffshore(_ hours: [HourScore]) -> Bool {
+        hours.filter { $0.flags.contains("offshore component") }
+            .allSatisfy { $0.flags.contains(Scorer.directionDisagreementFlag) }
     }
 
     /// Today only: the first local hour (spot time) the rider can be on the water, now + drive
@@ -720,7 +742,7 @@ public struct Recommender: Sendable {
 /// The one word a not-kiteable row shows, so a rider can tell at a glance whether to wait
 /// (wind, tide) or give up (storm, ban, offshore, dark, too late). WHE-219.
 public enum NoGoReason: String, Sendable, CaseIterable {
-    case tooLate, storm, banned, offshore, dark, tooLight, tooStrong, tide, noForecast, poor
+    case tooLate, storm, banned, offshore, directionUnclear, dark, tooLight, tooStrong, tide, noForecast, poor
 
     /// From `Recommender.mainProblem`'s answer.
     public init(problem: String) {
@@ -729,6 +751,7 @@ public enum NoGoReason: String, Sendable, CaseIterable {
         case "thunderstorm risk", "storm nearby": self = .storm
         case "kiting banned": self = .banned
         case "offshore", "offshore component": self = .offshore
+        case "models disagree on direction": self = .directionUnclear
         case "dark": self = .dark
         case "too light": self = .tooLight
         case "too strong for level", "too strong for quiver", "overpowered in gusts": self = .tooStrong
@@ -739,5 +762,5 @@ public enum NoGoReason: String, Sendable, CaseIterable {
     }
 
     /// A safety rule, not the wind: the spot won't come back later in the day.
-    public var isSafety: Bool { [.storm, .banned, .offshore, .dark].contains(self) }
+    public var isSafety: Bool { [.storm, .banned, .offshore, .directionUnclear, .dark].contains(self) }
 }
