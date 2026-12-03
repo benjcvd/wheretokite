@@ -145,3 +145,28 @@ machine-written and leak raw numbers: if we write notes (point 2), keep them to 
   Worker. At ~3.2 calls a spot that's ~2,400 calls a refresh: 4 refreshes a day fits the free
   plan (tight), 8 doesn't. Selling Pro makes us commercial anyway, so a paid plan comes with Pro
   whatever we do. Cost: M (Worker cron + storage), and forecasts are up to 6 h old instead of fresh.
+
+## Ben's plan: a scheduled refresh (3 Dec)
+
+Yes, it's smarter: one scan shared by every rider makes the daily bill fixed and predictable.
+The numbers, at ~3.2 Open-Meteo calls per spot per scan (backend audit, finding 5):
+
+| Countries | Spots | Every 2 h (12 scans) | Every 3 h (8 scans) |
+|---|---|---|---|
+| Spain | 117 | ~4,500 / day ✅ | ~3,000 ✅ |
+| France | 185 | ~7,100 / day ✅ | ~4,700 ✅ |
+| France + Spain | 302 | ~11,600 / day ❌ | ~7,700 ✅ |
+| All 30 countries | 754 | ~29,000 / day ❌ | ~19,300 ❌ |
+
+- **Keep ~20 % headroom** under 10,000: user-added spots, spots outside the list and retries are
+  still fetched on demand. So: France alone every 2 h, or France + Spain every 3 h.
+- **Every 2 h mostly re-downloads the same forecast.** Météo-France's fine model updates about
+  every 3 h, ECMWF and GFS every 6 h. Scanning when a model run lands loses no freshness and
+  costs less. 3 h is my pick.
+- **Cheaper per spot**: neighbouring spots often share the same ECMWF/GFS grid square. Fetching
+  each square once, and keeping each request at 10 variables or fewer (14 today counts as ~1.4
+  calls), could roughly halve the bill and bring France + Spain to every 2 h. Forecast accuracy
+  should check this doesn't change the wind the app shows.
+- **Limits**: the free plan is non-commercial (Pro on sale means a paid plan anyway) and is
+  counted per IP, and Cloudflare's IPs are shared, so we could be limited before 10,000. Watch the
+  quota alerts during the first week.
