@@ -4,7 +4,7 @@ import XCTest
 /// The string catalogs: every phrase translated, with the same placeholders as the English.
 final class LocalizationTests: XCTestCase {
     /// Languages the app ships besides English.
-    static let languages = ["es", "fr"]
+    static let languages = ["es", "fr", "pt-BR"]
 
     private static let appFolder = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("WhereToKite")
@@ -71,5 +71,18 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(Vocab.term("too strong for level"), "too strong for your level")
         XCTAssertEqual(Vocab.term("side-offshore"), "side-offshore")
         XCTAssertEqual(Vocab.tide("High 14:20 · Low 08:05, 20:35"), "High 14:20 · Low 08:05, 20:35")
+    }
+
+    /// Me → Language copes with region codes: Brazilian Portuguese ships as "pt-BR".
+    func testLanguageIdsMatchShippedLocalizations() {
+        let shipped = ["en", "es", "fr", "pt-BR"]
+        XCTAssertEqual(AppLanguage.shipped("pt-BR", in: shipped), "pt-BR")
+        XCTAssertEqual(AppLanguage.shipped("pt-PT", in: shipped), "pt-BR")
+        XCTAssertEqual(AppLanguage.shipped("pt", in: shipped), "pt-BR")
+        XCTAssertEqual(AppLanguage.shipped("es-MX", in: shipped), "es")
+        XCTAssertEqual(AppLanguage.shipped("en-GB", in: shipped), "en")
+        XCTAssertNil(AppLanguage.shipped("de-DE", in: shipped))
+        XCTAssertEqual(AppLanguage.name("pt-BR"), "Português (Brasil)")
+        XCTAssertEqual(AppLanguage.name("es"), "Español")
     }
 }

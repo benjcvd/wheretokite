@@ -674,3 +674,7 @@ The top card lost its disclaimer line (the terms stay in onboarding and About). 
 ## Product, 27 Nov: onboarding Start button (WHE-282)
 
 On iOS 26 the glass Start button is see-through, so the disclaimer showed behind it while scrolling. Bottom accept buttons now sit on a solid strip (`acceptBar()`), also used by the terms sheet. The "No spot in reach" text names the start point the result was searched from (`SearchModel.resultStart`), not one picked since. In review.
+
+## Product, 3 Dec: Brazilian Portuguese (WHE-257)
+
+The app ships a fourth language, `pt-BR` (informal "você", kite terms kept in English as Brazilian riders use them, "terral" next to offshore where it helps). It's the first region-coded localization, so Me → Language now matches ids by language as well as exactly. The store text (section 3d of the App Store doc) promises Brazil spots: paste it only once WHE-259 is live. In review for the wording.
