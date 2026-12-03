@@ -6,7 +6,7 @@ grid cell, or use another model, a mix, or the beach cell?
 ## Forecast models outside Europe: the US, Brazil, Australia (WHE-256, 3 Dec): keep today's mix
 
 **In plain words.** The worry was that outside Europe the app quietly falls back to two models
-with an untested chance badge. I replayed 15 Aug → 30 Nov at 24 spots (11 US, 5 Brazil, 7
+with an untested chance badge. I replayed 15 Aug → 30 Nov at 23 spots (11 US, 5 Brazil, 7
 Australia, hand-placed for this study) against 29 official stations, with forecasts made 0–5 days
 ahead, 11 models and 5 mixes.
 - **Météo-France doesn't drop out abroad (measured).** It switches to its world model (ARPEGE
@@ -82,7 +82,7 @@ The full tables are in [whe256 results](tools/backtest/results/whe256.md).
   sea-breeze season are in; Hawaii's summer trades and Crissy Field's summer are only partly in.
 - **The spot positions are mine, not the catalogue's.** When these countries are added, the
   pipeline will place the spots from OpenStreetMap, which can shift the grid cells.
-- Two spots had no data (Búzios airport, Redcliffe station) and were dropped.
+- Three spots had no usable data (Jericoacoara and Búzios airports, Redcliffe station) and were dropped.
 
 ### Reproduce
 
