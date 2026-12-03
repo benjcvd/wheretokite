@@ -85,6 +85,7 @@ second pass with web research is worth doing.
 - Narbonne – La Nautique: harbour-node pin kept (no beach mapped nearer; same forecast cell).
 - Not added: Cap d'Agde Richelieu (4 km from La Tamarissière), Lac de Jouarres (minor lake).
 - Report: [fr-narbonne](../../docs/validation/fr-narbonne.md).
+- Étang de La Palme pin checked (WHE-296, 2 Dec): `osm:n4299104622` ("Kitesurf Spot La Palme") is on the sandy dyke between the lagoon (west, shore about 40 m) and the salt pans (east). That matches the launch the tourist leaflet describes (strip between the salt works and the lagoon, launch straight from the water; [leaflet](https://crtlr.media.tourinsoft.eu/upload/Les-Sports-de-glisse---Les-spots-de-La-Palme.pdf), [Unplug](https://www.unplug-kitesurf.com/spots/etang-de-la-palme-france)). Kept. It can look inland on a base map that draws the salt pans as land. Plage du Rouet (`r16197672`) is the sea beach east of the lagoon, not an option. W hint kept: lagoon lies west of the dyke, Apple Maps agrees.
 
 ## Spain outside Catalonia / Portugal (ES.csv, PT.csv)
 - Mar Menor: rules after the lagoon's environmental crisis.
