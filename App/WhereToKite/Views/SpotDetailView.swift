@@ -762,6 +762,20 @@ struct ScoreInfoSheet: View {
                                       detail: outlook == .unlikely
                                         ? String(localized: "Too little wind likely: the grade is held at \(rec.finalScore) (was \(before))")
                                         : String(localized: "Wind uncertain: the grade is held at \(rec.finalScore) (was \(before))"))
+                        } else if rec.chanceUnchecked {
+                            // The model check failed (offline, server down): no Go without it (WHE-271, WHE-297).
+                            Group {
+                                if let before = rec.scoreBeforeChance, before > 0 {
+                                    FactorRow(title: String(localized: "Weather models"),
+                                              value: Double(rec.finalScore) / Double(before), weight: nil,
+                                              detail: String(localized: "The weather models couldn't be compared: the grade is held at \(rec.finalScore) (was \(before))"))
+                                } else {
+                                    Text("The weather models couldn't be compared for this spot, so it can't be a Go.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .accessibilityIdentifier("infoModelsUnchecked")
                         }
                         if rec.distanceFactor < 1 {
                             FactorRow(title: String(localized: "Drive"), value: rec.distanceFactor, weight: weights.distance,

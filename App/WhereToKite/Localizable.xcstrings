@@ -5712,6 +5712,44 @@
         }
       }
     },
+    "The weather models couldn't be compared for this spot, so it can't be a Go." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron comparar los modelos meteorológicos para este spot, así que no puede ser un Go."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les modèles météo n'ont pas pu être comparés pour ce spot : il ne peut donc pas être un Go."
+          }
+        }
+      }
+    },
+    "The weather models couldn't be compared: the grade is held at %lld (was %lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The weather models couldn't be compared: the grade is held at %1$lld (was %2$lld)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron comparar los modelos meteorológicos: la nota se queda en %1$lld (era %2$lld)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les modèles météo n'ont pas pu être comparés : la note est plafonnée à %1$lld (au lieu de %2$lld)"
+          }
+        }
+      }
+    },
     "The whole week, not just the next four days." : {
       "localizations" : {
         "es" : {
