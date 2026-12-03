@@ -624,3 +624,12 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 - Ready to merge: atlas/t/whe-285 (Forecast accuracy: one fetch per spot) and Product's branch (WHE-255 world opening, WHE-276, WHE-277, WHE-281…). Use merge-workstream. Merge 285 before working on WHE-271.
 - New card: Waze in the Directions menu (Product, todo). Ben writes in French at times; Atlas wants replies in English.
 - Gotchas: Overpass needs a User-Agent (406 otherwise), and a single worldwide query times out: use one box per region. Long builds: run them in the background, the 10-minute foreground limit kills them.
+
+## Lead, 3 Dec 18:30: resume point
+
+- **Main has 2 unpushed Lead commits**: `7e6a0ee`, where a failed model check caps the top spots at Worth a try (WHE-271, safety; engine flag `chanceUnchecked`), and `18c10ed`, the exposure measure and its report (WHE-266). Earlier unpushed: `e15fb60` (sectors pass). Nothing pushed without Ben's OK.
+- **Scale decisions (3 Dec)**: Ben expects about 20 riders at launch. Open-Meteo free tier (WHE-12) and the domain (WHE-3) are parked until traffic grows. Estimate: 20–40 first searches a day ≈ 2–8k of the 10k free calls.
+- **Open water per spot (WHE-266)**: Ben rejected "cove = fewer winds". In a cove a cross wind drifts you onto the far shore, so it's safe, only gusty. The new measure (`tools/measure_exposure.py`) works per wind: open sea within 2 km downwind = dangerous; land within 1 km downwind at 115–150° off the beach = cross-cove, gusty. It found 58 stricter spots and 92 cross-cove ones. Ben marked the card done, but **open question:** did he OK Product building the scoring change (stricter = 0, cross-cove = gust penalty of about −30 %)? Ask before dispatching. Gotcha: plain crossing parity breaks on OSM coastlines; use the way orientation (land on the left).
+- **WHE-285 is not on main**: it's merged into `atlas/forecast-accuracy` only. Merge that branch (merge-workstream skill) when Ben asks.
+- **In flight**: Leucate deep check (WHE-298, France Med: Dosses re-pinned to the south shore, Aqualand added as Pro, in review). Kite Croissant audit (WHE-299, App reviewer, in review: Croissant is better for a French weekend planner, we win on the instant answer and outside France). Spot map arrow and glow (WHE-294/295, Product).
+- **Backlog cleaned 2 Dec (WHE-293)**: closed the stale old ideas, the rest stays parked on purpose.
