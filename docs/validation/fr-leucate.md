@@ -55,4 +55,4 @@ stays in notes.
 Counts: 11 markers, 8 matched or added (7 + Aqualand), 3 left out. Ours → Windy: every live spot of ours has a marker except Le Goulet (archived).
 Windguru was not checked this session.
 
-Before → after in the area: 6 live (3 free, Pilotis and Port-la-Nouvelle Pro, plus Goulet archived) → 7 live (Aqualand Pro).
+Before → after in the area: 6 live (4 free, 2 Pro) + Le Goulet archived → 7 live (4 free, 3 Pro, Aqualand new) + Le Goulet archived.
