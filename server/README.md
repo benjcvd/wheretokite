@@ -124,6 +124,15 @@ the last good copy keeps being served, so a broken push can't break the app.
   that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing,
   punctuation, country and app version) is dropped before counting (`reason: "duplicate"`), so
   one phone resending the same text can't use up the day. The app still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+- **Genuine copies only** (App Attest, `src/attest.ts`, WHE-291). The app makes a fresh
+  Secure Enclave key per report, has Apple attest it with SHA-256 of the exact body as client
+  data, and sends `X-App-Attest-Key` + `X-App-Attest` (base64). The Worker checks the chain to
+  Apple's pinned App Attestation root, the nonce (binds the body), the key id, the app id
+  (`YMM4B4C582.com.benjcvd.wheretokite`), counter 0 and the environment; no storage needed.
+  A forged attestation is only logged (`reason: "attestation_<why>"`). A report with no
+  attestation (older versions, scripts) is filed only while fewer than
+  `REPORT_UNVERIFIED_PER_DAY` (default 5) such issues exist today (`reason: "unverified_cap"`);
+  their footer says "copy not verified". Set it to `"0"` once old versions are gone.
 
 ## Deploying (owner)
 

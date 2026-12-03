@@ -75,7 +75,7 @@ your own spots and your location stay on your phone.</p>
 <tr><td>The spot you tap Directions for</td><td>Apple Maps, Google Maps or Waze, whichever you pick, opened from your phone</td><td>Driving directions</td></tr>
 <tr><td>“How was it?” answers (spot, day, score, rating)</td><td>The WhereToKite server</td><td>Checking and improving the scores</td></tr>
 <tr><td>Crash and performance reports from iOS (MetricKit)</td><td>The WhereToKite server</td><td>Fixing bugs</td></tr>
-<tr><td>Reports you send (“Report an issue”): the category, your text, the spot, the app version and your country</td>
+<tr><td>Reports you send (“Report an issue”): the category, your text, the spot, the app version and your country, with a one-time proof from Apple that the report comes from the genuine app (a new key for each report, so it can't identify you or your phone)</td>
 <td>The WhereToKite server, then a <strong>public</strong> issue on GitHub</td><td>Fixing the spot catalogue or the app in the open</td></tr>
 </table>
 <p>None of this includes your name, email, precise location or any identifier of you or your
