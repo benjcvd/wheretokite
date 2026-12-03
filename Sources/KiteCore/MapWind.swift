@@ -58,15 +58,28 @@ public enum MapWind {
         return chosen.seaFacingDeg
     }
 
-    /// An arrow whose tip is on the spot and whose tail is `lengthM` upwind, plus the two
-    /// strokes of its head.
-    public static func arrow(at spot: Coordinate, fromDeg: Double, lengthM: Double)
-        -> (shaft: [Coordinate], head: [Coordinate]) {
-        let tail = Geo.destination(spot, bearingDeg: fromDeg, distanceM: lengthM)
-        let headLen = lengthM * 0.3
-        let left = Geo.destination(spot, bearingDeg: fromDeg - 28, distanceM: headLen)
-        let right = Geo.destination(spot, bearingDeg: fromDeg + 28, distanceM: headLen)
-        return ([tail, spot], [left, spot, right])
+    /// The wind arrow as one filled outline (WHE-294): tip on the spot, a rounded tail `lengthM`
+    /// upwind, a shaft `shaftWidthM` wide and a swept-back head. Ring order: tip, right barb,
+    /// right side of the shaft, round tail, left side, left barb. `tail` is the shaft's end.
+    public static func arrowShape(at spot: Coordinate, fromDeg: Double, lengthM: Double, shaftWidthM: Double)
+        -> (outline: [Coordinate], tail: Coordinate) {
+        let w = shaftWidthM / 2
+        let headLen = lengthM * 0.3, headHalf = headLen * 0.55
+        let neck = headLen * 0.78                       // where the shaft meets the head: a slight notch
+        let tailAt = max(neck, lengthM - w)             // centre of the tail's half circle
+        /// A point `along` metres upwind of the spot and `side` metres to the right of the axis.
+        func p(_ along: Double, _ side: Double) -> Coordinate {
+            let c = along == 0 ? spot : Geo.destination(spot, bearingDeg: fromDeg, distanceM: along)
+            return side == 0 ? c : Geo.destination(c, bearingDeg: fromDeg + (side > 0 ? 90 : -90), distanceM: abs(side))
+        }
+        var ring = [spot, p(headLen, headHalf), p(neck, w), p(tailAt, w)]
+        // Half circle round the tail, right side to left side.
+        for i in 1..<8 {
+            let a = Double(i) / 8 * .pi
+            ring.append(p(tailAt + w * sin(a), w * cos(a)))
+        }
+        ring += [p(tailAt, -w), p(neck, -w), p(headLen, -headHalf)]
+        return (ring, p(lengthM, 0))
     }
 
     /// The models' direction range over these hours (every model, every hour), for a fan on

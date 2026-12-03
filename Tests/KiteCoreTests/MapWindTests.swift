@@ -22,12 +22,17 @@ final class MapWindTests: XCTestCase {
     func testArrowTailIsUpwindAndTipOnTheSpot() {
         let spot = Coordinate(latitude: 41, longitude: 2)
         // Wind from the south: the tail sits south of the spot, the tip on it.
-        let a = MapWind.arrow(at: spot, fromDeg: 180, lengthM: 1000)
-        XCTAssertLessThan(a.shaft[0].latitude, spot.latitude)
-        XCTAssertEqual(a.shaft[1], spot)
-        XCTAssertEqual(a.head[1], spot)
-        XCTAssertLessThan(a.head[0].latitude, spot.latitude)
-        XCTAssertLessThan(a.head[2].latitude, spot.latitude)
+        let a = MapWind.arrowShape(at: spot, fromDeg: 180, lengthM: 1000, shaftWidthM: 60)
+        XCTAssertEqual(a.outline[0], spot)
+        XCTAssertEqual(Geo.distanceKm(spot, a.tail), 1, accuracy: 0.001)
+        XCTAssertLessThan(a.tail.latitude, spot.latitude)
+        // Every other point is upwind of the tip and within the head's width of the axis.
+        for p in a.outline.dropFirst() {
+            XCTAssertLessThan(p.latitude, spot.latitude)
+            XCTAssertLessThan(abs(p.longitude - spot.longitude) * 111_195 * cos(41 * .pi / 180), 170)
+        }
+        // Nothing reaches past the tail.
+        XCTAssertGreaterThanOrEqual(a.outline.map(\.latitude).min()!, a.tail.latitude - 1e-7)
     }
 
     func testWaterWedgeFollowsTheBeachShape() {

@@ -142,17 +142,20 @@ struct SpotDetailView: View {
     }
 
     /// Not draggable inside the scrolling page: a tap opens the full-screen map (WHE-156).
-    /// One wind figure only, the pill's range (WHE-276): the arrows stay, one per model when
-    /// they blow different ways, but without model names or speeds; the full-screen map has them.
+    /// One wind figure only, the pill's range (WHE-276). One arrow when the models agree, with
+    /// no tag; one per model when they blow different ways, each named (WHE-294).
     private var heroMap: some View {
         let hours = MapWind.highlightedHours(rec)
         let wind = MapWind.summary(hours)
         let models = wind.flatMap { MapWind.modelArrows(hours, spot: rec.spot, side: $0.side, onlyWhenApart: false) }
-        return Map(initialPosition: .region(MKCoordinateRegion(
-            center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
-            Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
-                .tint(ScoreStyle.color(rec.finalScore))
-            if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models) }
+        return MapReader { proxy in
+            Map(initialPosition: .region(MKCoordinateRegion(
+                center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
+                Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
+                    .tint(ScoreStyle.color(rec.finalScore))
+                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, shaftWidthM: 120) }
+            }
+            .overlay { SpotWindTags(proxy: proxy, spot: rec.spot, modelArrows: models) }
         }
         .mapStyle(.hybrid(elevation: .realistic))
         .frame(height: 210)
