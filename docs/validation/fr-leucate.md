@@ -15,7 +15,7 @@ polygon, a headland that sticks out west from the Barcarès strip. Satellite (Go
 headland and the open lagoon lies **south**, not west. A NW wind then blows from the land over the launch to the
 water: offshore, flat water, exactly as the guides say (wind "pushes you towards the water", wake-park cables on
 the left facing the water, small launch area slightly sheltered by the dunes).
-Fix: pin moved to the kite feature on that shore (`osm:w739431500`, SurfOne), hint W → S. The build still reads
+Fix: pin moved to `osm:w63248394` (Téléski du Barcarès, on the south shore at the parking), hint W → S. Build now reads 191.6°, matching Apple Maps (192°) and the satellite (second pass, after Ben said the orientation still looked off; first try `w739431500` gave 238°). The build still reads
 238° (WSW) there because the shore curves at the pin, Apple Maps reads 192°; the real shore at the parking is about 190°.
 Both are in the south-west quadrant, so the check stays `uncertain`, explained. 238° makes the NW wind look
 side-on to the app when it is really offshore: slightly generous, but there is no better OSM element on that shore

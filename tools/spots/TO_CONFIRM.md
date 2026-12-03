@@ -422,7 +422,7 @@ Questions:
 - Not added, no Windguru marker: Born, Dierhagen, Loissin, Boiensdorf (school on site each). Add if wanted.
 
 ## Leucate deep check (WHE-298), settled 3 Dec 2026
-- Parc des Dosses: launch is on the SOUTH shore of the Dosses headland (satellite 3 Dec; vvanat guide, tourist-office blog): lagoon south, tramontane offshore. Catalogue hint W was wrong; pin now `osm:w739431500`, hint S. Build reads 238°, Apple 192° (uncertain, kept: no better OSM element).
+- Parc des Dosses: launch is on the SOUTH shore of the Dosses headland (satellite 3 Dec; vvanat guide, tourist-office blog): lagoon south, tramontane offshore. Catalogue hint W was wrong; pin now `osm:w63248394` (Téléski du Barcarès), hint S. Build 191.6°, Apple 192°, agrees.
 - Added Port-Leucate – Aqualand (Pro, Windy ★4, Leucate OT map 2026-27). La Corrège (Port-Leucate lagoon) closed to kites per the same map.
 - Cap Coudalère (Windy ★4, UCPA base) not added: windsurf-first, no wind direction or public kite launch sourced. Worst case. Revive if a school page or UCPA kite page gives the launch and winds.
 - Étang de La Palme: pin and W kept; tramontane there is side-onshore along the dyke (note fixed).
