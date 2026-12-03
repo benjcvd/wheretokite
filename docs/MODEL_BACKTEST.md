@@ -28,7 +28,7 @@ ahead, 11 models and 5 mixes.
   measured 25–36 kn and the forecast said 33. With them, the US Go looked like 78 %. Without
   them it's 87–88 %.
 
-**Recommendation: change nothing for the US, Brazil or Australia launch.** It keeps one model set
+**Decided (Ben, 3 Dec): option 1, keep today's mix everywhere.** Recommendation was: change nothing for the US, Brazil or Australia launch. It keeps one model set
 everywhere, as you asked, and nothing beats it beyond the noise.
 
 ### Options
