@@ -255,7 +255,7 @@ struct WindModelPicker: View {
 enum AppLanguage {
     private static let key = "AppleLanguages"
 
-    /// The languages the app ships, e.g. ["en", "es"].
+    /// The languages the app ships, e.g. ["en", "es", "pt-BR"].
     static var available: [String] { Bundle.main.localizations.filter { $0 != "Base" }.sorted() }
 
     /// The language the screens are in now.
@@ -266,8 +266,7 @@ enum AppLanguage {
         get {
             let domain = Bundle.main.bundleIdentifier.flatMap { UserDefaults.standard.persistentDomain(forName: $0) }
             guard let first = (domain?[key] as? [String])?.first else { return nil }
-            let code = Locale(identifier: first).language.languageCode?.identifier ?? first
-            return available.contains(code) ? code : nil
+            return shipped(first)
         }
         set {
             if let newValue {
@@ -281,14 +280,23 @@ enum AppLanguage {
     /// What the screens will be in after a relaunch.
     static var next: String {
         if let chosen { return chosen }
-        let phone = Locale.preferredLanguages.compactMap { Locale(identifier: $0).language.languageCode?.identifier }
-        return phone.first(where: available.contains) ?? "en"
+        return Locale.preferredLanguages.lazy.compactMap { shipped($0) }.first ?? "en"
+    }
+
+    /// The shipped localization a language id falls back to: "pt-BR" itself, "es-MX" → "es",
+    /// "pt-PT" → "pt-BR". nil if the app doesn't speak that language.
+    static func shipped(_ id: String, in available: [String] = available) -> String? {
+        if let exact = available.first(where: { $0.caseInsensitiveCompare(id) == .orderedSame }) { return exact }
+        let language = { (s: String) in Locale(identifier: s).language.languageCode?.identifier }
+        return available.first { language($0) == language(id) }
     }
 
     /// "Español", "English": each language in its own words.
     static func name(_ code: String) -> String {
         let locale = Locale(identifier: code)
-        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
+        // "pt-BR" → "Português (Brasil)"; plain codes keep the bare language name.
+        let name = code.contains("-") ? locale.localizedString(forIdentifier: code) : locale.localizedString(forLanguageCode: code)
+        return name.map { $0.prefix(1).uppercased(with: locale) + $0.dropFirst() } ?? code
     }
 }
 
