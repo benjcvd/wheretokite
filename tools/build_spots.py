@@ -19,6 +19,8 @@ Pipeline
        is (b + 90) mod 360. We walk the joined coastline +-400 m from the
        nearest point and take a length-weighted circular mean of the normals
        (+-800 m when groynes make the line zig-zag, i.e. resultant < 0.7).
+       When the shore bends inside that window but runs straight for the
+       +-150 m around the pin, the local facing wins (WHE-304).
      - lake / lagoon: nearest large OSM natural=water polygon (ways and
        multipolygon relations); each boundary segment's normal is oriented
        into the water with a point-in-polygon test. Falls back to coastline
@@ -87,6 +89,10 @@ SNAP_IF_FARTHER = 300.0    # move located points this far from the shore onto it
 SNAP_CLOSE = 100.0         # ...or this far, if that keeps the facing and the pin nearby (WHE-245)
 SNAP_CLOSE_MAX_TURN = 10.0   # degrees the facing may turn when the closer snap applies
 SNAP_CLOSE_MAX_MOVE = 500.0  # metres the pin may move when the closer snap applies
+LOCAL_WINDOW = 150.0        # a bent shore: the facing of the straight bit at the pin (WHE-304)
+LOCAL_STRAIGHT_R = 0.97     # ...only if the shore is this straight within LOCAL_WINDOW
+LOCAL_MIN_TURN = 10.0       # ...and it differs this much from the wide average
+LOCAL_MAX_TURN = 45.0       # ...but not more (the side of a jetty is not the beach)
 MIN_WATER_EXTENT = 800.0    # ignore ponds smaller than this (bbox diagonal)
 
 COMPASS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
@@ -483,6 +489,18 @@ class Coastline:
         return mean, dist, R
 
 
+def prefer_local(facing, local, local_r, hint):
+    """True when the straight shore right at the pin should set the facing instead of the
+    +-400 m average: the shore bends within the window (a dyke, a point) and the riders
+    launch from the straight bit (La Palme: 267 averaged, 296 at the pin, WHE-304)."""
+    if local is None or local_r < LOCAL_STRAIGHT_R:
+        return False
+    turn = angdiff(local, facing)
+    if turn < LOCAL_MIN_TURN or turn > LOCAL_MAX_TURN:
+        return False
+    return hint is None or angdiff(local, hint) <= 45
+
+
 def coastline_query(lat, lon):
     dlat = 0.05
     dlon = dlat / max(0.2, math.cos(math.radians(lat)))
@@ -547,6 +565,9 @@ def sea_orientation(lat, lon, hint):
     if res[2] < 0.7:
         res2 = coast.seaward(lat, lon, window=2 * ORIENT_WINDOW, hit=hit)
         res = res2 or res
+    loc = coast.seaward(lat, lon, window=LOCAL_WINDOW, hit=hit)
+    if loc is not None and prefer_local(res[0], loc[0], loc[2], hint):
+        res = loc
     wide = coast.seaward(lat, lon, window=1500.0, hit=hit)
     return {"facing": res[0], "dist": res[1], "R": res[2], "lat": lat, "lon": lon,
             "snapped": snapped, "wide": wide[0] if wide else None, "src": "osm-coastline"}
@@ -692,6 +713,9 @@ def water_orientation(lat, lon, hint):
         f2, R2 = mean_around(2 * ORIENT_WINDOW)
         if f2 is not None:
             facing, R = f2, R2
+    fl, Rl = mean_around(LOCAL_WINDOW)
+    if fl is not None and prefer_local(facing, fl, Rl, hint):
+        facing, R = fl, Rl
     wide, _ = mean_around(1500.0)
     return {"facing": facing, "dist": d, "R": R, "lat": lat, "lon": lon, "snapped": snapped,
             "wide": wide, "src": "osm-water", "water": poly.name}
