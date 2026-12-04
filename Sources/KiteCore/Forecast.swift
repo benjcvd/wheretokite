@@ -344,7 +344,13 @@ public struct OpenMeteoProvider: ForecastProvider {
                 }
                 byDay[date, default: []].append(w)
             }
-            return (spot.id, byDay.map { DayForecast(day: $0.key, hours: $0.value, utcOffsetSeconds: offset) })
+            let cells = models.count > 1
+                ? Dictionary(models.map { ($0, cellByModel[$0] ?? cellSelection) }, uniquingKeysWith: { a, _ in a }) : nil
+            return (spot.id, byDay.map {
+                var f = DayForecast(day: $0.key, hours: $0.value, utcOffsetSeconds: offset)
+                f.modelCells = cells
+                return f
+            })
         }
     }
 
@@ -575,6 +581,17 @@ enum Blend {
             w.modelSpeedsKn = winds.map(\.speed)
             w.modelDirectionsDeg = winds.filter { $0.speed >= HourlyWind.directionMinKn }.map(\.dir)
         }
+        if models.count > 1 {
+            // Every model, skipped ones too: the model check applies its own day rule.
+            var readings: [String: ModelReading] = [:]
+            for m in models {
+                guard let s = series["wind_speed_10m_" + m]?[safe: i] ?? nil,
+                      let d = series["wind_direction_10m_" + m]?[safe: i] ?? nil,
+                      HourlyWind.isPlausible(speedKn: s, gustKn: s, directionDeg: d) else { continue }
+                readings[m] = ModelReading(speedKn: s, directionDeg: d)
+            }
+            w.modelReadings = readings
+        }
         let codes = values("weather_code").filter { (0...99).contains($0) }.sorted()
         w.weatherCode = codes.last.map { Int($0) }
         if codes.count > 1 { w.skyCode = Int(codes[codes.count / 2]) }   // middle of 3; gloomier of 2
@@ -631,7 +648,8 @@ public struct CachedForecastProvider: ForecastProvider {
         // Tides are only fetched for spots with a tide rule: keep those entries apart, or a
         // spot that just got a rule (user spot edited) would reuse a tideless entry. "v3":
         // AROME + ICON on the beach cell, ECMWF on its sea cell (v3 had ECMWF on land).
-        let key = String(format: "v5_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
+        // "v6": each model's own wind kept per hour, for the model check (WHE-285).
+        let key = String(format: "v6_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
             + (spot.tide == nil ? "" : "_tide")
         return directory.appendingPathComponent(key + ".json")
     }
@@ -644,14 +662,17 @@ public struct CachedForecastProvider: ForecastProvider {
         return entry.forecast
     }
 
-    /// The days to fetch together with `day`: the coming week for today or later, the day
-    /// alone for the past (the archive is only used to look back at one day).
-    func window(for day: String) -> [String] {
-        guard day >= DayString.from(Date()), let start = DayString.date(day) else { return [day] }
+    /// The days to fetch together with `day`: today and the `prefetchDays - 1` after it for any
+    /// day from today on, whatever day is searched, so every search asks the server for the same
+    /// date range (one cache key per spot, WHE-285); the day alone for the past (the archive is
+    /// only used to look back at one day). A day beyond the week extends the range to it.
+    func window(for day: String, today: String = DayString.from(Date())) -> [String] {
+        guard day >= today, let start = DayString.date(today) else { return [day] }
         let calendar = Calendar(identifier: .gregorian)
-        return (0..<max(1, prefetchDays)).compactMap {
+        let week = (0..<max(1, prefetchDays)).compactMap {
             calendar.date(byAdding: .day, value: $0, to: start).map { DayString.from($0) }
         }
+        return week.contains(day) ? week : week + [day]
     }
 
     public func forecasts(for spots: [Spot], day: String) async throws -> [String: DayForecast] {

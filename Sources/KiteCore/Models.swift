@@ -372,6 +372,11 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     /// Each blended model's mean wind this hour, kn, in the same order as `models` (WHE-238:
     /// the spot page's low–high band). nil for a single model and in old caches.
     public var modelSpeedsKn: [Double]?
+    /// Every requested model's own wind this hour, by Open-Meteo model id ("ecmwf_ifs"), models
+    /// past their `lastDayByModel` included; implausible values left out. The model check
+    /// (`ConfidenceEstimator`) reads it instead of fetching the same wind again (WHE-285).
+    /// nil for a single model and in old caches.
+    public var modelReadings: [String: ModelReading]?
 
     /// Each blended model's wind this hour, in blend order: its id, speed and direction
     /// (nil when it blows under `directionMinKn`, too light to tell). nil for a single model,
@@ -472,11 +477,25 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     }
 }
 
-public struct DayForecast: Codable, Sendable {
+/// One model's wind for one hour (`HourlyWind.modelReadings`).
+public struct ModelReading: Codable, Hashable, Sendable {
+    public var speedKn: Double
+    public var directionDeg: Double
+
+    public init(speedKn: Double, directionDeg: Double) {
+        self.speedKn = speedKn
+        self.directionDeg = directionDeg
+    }
+}
+
+public struct DayForecast: Codable, Equatable, Sendable {
     public var day: String
     public var hours: [HourlyWind]
     /// The spot's UTC offset that day (hours are the spot's local time). nil in old caches.
     public var utcOffsetSeconds: Int?
+    /// The Open-Meteo models requested for these hours (`modelReadings`' keys can only be these),
+    /// with the cell each was read on ("ecmwf_ifs" -> "sea"). nil for a single model and in old caches.
+    public var modelCells: [String: String]?
 
     public init(day: String, hours: [HourlyWind], utcOffsetSeconds: Int? = nil) {
         self.day = day
