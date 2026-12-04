@@ -98,4 +98,24 @@ final class MapWindTests: XCTestCase {
         XCTAssertNil(MapWind.seaFacing(spot, side: nil))
         XCTAssertEqual(MapWind.waterSide(spot, side: nil)?.waterSectorDeg, 360)   // still drawn, as a disc
     }
+
+    func testGlowFitsTheBeach() {
+        var spot = Spot(id: "x", name: "X", latitude: 41, longitude: 2, seaFacingDeg: 165)
+        XCTAssertEqual(MapWind.glowRadius(spot, sectorDeg: nil, fallbackM: 770), 770)   // length unknown
+        spot.beachLengthM = 600
+        XCTAssertEqual(MapWind.glowRadius(spot, sectorDeg: nil, fallbackM: 770), 300)   // half disc spans the beach
+        spot.beachLengthM = 150
+        XCTAssertEqual(MapWind.glowRadius(spot, sectorDeg: nil, fallbackM: 770), 200)   // still visible
+        spot.beachLengthM = 5000
+        XCTAssertEqual(MapWind.glowRadius(spot, sectorDeg: nil, fallbackM: 770), 770)   // capped
+        spot.beachLengthM = 600
+        XCTAssertEqual(MapWind.glowRadius(spot, sectorDeg: 360, fallbackM: 770), 770)   // lake disc: no beach to fit
+    }
+
+    func testBeachLengthDecodesWhenPresentAndIsOptional() throws {
+        let with = #"{"id":"a","name":"A","latitude":41,"longitude":2,"beachLengthM":850}"#
+        let without = #"{"id":"b","name":"B","latitude":41,"longitude":2}"#
+        XCTAssertEqual(try JSONDecoder().decode(Spot.self, from: Data(with.utf8)).beachLengthM, 850)
+        XCTAssertNil(try JSONDecoder().decode(Spot.self, from: Data(without.utf8)).beachLengthM)
+    }
 }
