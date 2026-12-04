@@ -161,66 +161,59 @@ public enum MapWind {
         return pts.count >= 2 ? pts : nil
     }
 
-    /// The open water within `radiusM` of the launch, bounded by the real shore (WHE-305): the
-    /// shore line from where it leaves the circle on one side to where it leaves it on the other,
-    /// closed by the arc that passes through `seaFacingDeg`. A bent shore (La Palme's dyke) keeps
-    /// its bend instead of the wedge's straight edge. nil when less than two shore points fall
-    /// inside the circle: draw `waterWedge` then.
+    /// The open water within `radiusM` of the launch, bounded by the real shore (WHE-305), as
+    /// seen from the launch: rays every 2° from the pin, each lit from where it crosses the shore
+    /// into the water to where it meets the shore again (a hook of land, a jetty) or the rim.
+    /// Rays that never reach the water draw nothing, so land behind a bend stays clear (Ben,
+    /// Parc des Dosses); a bent shore keeps its bend (La Palme's dyke). The lit run of rays that
+    /// holds `seaFacingDeg` is drawn. nil when no ray reaches the water: draw `waterWedge` then.
     public static func waterShape(at spot: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
                                   radiusM: Double) -> [Coordinate]? {
         guard shore.count >= 2, radiusM > 0 else { return nil }
+        // Rays start 15 m inland of the pin, so a pin right on the shore line (or a few metres
+        // off it) still looks across the shore at the water.
+        let spot = Geo.destination(spot, bearingDeg: seaFacingDeg + 180, distanceM: 15)
         // Flat metres around the launch: fine over a kilometre.
         let ky = 111_320.0, kx = 111_320.0 * cos(spot.latitude * .pi / 180)
-        typealias P = (x: Double, y: Double)
-        let pts: [P] = shore.map { (($0.longitude - spot.longitude) * kx, ($0.latitude - spot.latitude) * ky) }
-        func len(_ p: P) -> Double { (p.x * p.x + p.y * p.y).squareRoot() }
-        func lerp(_ a: P, _ b: P, _ t: Double) -> P { (a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t) }
-        // Nearest point of the shore to the launch.
-        var best = (d: Double.infinity, seg: 0, t: 0.0)
-        for i in 0..<(pts.count - 1) {
-            let a = pts[i], b = pts[i + 1]
-            let dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy
-            let t = l2 == 0 ? 0 : max(0, min(1, -(a.x * dx + a.y * dy) / l2))
-            let d = len(lerp(a, b, t))
-            if d < best.d { best = (d, i, t) }
-        }
-        guard best.d < radiusM else { return nil }
-        let start = lerp(pts[best.seg], pts[best.seg + 1], best.t)
-        /// From the nearest point along the shore until it leaves the circle (cut at the rim).
-        func walk(_ step: Int) -> [P] {
-            var out: [P] = [], here = start
-            var i = step > 0 ? best.seg + 1 : best.seg
-            while i >= 0, i < pts.count {
-                let next = pts[i]
-                if len(next) > radiusM {
-                    // Where here → next crosses the rim: solve |here + t (next - here)| = r.
-                    let dx = next.x - here.x, dy = next.y - here.y
-                    let a = dx * dx + dy * dy, b = 2 * (here.x * dx + here.y * dy)
-                    let c = here.x * here.x + here.y * here.y - radiusM * radiusM
-                    let t = a == 0 ? 0 : (-b + max(0, b * b - 4 * a * c).squareRoot()) / (2 * a)
-                    out.append(lerp(here, next, max(0, min(1, t))))
-                    return out
-                }
-                out.append(next)
-                here = next
-                i += step
+        let pts = shore.map { (x: ($0.longitude - spot.longitude) * kx, y: ($0.latitude - spot.latitude) * ky) }
+        /// Distances along the ray at `deg` where it crosses the shore, nearest first.
+        func crossings(_ deg: Double) -> [Double] {
+            let dx = sin(deg * .pi / 180), dy = cos(deg * .pi / 180)
+            var out: [Double] = []
+            for i in 0..<(pts.count - 1) {
+                let a = pts[i], b = pts[i + 1]
+                let ex = b.x - a.x, ey = b.y - a.y
+                let den = dx * ey - dy * ex
+                guard abs(den) > 1e-12 else { continue }
+                let t = (a.x * ey - a.y * ex) / den          // along the ray
+                let u = (a.x * dy - a.y * dx) / den          // along the segment
+                if t > 0, u >= 0, u <= 1 { out.append(t) }
             }
-            return out
+            return out.sorted()
         }
-        let line = walk(-1).reversed() + [start] + walk(1)
-        guard line.count >= 2 else { return nil }
-        // Arc from the line's end back to its start, the way that crosses the open water.
-        func bearing(_ p: P) -> Double { (atan2(p.x, p.y) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360) }
-        let from = bearing(line[line.count - 1]), to = bearing(line[0])
-        let cw = (to - from + 360).truncatingRemainder(dividingBy: 360)
-        let facingCW = (seaFacingDeg - from + 720).truncatingRemainder(dividingBy: 360)
-        let sweep = facingCW <= cw ? cw : cw - 360            // negative = anticlockwise
-        let steps = max(2, Int((abs(sweep) / 6).rounded(.up)))
-        let arc = (1..<steps).map { i in
-            Geo.destination(spot, bearingDeg: from + sweep * Double(i) / Double(steps), distanceM: radiusM)
+        let step = 2.0, n = Int(360 / step)
+        let lit: [(near: Double, far: Double)?] = (0..<n).map { i in
+            let c = crossings(Double(i) * step).filter { $0 < radiusM }
+            guard let enter = c.first else { return nil }
+            return (enter, c.count > 1 ? c[1] : radiusM)
         }
-        let edge = line.map { Coordinate(latitude: spot.latitude + $0.y / ky, longitude: spot.longitude + $0.x / kx) }
-        return edge + arc
+        // The run of lit rays around the facing (circular).
+        let f = Int(((seaFacingDeg.truncatingRemainder(dividingBy: 360) + 360) / step).rounded()) % n
+        guard let seed = (0..<n).map({ (f + ($0 % 2 == 0 ? $0 / 2 : n - ($0 + 1) / 2)) % n })
+            .prefix(Int(60 / step)).first(where: { lit[$0] != nil }) else { return nil }
+        /// The next ray carries on the same water: lit, its stretch of water overlaps its
+        /// neighbour's, and it doesn't reach the water much further out. Otherwise it is another
+        /// stretch of water behind a spit of land missing from the shore line (Parc des Dosses).
+        func continues(_ from: Int, _ to: Int) -> Bool {
+            guard let a = lit[from], let b = lit[to] else { return false }
+            return b.near <= a.far + 15 && b.near <= a.near * 1.6 + 40
+        }
+        var lo = seed, hi = seed, count = 1
+        while count < n, continues(lo, (lo - 1 + n) % n) { lo = (lo - 1 + n) % n; count += 1 }
+        while count < n, continues(hi, (hi + 1) % n) { hi = (hi + 1) % n; count += 1 }
+        let run = (0..<count).map { (lo + $0) % n }
+        func at(_ i: Int, _ d: Double) -> Coordinate { Geo.destination(spot, bearingDeg: Double(i) * step, distanceM: d) }
+        return run.map { at($0, lit[$0]!.far) } + run.reversed().map { at($0, lit[$0]!.near) }
     }
 
     /// The open water as a wedge on the map, like the My spots dial (WHE-267): a pie slice

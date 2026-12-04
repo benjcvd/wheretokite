@@ -45,9 +45,8 @@ struct SpotWindOverlay: MapContent {
     }
 
     var body: some MapContent {
-        // The open water as a soft white glow fanning out from the launch (WHE-267, WHE-295):
-        // three nested wedges with no outline, so it fades out towards the open sea and the
-        // beach edge never reads as a hard line longer than the spot. Under the arrows.
+        // The open water as a blue glow fanning out from the launch (WHE-267, WHE-295, WHE-305):
+        // three nested bands, darker near the launch, the outer one rimmed in white. Under the arrows.
         // Sized to the beach when its length is known (WHE-295). Its beach edge follows the
         // real shore when the catalogue has it (WHE-305), else a straight edge.
         if let side = MapWind.waterSide(spot, side: wind.side) {
@@ -55,7 +54,8 @@ struct SpotWindOverlay: MapContent {
             let shore = MapWind.shore(spot, side: side)
             ForEach(Self.glowBands, id: \.self) { share in
                 MapPolygon(coordinates: cl(Self.glow(at: at, side: side, shore: shore, radiusM: radius * share)))
-                    .foregroundStyle(Color.white.opacity(0.16))
+                    .foregroundStyle(Self.waterBlue.opacity(0.24))
+                    .stroke(.white.opacity(share == 1 ? 0.8 : 0), lineWidth: 1.5)
             }
         }
         if let models = modelArrows, Self.splits(models) {
@@ -88,8 +88,12 @@ struct SpotWindOverlay: MapContent {
             ?? MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg, sectorDeg: side.waterSectorDeg, radiusM: radiusM)
     }
 
+    /// The water's colour: blue with a white rim, as before WHE-295 (Ben: the white glow was
+    /// hard to see on the satellite map, WHE-305). The rim follows the real shore now.
+    static let waterBlue = Color(red: 0.2, green: 0.55, blue: 1.0)
+
     /// Radii of the water glow's bands as a share of its radius (`MapWind.glowRadius`): overlapping, they stack
-    /// to about 40 % opacity near the launch and 16 % at the rim (WHE-295).
+    /// to about 55 % opacity near the launch and 24 % at the rim (WHE-295, WHE-305).
     static let glowBands: [Double] = [1, 0.66, 0.33]
 
     /// True when the models are more than 20° apart, so the map draws more than one arrow:
