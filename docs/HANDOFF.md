@@ -657,3 +657,7 @@ The app ships a fourth language, `pt-BR` (informal "você", kite terms kept in E
 
 ## Product, 4 Dec: real shore on the spot map (WHE-305, review)
 The catalogue build now traces the OSM shore 800 m each way from each pin (`shore`, ≤16 points) and the spot map's water glow is bounded by it, so La Palme's glow corners at the dyke instead of cutting it with a straight edge. Older catalogues, second sides and small-lake discs keep the wedge. Coordinate lists are written on one line, so `Data/spots.json` gets smaller overall (735 → 611 KB) despite the new field. Live once merged and CI rebuilds the catalogue; the Worker serves it, no app release needed beyond this build's decoding (older apps ignore the field).
+
+## Lead, 4 Dec 21:00: everything validated merged locally, Croissant ideas in progress
+- Merged into main, not pushed: Forecast accuracy (WHE-285, 256, 241), App reviewer (Croissant report), France Med, Spot improvement (US, AU, EG, ZA, MX and the second passes) and Product (all of 1.3). Conflicts: LV.csv (kept Spot improvement's Vecāķi, archived Vakarbuļļi row moved to OSM way w120031448) and Models.swift (kept both sides' new fields). Engine 234, server 69 plus typecheck, app build and full catalogue (794 spots, 34 countries, no PROBLEMS) all green. `docs/HANDOFF.md` now merges with union (`.git/info/attributes`).
+- Croissant ideas: wedges (WHE-301), Before you go (WHE-302 app box, WHE-308 notes), gusts in the headline and the 4-day strip go to Product, then a phone build for Ben. "Next good day for free" waits on Ben (Pro decision of 16 Nov).
