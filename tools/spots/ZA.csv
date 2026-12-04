@@ -1,0 +1,7 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+# South Africa — format: tools/spots/README.md. Added 2026-11-21 (WHE-261). Southern-hemisphere summer season, Oct–Mar: south-easter ("Cape Doctor"), 15–30 kt.
+ZA,Cape Town,Bloubergstrand – Big Bay (Kite Beach),sea,osm:r21822253,W,"Cape Town's best-known kite beach and home of the Red Bull King of the Air. Peak season December to February on the south-easter, side-shore, 15–30 kt, waves and a busy beach; advanced riders, schools use Big Bay and Dolphin Beach for beginners.",,,,
+ZA,Cape Town,Sunset Beach (Milnerton),sea,osm:w1234253882,W,"Southern end of Blouberg beach by the Milnerton Aquatic Club; first spot to catch the south-easter. Waves and jumping, all levels, wind often better in the morning; a small fee applies at the club area.",,,pro,
+ZA,Langebaan,Langebaan Lagoon,lagoon,osm:n506089178,ENE,"Shallow flat-water lagoon, Cape Town's learning spot; wind builds around midday. Comfortable on a rising tide; the lagoon is divided into zones by the national park, so ask a school which beach to use.",,,,
+ZA,Overberg,Witsand (Breede River mouth),lagoon,osm:n11528500833,S,"Flat sheltered slick in the corner of the wide Breede river mouth, waves further out; 14–30 kt, October to April, about 3–4 h from Cape Town. Cold water.",,,,
+ZA,Eastern Cape,Jeffreys Bay,sea,osm:r1530013,E,"Wave coast known for surf; a kite school (Kite Sports) works the bay with wind on 3–4 days a week on average. Beware of surfers at the point.",,,,

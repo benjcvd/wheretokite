@@ -102,3 +102,20 @@ Chios and Ikaria have no Windy kite marker. Windy markers on the Turkish coast a
 ### Still not researched (16)
 Rhodes Plimiri (1), Apolakkia (1); Kos Theologos Wave Beach (1); Crete Platanias (3), Georgioupoli (3), Heraklion (4), Matala (4), Elounda (3), Istro West (3), Faneromeni (1); Naxos Amiti (1); Paros Santa Maria (2), Tsoukalia (2); Lesbos Sigri (3), Tsixlionta (1); Samos Svallas (1), Psili Ammos (1). Mostly unrated or one-to-two stars; they need a school source before Pro.
 Counts after: 19 spots on the islands (9 free / 10 Pro). Windy was used only to learn which spots exist; positions come from OSM.
+
+### Leftovers (WHE-254, 21 Nov)
+
+**Added as Pro (2):**
+- Kohilari, Kos: pinned on `osm:w283759503` (Κοχυλάρι beach, north side of Kefalos bay). Sources: [Jet2](https://www.jet2holidays.com/poi/kos/kohilari-kite-centre), [kos.gr](https://kos.gr/activities/wind-and-kite-surfing), [kite-and-windsurfing-guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/kohilari-kos-kos-eastern-aegean-islands-greece.html), [unplug](https://www.unplug-kitesurf.com/spots/kos-kohilari-greece). Notes keep the Kefalos-bay ban rumour.
+- Kremasti, Rhodes (Air Riders marker): pinned on `osm:w350096695`, the beach beside Kremasti village (faces NNW, Apple Maps agrees). Sources: [iksurfmag school page](https://www.iksurfmag.com/schools/air-riders-kite-procenter/), [Manawa provider page](https://www.manawa.com/en/providers/3659-air-riders-kite-pro-center): school on the beach. Check on the map that the pin is the school's beach.
+
+**Still left out (4), no local source:**
+
+| Windy marker | Why |
+|---|---|
+| Falasarna, Crete (5) | [kite-and-windsurfing-guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/phalasarna-kriti-crete-greece.html) says kiting is banned in summer (parasols); no school; the small bay by the port is not an OSM beach |
+| Rethymno, Crete (4) | Only unplug and Holidify; no school in Rethymno |
+| Kalamion, Crete (4) | Only Holidify; no school |
+| Tingaki, Kos (3) | Only Jet2 marketing copy; schools are at Mastichari and Psalidi |
+
+Counts after: Greece 38 spots (islands 20: 9 free / 11 Pro).

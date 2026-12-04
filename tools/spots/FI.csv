@@ -1,11 +1,13 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned
 # Finland — format: tools/spots/README.md
-# Not web-verified: well-known spots from general knowledge, pinned with OSM beach features.
+# Checked 21 Nov 2026 (WHE-198) against guides, schools and Windguru.
 # No tide. Ice from about December to April (snowkiting then).
 FI,Satakunta,Yyteri (Pori),sea,osm:r7699732,W,"Finland's best-known kite beach: long, shallow sand beach, flat to small waves. All levels; bathing area in summer.",,,,
-FI,Pohjois-Pohjanmaa,Kalajoki – Hiekkasärkät,sea,q:Kalajoen Hiekkasärkät,W,"Long, shallow dune beach on the Gulf of Bothnia; flat to small waves.",,,,
-FI,Pohjois-Pohjanmaa,Oulu – Nallikari,sea,osm:w28610630,W,"Shallow sand beach by Oulu, flat water; snowkiting on the sea ice in winter.",,,,
+FI,Pohjois-Pohjanmaa,Kalajoki – Hiekkasärkät,sea,osm:r309519,W,"Long, shallow dune beach on the Gulf of Bothnia; flat to small waves. Finland's biggest surf centre (Rautio Sports, kite courses and rental) is at the campsite.",,,,
+FI,Pohjois-Pohjanmaa,Oulu – Nallikari,sea,osm:w28610630,W,"Shallow sand beach by Oulu, flat water; the local paper photographs kiters here in strong wind. Snowkiting on the sea ice in winter. Cold water outside summer.",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # archived: uncertain reputation — city beach, reputation uncertain
 FI,Uusimaa,Helsinki – Aurinkolahti,sea,osm:w33360539,S,"Vuosaari city beach, shallow and flat; best in southerly winds. Bathing area in summer.",,,archived,
+# archived: unrated on Windguru; Visit Hanko names kiting there but the only fitting OSM beach is the harbour-side bathing beach (faces SE) and the build marks it as needing a ferry, so it is kept for a later look (WHE-198)
+FI,Uusimaa,Hanko – Tulliniemi,sea,osm:w195271204,SE,"Hanko sits at the tip of a peninsula, so there is almost always a beach that suits the wind (5 to 10 minutes' drive between them); sandy and shallow, knee-deep. Visit Hanko names the beach by Tulliniemi, plus Tuuliniemi and Silversand. Rentals are limited.",,,archived,
