@@ -214,7 +214,7 @@ struct ReportIssueSheet: View {
             body["spotName"] = spot.name
         }
         if kind == .missingSpot { body["missingSpot"] = String(missingName.prefix(200)) }
-        if await ServerClient.post("v1/report", body) {
+        if await ServerClient.post("v1/report", body, attested: true) {
             withAnimation { sent = true }
             return
         }

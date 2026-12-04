@@ -678,3 +678,5 @@ On iOS 26 the glass Start button is see-through, so the disclaimer showed behind
 ## Product, 3 Dec: Brazilian Portuguese (WHE-257)
 
 The app ships a fourth language, `pt-BR` (informal "você", kite terms kept in English as Brazilian riders use them, "terral" next to offshore where it helps). It's the first region-coded localization, so Me → Language now matches ids by language as well as exactly. The store text (section 3d of the App Store doc) promises Brazil spots: paste it only once WHE-259 is live. In review for the wording.
+
+**WHE-291 (3 Dec):** app reports now carry an App Attest proof (fresh key per report, Worker checks it against Apple's pinned root with no storage, `server/src/attest.ts`). Reports without proof, from older versions or scripts, get at most `REPORT_UNVERIFIED_PER_DAY` (5) of the 15 daily issues. It only takes effect after a Worker deploy, and it hasn't yet been tested against a real attestation from Apple: the first report from an iPhone build will tell (its issue footer must not say "copy not verified").

@@ -10,7 +10,7 @@ export async function handleIngest(
   kind: IngestKind,
   log: (line: string) => void = console.log,
   /** Called with the validated payload after logging (reports -> GitHub issue). */
-  after?: (payload: Record<string, unknown>, country?: string) => Promise<void>,
+  after?: (payload: Record<string, unknown>, country: string | undefined, body: Uint8Array) => Promise<void>,
 ): Promise<Response> {
   const bytes = await readLimited(request, MAX_INGEST_BYTES);
   let payload: unknown;
@@ -25,6 +25,6 @@ export async function handleIngest(
   // No IP or other identifier is logged; country is coarse and useful for spot coverage.
   const cf = (request as Request & { cf?: { country?: string } }).cf;
   log(JSON.stringify({ kind, bytes: bytes.byteLength, country: cf?.country, payload }));
-  if (after && !Array.isArray(payload)) await after(payload as Record<string, unknown>, cf?.country);
+  if (after && !Array.isArray(payload)) await after(payload as Record<string, unknown>, cf?.country, bytes);
   return new Response(null, { status: 204 });
 }

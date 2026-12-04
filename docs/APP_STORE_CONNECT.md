@@ -313,6 +313,11 @@ Not collected: contact info, health, financial info, precise location (the start
 from the phone to Apple Maps directly, which is Apple's own service), identifiers, purchases,
 contacts, browsing or search history, sensitive info.
 
+App Attest (WHE-291): each report carries a one-time proof from Apple that it comes from the
+genuine app. The key is new for every report and never reused, so it isn't an identifier and
+nothing is linked to the rider: nothing to declare. It's authentication, so the encryption
+answer stays exempt.
+
 Directions: the phone hands the spot to Apple Maps, Google Maps or Waze (the rider's pick). That is
 the rider opening another app, not collection by WhereToKite: nothing to declare, no SDK involved.
 

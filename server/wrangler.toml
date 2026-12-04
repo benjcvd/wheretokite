@@ -13,6 +13,9 @@ CATALOG_URL = "https://raw.githubusercontent.com/benjcvd/wheretokite/main/Data/s
 GITHUB_REPO = "benjcvd/wheretokite"
 # At most this many app reports become GitHub issues per rolling 24 h; the rest are only logged.
 REPORT_ISSUES_PER_DAY = "15"
+# Of those, how many may come from copies of the app that don't prove they're genuine with
+# App Attest (older versions, or a script). Set to "0" once old versions are gone.
+REPORT_UNVERIFIED_PER_DAY = "5"
 # Shown on /privacy and /support (the App Store links to both).
 OPERATOR_NAME = "Benjamin Chevignard"
 # CONTACT_EMAIL is a secret (the repo is public): npx wrangler secret put CONTACT_EMAIL
