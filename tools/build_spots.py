@@ -44,6 +44,9 @@ Pipeline
   5. Checks: distance to shore, duplicate spots (< 1 km, same water and facing), OSM kite objects
      nearby (corroboration), and reference orientations; the script exits 1 if
      a reference is off by more than 30 deg or a spot is unusable.
+  6. Shore: the coastline or lake edge 800 m each way from the pin, simplified to at
+     most 16 points, in `shore` ([lat, lon] pairs): the spot map draws the water
+     against it (WHE-305).
 """
 
 import argparse
