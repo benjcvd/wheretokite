@@ -10,6 +10,9 @@ struct WhereToKiteApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                // Past xxxLarge the results break (score "…", names cut, times one digit per
+                // line): cap every screen there until each layout handles accessibility sizes.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .environment(profiles)
                 .environment(userSpots)
                 .environment(plan)

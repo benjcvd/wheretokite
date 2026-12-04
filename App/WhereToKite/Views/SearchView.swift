@@ -10,20 +10,45 @@ struct SearchView: View {
     @State private var options = SearchOptions.load()
     @State private var model = SearchModel()
     @State private var path: [String] = []
+    /// The spot pages on the stack, as last shown. A refresh that fails (offline on the beach)
+    /// clears `model.result`; the open page keeps this copy instead of going blank (WHE-281).
+    @State private var shown: [String: ShownSpot] = [:]
     @State private var sheet: Sheet?
     /// Bumped to re-run the search with unchanged options (back in the foreground later on).
     @State private var refresh = 0
     @Environment(\.scenePhase) private var scenePhase
     @Namespace private var zoom
+    /// iPhone SE-sized screen: the large title gives way to an inline one so the top spot's
+    /// hours and wind clear the tab bar (WHE-274).
+    @State private var shortScreen = false
 
     enum Sheet: String, Identifiable {
         case profile, start, drive, conditions
         var id: String { rawValue }
     }
 
+    struct ShownSpot {
+        var rec: SpotRecommendation
+        var day: String
+    }
+
+    private func spot(_ id: String) -> ShownSpot? {
+        Self.spot(id, live: model.result?.recommendations, day: model.result?.request.day, shown: shown)
+    }
+
+    /// The spot as the live result has it, else as it was last shown.
+    static func spot(_ id: String, live: [SpotRecommendation]?, day: String?,
+                     shown: [String: ShownSpot]) -> ShownSpot? {
+        if let day, let rec = live?.first(where: { $0.id == id }) {
+            return ShownSpot(rec: rec, day: day)
+        }
+        return shown[id]
+    }
+
     private struct SearchKey: Equatable {
         var options: SearchOptions
         var profile: RiderProfile?
+        var windModel: WindModel
         var userSpots: [Spot]
         var refresh: Int
     }
@@ -35,7 +60,10 @@ struct SearchView: View {
                     controls
                     if let profile = profiles.profile {
                         ResultsSection(model: model, options: options, profile: profile, zoom: zoom,
-                                       open: { path.append($0) },
+                                       open: { id in
+                                           if let s = spot(id) { shown[id] = s }
+                                           path.append(id)
+                                       },
                                        retry: { Task { await run() } },
                                        goToDay: { day in withAnimation(.snappy) { options.day = day } })
                     }
@@ -45,6 +73,16 @@ struct SearchView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Where to kite?")
+            .navigationBarTitleDisplayMode(shortScreen ? .inline : .automatic)
+            .toolbar {
+                if model.progress != nil && model.result != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        ProgressView().controlSize(.small)
+                            .accessibilityLabel("Updating")
+                            .accessibilityIdentifier("searching")
+                    }
+                }
+            }
             .refreshable { await run() }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
@@ -55,7 +93,8 @@ struct SearchView: View {
                     refresh += 1   // an hour-old answer: forecasts may have moved
                 }
             }
-            .task(id: SearchKey(options: options, profile: profiles.profile, userSpots: userSpots.spots,
+            .task(id: SearchKey(options: options, profile: profiles.profile,
+                                windModel: plan.windModel(profiles.windModel), userSpots: userSpots.spots,
                                 refresh: refresh)) {
                 // Short debounce so a burst of taps triggers one search.
                 if model.result != nil {
@@ -66,11 +105,17 @@ struct SearchView: View {
                 await run()
             }
             .navigationDestination(for: String.self) { id in
-                if let result = model.result, let profile = profiles.profile,
-                   let rec = result.recommendations.first(where: { $0.id == id }) {
-                    SpotDetailView(rec: rec, day: DayOption.with(id: result.request.day), profile: profile)
+                if let s = spot(id), let profile = profiles.profile {
+                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile)
                         .zoomDestination(id, in: zoom)
                 }
+            }
+            .onChange(of: model.generation) {
+                // A fresh answer: open pages follow it; spots that dropped out keep their last copy.
+                for id in path { if let s = spot(id) { shown[id] = s } }
+            }
+            .onChange(of: path) { _, ids in
+                shown = shown.filter { ids.contains($0.key) }
             }
             .sheet(item: $sheet) { sheet in
                 switch sheet {
@@ -87,14 +132,23 @@ struct SearchView: View {
                 }
             }
         }
+        // Full height (size plus bars), so switching the title style can't flip the answer.
+        .onGeometryChange(for: Bool.self) { proxy in
+            proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom < Self.shortScreenHeight
+        } action: { shortScreen = $0 }
     }
+
+    /// Under this height (points) the screen counts as small: iPhone SE is 667, the smallest
+    /// current iPhones about 812.
+    static let shortScreenHeight: CGFloat = 700
 
     private func run() async {
         guard let profile = profiles.profile else { return }
         // Options saved under another plan (e.g. a 10 h drive) are brought within this one.
         let allowed = plan.clamp(options)
         if allowed != options { options = allowed }
-        await model.run(allowed, profile: plan.scoringProfile(profile), userSpots: userSpots.spots,
+        await model.run(allowed, profile: plan.scoringProfile(profile), windModel: plan.windModel(profiles.windModel),
+                        userSpots: userSpots.spots,
                         proSpots: plan.entitlements.proSpots,
                         lookaheadDays: plan.entitlements.nextWindow ? plan.entitlements.forecastDays : 0)
     }
@@ -156,15 +210,17 @@ struct SearchView: View {
     }
 }
 
-/// One search choice on the Kite tab: a small caption over the current value, with a tinted icon
-/// and a chevron so it reads as tappable. Same card look as the day strip.
+/// One search choice on the Kite tab: a small caption over the current value, with a tinted icon.
+/// Same card look as the day strip.
 private struct OptionTile: View {
     let caption: String
     let value: String
     let systemImage: String
 
     var body: some View {
-        HStack(spacing: 10) {
+        // No chevron: its room goes to the text, so "Trayecto máximo" and "75 kg · 9 · 12 m" fit
+        // on an iPhone SE (WHE-274). The card look already reads as a button.
+        HStack(spacing: 8) {
             Image(systemName: systemImage)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.tint)
@@ -180,9 +236,6 @@ private struct OptionTile: View {
                     .minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.down")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(.tertiary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
@@ -190,6 +243,7 @@ private struct OptionTile: View {
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
+
 }
 
 // MARK: - Day strip

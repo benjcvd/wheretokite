@@ -281,6 +281,10 @@ struct VerdictBanner: View {
         .accessibilityIdentifier("verdictBanner")
     }
 
+    /// A Go only says "Everything lines up", which the hero's "Go · 81" already says (WHE-283).
+    /// Softer verdicts keep it: their sentence (forecast can shift, held back, safety rule) is new.
+    static func repeatsHero(_ rec: SpotRecommendation) -> Bool { rec.kiteVerdict == .go }
+
     private var detail: String {
         rec.safetyReason.map(Vocab.safetyReason) ?? rec.goHeldBack.map(Vocab.goHeldBack) ?? Vocab.verdictMeaning(verdict)
     }

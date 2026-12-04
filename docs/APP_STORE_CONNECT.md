@@ -48,7 +48,7 @@ sale. Your call.
 | Subtitle (30 max) | `Best kite spot for your day` |
 | Category | Primary: **Sports**. Secondary: **Weather** |
 | Privacy policy URL | `https://wheretokite-api.wheretokite-api.workers.dev/privacy`: entered on the **App Privacy** page (Edit next to Privacy Policy), once per language |
-| Support URL | `https://wheretokite-api.wheretokite-api.workers.dev/support`: entered on the **version 1.0** page, once per language (English, Spanish, French) |
+| Support URL | `https://wheretokite-api.wheretokite-api.workers.dev/support`: entered on the **version 1.0** page, once per language (English, Spanish, French, Portuguese) |
 | Marketing URL | leave empty |
 | Copyright | `2026 Benjamin Chevignard` (or your company name): on the **version 1.0** page, General App Information block, below the build |
 | Content rights | "Yes, it contains third-party content, and I have the rights": weather from Open-Meteo (CC BY 4.0) and spots from OpenStreetMap (ODbL), both credited in the app |
@@ -223,6 +223,65 @@ Données météo : Open-Meteo.com. Spots : © contributeurs OpenStreetMap.
 kitesurf,kite,vent,prévision,météo,plage,marée,rafales,nœuds,aile,eau plate,glisse,kiteboard
 ```
 
+## 3d. Store listing in Brazilian Portuguese
+
+**Paste this only once the Brazil spots are live in the app** (they come with the spot
+catalogue, no app release needed): the text promises spots in Brazil.
+
+Same steps as [Spanish](#3b-store-listing-in-spanish), with **Portuguese (Brazil)** as the
+language. The app itself is in Brazilian Portuguese from this version on; iPhones set to
+European Portuguese should get it too (not checked on a device). Without a **Portuguese (Portugal)** store page, the App Store
+in Portugal shows the English one.
+
+| Field | Value |
+|---|---|
+| Subtitle (30 max) | `Spots de kite conforme o vento` |
+
+**Promotional text**:
+
+```
+Ranking dos spots de kitesurf ao seu alcance conforme a previsão de vento, para o dia e o horário que você escolher. Brasil, Europa e Marrocos.
+```
+
+**Description**:
+
+```
+O WhereToKite mostra em quais spots de kitesurf as condições vão estar melhores para um dia e um horário específicos.
+
+Você informa o ponto de partida, o tempo máximo de trajeto, o dia e o horário (manhã, tarde, fim de tarde ou horário personalizado). O app consulta a previsão de cada spot que você alcança nesse tempo e monta um ranking, com a melhor janela de duas horas de cada um. Trajetos de até três horas e previsão de até quatro dias.
+
+COMO A NOTA É CALCULADA
+Você informa uma vez seu peso, seu nível e seus kites. Cada hora recebe uma nota conforme:
+• a força do vento, comparada com a faixa de uso dos seus kites;
+• a constância do vento (rajadas em relação ao vento médio);
+• a direção do vento em relação à orientação da praia. Vento offshore (terral) recebe nota zero.
+
+SPOTS
+Spots de kitesurf conhecidos no Brasil, na Europa e no Marrocos. A orientação de cada praia é calculada a partir dos dados de mapa do OpenStreetMap e conferida. Nos spots que dependem da maré, a previsão de maré entra na conta, assim como as proibições sazonais e as áreas de banho.
+
+SEGURANÇA
+Horas com risco de tempestade, horas noturnas e períodos de proibição recebem nota zero. Um índice de confiança mostra o quanto os modelos meteorológicos concordam para o dia escolhido.
+
+OUTROS RECURSOS
+• Tempos de trajeto calculados com os Mapas da Apple.
+• Gráfico hora a hora de vento e rajadas para cada spot, e rotas até lá.
+• Adicione seus próprios spots, que entram no ranking como os outros.
+• Relate um erro em um spot pelo app; as correções chegam a todos sem atualizar o app.
+
+DADOS PESSOAIS
+Não precisa de conta. Seu perfil e seus spots ficam no seu celular. Sem anúncios e sem rastreamento.
+
+As notas são estimativas feitas a partir de previsões do tempo e não são um conselho de segurança. Sempre confira as condições e as regras locais no spot.
+
+Dados meteorológicos: Open-Meteo.com. Spots: © colaboradores do OpenStreetMap.
+```
+
+**Keywords**:
+
+```
+kitesurf,kite,vento,previsão,praia,maré,rajadas,nós,tempo,flat,lagoa,velejar,kiteboard
+```
+
 ## 4. Screenshots
 
 - iPhone only (the app is iPhone-only): **6.9" display, 1320 × 2868 px** (iPhone 16 Pro Max /
@@ -254,8 +313,13 @@ Not collected: contact info, health, financial info, precise location (the start
 from the phone to Apple Maps directly, which is Apple's own service), identifiers, purchases,
 contacts, browsing or search history, sensitive info.
 
-Directions: the phone hands the spot to Apple Maps or Google Maps (the rider's pick). That is the
-rider opening another app, not collection by WhereToKite: nothing to declare, no SDK involved.
+App Attest (WHE-291): each report carries a one-time proof from Apple that it comes from the
+genuine app. The key is new for every report and never reused, so it isn't an identifier and
+nothing is linked to the rider: nothing to declare. It's authentication, so the encryption
+answer stays exempt.
+
+Directions: the phone hands the spot to Apple Maps, Google Maps or Waze (the rider's pick). That is
+the rider opening another app, not collection by WhereToKite: nothing to declare, no SDK involved.
 
 These match `App/WhereToKite/PrivacyInfo.xcprivacy` and the `/privacy` page. If one of them
 changes, update all three.

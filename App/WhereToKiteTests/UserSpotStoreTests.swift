@@ -189,3 +189,26 @@ final class TimeZoneLabelTests: XCTestCase {
         XCTAssertEqual(r.windowInMyTime, "15–19h")   // 14:00 at the spot is 15:00 on the phone
     }
 }
+
+/// An open spot page survives a refresh that fails or drops the spot (WHE-281).
+final class OpenSpotPageTests: XCTestCase {
+    func rec(_ id: String, score: Int) throws -> SpotRecommendation {
+        let spot = try JSONDecoder().decode(Spot.self, from: Data(#"{"id":"\#(id)","name":"X","latitude":0,"longitude":0}"#.utf8))
+        return SpotRecommendation(spot: spot, driveMinutes: 60, driveIsEstimate: false, windScore: score,
+                                  finalScore: score, window: (14, 18), hours: [], reason: "")
+    }
+
+    func testLiveResultWins() throws {
+        let old = SearchView.ShownSpot(rec: try rec("a", score: 50), day: "2026-11-27")
+        let s = SearchView.spot("a", live: [try rec("a", score: 80)], day: "2026-11-27", shown: ["a": old])
+        XCTAssertEqual(s?.rec.finalScore, 80)
+    }
+
+    func testFailedRefreshKeepsLastShown() throws {
+        let old = SearchView.ShownSpot(rec: try rec("a", score: 50), day: "2026-11-27")
+        XCTAssertEqual(SearchView.spot("a", live: nil, day: nil, shown: ["a": old])?.rec.finalScore, 50)
+        XCTAssertEqual(SearchView.spot("a", live: [try rec("b", score: 90)], day: "2026-11-27",
+                                       shown: ["a": old])?.rec.finalScore, 50)
+        XCTAssertNil(SearchView.spot("a", live: nil, day: nil, shown: [:]))
+    }
+}

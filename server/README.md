@@ -56,10 +56,15 @@ How the cache works:
    coordinates rounded to 4 decimals (about 11 m). Per-location values of `timezone` and
    `elevation` are part of that location's key.
 2. Each key is looked up in an in-memory LRU, which belongs to one Worker instance and is
-   instant. On a miss it is then looked up in the Cloudflare Cache API, which is shared by
-   every instance in a data centre.
+   instant. Locations still missing are then looked up in the Cloudflare Cache API, which is
+   shared by every instance in a data centre. There the locations are grouped by 2-degree
+   square ("tile"): one entry per tile holds all its cached locations, so a 100-spot search
+   costs about 4 to 12 Cache API calls instead of 100. Every Cache API call is a subrequest
+   (50 per request on the free plan): a request may make 20 lookups and 20 stores, counted
+   apart so lookups never use up the stores.
 3. Only the missing locations go to Open-Meteo, at most 100 locations per upstream request,
-   with the requests sent in parallel. Each location's JSON is stored separately.
+   with the requests sent in parallel. Each location is kept in memory, and each tile that
+   gained a location is stored again with what it already held plus this request's locations.
 4. The response is put back together in the caller's order.
 
 Each location stays cached for **1 hour** on forecast and marine, because Open-Meteo updates
@@ -115,8 +120,19 @@ the last good copy keeps being served, so a broken push can't break the app.
   (`REPORT_LIMITER`; 60 s is the shortest window Cloudflare offers). On top of that, at most
   `REPORT_ISSUES_PER_DAY` (default 15) reports become GitHub issues per rolling 24 h, all users
   together: before filing, the Worker counts today's `report` issues, and if the ceiling is
-  reached or GitHub can't answer, the report is only logged (`github_issue_skipped`). The app
-  still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+  reached or GitHub can't answer, the report is only logged (`github_issue_skipped`). A report
+  that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing,
+  punctuation, country and app version) is dropped before counting (`reason: "duplicate"`), so
+  one phone resending the same text can't use up the day. The app still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+- **Genuine copies only** (App Attest, `src/attest.ts`, WHE-291). The app makes a fresh
+  Secure Enclave key per report, has Apple attest it with SHA-256 of the exact body as client
+  data, and sends `X-App-Attest-Key` + `X-App-Attest` (base64). The Worker checks the chain to
+  Apple's pinned App Attestation root, the nonce (binds the body), the key id, the app id
+  (`YMM4B4C582.com.benjcvd.wheretokite`), counter 0 and the environment; no storage needed.
+  A forged attestation is only logged (`reason: "attestation_<why>"`). A report with no
+  attestation (older versions, scripts) is filed only while fewer than
+  `REPORT_UNVERIFIED_PER_DAY` (default 5) such issues exist today (`reason: "unverified_cap"`);
+  their footer says "copy not verified". Set it to `"0"` once old versions are gone.
 
 ## Deploying (owner)
 

@@ -135,9 +135,12 @@ public struct SearchResult: Sendable {
     /// (user spots included), nil when there is no spot at all.
     public var nearestSpotKm: Double?
     /// No result because the start point is far from every spot, e.g. in the US where App
-    /// Review tests: the app says WhereToKite covers Europe and Morocco (WHE-151), instead of
+    /// Review tests: the app says where WhereToKite has spots (WHE-151), instead of
     /// "allow a longer drive". Set from `Recommender.coverageKm`.
     public var outsideCoverage = false
+    /// Where the catalogue has spots, for the out-of-coverage message (WHE-255). Set only
+    /// when `outsideCoverage`.
+    public var coverage: [CoverageArea] = []
     /// Today, and no spot has an hour left that the rider can reach in time: the session is
     /// over (WHE-161). The app says so and points to tomorrow.
     public var sessionOver: Bool {
@@ -199,7 +202,8 @@ public struct Recommender: Sendable {
     public var goPolicy = GoPolicy()
     /// A start point with no spot within this distance is outside the coverage (WHE-151).
     /// 500 km: every big city of the EU, Norway and Morocco has a spot nearer (Warsaw 317,
-    /// Belgrade 303, Ouarzazate 277); Kyiv (674), Moscow, Iceland and America don't.
+    /// Belgrade 303, Ouarzazate 277); Kyiv (674), Moscow and Iceland don't. Works the same in
+    /// any country the catalogue adds: the check is distance only, never a region list.
     public var coverageKm = 500.0
 
     public init(spots: [Spot], forecast: ForecastProvider, driveTime: DriveTimeProvider,
@@ -282,7 +286,10 @@ public struct Recommender: Sendable {
             estimates.merge(await driveTime.driveMinutes(from: request.origin, to: reach.map(\.spot))) { _, b in b }
         }
 
-        let forecasts = try await forecast.forecasts(for: reach.map(\.spot), day: request.day)
+        // Wave height only when the rider picked flat or wavy water (WHE-286).
+        let forecasts = (try await forecast.forecasts(for: reach.map(\.spot), days: [request.day],
+                                                      waves: request.water != .either)[request.day] ?? [:])
+            .mapValues { $0.pinned(to: request.windModel) }
         let scorer = Scorer(profile: profile, intensity: request.intensity, rules: rules)
 
         // Step 3: score everything with provisional drive times.
@@ -362,6 +369,7 @@ public struct Recommender: Sendable {
         var result = SearchResult(request: request, recommendations: recs, excluded: excluded, stats: stats)
         result.nearestSpotKm = spots.lazy.map { Geo.distanceKm(request.origin, $0.coordinate) }.min()
         result.outsideCoverage = recs.isEmpty && (result.nearestSpotKm ?? .infinity) > coverageKm
+        if result.outsideCoverage { result.coverage = CoverageArea.areas(of: spots) }
         return result
     }
 
@@ -432,14 +440,15 @@ public struct Recommender: Sendable {
         let (reach, _) = reachable(from: request.origin, maxDriveMinutes: request.maxDriveMinutes,
                                    estimator: estimator, slack: 1)
         guard !reach.isEmpty, !days.isEmpty,
-              let forecasts = try? await forecast.forecasts(for: reach.map(\.spot), days: days) else { return nil }
+              let forecasts = try? await forecast.forecasts(for: reach.map(\.spot), days: days,
+                                                          waves: request.water != .either) else { return nil }
         let scorer = Scorer(profile: profile, intensity: request.intensity, rules: rules)
         for day in days.sorted() {
             var r = request
             r.day = day
             var best: SpotRecommendation?
             for c in reach {
-                guard let f = forecasts[day]?[c.spot.id] else { continue }
+                guard let f = forecasts[day]?[c.spot.id]?.pinned(to: r.windModel) else { continue }
                 var hours = f.hours.filter { r.hours.contains($0.hour) }.map { scorer.score($0, sides: c.spot.allSides) }
                 hours = Self.applySafety(c.spot, to: hours, day: day)
                 hours = Self.applyStormBuffer(hours, day: f.hours, rules: rules)

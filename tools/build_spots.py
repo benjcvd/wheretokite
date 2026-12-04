@@ -44,6 +44,9 @@ Pipeline
   5. Checks: distance to shore, duplicate spots (< 1 km, same water and facing), OSM kite objects
      nearby (corroboration), and reference orientations; the script exits 1 if
      a reference is off by more than 30 deg or a spot is unusable.
+  6. Shore: the coastline or lake edge 800 m each way from the pin, simplified to at
+     most 16 points, in `shore` ([lat, lon] pairs): the spot map draws the water
+     against it (WHE-305).
 """
 
 import argparse
@@ -94,6 +97,9 @@ LOCAL_STRAIGHT_R = 0.97     # ...only if the shore is this straight within LOCAL
 LOCAL_MIN_TURN = 10.0       # ...and it differs this much from the wide average
 LOCAL_MAX_TURN = 45.0       # ...but not more (the side of a jetty is not the beach)
 MIN_WATER_EXTENT = 800.0    # ignore ponds smaller than this (bbox diagonal)
+SHORE_TRACE_M = 800.0       # shore drawn on the spot map: this far each side of the pin (WHE-305)
+SHORE_MAX_POINTS = 16       # ...simplified to at most this many points
+SHORE_TOLERANCE_M = 15.0    # ...dropping bends smaller than this (raised until it fits)
 
 COMPASS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
              "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
@@ -489,6 +495,111 @@ class Coastline:
         return mean, dist, R
 
 
+def _join_lines(lines):
+    """Polylines that share end points -> longer chains (an OSM water relation's member ways)."""
+    pool = [list(l) for l in lines if len(l) >= 2]
+    chains = []
+    while pool:
+        ch = pool.pop()
+        grown = True
+        while grown and ch[0] != ch[-1]:
+            grown = False
+            for i, l in enumerate(pool):
+                if l[0] == ch[-1]:
+                    ch += l[1:]
+                elif l[-1] == ch[-1]:
+                    ch += l[-2::-1]
+                elif l[-1] == ch[0]:
+                    ch = l[:-1] + ch
+                elif l[0] == ch[0]:
+                    ch = l[:0:-1] + ch
+                else:
+                    continue
+                pool.pop(i)
+                grown = True
+                break
+        chains.append(ch)
+    return chains
+
+
+def simplify(pts, tol):
+    """Douglas-Peucker on [(x, y)] -> the kept indexes, ends included."""
+    keep = {0, len(pts) - 1}
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        i, j = stack.pop()
+        best, bi = 0.0, None
+        for k in range(i + 1, j):
+            d, _ = point_seg(pts[k][0], pts[k][1], pts[i][0], pts[i][1], pts[j][0], pts[j][1])
+            if d > best:
+                best, bi = d, k
+        if bi is not None and best > tol:
+            keep.add(bi)
+            stack += [(i, bi), (bi, j)]
+    return sorted(keep)
+
+
+def shore_trace(lines, lat, lon, along=SHORE_TRACE_M, max_points=SHORE_MAX_POINTS):
+    """The shore next to the pin, for the spot map (WHE-305): `along` metres each way from the
+    nearest shore point, following the OSM line (coastline, or a lake / lagoon edge), simplified
+    to at most `max_points` [lat, lon] pairs rounded to 5 decimals. None if no shore is near."""
+    proj = LocalProj(lat, lon)
+    best = None  # (dist, chain xy, seg, t, closed)
+    for ch in _join_lines(lines):
+        pts = [proj.xy(*p) for p in ch]
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            if min(a[0], b[0]) > COAST_SEARCH or max(a[0], b[0]) < -COAST_SEARCH or \
+                    min(a[1], b[1]) > COAST_SEARCH or max(a[1], b[1]) < -COAST_SEARCH:
+                continue
+            d, t = point_seg(0.0, 0.0, a[0], a[1], b[0], b[1])
+            if best is None or d < best[0]:
+                best = (d, pts, i, t, ch[0] == ch[-1])
+    if best is None or best[0] > MAX_SHORE_DIST:
+        return None
+    _, pts, si, t, closed = best
+    n = len(pts) - 1   # segments
+    a, b = pts[si], pts[si + 1]
+    start = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+    perimeter = sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(n))
+    reach = min(along, perimeter / 2) if closed else along
+
+    def walk(direction):
+        out, here, rem = [], start, reach
+        i = si + 1 if direction == 1 else si   # next vertex index
+        for _ in range(n + 1):
+            if i > n or i < 0:
+                if not closed:
+                    break
+                i = 1 if i > n else n - 1   # wrap past the repeated first/last vertex
+            nxt = pts[i]
+            L = math.hypot(nxt[0] - here[0], nxt[1] - here[1])
+            if L >= rem:
+                f = rem / L if L else 0.0
+                out.append((here[0] + f * (nxt[0] - here[0]), here[1] + f * (nxt[1] - here[1])))
+                break
+            out.append(nxt)
+            here, rem = nxt, rem - L
+            i += direction
+        return out
+
+    line = walk(-1)[::-1] + [start] + walk(1)
+    if len(line) < 2:
+        return None
+    tol = SHORE_TOLERANCE_M
+    keep = simplify(line, tol)
+    while len(keep) > max_points:
+        tol *= 1.5
+        keep = simplify(line, tol)
+    out = []
+    for k in keep:
+        la, lo = proj.latlon(*line[k])
+        pair = [round(la, 5), round(lo, 5)]
+        if not out or pair != out[-1]:
+            out.append(pair)
+    return out if len(out) >= 2 else None
+
+
 def prefer_local(facing, local, local_r, hint):
     """True when the straight shore right at the pin should set the facing instead of the
     +-400 m average: the shore bends within the window (a dyke, a point) and the riders
@@ -570,7 +681,8 @@ def sea_orientation(lat, lon, hint):
         res = loc
     wide = coast.seaward(lat, lon, window=1500.0, hit=hit)
     return {"facing": res[0], "dist": res[1], "R": res[2], "lat": lat, "lon": lon,
-            "snapped": snapped, "wide": wide[0] if wide else None, "src": "osm-coastline"}
+            "snapped": snapped, "wide": wide[0] if wide else None, "src": "osm-coastline",
+            "shore": shore_trace(coast.chains, lat, lon)}
 
 
 # ---------------------------------------------------------------- inland water
@@ -718,7 +830,8 @@ def water_orientation(lat, lon, hint):
         facing, R = fl, Rl
     wide, _ = mean_around(1500.0)
     return {"facing": facing, "dist": d, "R": R, "lat": lat, "lon": lon, "snapped": snapped,
-            "wide": wide, "src": "osm-water", "water": poly.name}
+            "wide": wide, "src": "osm-water", "water": poly.name,
+            "shore": shore_trace(poly.lines, lat, lon)}
 
 
 # ---------------------------------------------------------------- spots
@@ -1147,6 +1260,20 @@ def island_of(lat, lon, strict=False):
     return best[1:] if best else None
 
 
+_NUM = r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
+_PAIR = re.compile(r"\[\s+(%s),\s+(%s)\s+\]" % (_NUM, _NUM))
+_PAIRS = re.compile(r"\[\s+(\[%s, %s\](?:,\s+\[%s, %s\])*)\s+\]" % ((_NUM,) * 4))
+
+
+def dump_catalog(doc):
+    """The catalogue as indented JSON, but each list of [lat, lon] pairs (shore, island
+    outline) on one line: one number per line made the shores of WHE-305 10x bigger."""
+    text = json.dumps(doc, ensure_ascii=False, indent=2)
+    text = _PAIR.sub(r"[\1, \2]", text)
+    text = _PAIRS.sub(lambda m: "[" + re.sub(r",\s+", ", ", m.group(1)) + "]", text)
+    return text + "\n"
+
+
 def write_review(review, path):
     """Spots whose direction Apple Maps doesn't confirm, with map links, for a human look."""
     lines = ["# Spots to review", "",
@@ -1216,6 +1343,8 @@ def main():
         }
         if r["sector"] != 180:
             spot["waterSectorDeg"] = r["sector"]
+        if o.get("shore"):
+            spot["shore"] = o["shore"]   # the main side's shore, drawn on the spot map (WHE-305)
         if r["tide"]:
             spot["tide"] = r["tide"]
         if r["tier"] == "pro":
@@ -1447,8 +1576,7 @@ def main():
     for path in [args.out] + args.also:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(doc, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+            f.write(dump_catalog(doc))
         print("wrote %s" % path)
     return 1 if problems else 0
 

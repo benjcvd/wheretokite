@@ -1,9 +1,14 @@
 // Open-Meteo proxy with a per-location shared cache.
 //
-// A request for N locations is split into N cache entries (one per location), so two users
-// whose searches overlap on 290 of 300 spots share 290 entries. Only the missing locations
-// go upstream, in as few multi-location requests as possible (<= UPSTREAM_CHUNK each), and
-// the response is reassembled in the caller's order with exactly Open-Meteo's shape.
+// A request for N locations is split into N cached locations, so two users whose searches
+// overlap on 290 of 300 spots share 290 of them. Only the missing locations go upstream, in as
+// few multi-location requests as possible (<= UPSTREAM_CHUNK each), and the response is
+// reassembled in the caller's order with exactly Open-Meteo's shape.
+//
+// Two tiers: the instance's memory holds one entry per location; the shared Cache API holds one
+// entry per TILE_DEG square ("tile") with every location of that square inside. Each Cache API
+// call is a subrequest (50 per request on the free plan), so one per location could never cover
+// a 100-spot search; one per tile does: a search within 400 km touches about 4 to 12 tiles.
 
 import { type Cache, type CachedEntry, apiError, ApiError, json, readLimited } from "./util";
 
@@ -43,7 +48,9 @@ export const UPSTREAM_CHUNK = 100;
 /** Missed locations per rate-limit unit: the per-IP limit counts what goes to Open-Meteo. */
 export const LIMIT_UNIT_LOCATIONS = 50;
 /** Bump to invalidate every cached location after a format change. */
-const CACHE_VERSION = "1";
+const CACHE_VERSION = "2";
+/** Side of a shared-cache tile, in degrees of latitude and longitude. */
+export const TILE_DEG = 2;
 
 /** Parameters that carry one value per location (comma lists aligned with the coordinates). */
 const PER_LOCATION = ["elevation", "timezone"] as const;
@@ -232,6 +239,56 @@ export function cacheKey(origin: string, req: ParsedRequest, loc: Location): str
   return `${origin}/__cache/v${CACHE_VERSION}/${req.endpoint}?${q.toString()}`;
 }
 
+/** The shared-cache tile a location falls in. */
+export function tileOf(loc: Location): string {
+  return `${Math.floor(Number(loc.lat) / TILE_DEG)}_${Math.floor(Number(loc.lon) / TILE_DEG)}`;
+}
+
+/** URL of one tile's shared-cache entry: same parameters as the request, one square of the map. */
+export function tileKey(origin: string, req: ParsedRequest, tile: string): string {
+  const q = new URLSearchParams(req.shared);
+  return `${origin}/__cache/v${CACHE_VERSION}/${req.endpoint}/tile/${tile}?${q.toString()}`;
+}
+
+/** What tells two locations of one tile apart (coordinates and per-location parameters). */
+export function tileItemKey(loc: Location): string {
+  return [`${loc.lat},${loc.lon}`, ...loc.extra.map(([k, v]) => `${k}=${v}`)].join("&");
+}
+
+/**
+ * A tile's body: one JSON header line [[item key, fetchedAt, body length], ...], then the bodies
+ * one after the other. Reading it parses only the header and slices the bodies out: no parse of
+ * the forecasts themselves (CPU time is short on the free plan).
+ */
+export function encodeTile(items: Map<string, CachedEntry>): string {
+  const list = [...items];
+  const header = JSON.stringify(list.map(([k, e]) => [k, e.fetchedAt, e.body.length]));
+  return `${header}\n${list.map(([, e]) => e.body).join("")}`;
+}
+
+/** The tile's locations, or an empty map if the body isn't a tile (old format, damaged). */
+export function decodeTile(body: string): Map<string, CachedEntry> {
+  const out = new Map<string, CachedEntry>();
+  const nl = body.indexOf("\n");
+  if (nl < 0) return out;
+  let header: unknown;
+  try {
+    header = JSON.parse(body.slice(0, nl));
+  } catch {
+    return out;
+  }
+  if (!Array.isArray(header)) return out;
+  let offset = nl + 1;
+  for (const item of header) {
+    if (!Array.isArray(item) || typeof item[0] !== "string" || typeof item[1] !== "number" || typeof item[2] !== "number") {
+      return new Map();
+    }
+    out.set(item[0], { body: body.slice(offset, offset + item[2]), fetchedAt: item[1] });
+    offset += item[2];
+  }
+  return offset === body.length ? out : new Map();
+}
+
 export function chunk<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
@@ -327,17 +384,43 @@ export async function handleForecast(
   const origin = new URL(request.url).origin;
   const keys = parsed.locations.map((loc) => cacheKey(origin, parsed, loc));
 
-  // 1. Cache lookups (all in parallel; identical locations in one request are looked up once).
+  const fresh = (e: CachedEntry | undefined): e is CachedEntry =>
+    e !== undefined && now - e.fetchedAt < config.ttl * 1000 && now >= e.fetchedAt;
+
+  // 1. Memory lookups (identical locations in one request are looked up once).
   const unique = [...new Set(keys)];
+  const locOf = new Map(unique.map((k) => [k, parsed.locations[keys.indexOf(k)]]));
   const found = new Map<string, CachedEntry>();
+  for (const key of unique) {
+    const entry = deps.cache.getLocal(key);
+    if (fresh(entry)) found.set(key, entry);
+  }
+
+  // 2. Shared-cache lookups, one per tile that still misses a location (in parallel). What the
+  // tile held is kept so the store in step 4 adds to it rather than replacing it.
+  const byTile = new Map<string, string[]>();
+  for (const key of unique) {
+    const tile = tileOf(locOf.get(key)!);
+    byTile.set(tile, [...(byTile.get(tile) ?? []), key]);
+  }
+  const tileHeld = new Map<string, Map<string, CachedEntry>>();
   await Promise.all(
-    unique.map(async (key) => {
-      const entry = await deps.cache.get(key);
-      if (entry && now - entry.fetchedAt < config.ttl * 1000 && now >= entry.fetchedAt) found.set(key, entry);
+    [...byTile].filter(([, ks]) => ks.some((k) => !found.has(k))).map(async ([tile, ks]) => {
+      const entry = await deps.cache.getShared(tileKey(origin, parsed, tile));
+      if (!entry) return;
+      const held = decodeTile(entry.body);
+      for (const [item, e] of held) if (!fresh(e)) held.delete(item);
+      tileHeld.set(tile, held);
+      for (const key of ks) {
+        const e = held.get(tileItemKey(locOf.get(key)!));
+        if (!e || found.has(key)) continue;
+        found.set(key, e);
+        deps.cache.putLocal(key, e, config.ttl);
+      }
     }),
   );
 
-  // 2. Missing locations upstream, <= UPSTREAM_CHUNK per request, chunks in parallel.
+  // 3. Missing locations upstream, <= UPSTREAM_CHUNK per request, chunks in parallel.
   const missing = unique.filter((k) => !found.has(k));
   if (deps.limit && missing.length > 0) {
     // Sequential, at most 3 calls (150 locations): each may count as a subrequest.
@@ -349,8 +432,7 @@ export async function handleForecast(
       }
     }
   }
-  const missingLocs = missing.map((k) => parsed.locations[keys.indexOf(k)]);
-  const chunks = chunk(missingLocs.map((loc, i) => ({ loc, key: missing[i] })), UPSTREAM_CHUNK);
+  const chunks = chunk(missing.map((key) => ({ loc: locOf.get(key)!, key })), UPSTREAM_CHUNK);
   const results = await Promise.all(
     chunks.map((c) => fetchUpstream(config, parsed.shared, c.map((x) => x.loc), deps)),
   );
@@ -361,14 +443,24 @@ export async function handleForecast(
     c.forEach(({ key }, i) => {
       const entry = { body: bodies[i], fetchedAt: now };
       found.set(key, entry);
-      deps.waitUntil(deps.cache.put(key, entry, config.ttl));
+      deps.cache.putLocal(key, entry, config.ttl);
     });
   });
 
+  // 4. Store each tile that gained a location: what it held + every location of this request
+  // in it (fetched now or found in memory). Concurrent requests may overwrite each other's
+  // additions: the cache is then just less full, never wrong (each location keeps its fetchedAt).
+  const fetched = new Set(missing);
+  for (const [tile, ks] of byTile) {
+    if (!ks.some((k) => fetched.has(k))) continue;
+    const items = new Map(tileHeld.get(tile));
+    for (const key of ks) items.set(tileItemKey(locOf.get(key)!), found.get(key)!);
+    deps.waitUntil(deps.cache.putShared(tileKey(origin, parsed, tile), { body: encodeTile(items), fetchedAt: now }, config.ttl));
+  }
+
   // 3. Reassemble in the caller's order.
   const items = keys.map((k) => found.get(k)!.body);
-  const missed = new Set(missing);
-  const hits = keys.filter((k) => !missed.has(k)).length;
+  const hits = keys.filter((k) => !fetched.has(k)).length;
   const oldest = Math.min(...keys.map((k) => found.get(k)!.fetchedAt));
   const maxAge = Math.max(0, Math.floor(config.ttl - (now - oldest) / 1000));
   return new Response(reassemble(items), {

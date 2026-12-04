@@ -12,6 +12,9 @@ struct SpotDetailView: View {
     /// Kite whose range the wind chart shows (nil = the suggested kite).
     @State private var chartKiteSize: Double?
     @State private var showMap = false
+    /// The wind chart repeats the hour table's hours, so it opens on a tap (WHE-283); a rider
+    /// who opens it keeps it open on the next spot.
+    @AppStorage("showWindChart") private var showChart = false
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
@@ -62,9 +65,12 @@ struct SpotDetailView: View {
                     modelDoubtNote(doubt, chance: chance)
                 }
                 facts
-                VerdictBanner(rec: rec)
-                chart
+                // A Go banner only repeats the hero's "Go · 81" (WHE-283).
+                if !VerdictBanner.repeatsHero(rec) {
+                    VerdictBanner(rec: rec)
+                }
                 hourly
+                chart
 
                 if let bans = rec.spot.bans, !bans.isEmpty {
                     Label(String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))"),
@@ -136,38 +142,29 @@ struct SpotDetailView: View {
     }
 
     /// Not draggable inside the scrolling page: a tap opens the full-screen map (WHE-156).
+    /// One wind figure only, the pill's range (WHE-276). One arrow when the models agree, with
+    /// no tag; one per model when they blow different ways, each named (WHE-294).
     private var heroMap: some View {
         let hours = MapWind.highlightedHours(rec)
         let wind = MapWind.summary(hours)
-        // Always one arrow per model, so the preview names them (Ben, WHE-243).
         let models = wind.flatMap { MapWind.modelArrows(hours, spot: rec.spot, side: $0.side, onlyWhenApart: false) }
         return MapReader { proxy in
             Map(initialPosition: .region(MKCoordinateRegion(
                 center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
                 Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
                     .tint(ScoreStyle.color(rec.finalScore))
-                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, showsTags: false) }
+                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, shaftWidthM: 120) }
             }
-            .mapStyle(.hybrid(elevation: .realistic))
-            // This still map drops annotations, so each arrow's tag (model and speed, WHE-243)
-            // is drawn over it at the arrow's tail.
-            .overlay {
-                if let wind {
-                    ForEach(Array(SpotWindOverlay.tags(spot: rec.spot, wind: wind, modelArrows: models).enumerated()), id: \.offset) { _, t in
-                        if let p = proxy.convert(CLLocationCoordinate2D(latitude: t.at.latitude, longitude: t.at.longitude), to: .local) {
-                            SpotWindOverlay.tag(t.label, t.color).position(p)
-                        }
-                    }
-                }
-            }
+            .overlay { SpotWindTags(proxy: proxy, spot: rec.spot, modelArrows: models) }
         }
+        .mapStyle(.hybrid(elevation: .realistic))
         .frame(height: 210)
         .overlay(alignment: .topLeading) {
             if let wind {
                 VStack(alignment: .leading, spacing: 1) {
                     Label(ShoreAngleStyle.label(wind), systemImage: "wind")
                     // WHE-243: say why there are several arrows.
-                    if MapWind.modelArrows(hours, spot: rec.spot, side: wind.side) != nil {
+                    if SpotWindOverlay.splits(models) {
                         Text("Models disagree: one arrow per model", comment: "Spot map: the weather models blow different ways, so each gets its own arrow (WHE-243)")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
@@ -271,7 +268,32 @@ struct SpotDetailView: View {
 
     private var chart: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Wind vs your kite").font(.headline)
+            Button {
+                withAnimation(.snappy) { showChart.toggle() }
+            } label: {
+                HStack {
+                    Text("Wind vs your kite").font(.headline)
+                    Spacer()
+                    Image(systemName: "chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .rotationEffect(.degrees(showChart ? 180 : 0))
+                        .foregroundStyle(.secondary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(showChart ? Text("Shown", comment: "VoiceOver: the wind chart is open") : Text("Hidden", comment: "VoiceOver: the wind chart is folded"))
+            .accessibilityIdentifier("windChartToggle")
+            if showChart {
+                chartBody
+            }
+        }
+        .padding(16)
+        .card()
+    }
+
+    private var chartBody: some View {
+        VStack(alignment: .leading, spacing: 8) {
             if quiver.count > 1 {
                 Picker("Kite", selection: Binding(get: { chartKite?.size ?? 0 }, set: { chartKiteSize = $0 })) {
                     ForEach(quiver, id: \.size) { k in Text(verbatim: "\(k.size.formatted()) m").tag(k.size) }
@@ -340,24 +362,35 @@ struct SpotDetailView: View {
                 .accessibilityIdentifier("modelBandLegend")
             }
             Group {
-                Text("Bars: average wind (kn) · Dots: gusts")
-                if let source = ForecastSource.summary(rec.hours.map(\.wind)) {
-                    Group {
-                        if rec.hours.contains(where: { ($0.wind.models?.count ?? 0) > 1 }) {
-                            Text("Forecast: average of \(source)",
-                                 comment: "Under the wind chart: the weather models the bars average, e.g. AROME 1.3 km · ECMWF 9 km · GFS")
-                        } else {
-                            Text("Forecast: \(source)", comment: "Under the wind chart: the one weather model behind the bars")
-                        }
-                    }
-                    .accessibilityIdentifier("chartModels")
+                if rec.pinnedSource?.allHours == true {
+                    Text("Bars: wind (kn) · Dots: gusts", comment: "Wind chart legend when the bars are one model, not an average (WHE-240)")
+                } else {
+                    Text("Bars: average wind (kn) · Dots: gusts")
                 }
+                // Which models the mix averages lives in the ⓘ sheet (WHE-276); the Pro model
+                // choice (WHE-240) sits under the hour table, which stays open.
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
         }
-        .padding(16)
-        .card()
+    }
+
+    /// WHE-240: a Pro rider who picked one model sees it named, in orange, under the hours.
+    @ViewBuilder private var pinnedModelNote: some View {
+        if let pinned = rec.pinnedSource {
+            Group {
+                if pinned.allHours {
+                    Text("Wind: \(pinned.name) only, your choice in Me.",
+                         comment: "Under the hour table when the rider picked one forecast model (WHE-240)")
+                } else {
+                    Text("Wind: \(pinned.name) only where it reaches, your choice in Me; our mix elsewhere.",
+                         comment: "Under the wind chart when the rider's model covers only some hours (WHE-240)")
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.orange)
+            .accessibilityIdentifier("chartModels")
+        }
     }
 
     /// The rider's kites, smallest first, as the chart's switch shows them.
@@ -451,6 +484,7 @@ struct SpotDetailView: View {
                 }
             }
             .card()
+            pinnedModelNote
         }
     }
 
@@ -605,7 +639,7 @@ struct SpotDetailView: View {
     }
 
     /// Directions asks which maps app to use on every tap (Ben's call: no remembered choice).
-    /// Google's link opens the Google Maps app when installed, the website otherwise.
+    /// Google and Waze links open their app when installed, the website otherwise.
     private var directionsButton: some View {
         Menu {
             Section("Get directions with") {
@@ -731,6 +765,20 @@ struct ScoreInfoSheet: View {
                                       detail: outlook == .unlikely
                                         ? String(localized: "Too little wind likely: the grade is held at \(rec.finalScore) (was \(before))")
                                         : String(localized: "Wind uncertain: the grade is held at \(rec.finalScore) (was \(before))"))
+                        } else if rec.chanceUnchecked {
+                            // The model check failed (offline, server down): no Go without it (WHE-271, WHE-297).
+                            Group {
+                                if let before = rec.scoreBeforeChance, before > 0 {
+                                    FactorRow(title: String(localized: "Weather models"),
+                                              value: Double(rec.finalScore) / Double(before), weight: nil,
+                                              detail: String(localized: "The weather models couldn't be compared: the grade is held at \(rec.finalScore) (was \(before))"))
+                                } else {
+                                    Text("The weather models couldn't be compared for this spot, so it can't be a Go.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .accessibilityIdentifier("infoModelsUnchecked")
                         }
                         if rec.distanceFactor < 1 {
                             FactorRow(title: String(localized: "Drive"), value: rec.distanceFactor, weight: weights.distance,
@@ -741,6 +789,22 @@ struct ScoreInfoSheet: View {
                              : explained.map { String(localized: "This spot, \($0.start)–\($0.end)h") } ?? String(localized: "This spot"))
                     } footer: {
                         Text("Averages over the window's hours. The score multiplies them, raised to your weights.")
+                    }
+                }
+
+                if rec.pinnedSource == nil, let source = ForecastSource.summary(rec.hours.map(\.wind)) {
+                    // Moved here from under the chart (WHE-276): model names are for the curious.
+                    Section("Forecast") {
+                        Group {
+                            if rec.hours.contains(where: { ($0.wind.models?.count ?? 0) > 1 }) {
+                                Text("Forecast: average of \(source)",
+                                     comment: "Under the wind chart: the weather models the bars average, e.g. AROME 1.3 km · ECMWF 9 km · GFS")
+                            } else {
+                                Text("Forecast: \(source)", comment: "Under the wind chart: the one weather model behind the bars")
+                            }
+                        }
+                        .font(.subheadline)
+                        .accessibilityIdentifier("infoModels")
                     }
                 }
 

@@ -45,6 +45,22 @@ final class ForecastSourceTests: XCTestCase {
                        "meteofrance_arpege_europe")
     }
 
+    /// WHE-255: outside ARPEGE Europe's domain, Météo-France is ARPEGE World 25 km, even for a
+    /// spot that isn't in `AromeCoverage` yet and within AROME's horizon.
+    func testOutsideEuropeIsArpegeWorld() {
+        let outerBanks = Coordinate(latitude: 35.9, longitude: -75.6)
+        for time in ["2026-11-16T15:00", "2026-11-19T15:00"] {
+            XCTAssertEqual(ForecastSource.resolve(mix, spotId: "us-new", at: outerBanks, localTime: time,
+                                                  utcOffsetSeconds: -18000, now: now).first,
+                           "meteofrance_arpege_world")
+        }
+        XCTAssertEqual(ForecastSource.name("meteofrance_arpege_world"), "ARPEGE 25 km")
+        // Inside Europe nothing changes.
+        let tarifa = Coordinate(latitude: 36.01, longitude: -5.6)
+        XCTAssertEqual(ForecastSource.resolve(mix, spotId: "new-spot", at: tarifa, localTime: "2026-11-16T15:00",
+                                              utcOffsetSeconds: 3600, now: now).first, "meteofrance_seamless")
+    }
+
     func testOutsideAromeIsArpegeAndUnknownStaysGeneric() {
         let tarifa = "es-tarifa-balneario"
         XCTAssertTrue(AromeCoverage.outside.contains(tarifa))

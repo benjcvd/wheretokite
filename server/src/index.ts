@@ -3,6 +3,7 @@
 import { handleCatalog } from "./catalog";
 import { type Endpoint, handleForecast } from "./forecast";
 import { handleIngest, type IngestKind } from "./ingest";
+import { type AttestConfig, checkReportAttestation, DEFAULT_APP_ATTEST_APP_ID, APPLE_APP_ATTEST_ROOT_PEM, pemToDer } from "./attest";
 import { buildIssue, fileQuotaAlert, fileReportIssue } from "./github";
 import { type PageEnv, privacyPage, supportPage } from "./pages";
 import { ApiError, apiError, type Cache, json, TieredCache } from "./util";
@@ -18,6 +19,8 @@ export interface Env extends PageEnv {
   REPORT_LIMITER?: RateLimiter;
   /** Ceiling on report issues filed per rolling 24 h, all users together (default 15). */
   REPORT_ISSUES_PER_DAY?: string;
+  /** Of those, how many may come from copies without App Attest (default 5; "0" = none). */
+  REPORT_UNVERIFIED_PER_DAY?: string;
   /** Optional Rate Limiting binding for the forecast routes (counts upstream locations). */
   FORECAST_LIMITER?: RateLimiter;
   /** Fine-grained GitHub token (Issues: read & write) to file reports as issues (secret). */
@@ -35,7 +38,15 @@ export interface Deps {
   fetch: typeof fetch;
   now: () => number;
   waitUntil: (p: Promise<unknown>) => void;
+  /** App Attest settings for reports; tests swap in their own root. Default: Apple's root, this app. */
+  appAttest?: Omit<AttestConfig, "now">;
 }
+
+let appleRoot: Uint8Array | undefined;
+const defaultAppAttest = (): Omit<AttestConfig, "now"> => ({
+  appId: DEFAULT_APP_ATTEST_APP_ID,
+  rootDer: (appleRoot ??= pemToDer(APPLE_APP_ATTEST_ROOT_PEM)),
+});
 
 const FORECAST_ROUTES: Record<string, Endpoint> = {
   "/v1/forecast": "forecast",
@@ -104,9 +115,17 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
         }
       }
       const after = kind === "report"
-        ? async (payload: Record<string, unknown>, country?: string) => {
-            const url = await fileReportIssue(buildIssue(payload, country), env, deps.fetch, deps.now());
-            if (url) console.log(JSON.stringify({ kind: "github_issue", url }));
+        ? async (payload: Record<string, unknown>, country: string | undefined, body: Uint8Array) => {
+            // Genuine copies of the app prove it with App Attest (WHE-291). A forged
+            // attestation is only logged; none at all (older versions) gets a smaller share.
+            const attest = await checkReportAttestation(request.headers, body, { ...(deps.appAttest ?? defaultAppAttest()), now: deps.now() });
+            if (attest.status === "invalid") {
+              console.log(JSON.stringify({ kind: "github_issue_skipped", reason: `attestation_${attest.reason}` }));
+              return;
+            }
+            const verified = attest.status === "verified";
+            const url = await fileReportIssue(buildIssue(payload, country, verified), env, deps.fetch, deps.now(), verified);
+            if (url) console.log(JSON.stringify({ kind: "github_issue", url, verified }));
           }
         : undefined;
       return await handleIngest(request, kind, console.log, after);
@@ -126,8 +145,12 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   }
 }
 
-/** Cache API calls allowed per request (subrequest limit 50 on the free plan). */
-export const EDGE_OPS_PER_REQUEST = 40;
+/**
+ * Cache API calls allowed per request (subrequest limit 50 on the free plan), lookups and
+ * stores apart so lookups never starve the stores (WHE-284). Forecasts use one call per
+ * 2-degree tile, about 4 to 12 for a 100-spot search.
+ */
+export const EDGE_BUDGET = { reads: 20, writes: 20 } as const;
 
 // One per isolate, so the in-memory tier is shared by all requests the isolate serves.
 let cache: TieredCache | undefined;
@@ -140,7 +163,7 @@ export default {
     // forecast rate limit (<= 3 calls).
     const onWorkersDev = new URL(request.url).hostname.endsWith(".workers.dev");
     return handle(request, env, {
-      cache: cache.forRequest(onWorkersDev ? 0 : EDGE_OPS_PER_REQUEST),
+      cache: cache.forRequest(onWorkersDev ? { reads: 0, writes: 0 } : EDGE_BUDGET),
       fetch: (input, init) => fetch(input, init),
       now: Date.now,
       waitUntil: (p) => ctx.waitUntil(p.catch((e) => console.error(JSON.stringify({ kind: "cache_put_error", error: String(e) })))),

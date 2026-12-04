@@ -25,7 +25,10 @@ export function catalogFileHint(spotId: string): string | undefined {
   return m ? `tools/spots/${m[1].toUpperCase()}*.csv` : undefined;
 }
 
-export function buildIssue(payload: Record<string, unknown>, country?: string): IssueDraft {
+/** Footer of a report from a copy of the app that didn't prove it's genuine (WHE-291). */
+export const UNVERIFIED_FOOTER = "<sub>Sent anonymously from the app (copy not verified).</sub>";
+
+export function buildIssue(payload: Record<string, unknown>, country?: string, verified = true): IssueDraft {
   const kind = sanitize(str(payload.kind, 80)) || "Report";
   const spotId = str(payload.spotId, 100).replace(/[^a-z0-9-]/gi, "");
   const spotName = sanitize(str(payload.spotName, 200));
@@ -43,7 +46,7 @@ export function buildIssue(payload: Record<string, unknown>, country?: string): 
     "",
     message ? message.split("\n").map((l) => `> ${l}`).join("\n") : "_No details._",
     "",
-    "<sub>Sent anonymously from the app.</sub>",
+    verified ? "<sub>Sent anonymously from the app.</sub>" : UNVERIFIED_FOOTER,
   ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""));
   return {
     title: `${kind}: ${subject}`.slice(0, 120),
@@ -55,6 +58,13 @@ export function buildIssue(payload: Record<string, unknown>, country?: string): 
 /** Issues filed from the app per rolling 24 h, across all users (spam ceiling). */
 export const DEFAULT_REPORT_ISSUES_PER_DAY = 15;
 
+/**
+ * Of those, how many may come without App Attest (app versions before WHE-291, or a script).
+ * A script can then take at most this share and the rest stays for genuine copies.
+ * Set REPORT_UNVERIFIED_PER_DAY to "0" once old versions are gone.
+ */
+export const DEFAULT_REPORT_UNVERIFIED_PER_DAY = 5;
+
 const ghHeaders = (token: string): Record<string, string> => ({
   Authorization: `Bearer ${token}`,
   Accept: "application/vnd.github+json",
@@ -63,14 +73,32 @@ const ghHeaders = (token: string): Record<string, string> => ({
 });
 
 /**
- * Number of `report` issues created in the last 24 h, or undefined if GitHub can't say.
- * Lists issues updated since then (a superset) and counts those created since then.
+ * What makes two reports the same: kind, spot and message, ignoring case, spacing,
+ * punctuation and the lines that vary per phone (country, app version, footer).
  */
-export async function reportsFiledLastDay(
+export function reportFingerprint(title: string, body: string): string {
+  const kept = body
+    .split("\n")
+    .filter((l) => !/^- (Reported from|App):/.test(l) && !l.startsWith("<sub>"))
+    .join(" ");
+  return `${title} ${kept}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+interface RecentReport {
+  created_at?: string;
+  title?: string;
+  body?: string | null;
+}
+
+/**
+ * `report` issues touched in the last 24 h (one GitHub call), or undefined if GitHub
+ * can't say. `filed` counts those created in that window.
+ */
+export async function recentReports(
   env: { GITHUB_TOKEN?: string; GITHUB_REPO?: string },
   doFetch: typeof fetch,
   now: number,
-): Promise<number | undefined> {
+): Promise<{ filed: number; unverified: number; items: RecentReport[] } | undefined> {
   if (!env.GITHUB_TOKEN) return undefined;
   const repo = env.GITHUB_REPO || "benjcvd/wheretokite";
   const since = new Date(now - 24 * 3600 * 1000).toISOString();
@@ -80,32 +108,48 @@ export async function reportsFiledLastDay(
       { headers: ghHeaders(env.GITHUB_TOKEN) },
     );
     if (!res.ok) return undefined;
-    const items = (await res.json()) as { created_at?: string }[];
-    return items.filter((i) => i.created_at && i.created_at >= since).length;
+    const items = (await res.json()) as RecentReport[];
+    const created = items.filter((i) => i.created_at && i.created_at >= since);
+    const unverified = created.filter((i) => (i.body ?? "").includes(UNVERIFIED_FOOTER)).length;
+    return { filed: created.length, unverified, items };
   } catch {
     return undefined;
   }
 }
 
 /**
- * Files a report issue unless today's ceiling is reached. Fails closed: if GitHub can't
- * tell how many were filed, nothing is filed (the report is still in Workers Logs).
+ * Files a report issue unless the same report is already open from the last 24 h, or
+ * today's ceiling is reached. Duplicates are dropped before counting, so one phone
+ * resending the same text can't use up the day's ceiling (WHE-287). Reports from copies that
+ * didn't prove they're genuine (`verified` false) share a smaller ceiling (WHE-291). Fails closed: if
+ * GitHub can't tell how many were filed, nothing is filed (the report is still in Workers Logs).
  */
 export async function fileReportIssue(
   draft: IssueDraft,
-  env: { GITHUB_TOKEN?: string; GITHUB_REPO?: string; REPORT_ISSUES_PER_DAY?: string },
+  env: { GITHUB_TOKEN?: string; GITHUB_REPO?: string; REPORT_ISSUES_PER_DAY?: string; REPORT_UNVERIFIED_PER_DAY?: string },
   doFetch: typeof fetch,
   now: number,
+  verified = true,
 ): Promise<string | undefined> {
   if (!env.GITHUB_TOKEN) return undefined;
   const cap = Number(env.REPORT_ISSUES_PER_DAY) || DEFAULT_REPORT_ISSUES_PER_DAY;
-  const filed = await reportsFiledLastDay(env, doFetch, now);
-  if (filed === undefined || filed >= cap) {
-    console.log(JSON.stringify({ kind: "github_issue_skipped", reason: filed === undefined ? "count_failed" : "daily_cap", filed, cap }));
+  const unverifiedCap = numberOr(env.REPORT_UNVERIFIED_PER_DAY, DEFAULT_REPORT_UNVERIFIED_PER_DAY);
+  const recent = await recentReports(env, doFetch, now);
+  const skip = (reason: string) => {
+    console.log(JSON.stringify({ kind: "github_issue_skipped", reason, verified, filed: recent?.filed, cap }));
     return undefined;
-  }
+  };
+  if (recent === undefined) return skip("count_failed");
+  const print = reportFingerprint(draft.title, draft.body);
+  if (recent.items.some((i) => reportFingerprint(i.title ?? "", i.body ?? "") === print)) return skip("duplicate");
+  if (recent.filed >= cap) return skip("daily_cap");
+  if (!verified && recent.unverified >= unverifiedCap) return skip("unverified_cap");
   return fileIssue(draft, env, doFetch);
 }
+
+/** `value` as a number when it is one ("0" included), else `fallback`. */
+const numberOr = (value: string | undefined, fallback: number): number =>
+  value !== undefined && value.trim() !== "" && Number.isFinite(Number(value)) ? Number(value) : fallback;
 
 /** Files the issue; returns its URL, or undefined when not configured / it failed (logged). */
 export async function fileIssue(

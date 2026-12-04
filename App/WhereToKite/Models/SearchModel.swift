@@ -162,6 +162,9 @@ final class SearchModel {
     /// Last successful result; stays on screen while a newer search runs, and is dropped when
     /// that search fails, so it can't be read as the answer for the new day or drive (WHE-164).
     private(set) var result: SearchResult?
+    /// The start point `result` was searched from: the results text names it, not a start point
+    /// picked since while the new search runs (WHE-282).
+    private(set) var resultStart: StartPoint?
     /// Non-nil while a search is running.
     private(set) var progress: String?
     private(set) var error: String?
@@ -171,6 +174,9 @@ final class SearchModel {
     private(set) var generation = 0
     /// When `result` arrived.
     private(set) var finishedAt: Date?
+    /// Ticket of the latest `run`. Pull-to-refresh and Retry run outside the view's search task,
+    /// so an older run can finish after a newer one: only the latest may touch the screen (WHE-275).
+    private var latestRun = 0
 
     private let location = LocationService()
     private let catalog: [Spot]
@@ -233,17 +239,23 @@ final class SearchModel {
     private(set) var nextWindow: (day: String, recommendation: SpotRecommendation)?
 
     /// `lookaheadDays` 0 = no next-window search (a Pro feature).
-    func run(_ options: SearchOptions, profile: RiderProfile, userSpots: [Spot], proSpots: Bool = true,
+    func run(_ options: SearchOptions, profile: RiderProfile, windModel: WindModel = .mix, userSpots: [Spot],
+             proSpots: Bool = true,
              lookaheadDays: Int = 7) async {
+        latestRun += 1
+        let ticket = latestRun
+        /// False once a newer run has started: this one's answer, error and spinner are stale.
+        var isLatest: Bool { ticket == latestRun }
         // `Entitlements.proSpots` off: famous spots only (tier "pro" = secondary ones). On for every plan today.
         let available = proSpots ? catalog : catalog.filter { $0.tier != "pro" }
         recommender.spots = UserSpotStore.merged(catalog: available, user: userSpots)
         if nextWindow.map({ $0.day <= (Self.testDay ?? options.day) }) ?? false { nextWindow = nil }
         error = nil
         errorIsLocation = false
+        let start = options.start
         do {
             let origin: Coordinate
-            if let c = options.start.coordinate {
+            if let c = start.coordinate {
                 origin = c
             } else if let pinned = Self.testOrigin {
                 origin = pinned
@@ -251,6 +263,7 @@ final class SearchModel {
                 progress = String(localized: "Finding your location…")
                 origin = try await location.currentCoordinate()
             }
+            guard isLatest else { return }
             progress = String(localized: "Checking the wind at nearby spots…")
             let request = SearchRequest(
                 origin: origin, maxDriveMinutes: options.maxDriveMinutes,
@@ -260,6 +273,7 @@ final class SearchModel {
             req.water = options.water ?? .either
             req.weather = options.weather ?? .any
             req.customHours = options.customHours
+            req.windModel = windModel
             // Today: only the hours still reachable count (WHE-161).
             if req.day == DayOption.today.id { req.now = Date() }
             let result = try await recommender.search(req, profile: profile, today: DayOption.today.id)
@@ -276,7 +290,9 @@ final class SearchModel {
                                                         today: DayOption.today.id)
             }
             try Task.checkCancellation()
+            guard isLatest else { return }
             self.result = result
+            self.resultStart = start
             self.nextWindow = next
             finishedAt = Date()
             progress = nil
@@ -284,12 +300,13 @@ final class SearchModel {
         } catch is CancellationError {
             // Superseded by a newer search, or the view went away.
         } catch {
-            if Task.isCancelled { return }   // e.g. URLError.cancelled from a superseded search
+            if Task.isCancelled || !isLatest { return }   // e.g. URLError.cancelled from a superseded search
             appLog.error("search failed: \(String(describing: error), privacy: .public)")
             self.error = Vocab.error(error)
             // The old answer was for other settings (day, drive, session): leaving it under the
             // new ones would show, say, Saturday's Go as Sunday's. The error card stands alone.
             self.result = nil
+            self.resultStart = nil
             self.nextWindow = nil
             finishedAt = nil
             errorIsLocation = error is LocationError || error is CLError

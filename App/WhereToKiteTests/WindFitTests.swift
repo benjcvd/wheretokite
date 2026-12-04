@@ -28,3 +28,42 @@ final class WindFitTests: XCTestCase {
         XCTAssertEqual(hour(score: 0, flags: ["offshore component"]).windFit, .noGo)
     }
 }
+
+/// The top card shows the gusts like every other row (WHE-277).
+final class TopCardWindTests: XCTestCase {
+    private func rec(_ winds: [(hour: Int, speed: Double, gust: Double)], window: (Int, Int)?) throws -> SpotRecommendation {
+        let scorer = Scorer(profile: RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate), intensity: nil)
+        let hours = winds.map { w in
+            scorer.score(HourlyWind(localTime: "2026-08-24T\(w.hour):00", speedKn: w.speed, gustKn: w.gust, directionDeg: 90),
+                         relativeAngle: 30)
+        }
+        let spot = try JSONDecoder().decode(Spot.self, from: Data(#"{"id":"x","name":"X","latitude":0,"longitude":0}"#.utf8))
+        return SpotRecommendation(spot: spot, driveMinutes: 60, driveIsEstimate: false, windScore: 80, finalScore: 80,
+                                  window: window, hours: hours, reason: "")
+    }
+
+    func testRangeThenStrongestGustInTheWindow() throws {
+        let r = try rec([(13, 25, 35), (14, 13.2, 17), (15, 17.6, 24.6), (16, 30, 40)], window: (14, 16))
+        XCTAssertEqual(r.windRangeWithGusts, "13–18 kn · gusts 25")
+    }
+
+    func testNoWindowNoText() throws {
+        XCTAssertNil(try rec([(14, 15, 20)], window: nil).windRangeWithGusts)
+    }
+}
+
+/// The spot page drops the verdict banner when it only repeats the hero (WHE-283).
+final class VerdictBannerTests: XCTestCase {
+    private func rec(score: Int) throws -> SpotRecommendation {
+        let spot = try JSONDecoder().decode(Spot.self, from: Data(#"{"id":"x","name":"X","latitude":0,"longitude":0}"#.utf8))
+        return SpotRecommendation(spot: spot, driveMinutes: 60, driveIsEstimate: false, windScore: score, finalScore: score,
+                                  window: (14, 16), hours: [], reason: "")
+    }
+
+    func testGoBannerHiddenOthersShown() throws {
+        let b = ScoringRules().verdictFromGrade
+        XCTAssertTrue(VerdictBanner.repeatsHero(try rec(score: b.go)))
+        XCTAssertFalse(VerdictBanner.repeatsHero(try rec(score: b.go - 1)))
+        XCTAssertFalse(VerdictBanner.repeatsHero(try rec(score: 0)))
+    }
+}

@@ -1,6 +1,10 @@
 import XCTest
 
 /// Me → Language: the pick sticks and the app opens in that language next time.
+///
+/// Xcode launches the app in the scheme's test language (English) every time, so a relaunch
+/// can't show the Spanish screens here. The test checks that the pick survives a relaunch
+/// instead; iOS applying the saved language at launch was checked by hand (WHE-233).
 final class LanguageTests: XCTestCase {
     /// A saved profile and accepted terms: straight to the tabs, no onboarding.
     private static let profile = "<" + Data(#"{"weightKg":75,"kites":[9,12],"level":"intermediate"}"#.utf8)
@@ -10,32 +14,37 @@ final class LanguageTests: XCTestCase {
     @MainActor
     func testPickSpanishThenBack() throws {
         let app = XCUIApplication()
-        app.launchArguments = Self.base + ["-AppleLanguages", "(en)"]
+        app.launchArguments = Self.base
         app.launch()
-
-        app.tabBars.buttons["Me"].tap()
-        let picker = app.buttons["languagePicker"]
-        var tries = 0
-        while !picker.isHittable && tries < 4 { app.swipeUp(); tries += 1 }
+        let picker = openPicker(app)
         picker.tap()
         app.buttons["Español"].tap()
         XCTAssertTrue(app.alerts["Reopen WhereToKite"].waitForExistence(timeout: 3))
         app.alerts.buttons["OK"].tap()
 
-        // Next launch, without forcing a language: the app's own choice applies.
+        // Next launch: the pick is still there.
         app.terminate()
-        app.launchArguments = Self.base
         app.launch()
-        XCTAssertTrue(app.tabBars.buttons["Yo"].waitForExistence(timeout: 5), "not in Spanish after relaunch")
+        XCTAssertTrue(shows(openPicker(app), "Español"), "Spanish not kept after relaunch: \(picker.label) \(String(describing: picker.value))")
 
         // Back to the phone's language, so other tests run in English.
-        app.tabBars.buttons["Yo"].tap()
-        tries = 0
-        while !picker.isHittable && tries < 4 { app.swipeUp(); tries += 1 }
         picker.tap()
-        app.buttons["Como el iPhone"].tap()
+        app.buttons["Same as iPhone"].tap()
         app.terminate()
         app.launch()
-        XCTAssertTrue(app.tabBars.buttons["Me"].waitForExistence(timeout: 5), "still in Spanish after going back")
+        XCTAssertTrue(shows(openPicker(app), "Same as iPhone"), "still on Spanish after going back")
+    }
+
+    private func openPicker(_ app: XCUIApplication) -> XCUIElement {
+        XCTAssertTrue(app.tabBars.buttons["Me"].waitForExistence(timeout: 5))
+        app.tabBars.buttons["Me"].tap()
+        let picker = app.buttons["languagePicker"]
+        var tries = 0
+        while !picker.isHittable && tries < 4 { app.swipeUp(); tries += 1 }
+        return picker
+    }
+
+    private func shows(_ picker: XCUIElement, _ text: String) -> Bool {
+        picker.label.contains(text) || (picker.value as? String)?.contains(text) == true
     }
 }

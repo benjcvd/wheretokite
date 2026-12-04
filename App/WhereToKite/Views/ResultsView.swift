@@ -48,28 +48,18 @@ struct ResultsSection: View {
     @ViewBuilder
     private func content(_ result: SearchResult) -> some View {
         let allGood = result.recommendations.filter { $0.finalScore > 0 }
-        // Free plan: the top spots only; the rest is a Pro line.
-        let good = plan.entitlements.maxResults.map { Array(allGood.prefix($0)) } ?? allGood
+        // Free plan with Pro visible: the top spots only, the rest is a Pro line.
+        // While Pro is hidden (v1) every kiteable spot shows, in the list and on the map.
+        let good = plan.resultCap.map { Array(allGood.prefix($0)) } ?? allGood
         let hiddenCount = allGood.count - good.count
         let noGo = result.recommendations.filter { $0.finalScore == 0 }
         // Only a real session earns the big "go" card; below that the options are marginal.
         let hasVerdict = (good.first?.finalScore ?? 0) >= Self.verdictMinimum
         let listed = hasVerdict ? Array(good.dropFirst()) : good
 
+        // No summary sentence above the answer: it repeated the tiles and pushed the wind under
+        // the tab bar on small iPhones (WHE-274). The "updating" spinner lives in the nav bar.
         VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 6) {
-                Text(summary(result))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                Spacer(minLength: 0)
-                if model.progress != nil {
-                    ProgressView().controlSize(.small)
-                        .accessibilityLabel("Updating")
-                        .accessibilityIdentifier("searching")
-                }
-            }
-
             if let error = model.error {
                 Label(error, systemImage: Self.errorSymbol(model.errorIsLocation))
                     .font(.footnote)
@@ -107,12 +97,11 @@ struct ResultsSection: View {
                 }
             } else if result.outsideCoverage {
                 NoSpotCard(title: String(localized: "Outside the area we cover"),
-                           message: String(localized: "WhereToKite covers kite spots in Europe and Morocco. Pick a start point there to see where to ride."))
+                           message: Self.outsideCoverageMessage(result.coverage))
             } else if result.recommendations.isEmpty {
                 NoSpotCard(title: String(localized: "No spot in reach"),
-                           message: options.start.isCurrentLocation
-                               ? String(localized: "No known spot within \(DriveSteps.label(result.request.maxDriveMinutes)) of you. Allow a longer drive or pick another start point.")
-                               : String(localized: "No known spot within \(DriveSteps.label(result.request.maxDriveMinutes)) of \(options.start.name). Allow a longer drive or pick another start point."))
+                           message: Self.noSpotMessage(start: model.resultStart ?? options.start,
+                                                       maxDriveMinutes: result.request.maxDriveMinutes))
             } else if !good.isEmpty {
                 NoSpotCard(title: String(localized: "No good spot"),
                            message: String(localized: "Nothing better than a long shot, listed below. Try another day or session, or allow a longer drive."))
@@ -213,13 +202,11 @@ struct ResultsSection: View {
         }
     }
 
-    private func summary(_ result: SearchResult) -> String {
-        let day = DayOption.with(id: result.request.day)
-        let session = "\(day.longLabel) · \(result.request.slot.label) \(SessionSlot.label(result.request.hours))"
-        let drive = DriveSteps.label(result.request.maxDriveMinutes)
-        return options.start.isCurrentLocation
-            ? String(localized: "\(session) · within \(drive) of you")
-            : String(localized: "\(session) · within \(drive) of \(options.start.name)")
+    /// "No spot in reach" text, naming the start point the shown result was searched from (WHE-282).
+    static func noSpotMessage(start: StartPoint, maxDriveMinutes: Double) -> String {
+        start.isCurrentLocation
+            ? String(localized: "No known spot within \(DriveSteps.label(maxDriveMinutes)) of you. Allow a longer drive or pick another start point.")
+            : String(localized: "No known spot within \(DriveSteps.label(maxDriveMinutes)) of \(start.name). Allow a longer drive or pick another start point.")
     }
 
     /// Location problems get a location icon, everything else (network, forecast) wifi.
@@ -267,7 +254,7 @@ struct VerdictCard: View {
                     Text(w)
                         .font(.system(.largeTitle, design: .rounded, weight: .heavy))
                         .monospacedDigit()
-                    if let speed = rec.windRange {
+                    if let speed = rec.windRangeWithGusts {
                         Text(speed).font(.title3.weight(.semibold)).opacity(0.9)
                     }
                 }
@@ -300,9 +287,7 @@ struct VerdictCard: View {
                     .font(.footnote.weight(.semibold))
             }
 
-            Text("Forecast-based estimate. Check conditions on site; you ride at your own risk.")
-                .font(.caption2)
-                .opacity(0.75)
+            // The terms live in onboarding and About, not in every top card (WHE-283).
         }
         .foregroundStyle(.white)
         .padding(20)
@@ -336,6 +321,24 @@ struct VerdictCard: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(.white.opacity(0.18), in: Capsule())
+    }
+}
+
+extension ResultsSection {
+    /// "WhereToKite covers kite spots in Europe and Morocco…", the areas read from the
+    /// catalogue (WHE-255), so a new country appears here as soon as its spots ship.
+    static func outsideCoverageMessage(_ areas: [CoverageArea], locale: Locale = .current) -> String {
+        guard !areas.isEmpty else {
+            return String(localized: "No kite spot near this start point yet. Pick another start point to see where to ride.")
+        }
+        let names = areas.map { area in
+            switch area {
+            case .europe: String(localized: "Europe")
+            case .country(let code): locale.localizedString(forRegionCode: code) ?? code
+            }
+        }
+        let list = ListFormatter.localizedString(byJoining: names)
+        return String(localized: "WhereToKite covers kite spots in \(list). Pick a start point there to see where to ride.")
     }
 }
 
@@ -393,26 +396,31 @@ private struct LoadingCard: View {
 
 struct SpotCard: View {
     let rec: SpotRecommendation
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// The score column grows with the text so the verdict ("Long shot") isn't cut (WHE-273).
+    @ScaledMetric(relativeTo: .caption2) private var column: CGFloat = 70
 
     var body: some View {
+        let big = typeSize > .large
         HStack(spacing: 12) {
             VStack(spacing: 6) {
                 ScoreBadge(score: rec.finalScore)
-                VerdictPill(rec: rec, maxWidth: 70)
+                VerdictPill(rec: rec, maxWidth: min(column, 96))
             }
-            .frame(width: 70)
+            .frame(width: min(column, 96))
             VStack(alignment: .leading, spacing: 4) {
                 Text(rec.spot.name)
                     .font(.headline)
-                    .lineLimit(1)
+                    .lineLimit(big ? 2 : 1)
                 Text(rec.windSummary ?? rec.verdict)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                HStack(spacing: 10) {
-                    if let w = rec.windowLabel { Label(w, systemImage: "clock") }
-                    Label(rec.driveLabel, systemImage: "car")
-                    if let k = rec.suggestedKite { Label("\(k.size.formatted()) m", systemImage: "wind") }
+                    .lineLimit(big ? 3 : 2)
+                // One line when it fits; with large text, one item per line rather than
+                // "17– / 18h" broken inside an item.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { meta }
+                    VStack(alignment: .leading, spacing: 2) { meta }
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -443,6 +451,16 @@ struct SpotCard: View {
         .padding(14)
         .card()
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var meta: some View {
+        Group {
+            if let w = rec.windowLabel { Label(w, systemImage: "clock") }
+            Label(rec.driveLabel, systemImage: "car")
+            if let k = rec.suggestedKite { Label("\(k.size.formatted()) m", systemImage: "wind") }
+        }
+        .lineLimit(1)
+        .fixedSize()
     }
 }
 
@@ -547,6 +565,15 @@ extension SpotRecommendation {
         guard let lo = hs.map(\.wind.speedKn).min(), let hi = hs.map(\.wind.speedKn).max() else { return nil }
         let l = Int(lo.rounded()), h = Int(hi.rounded())
         return l == h ? "\(h) kn" : "\(l)–\(h) kn"
+    }
+
+    /// "15–18 kn · gusts 22", for the top card, which shows the direction elsewhere (WHE-277:
+    /// without the gusts the best spot looked calmer than the rows under it).
+    var windRangeWithGusts: String? {
+        guard let speed = windRange else { return nil }
+        guard let gust = windowHours.map(\.wind.gustKn).max() else { return speed }
+        return String(localized: "\(speed) · gusts \(Int(gust.rounded()))",
+                      comment: "Top spot card: wind range in the best window, then the strongest gust in knots")
     }
 
     /// "side-onshore" (the compass point, "SSW", only when the beach angle is unknown).
