@@ -633,3 +633,8 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 - **WHE-285 is not on main**: it's merged into `atlas/forecast-accuracy` only. Merge that branch (merge-workstream skill) when Ben asks.
 - **In flight**: Leucate deep check (WHE-298, France Med: Dosses re-pinned to the south shore, Aqualand added as Pro, in review). Kite Croissant audit (WHE-299, App reviewer, in review: Croissant is better for a French weekend planner, we win on the instant answer and outside France). Spot map arrow and glow (WHE-294/295, Product).
 - **Backlog cleaned 2 Dec (WHE-293)**: closed the stale old ideas, the rest stays parked on purpose.
+
+## Lead, 4 Dec 11:20: bent shores (WHE-304), in review
+- The build now lets the straight 150 m of shore at the pin set the beach direction when the 400 m average sees a bend (dyke, point), within 10–45° of the average and 45° of the hint. La Palme 267° → 296°.
+- 33 of 753 spots move; list in `docs/validation/SHORE_BEND_WHE-304.md`. Committed on main locally (0b92b43), not pushed: pushing triggers the catalogue rebuild, so wait for Ben's OK on the list.
+- Baseline note: a full local build fails to locate `lv-riga-vakarbulli` (Overpass hiccup), so don't publish a locally built `Data/spots.json`; let CI build it.
