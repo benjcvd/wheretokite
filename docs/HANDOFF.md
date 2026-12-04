@@ -638,3 +638,6 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 - The build now lets the straight 150 m of shore at the pin set the beach direction when the 400 m average sees a bend (dyke, point), within 10–45° of the average and 45° of the hint. La Palme 267° → 296°.
 - 33 of 753 spots move; list in `docs/validation/SHORE_BEND_WHE-304.md`. Committed on main locally (0b92b43), not pushed: pushing triggers the catalogue rebuild, so wait for Ben's OK on the list.
 - Baseline note: a full local build fails to locate `lv-riga-vakarbulli` (Overpass hiccup), so don't publish a locally built `Data/spots.json`; let CI build it.
+
+## Product, 4 Dec: real shore on the spot map (WHE-305, review)
+The catalogue build now traces the OSM shore 800 m each way from each pin (`shore`, ≤16 points) and the spot map's water glow is bounded by it, so La Palme's glow corners at the dyke instead of cutting it with a straight edge. Older catalogues, second sides and small-lake discs keep the wedge. Coordinate lists are written on one line, so `Data/spots.json` gets smaller overall (735 → 611 KB) despite the new field. Live once merged and CI rebuilds the catalogue; the Worker serves it, no app release needed beyond this build's decoding (older apps ignore the field).
