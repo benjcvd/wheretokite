@@ -118,4 +118,84 @@ final class MapWindTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(Spot.self, from: Data(with.utf8)).beachLengthM, 850)
         XCTAssertNil(try JSONDecoder().decode(Spot.self, from: Data(without.utf8)).beachLengthM)
     }
+
+    // MARK: - Real shore (WHE-305)
+
+    /// Étang de La Palme from the catalogue build: the dyke runs NW → SE to the launch, then
+    /// turns SW. The pin sits at the bend, the water (296°) is to the west.
+    private let laPalmePin = Coordinate(latitude: 42.9709, longitude: 3.01811)
+    private let laPalmeShore: [[Double]] = [[42.97704, 3.01398], [42.97165, 3.01858], [42.96879, 3.01656],
+                                            [42.96479, 3.01298]]
+
+    private func metres(_ p: Coordinate, from o: Coordinate) -> (x: Double, y: Double) {
+        ((p.longitude - o.longitude) * 111_320 * cos(o.latitude * .pi / 180), (p.latitude - o.latitude) * 111_320)
+    }
+
+    func testShoreDecodesWhenPresentAndIsOptional() throws {
+        let with = #"{"id":"a","name":"A","latitude":41,"longitude":2,"shore":[[41.001,2.0],[41.0,2.001]]}"#
+        let without = #"{"id":"b","name":"B","latitude":41,"longitude":2}"#
+        XCTAssertEqual(try JSONDecoder().decode(Spot.self, from: Data(with.utf8)).shore, [[41.001, 2.0], [41.0, 2.001]])
+        XCTAssertNil(try JSONDecoder().decode(Spot.self, from: Data(without.utf8)).shore)
+    }
+
+    func testWaterFollowsTheBentDykeAtLaPalme() throws {
+        var spot = Spot(id: "fr-etang-de-la-palme", name: "Étang de La Palme",
+                        latitude: laPalmePin.latitude, longitude: laPalmePin.longitude, seaFacingDeg: 296)
+        spot.shore = laPalmeShore
+        let side = try XCTUnwrap(MapWind.waterSide(spot, side: nil))
+        let shore = try XCTUnwrap(MapWind.shore(spot, side: side))
+        let ring = try XCTUnwrap(MapWind.waterShape(at: laPalmePin, seaFacingDeg: 296, shore: shore, radiusM: 770))
+        // The bend of the dyke is a corner of the water, not cut off by a straight edge.
+        XCTAssertTrue(ring.contains(Coordinate(latitude: 42.97165, longitude: 3.01858)))
+        // Nothing reaches past the radius (a few metres for the flat projection).
+        for p in ring { XCTAssertLessThan(Geo.distanceKm(laPalmePin, p) * 1000, 775) }
+        // The arc closes the shape on the water side: its middle lies west, towards 296°.
+        let rim = ring.filter { abs(Geo.distanceKm(laPalmePin, $0) * 1000 - 770) < 5 }
+        let mid = metres(rim[rim.count / 2], from: laPalmePin)
+        XCTAssertLessThan(mid.x, -300)
+        // The straight wedge would have cut through the dyke: its edge runs 26°/206°, while the
+        // shore leaves the pin towards the NW and the SW.
+        let shoreEnds = [ring.first!, ring[ring.count - 1 - rim.count + 1]].map { metres($0, from: laPalmePin) }
+        XCTAssertTrue(shoreEnds.allSatisfy { $0.x < 0 })
+    }
+
+    func testStraightBeachGivesAHalfDiscWithTheShoreAsItsEdge() throws {
+        // A beach running N–S through the launch, water to the east.
+        let pin = Coordinate(latitude: 41, longitude: 2)
+        let shore = [Geo.destination(pin, bearingDeg: 0, distanceM: 900), Geo.destination(pin, bearingDeg: 180, distanceM: 900)]
+        let ring = try XCTUnwrap(MapWind.waterShape(at: pin, seaFacingDeg: 90, shore: shore, radiusM: 500))
+        for p in ring {
+            let m = metres(p, from: pin)
+            XCTAssertGreaterThan(m.x, -1)                    // nothing on land
+            XCTAssertLessThan((m.x * m.x + m.y * m.y).squareRoot(), 502)
+        }
+        XCTAssertTrue(ring.contains { metres($0, from: pin).x > 495 })   // the arc reaches the open water
+        // The same beach facing west: the arc goes round the other way.
+        let west = try XCTUnwrap(MapWind.waterShape(at: pin, seaFacingDeg: 270, shore: shore, radiusM: 500))
+        XCTAssertTrue(west.allSatisfy { metres($0, from: pin).x < 1 })
+    }
+
+    func testLakeShoreAndFallbacks() throws {
+        // A lake edge curving round the launch (a bay of the lake): the shape follows it.
+        let pin = Coordinate(latitude: 44.9, longitude: 5.67)
+        let bay = stride(from: -60.0, through: 60.0, by: 15).map { Geo.destination(pin, bearingDeg: 90 + $0 * 2, distanceM: 120) }
+        let ring = try XCTUnwrap(MapWind.waterShape(at: pin, seaFacingDeg: 90, shore: bay, radiusM: 400))
+        XCTAssertTrue(bay.allSatisfy(ring.contains))          // the whole bay edge is inside 400 m
+        // No shore within the radius: nil, the map draws the wedge.
+        let far = [Geo.destination(pin, bearingDeg: 0, distanceM: 2000), Geo.destination(pin, bearingDeg: 10, distanceM: 2000)]
+        XCTAssertNil(MapWind.waterShape(at: pin, seaFacingDeg: 90, shore: far, radiusM: 400))
+        // Small lake (disc), or a second side the build didn't trace: no shore drawn.
+        var spot = Spot(id: "l", name: "L", latitude: 44.9, longitude: 5.67, seaFacingDeg: 90)
+        spot.shore = [[44.9, 5.671], [44.901, 5.671]]
+        XCTAssertNotNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: nil)!))
+        spot.waterSectorDeg = 360
+        XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: nil)!))
+        spot.waterSectorDeg = nil
+        spot.sides = [SpotSide(name: "sea", seaFacingDeg: 90), SpotSide(name: "lagoon", seaFacingDeg: 270)]
+        XCTAssertNotNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "sea")!))
+        XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "lagoon")!))
+        spot.sides = nil
+        spot.shore = nil
+        XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: nil)!))
+    }
 }

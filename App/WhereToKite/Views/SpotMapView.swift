@@ -48,13 +48,13 @@ struct SpotWindOverlay: MapContent {
         // The open water as a soft white glow fanning out from the launch (WHE-267, WHE-295):
         // three nested wedges with no outline, so it fades out towards the open sea and the
         // beach edge never reads as a hard line longer than the spot. Under the arrows.
-        // Sized to the beach when its length is known (WHE-295).
+        // Sized to the beach when its length is known (WHE-295). Its beach edge follows the
+        // real shore when the catalogue has it (WHE-305), else a straight edge.
         if let side = MapWind.waterSide(spot, side: wind.side) {
             let radius = MapWind.glowRadius(spot, sectorDeg: side.waterSectorDeg, fallbackM: lengthM * 0.7)
+            let shore = MapWind.shore(spot, side: side)
             ForEach(Self.glowBands, id: \.self) { share in
-                MapPolygon(coordinates: cl(MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg,
-                                                              sectorDeg: side.waterSectorDeg,
-                                                              radiusM: radius * share)))
+                MapPolygon(coordinates: cl(Self.glow(at: at, side: side, shore: shore, radiusM: radius * share)))
                     .foregroundStyle(Color.white.opacity(0.16))
             }
         }
@@ -80,6 +80,12 @@ struct SpotWindOverlay: MapContent {
              g.map { ModelWindsDetail.shortName($0.model) }.joined(separator: " · "),
              ShoreAngleStyle.color(worstAngle(g)))
         }
+    }
+
+    /// One band of the water glow: bounded by the real shore when known, else the wedge.
+    static func glow(at: Coordinate, side: SpotSide, shore: [Coordinate]?, radiusM: Double) -> [Coordinate] {
+        shore.flatMap { MapWind.waterShape(at: at, seaFacingDeg: side.seaFacingDeg, shore: $0, radiusM: radiusM) }
+            ?? MapWind.waterWedge(at: at, seaFacingDeg: side.seaFacingDeg, sectorDeg: side.waterSectorDeg, radiusM: radiusM)
     }
 
     /// Radii of the water glow's bands as a share of its radius (`MapWind.glowRadius`): overlapping, they stack

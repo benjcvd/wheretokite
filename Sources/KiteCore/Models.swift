@@ -60,6 +60,10 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// Length of the beach along the shore, from its OpenStreetMap outline (WHE-295). Sizes the
     /// open-water glow on the spot map so it spans the beach, not more. nil = unknown.
     public var beachLengthM: Double?
+    /// The shore next to the launch as [latitude, longitude] pairs, from OpenStreetMap (WHE-305):
+    /// about 900 m each way along the coastline or lake edge, simplified to ~20 points. The spot
+    /// map draws the water against it instead of a straight edge. nil = not in this catalogue.
+    public var shore: [[Double]]?
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
 
