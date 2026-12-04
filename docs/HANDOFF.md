@@ -638,3 +638,7 @@ The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-objec
 - The build now lets the straight 150 m of shore at the pin set the beach direction when the 400 m average sees a bend (dyke, point), within 10–45° of the average and 45° of the hint. La Palme 267° → 296°.
 - 33 of 753 spots move; list in `docs/validation/SHORE_BEND_WHE-304.md`. Committed on main locally (0b92b43), not pushed: pushing triggers the catalogue rebuild, so wait for Ben's OK on the list.
 - Baseline note: a full local build fails to locate `lv-riga-vakarbulli` (Overpass hiccup), so don't publish a locally built `Data/spots.json`; let CI build it.
+
+## Lead, 4 Dec 19:40: 1.3 prep, catalogue rebuild stuck
+- WHE-304 is pushed (b7a4bf9), but its catalogue build failed: Riga Vakarbulli's OSM relation r12637847 was deleted on 3 Dec ("multipolygon cleanup"), so the build couldn't locate the spot. That's why `lv-riga-vakarbulli` "could not locate" earlier: it wasn't an Overpass hiccup. The fix is on main (locator `osm:w120031448`, same pin, same 315°), not pushed: the push was blocked pending Ben's OK.
+- 1.3: nothing merged yet. Product's branch is 98 commits ahead and includes main. Forecast accuracy (WHE-285) and the App reviewer branch still need merging. Spot improvement holds half-done work (WHE-259 Brazil, WHE-300 beach length): leave it out. The Worker deploy must come before the app (WHE-291 attestation, WHE-284 cache). Card WHE-306 / `release-1-3`.
