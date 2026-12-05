@@ -206,6 +206,39 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "score-info-2")
     }
 
+    /// WHE-302: the "Before you go" box, from debug sample lines on Castelldefels (never in the
+    /// real catalogue until Spot improvement's sourced lines land).
+    @MainActor
+    func testBeforeYouGoBox() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-beforeYouGoSamples", "YES",
+                               "-searchDay", "2026-10-03", "-searchOrigin", "41.3874,2.1686"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        let spot = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Castelldefels'")).firstMatch
+        let notKiteable = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Not kiteable'")).firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !spot.exists && !notKiteable.exists && Date() < deadline { _ = spot.waitForExistence(timeout: 1) }
+        if !spot.exists && notKiteable.exists {   // a calm day folds it away
+            for _ in 0..<6 where !notKiteable.isHittable { app.swipeUp() }
+            notKiteable.tap()
+            _ = spot.waitForExistence(timeout: 3)
+        }
+        for _ in 0..<8 where !spot.isHittable { app.swipeUp() }
+        spot.tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let box = app.descendants(matching: .any)["beforeYouGo"].firstMatch
+        for _ in 0..<8 where !(box.exists && box.isHittable) { app.swipeUp() }
+        XCTAssertTrue(box.exists, "Before you go box missing")
+        XCTAssertTrue(box.label.contains("Sample: intermediate riders and up."), box.label)
+        snapshot(app, "before-you-go")
+    }
+
     /// WHE-151: a start point in the US (where App Review tests) says what the app covers
     /// instead of "allow a longer drive".
     @MainActor

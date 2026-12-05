@@ -64,6 +64,20 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// about 900 m each way along the coastline or lake edge, simplified to ~20 points. The spot
     /// map draws the water against it instead of a straight edge. nil = not in this catalogue.
     public var shore: [[Double]]?
+    /// "Before you go" lines for riders (WHE-302): level, hazards, winds to avoid. Up to
+    /// `beforeYouGoMax` short sentences, each sourced like a ban. nil = nothing known.
+    public var beforeYouGo: [String]?
+
+    public static let beforeYouGoMax = 3
+
+    /// The lines to show on the spot page: trimmed, blanks dropped, at most `beforeYouGoMax`
+    /// (the catalogue is downloaded, so the app doesn't trust it to respect the limit).
+    public var beforeYouGoLines: [String] {
+        let lines = (beforeYouGo ?? [])
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        return Array(lines.prefix(Self.beforeYouGoMax))
+    }
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
 

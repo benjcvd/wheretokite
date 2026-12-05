@@ -70,14 +70,8 @@ struct SpotDetailView: View {
                 // WHE-312: the chart is back open, above the hours (Ben, 5 Dec).
                 chart
                 hourly
+                beforeYouGo
 
-                if let bans = rec.spot.bans, !bans.isEmpty {
-                    Label(String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))"),
-                          systemImage: "nosign")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.orange)
-                        .accessibilityIdentifier("spotBans")
-                }
                 // Curation notes are internal; only the rider's own notes on their own spots show.
                 if rec.spot.isUserSpot {
                     if let notes = rec.spot.notes {
@@ -232,6 +226,50 @@ struct SpotDetailView: View {
                         .gridCellColumns(2)
                 }
             }
+        }
+    }
+
+    // MARK: Before you go (WHE-302)
+
+    private var bansLabel: String? {
+        guard let bans = rec.spot.bans, !bans.isEmpty else { return nil }
+        return String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))")
+    }
+
+    /// The catalogue's rider notes (level, hazards, winds to avoid) with the bans, in one box
+    /// below the wind, above the directions button. Bans alone keep their orange line.
+    @ViewBuilder private var beforeYouGo: some View {
+        let lines = rec.spot.isUserSpot ? [] : rec.spot.beforeYouGoLines
+        if !lines.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Before you go", systemImage: "info.circle.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.blue)
+                ForEach(lines, id: \.self) { line in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(verbatim: "•").foregroundStyle(.secondary)
+                        Text(verbatim: line)   // catalogue text, English for now
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .font(.footnote)
+                }
+                if let bansLabel {
+                    Label(bansLabel, systemImage: "nosign")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .accessibilityIdentifier("spotBans")
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("beforeYouGo")
+        } else if let bansLabel {
+            Label(bansLabel, systemImage: "nosign")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.orange)
+                .accessibilityIdentifier("spotBans")
         }
     }
 

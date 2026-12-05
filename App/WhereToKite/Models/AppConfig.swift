@@ -117,6 +117,31 @@ enum CatalogStore {
 
     /// The newest usable catalogue: downloaded if newer than the bundled one.
     static func current() -> SpotCatalog? {
+        withTestSamples(newest())
+    }
+
+    /// UI tests: -beforeYouGoSamples adds sample "Before you go" lines to two spots (WHE-302),
+    /// until the sourced ones land in the catalogue. Debug builds only; never in Data/spots.json.
+    private static func withTestSamples(_ catalog: SpotCatalog?) -> SpotCatalog? {
+        #if DEBUG
+        guard var catalog, UserDefaults.standard.bool(forKey: "beforeYouGoSamples") else { return catalog }
+        let samples = [
+            "es-castelldefels": ["Sample: busy beach in summer, launch only in the kite zone.",
+                                 "Sample: intermediate riders and up."],
+            "fr-leucate-les-coussoules-la-franqui": ["Sample: Tramontane blows offshore here.",
+                                                     "Sample: rocks at the north end.",
+                                                     "Sample: experienced riders in strong wind."],
+        ]
+        for i in catalog.spots.indices {
+            if let lines = samples[catalog.spots[i].id] { catalog.spots[i].beforeYouGo = lines }
+        }
+        return catalog
+        #else
+        return catalog
+        #endif
+    }
+
+    private static func newest() -> SpotCatalog? {
         let bundled = bundled()
         if let data = try? Data(contentsOf: cacheFile),
            let downloaded = try? JSONDecoder().decode(SpotCatalog.self, from: data),
