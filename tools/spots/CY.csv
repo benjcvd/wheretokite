@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Cyprus — format: tools/spots/README.md
 CY,Limassol,Lady's Mile,sea,q:Lady's Mile beach,SE,"Long sandy beach on the Akrotiri side of Limassol; Blue Tent school teaches here. Guides say it works best with east winds (SE or NE), with waves in winter; one guide warns summer wind can be offshore, so check the day. Checked 21 Nov 2026 (Blue Tent, kiteboardingcyprus, Kite Jungle).",,,,
 CY,Larnaca,Pervolia (Faros),sea,q:Faros beach Pervolia,SE,"Open-coast beach at Kiti, south of Larnaca; sandy launch, mixed flat and chop, best with SW-type sea breeze, all levels. Kitemed (Kiti) and Kahuna Surfhouse (next to Perivolia) teach here. Checked 21 Nov 2026 (Lohera, wiotto, Kite Jungle).",,,,

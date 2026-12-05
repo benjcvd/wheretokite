@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Poland — format: tools/spots/README.md
 # Puck Bay (Zatoka Pucka): shallow flat water inside the Hel peninsula, Poland's kite centre with many schools.
 PL,Pomorskie,Rewa,sea,osm:n4403306847,E,"Puck Bay at the Rewa spit: shallow flat water, schools on site. Also: Puck town beach (Puck Bay flat water, schools).",,,,

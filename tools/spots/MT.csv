@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Malta — format: tools/spots/README.md
 MT,Malta,Mellieħa Bay (Għadira),sea,q:Għadira Bay,NE,"Main kite spot in Malta; works with NE (gregale) and E onshore. Guides (Kite Jungle, Kiteforum, Malta Spirit) say the launch is small and that summer swimming zones close the beach to kiting from about June to September; no official Transport Malta text found, so no ban is encoded. Check locally. Checked 21 Nov 2026.",,,,
 

@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Croatia — format: tools/spots/README.md
 HR,Dubrovnik-Neretva,Viganj (Pelješac),sea,q:Viganj,SW,"Pelješac channel; reliable afternoon maestral (W–NW) in summer, very gusty under the mountain. Little room to launch and land. Schools on site (FootLoose, Water Donkey, Maestral club).",,,,
 HR,Dubrovnik-Neretva,Neretva delta,sea,osm:w193516528,SW,"Shallow river-mouth beach (Ušće Neretve); summer maestral in the afternoon, flat to small chop. Good for learning; schools on site.",,,,

@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Australia — format: tools/spots/README.md
 AU,Perth,Safety Bay,sea,osm:r6934651,NW,"Flat water behind a sandbar ('The Pond', experienced riders) with the ocean side for others; cross-onshore sea breeze, season about Nov-Mar. Keep 50 m from Penguin Island and pass behind the ferry. Shoalwater next door suits beginners.",,,,
 AU,Perth,Lancelin Bay,sea,osm:w370184625,W,"Lancelin, about 1.5-2 h north of Perth: flat water inside the bay to big wave riding outside, depending on swell. Parking limited at weekends.",,,,

@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Montenegro — format: tools/spots/README.md
 ME,Ulcinj,Ada Bojana,sea,q:Ada Bojana,SW,"River-mouth island at the Albanian border; afternoon thermal, flat water near the Bojana mouth. Kite centres on site. Also: Velika Plaža, the 13 km beach running from Ulcinj to Ada Bojana, with several kite schools.",,,,
 
