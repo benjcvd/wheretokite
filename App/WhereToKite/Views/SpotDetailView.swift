@@ -100,7 +100,7 @@ struct SpotDetailView: View {
         .safeAreaInset(edge: .bottom) { directionsButton }
         .sheet(isPresented: $showScoreInfo) { ScoreInfoSheet(rec: rec) }
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
-        .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec) }
+        .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
         .toolbar(.hidden, for: .tabBar)
     }
@@ -153,7 +153,7 @@ struct SpotDetailView: View {
                 center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
                 Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
                     .tint(ScoreStyle.color(rec.finalScore))
-                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, shaftWidthM: 120) }
+                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, scorer: scorer, shaftWidthM: 120) }
             }
             .overlay { SpotWindTags(proxy: proxy, spot: rec.spot, modelArrows: models) }
         }

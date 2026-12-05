@@ -10,11 +10,16 @@ enum ShoreAngleStyle {
     static func color(_ relativeAngle: Double?) -> Color {
         guard let a = relativeAngle else { return .white }
         switch a {
-        case ..<100: return Color(red: 0.25, green: 0.85, blue: 0.45)
-        case ..<130: return .orange
+        // Same edges as the score (WHE-301): side-shore up to `sideShoreMaxDeg`, offshore from
+        // `offshoreFromDeg` (120°, Ben 2 Nov; this read 130° before), so arrow and wedge agree.
+        case ..<rules.sideShoreMaxDeg: return good
+        case ..<rules.offshoreFromDeg: return .orange
         default: return .red
         }
     }
+
+    private static let rules = ScoringRules()
+    static let good = Color(red: 0.25, green: 0.85, blue: 0.45)
 
     /// "13–18 kn · side-onshore", or "13–18 kn · SW" when the beach direction is unknown: the
     /// lightest to strongest hour, the same range as the verdict under the map (WHE-276).
@@ -34,6 +39,9 @@ struct SpotWindOverlay: MapContent {
     /// One arrow per weather model (`MapWind.modelArrows`), those within 20° sharing one, each
     /// coloured by its own angle to the beach, instead of the single arrow (WHE-243). nil = no model split.
     var modelArrows: [MapWind.ModelArrow]? = nil
+    /// The rider's scorer: draws the wind directions the spot works in for them (WHE-301).
+    /// nil = no wedges.
+    var scorer: Scorer? = nil
     /// Arrow length on the ground; sized for the spot page's 4 km map.
     var lengthM: Double = 1100
     /// Shaft width on the ground: wider on the small spot-page map so it reads at a glance.
@@ -56,6 +64,16 @@ struct SpotWindOverlay: MapContent {
                 MapPolygon(coordinates: cl(Self.glow(at: at, side: side, shore: shore, radiusM: radius * share)))
                     .foregroundStyle(Self.waterBlue.opacity(0.24))
                     .stroke(.white.opacity(share == 1 ? 0.8 : 0), lineWidth: 1.5)
+            }
+        }
+        // The winds the spot works in (WHE-301): a band round the arrows' tails, green where the
+        // score accepts the wind, orange where only side-offshore does, none offshore. Outside the
+        // water glow, so a wind that works has its tail in green.
+        if let scorer {
+            ForEach(Array(MapWind.windSectors(spot, scorer: scorer).enumerated()), id: \.offset) { _, s in
+                MapPolygon(coordinates: cl(MapWind.sectorBand(at: at, s, innerM: lengthM * 0.8, outerM: lengthM * 1.02)))
+                    .foregroundStyle((s.kind == .good ? ShoreAngleStyle.good : .orange).opacity(0.5))
+                    .stroke(.black.opacity(0.25), lineWidth: 0.5)
             }
         }
         if let models = modelArrows, Self.splits(models) {
@@ -186,6 +204,8 @@ struct SpotWindTags: View {
 /// that turns the arrow.
 struct SpotMapScreen: View {
     let rec: SpotRecommendation
+    /// The rider, for the wind wedges (WHE-301).
+    let profile: RiderProfile
     @Environment(\.dismiss) private var dismiss
     @State private var index: Double
     @State private var satellite = true
@@ -193,8 +213,9 @@ struct SpotMapScreen: View {
     /// Follows the camera as the rider pans and zooms, so the tags move with the arrows.
     @State private var camera: MapCamera?
 
-    init(rec: SpotRecommendation) {
+    init(rec: SpotRecommendation, profile: RiderProfile) {
         self.rec = rec
+        self.profile = profile
         let first = MapWind.highlightedHours(rec).first?.wind.localTime
         _index = State(initialValue: Double(rec.hours.firstIndex { $0.wind.localTime == first } ?? 0))
         _position = State(initialValue: .region(MKCoordinateRegion(
@@ -217,7 +238,8 @@ struct SpotMapScreen: View {
                        coordinate: CLLocationCoordinate2D(latitude: rec.spot.latitude, longitude: rec.spot.longitude))
                     .tint(ScoreStyle.color(rec.finalScore))
                 if let h = hour, let wind = MapWind.summary([h]) {
-                    SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models(h), shaftWidthM: 70)
+                    SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models(h),
+                                    scorer: Scorer(profile: profile, intensity: nil), shaftWidthM: 70)
                 }
             }
             .onMapCameraChange(frequency: .continuous) { camera = $0.camera }
