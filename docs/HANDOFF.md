@@ -672,3 +672,7 @@ My spots. Screens in `docs/review/whe306/`.
 - Test builds had been per ticket, so Ben never saw the pieces together (the chart fix WHE-312 was only on its own build). Merged into main locally: Product (WHE-306 favourites, 309 gusts tag, 312 chart above the hours plus dots), Spot improvement (WHE-300 beach length), France Med (WHE-298), WHE-302 and 308 (Before you go). Conflicts: SpotDetailView order is now chart, hours, Before you go. In FR-mediterranean.csv I kept France Med's pins and notes and added 308's column. Engine 242 tests green, catalogue clean (795 spots).
 - Phone: full catalogue bundled with generatedAt 2026-12-31, debug build installed via devicectl, `Data/spots.json` restored. Left out: WHE-301 (shape scoring, waits on Ben's OK on the gust penalty) and WHE-303 (timer, server).
 - Lesson: from now on, install one combined build from main, not one per ticket.
+
+## Lead, 5 Dec 21:45: 1.3 (1) archived
+- Merged WHE-301 (wind wedges and shape scoring; it only bites once WHE-313 writes the shape fields into the catalogue). Engine 250, server 69, app 47 tests, all green. Version 1.3 (1), What's New in docs/store/RELEASE_1.3.md, archived in the Organizer.
+- `git push origin main` was blocked by the auto-mode permission guard (twice today), so main is 220+ commits ahead of origin. The archive bundles the old committed `Data/spots.json`; riders get the notes and new countries from the server once CI rebuilds after the push. The Worker deploy (WHE-291 attestation, WHE-284 tile cache) must go out before 1.3 is live.
