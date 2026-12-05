@@ -15,6 +15,7 @@ struct SpotDetailView: View {
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
+    @Environment(FavoriteStore.self) private var favorites
 
     private var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: rec.spot.latitude, longitude: rec.spot.longitude)
@@ -101,6 +102,20 @@ struct SpotDetailView: View {
         .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec) }
         .onAppear { feedback.viewed(rec, day: day.id) }
         .toolbar(.hidden, for: .tabBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                let starred = favorites.contains(rec.spot.id)
+                Button {
+                    favorites.toggle(rec.spot.id)
+                } label: {
+                    Image(systemName: starred ? "star.fill" : "star")
+                        .foregroundStyle(starred ? .yellow : .accentColor)
+                }
+                .sensoryFeedback(.selection, trigger: starred)
+                .accessibilityLabel(starred ? String(localized: "Remove from favorites") : String(localized: "Add to favorites"))
+                .accessibilityIdentifier("favoriteButton")
+            }
+        }
     }
 
     // MARK: Hero: map with the verdict on top

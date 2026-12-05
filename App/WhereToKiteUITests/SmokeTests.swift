@@ -321,6 +321,49 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(hero.waitForExistence(timeout: 3))
     }
 
+    /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
+    @MainActor
+    func testFavorites() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchDay", "2026-10-03",
+                                "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.tabBars.buttons["Favorites"].tap()
+        XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
+        snapshot(app, "favorites-empty")
+        app.tabBars.buttons["Kite"].tap()
+
+        let topSpot = app.buttons["topSpot"], row = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        (topSpot.exists ? topSpot : row).tap()
+        let star = app.buttons["favoriteButton"]
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        XCTAssertEqual(star.label, "Add to favorites")
+        star.tap()
+        XCTAssertEqual(star.label, "Remove from favorites")
+        snapshot(app, "favorites-starred")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.tabBars.buttons["Favorites"].tap()
+        let fav = app.buttons["favoriteRow"].firstMatch
+        XCTAssertTrue(fav.waitForExistence(timeout: 30), "the starred spot isn't in Favorites")
+        sleep(1)
+        snapshot(app, "favorites-list")
+        fav.tap()
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        XCTAssertEqual(star.label, "Remove from favorites")
+        star.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
+    }
+
     /// Each not-kiteable row ends with a one-word reason (WHE-219). 24 Aug 2026 had storms
     /// near Barcelona in the afternoon, so the list holds safety reasons too.
     @MainActor

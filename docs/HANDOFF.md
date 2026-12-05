@@ -657,3 +657,10 @@ The app ships a fourth language, `pt-BR` (informal "você", kite terms kept in E
 
 ## Product, 4 Dec: real shore on the spot map (WHE-305, review)
 The catalogue build now traces the OSM shore 800 m each way from each pin (`shore`, ≤16 points) and the spot map's water glow is bounded by it, so La Palme's glow corners at the dyke instead of cutting it with a straight edge. Older catalogues, second sides and small-lake discs keep the wedge. Coordinate lists are written on one line, so `Data/spots.json` gets smaller overall (735 → 611 KB) despite the new field. Live once merged and CI rebuilds the catalogue; the Worker serves it, no app release needed beyond this build's decoding (older apps ignore the field).
+
+## Product, 5 Dec: favorites (WHE-306, review)
+Star on every spot page, new Favorites tab (2nd of four) ranking only the starred spots for its
+own day and session, with no drive limit (KiteCore `SearchRequest.anyDistance`: no continent,
+island or drive filter). Start point, water and weather follow the Kite tab. Favorites live on
+the phone only, so privacy texts don't change. Open question for Ben: 4th tab vs a section in
+My spots. Screens in `docs/review/whe306/`.

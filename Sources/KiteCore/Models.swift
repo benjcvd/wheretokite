@@ -327,6 +327,9 @@ public struct SearchRequest: Sendable {
     /// rider can reach (now + drive, rounded up to the hour) are scored; earlier ones score 0,
     /// flagged "too late" (WHE-161). nil = no clock (past days in the CLI, tests).
     public var now: Date?
+    /// Score every spot given, whatever the drive, the continent or the island (WHE-306: the
+    /// rider's favourites). `maxDriveMinutes` then drops nothing; set `distanceMatters` false.
+    public var anyDistance = false
 
     public init(origin: Coordinate, maxDriveMinutes: Double, day: String, slot: SessionSlot,
                 intensity: Double?, distanceMatters: Bool) {

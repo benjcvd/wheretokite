@@ -6,6 +6,7 @@ struct WhereToKiteApp: App {
     @State private var userSpots = UserSpotStore()
     @State private var plan = PlanStore()
     @State private var feedback = FeedbackStore()
+    @State private var favorites = FavoriteStore()
 
     var body: some Scene {
         WindowGroup {
@@ -17,6 +18,7 @@ struct WhereToKiteApp: App {
                 .environment(userSpots)
                 .environment(plan)
                 .environment(feedback)
+                .environment(favorites)
                 .task {
                     Diagnostics.shared.start()
                     await CatalogStore.refresh()
@@ -25,12 +27,12 @@ struct WhereToKiteApp: App {
     }
 }
 
-/// Onboarding until a rider profile exists, then three tabs: Kite · My spots · Me.
+/// Onboarding until a rider profile exists, then four tabs: Kite · Favorites · My spots · Me.
 struct RootView: View {
     @Environment(ProfileStore.self) private var profiles
     @State private var tab = Tab.kite
 
-    enum Tab: Hashable { case kite, spots, me }
+    enum Tab: Hashable { case kite, favorites, spots, me }
 
     var body: some View {
         if profiles.profile == nil {
@@ -41,6 +43,9 @@ struct RootView: View {
                 SearchView()
                     .tabItem { Label("Kite", systemImage: "wind") }
                     .tag(Tab.kite)
+                FavoritesView()
+                    .tabItem { Label("Favorites", systemImage: "star") }
+                    .tag(Tab.favorites)
                 MySpotsView()
                     .tabItem { Label("My spots", systemImage: "mappin.and.ellipse") }
                     .tag(Tab.spots)
