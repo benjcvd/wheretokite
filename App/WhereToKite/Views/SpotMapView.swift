@@ -78,13 +78,31 @@ struct SpotWindOverlay: MapContent {
         }
         if let models = modelArrows, Self.splits(models) {
             ForEach(Array(MapWind.group(models).enumerated()), id: \.offset) { _, g in
-                arrow(from: Self.direction(g), color: ShoreAngleStyle.color(Self.worstAngle(g)), width: shaftWidthM * 0.8)
+                arrow(from: Self.direction(g), color: color(g), width: shaftWidthM * 0.8)
             }
         } else {
-            arrow(from: wind.directionDeg, color: ShoreAngleStyle.color(wind.relativeAngle), width: shaftWidthM)
+            arrow(from: wind.directionDeg, color: color(wind.directionDeg, angle: wind.relativeAngle), width: shaftWidthM)
         }
         // Model names are drawn over the map by `SpotWindTags`: map annotations showed only
         // some of the time (WHE-268).
+    }
+
+    /// The arrow's colour: with the rider's scorer, the same verdict as the wedge it points
+    /// from (WHE-301: a cove's cross wind is orange, a spit's open-sea wind red), else by angle.
+    private func color(_ deg: Double, angle: Double?) -> Color {
+        guard let scorer, !spot.allSides.isEmpty else { return ShoreAngleStyle.color(angle) }
+        return switch MapWind.sectorKind(directionDeg: deg, sides: spot.allSides, scorer: scorer) {
+        case .good: ShoreAngleStyle.good
+        case .sideOffshore, .overLand: .orange
+        case nil: .red
+        }
+    }
+
+    /// A group of model arrows: the worst of its models.
+    private func color(_ g: [MapWind.ModelArrow]) -> Color {
+        guard scorer != nil else { return ShoreAngleStyle.color(Self.worstAngle(g)) }
+        let colors = g.map { color($0.directionDeg, angle: $0.relativeAngle) }
+        return colors.first { $0 == .red } ?? colors.first { $0 == .orange } ?? colors.first ?? .white
     }
 
     /// The tags over the map (WHE-294): none when the models agree (one arrow, its speed and

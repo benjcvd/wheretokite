@@ -256,6 +256,9 @@ extension MapWind {
         case good
         /// Scores only because the rider accepts side-offshore (orange on the map).
         case sideOffshore
+        /// Offshore by the beach direction, but it blows across a cove onto land: safe, gusty
+        /// (WHE-266). Orange on the map.
+        case overLand
     }
 
     /// A run of wind directions (where the wind comes FROM, clockwise `fromDeg` → `toDeg`).
@@ -269,19 +272,14 @@ extension MapWind {
     /// Step of the sampling behind `windSectors`, degrees.
     static let sectorStepDeg = 0.5
 
-    /// The kind of a wind from `directionDeg`, nil when it scores 0 on every side (offshore).
-    /// Same rule as the scorer: the angle each side judges it on (`Scorer.relativeAngle`), and
-    /// the rider's `directionScore`; the best side wins, as `Scorer.score(_:sides:)` picks it.
+    /// The kind of a wind from `directionDeg`, nil when it scores 0 on every side (offshore, or
+    /// open sea downwind). Asks the scorer itself, with a wind the rider's kite handles, so the
+    /// map follows the spot's measured shape (WHE-266) exactly as the score does.
     public static func sectorKind(directionDeg: Double, sides: [SpotSide], scorer: Scorer) -> SectorKind? {
-        var best: SectorKind?
-        for side in sides {
-            let a = Scorer.relativeAngle(directionDeg: directionDeg, side: side)
-            guard scorer.rules.directionScore(relativeAngle: a, level: scorer.profile.level,
-                                              offshore: scorer.profile.offshoreTolerance) > 0 else { continue }
-            if a < scorer.rules.sideShoreMaxDeg { return .good }
-            best = .sideOffshore
-        }
-        return best
+        let h = scorer.score(scorer.directionProbe(directionDeg), sides: sides)
+        guard (h.directionFactor ?? 0) > 0, h.score > 0 else { return nil }
+        if h.flags.contains(Scorer.overLandFlag) { return .overLand }   // before the angle: it reads cross-shore
+        return (h.relativeAngle ?? 0) < scorer.rules.sideShoreMaxDeg ? .good : .sideOffshore
     }
 
     /// The wind directions this spot works in for this rider, as wedges for the map (WHE-301):
@@ -313,7 +311,7 @@ extension MapWind {
         // Neighbouring green and orange runs share a sample edge: close the half-degree gap
         // between them by extending the orange run back to the green's last sample (both score).
         return out.map { s in
-            guard s.kind == .sideOffshore else { return s }
+            guard s.kind != .good else { return s }
             var s = s
             let before = (s.fromDeg - sectorStepDeg + 360).truncatingRemainder(dividingBy: 360)
             if out.contains(where: { $0.kind == .good && abs($0.toDeg - before) < 1e-9 }) { s.fromDeg = before }

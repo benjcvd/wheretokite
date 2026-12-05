@@ -64,6 +64,14 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// about 900 m each way along the coastline or lake edge, simplified to ~20 points. The spot
     /// map draws the water against it instead of a straight edge. nil = not in this catalogue.
     public var shore: [[Double]]?
+    /// Winds (where they come FROM, 5° steps) that point the beach direction alone calls fine but
+    /// that have open sea downwind: you would drift out. Measured from the real coastline
+    /// (WHE-266, `tools/measure_exposure.py`); single-sided sea spots only. They score 0.
+    public var openSeaWindsDeg: [Int]?
+    /// Winds the beach direction alone calls offshore but that blow across a cove onto land
+    /// within 1 km: safe, gusty (WHE-266, Ben's rule 3 Dec). They score as side-shore, less
+    /// `ScoringRules.overLandPenalty`. Never beyond 150° off the beach.
+    public var overLandWindsDeg: [Int]?
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
 
@@ -77,7 +85,12 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// The sides to score: `sides` if set, else the single `seaFacingDeg` (if known).
     public var allSides: [SpotSide] {
         if let sides, !sides.isEmpty { return sides }
-        return seaFacingDeg.map { [SpotSide(name: nil, seaFacingDeg: $0, waterSectorDeg: waterSectorDeg)] } ?? []
+        return seaFacingDeg.map {
+            var side = SpotSide(name: nil, seaFacingDeg: $0, waterSectorDeg: waterSectorDeg)
+            side.openSeaWindsDeg = openSeaWindsDeg
+            side.overLandWindsDeg = overLandWindsDeg
+            return [side]
+        } ?? []
     }
 }
 
@@ -89,6 +102,14 @@ public struct SpotSide: Codable, Hashable, Sendable {
     public var seaFacingDeg: Double
     /// Width of open water, see `Spot.waterSectorDeg`. nil = 180.
     public var waterSectorDeg: Double?
+    /// The spot's measured shape, for a single-sided spot (see `Spot.openSeaWindsDeg`).
+    public var openSeaWindsDeg: [Int]?
+    public var overLandWindsDeg: [Int]?
+
+    /// The 5° step a wind direction falls in, as the shape lists store it.
+    public static func shapeStep(_ directionDeg: Double) -> Int {
+        (Int((directionDeg / 5).rounded()) * 5 % 360 + 360) % 360
+    }
 
     public init(name: String?, seaFacingDeg: Double, waterSectorDeg: Double? = nil) {
         self.name = name
