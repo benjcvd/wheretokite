@@ -7831,6 +7831,12 @@
             "state" : "translated",
             "value" : "Les modèles météo n'ont pas pu être comparés pour ce spot : il ne peut donc pas être un Go."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível comparar os modelos meteorológicos para este spot, então ele não pode ser um Go."
+          }
         }
       }
     },
@@ -7852,6 +7858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les modèles météo n'ont pas pu être comparés : la note est plafonnée à %1$lld (au lieu de %2$lld)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível comparar os modelos meteorológicos: a nota fica em %1$lld (era %2$lld)"
           }
         }
       }
@@ -10876,6 +10888,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vento: só %@, sua escolha em Eu."
+          }
+        }
+      }
+    },
+    "gusts %lld" : {
+      "comment" : "Top card and spot page: the strongest gust in knots, over the kite's range (WHE-309)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rachas %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rafales %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rajadas %lld"
+          }
+        }
+      }
+    },
+    "Gusts %lld knots, above your %@ m kite" : {
+      "comment" : "VoiceOver: the gusts are over the suggested kite's range (WHE-309)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rachas de %1$lld nudos, por encima de tu cometa de %2$@ m"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rafales à %1$lld nœuds, au-dessus de ton aile de %2$@ m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajadas de %1$lld nós, acima do seu kite de %2$@ m"
           }
         }
       }
