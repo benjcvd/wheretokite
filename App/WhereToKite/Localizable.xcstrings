@@ -11205,6 +11205,52 @@
           }
         }
       }
+    },
+    "open sea downwind" : {
+      "comment" : "Flag: this wind would carry a rider out to sea at this spot, from the measured coastline",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar abierto a sotavento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mer ouverte sous le vent"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar aberto a sotavento"
+          }
+        }
+      }
+    },
+    "wind over land, gusty" : {
+      "comment" : "Flag: a cross-cove wind that comes over land: safe, it blows onto land, but gusty",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "viento desde tierra, racheado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vent venant de la terre, rafaleux"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vento vindo da terra, com rajadas"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

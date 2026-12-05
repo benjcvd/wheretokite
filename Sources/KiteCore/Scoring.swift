@@ -173,6 +173,12 @@ public struct ScoringRules: Sendable {
     /// offshore, limited angle" (Ben, 2 Nov; was 130°). Lagoons and points reach it later
     /// through their catalogue water sector.
     public var offshoreFromDeg = 120.0
+    /// A cross-cove wind that blows onto land (`Spot.overLandWindsDeg`) scores as side-shore,
+    /// less this share: it comes over land, so it is gusty (WHE-266: Ben's "start at −30 %").
+    public var overLandPenalty = 0.3
+    /// Beyond this angle to the beach a wind is straight offshore: never called over land.
+    public var overLandMaxDeg = 150.0
+
     /// Where an intermediate who opts in to side-offshore drops to 0 (WHE-160 proposal).
     public var intermediateSideOffshoreToDeg = 110.0
 
@@ -312,10 +318,21 @@ public struct Scorer: Sendable {
     /// the spot page reddens each model arrow that is offshore). A shore that curves (sector
     /// over 180°) uses its best-placed part, as the scorer does.
     public func isOffshore(directionDeg: Double, side: SpotSide) -> Bool {
-        let angle = relativeAngle(directionDeg: directionDeg, side: side)
-        return angle >= 90 && rules.directionScore(relativeAngle: angle, level: profile.level,
-                                                   offshore: profile.offshoreTolerance) == 0
+        let h = scoreOneDirection(directionProbe(directionDeg), side: side)
+        return h.flags.contains("offshore component")
     }
+
+    /// A wind from `directionDeg` the rider's first kite handles, steady: scoring it tells
+    /// only whether the direction works (the map's wedges, the chance, `isOffshore`).
+    public func directionProbe(_ directionDeg: Double) -> HourlyWind {
+        let kn = kiteRanges.first?.optimalKn ?? 15
+        return HourlyWind(localTime: "", speedKn: kn, gustKn: kn, directionDeg: directionDeg)
+    }
+
+    /// Flags for the spot's measured shape (WHE-266).
+    public static let openSeaFlag = "open sea downwind"
+    public static let overLandFlag = "wind over land"
+
 
     /// The angle to the beach (0 onshore … 180 offshore) a wind from `directionDeg` is judged
     /// on for this side, as `isOffshore` uses it (WHE-243: each model's words on the spot page).
@@ -339,6 +356,36 @@ public struct Scorer: Sendable {
     public static let directionDisagreementFlag = "models disagree on direction"
 
     func scoreOneDirection(_ w: HourlyWind, side: SpotSide) -> HourScore {
+        let h = scoreByAngle(w, side: side)
+        // The spot's measured shape (WHE-266) overrides the beach direction alone.
+        let step = SpotSide.shapeStep(w.directionDeg)
+        if side.openSeaWindsDeg?.contains(step) == true, h.score > 0 || (h.directionFactor ?? 0) > 0 {
+            var z = h
+            z.score = 0
+            z.directionFactor = 0
+            // Offshore for every safety rule (no-go reason, the red model arrows), and why.
+            z.flags.removeAll { $0 == "side-offshore" }
+            z.flags.append("offshore component")
+            z.flags.append(Self.openSeaFlag)
+            return z
+        }
+        if side.overLandWindsDeg?.contains(step) == true, h.directionFactor == 0,
+           let angle = h.relativeAngle, angle >= rules.sideShoreMaxDeg, angle <= rules.overLandMaxDeg {
+            // Scored as a cross-shore wind (it blows across the cove), less the gust penalty. The
+            // hour keeps that angle, so every label says "cross-shore", not "offshore" under a
+            // score above 0; the flag says why (wind over land).
+            var g = score(w, relativeAngle: rules.sideShoreMaxDeg - 10)
+            g.score *= 1 - rules.overLandPenalty
+            g.steadinessFactor = g.steadinessFactor.map { $0 * (1 - rules.overLandPenalty) }
+            g.flags.removeAll { $0 == "offshore component" || $0 == "side-offshore" }
+            g.flags.append(Self.overLandFlag)
+            return g
+        }
+        return h
+    }
+
+    /// The beach direction and water sector alone.
+    func scoreByAngle(_ w: HourlyWind, side: SpotSide) -> HourScore {
         let sector = min(360, max(0, side.waterSectorDeg ?? 180))
         let off = Geo.angleDiff(w.directionDeg, side.seaFacingDeg)
         if sector <= 180 {

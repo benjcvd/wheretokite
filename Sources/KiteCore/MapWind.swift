@@ -246,3 +246,88 @@ extension Geo {
         return Coordinate(latitude: lat2 * 180 / .pi, longitude: lon2 * 180 / .pi)
     }
 }
+
+// MARK: - Wind sectors (WHE-301)
+
+extension MapWind {
+    /// How a wind direction sits for this rider at this spot, by the scorer's own rule.
+    public enum SectorKind: Sendable, Equatable {
+        /// Onshore to side-shore on at least one side: the direction can score.
+        case good
+        /// Scores only because the rider accepts side-offshore (orange on the map).
+        case sideOffshore
+        /// Offshore by the beach direction, but it blows across a cove onto land: safe, gusty
+        /// (WHE-266). Orange on the map.
+        case overLand
+    }
+
+    /// A run of wind directions (where the wind comes FROM, clockwise `fromDeg` → `toDeg`).
+    public struct WindSector: Sendable, Equatable {
+        public var fromDeg: Double
+        public var toDeg: Double
+        public var kind: SectorKind
+        public var widthDeg: Double { ((toDeg - fromDeg).truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360) }
+    }
+
+    /// Step of the sampling behind `windSectors`, degrees.
+    static let sectorStepDeg = 0.5
+
+    /// The kind of a wind from `directionDeg`, nil when it scores 0 on every side (offshore, or
+    /// open sea downwind). Asks the scorer itself, with a wind the rider's kite handles, so the
+    /// map follows the spot's measured shape (WHE-266) exactly as the score does.
+    public static func sectorKind(directionDeg: Double, sides: [SpotSide], scorer: Scorer) -> SectorKind? {
+        let h = scorer.score(scorer.directionProbe(directionDeg), sides: sides)
+        guard (h.directionFactor ?? 0) > 0, h.score > 0 else { return nil }
+        if h.flags.contains(Scorer.overLandFlag) { return .overLand }   // before the angle: it reads cross-shore
+        return (h.relativeAngle ?? 0) < scorer.rules.sideShoreMaxDeg ? .good : .sideOffshore
+    }
+
+    /// The wind directions this spot works in for this rider, as wedges for the map (WHE-301):
+    /// green where the scorer accepts the wind, orange where only side-offshore makes it work,
+    /// nothing where it is offshore. Sampled every half degree; a wedge only spans gaps between
+    /// two samples that both score, so it never claims a direction the score refuses. Empty
+    /// when the beach direction is unknown or every direction works (a small lake).
+    public static func windSectors(_ spot: Spot, scorer: Scorer) -> [WindSector] {
+        let sides = spot.allSides
+        guard !sides.isEmpty else { return [] }
+        let n = Int(360 / sectorStepDeg)
+        let kinds = (0..<n).map { sectorKind(directionDeg: Double($0) * sectorStepDeg, sides: sides, scorer: scorer) }
+        if kinds.allSatisfy({ $0 == .good }) || kinds.allSatisfy({ $0 == nil }) { return [] }
+        // Start where the kind changes, so no run straddles north.
+        let start = (0..<n).first { kinds[$0] != kinds[($0 - 1 + n) % n] }!
+        var out: [WindSector] = []
+        var i = 0
+        while i < n {
+            let k = kinds[(start + i) % n]
+            var j = i
+            while j + 1 < n, kinds[(start + j + 1) % n] == k { j += 1 }
+            if let k {
+                let from = Double((start + i) % n) * sectorStepDeg
+                let to = Double((start + j) % n) * sectorStepDeg
+                out.append(WindSector(fromDeg: from, toDeg: to, kind: k))
+            }
+            i = j + 1
+        }
+        // Neighbouring green and orange runs share a sample edge: close the half-degree gap
+        // between them by extending the orange run back to the green's last sample (both score).
+        return out.map { s in
+            guard s.kind != .good else { return s }
+            var s = s
+            let before = (s.fromDeg - sectorStepDeg + 360).truncatingRemainder(dividingBy: 360)
+            if out.contains(where: { $0.kind == .good && abs($0.toDeg - before) < 1e-9 }) { s.fromDeg = before }
+            let after = (s.toDeg + sectorStepDeg).truncatingRemainder(dividingBy: 360)
+            if out.contains(where: { $0.kind == .good && abs($0.fromDeg - after) < 1e-9 }) { s.toDeg = after }
+            return s
+        }
+    }
+
+    /// A wedge as a band on the map: the ring between `innerM` and `outerM` around the launch,
+    /// over the directions the wind comes from (so a wind that works has its arrow's tail in it).
+    public static func sectorBand(at spot: Coordinate, _ s: WindSector, innerM: Double, outerM: Double) -> [Coordinate] {
+        let width = max(sectorStepDeg, s.widthDeg)
+        let steps = max(2, Int((width / 4).rounded(.up)))
+        let bearings = (0...steps).map { s.fromDeg + width * Double($0) / Double(steps) }
+        return bearings.map { Geo.destination(spot, bearingDeg: $0, distanceM: outerM) }
+            + bearings.reversed().map { Geo.destination(spot, bearingDeg: $0, distanceM: innerM) }
+    }
+}
