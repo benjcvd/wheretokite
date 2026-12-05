@@ -1037,6 +1037,75 @@ def load_kite_objects():
     return out
 
 
+BEACH_RADIUS_M = 150.0   # a beach outline the pin sits on or within this distance of
+
+
+def beach_query(lat, lon):
+    return '[out:json][timeout:60];way["natural"="beach"](around:%d,%.5f,%.5f);out geom tags;' % (
+        BEACH_RADIUS_M, lat, lon)
+
+
+def beach_length_m(lat, lon):
+    """Length along the shore (metres, to the nearest 10) of the OSM natural=beach outline the
+    pin is on or within BEACH_RADIUS_M of; None when there is none. Open ways: their length.
+    Closed outlines (sand strips): half the perimeter, capped at 1.6x the longest span so a
+    fat blob isn't read as a long beach."""
+    els = overpass(beach_query(lat, lon), "beach %.4f,%.4f" % (lat, lon)).get("elements", [])
+    proj = LocalProj(lat, lon)
+    best = None
+    for el in els:
+        pts = [proj.xy(g["lat"], g["lon"]) for g in el.get("geometry", [])]
+        if len(pts) < 2:
+            continue
+        closed = len(pts) > 3 and pts[0] == pts[-1]
+        if closed and point_in_ring([(g["lat"], g["lon"]) for g in el["geometry"]], lat, lon):
+            d = 0.0
+        else:
+            d = min(point_seg(0.0, 0.0, a[0], a[1], b[0], b[1])[0] for a, b in zip(pts, pts[1:]))
+        if d > BEACH_RADIUS_M:
+            continue
+        peri = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+        if closed:
+            span = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts)
+            length = min(peri / 2, 1.6 * span)
+        else:
+            length = peri
+        if best is None or d < best[0] or (d == best[0] and length > best[1]):
+            best = (d, length)
+    if best is None or best[1] < 20:
+        return None
+    return int(round(best[1] / 10.0)) * 10
+
+
+def prefetch_beaches(spots):
+    import queue
+    import threading
+    todo = [beach_query(s["latitude"], s["longitude"]) for s in spots]
+    todo = [q for q in dict.fromkeys(todo) if _cache_get(_cache_path("overpass", q)) is None]
+    log("beaches: %d Overpass queries to fetch" % len(todo))
+    jobs = queue.Queue()
+    for q in todo:
+        jobs.put(q)
+
+    def worker(i):
+        eps = OVERPASS_ENDPOINTS[i:] + OVERPASS_ENDPOINTS[:i]
+        while True:
+            try:
+                q = jobs.get_nowait()
+            except queue.Empty:
+                return
+            try:
+                overpass(q, "beach[%d] %d left" % (i, jobs.qsize()), endpoints=eps)
+            except RuntimeError as e:
+                log("beach prefetch failed: %s" % e)
+
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(2)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+
 def prefetch(rows):
     """Geocode every row, then fetch the Overpass queries in parallel, one
     worker per mirror for the first two mirrors (overpass-api.de allows 2 slots)."""
@@ -1563,6 +1632,18 @@ def main():
         print("\nPROBLEMS:")
         for p in problems:
             print("  " + p)
+
+    prefetch_beaches(spots)
+    for s_ in spots:
+        try:
+            bl = beach_length_m(s_["latitude"], s_["longitude"])
+        except RuntimeError as e:
+            log("beach length failed for %s: %s" % (s_["id"], e))
+            bl = None
+        if bl:
+            s_["beachLengthM"] = bl
+    print("\nBeach length (OSM natural=beach within %d m): %d of %d spots" % (
+        BEACH_RADIUS_M, sum(1 for s_ in spots if "beachLengthM" in s_), len(spots)))
 
     out_spots = [{k: v for k, v in s.items() if not k.startswith("_")} for s in spots]
     doc = {
