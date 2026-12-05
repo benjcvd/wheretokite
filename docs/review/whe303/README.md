@@ -65,3 +65,24 @@ Numbers: [probe-live.json](probe-live.json), produced by `python3 server/scripts
 - **Dates**: the scan files answers under today to +6 in Paris time. Between Paris midnight
   and the 01 UTC scan, and in Portugal at 23:00–24:00 local after the 22 UTC scan in summer,
   searches go on demand as before.
+
+## More countries or more often? (Ben, 5 Dec)
+
+Measured per country (scan without waves, grouping included):
+
+| Add | Spots | Calls a scan | Day total every 3 h |
+|---|---|---|---|
+| (today: FR, ES, PT, MA) | 339 | ~700 | ~5,600 |
+| + Great Britain | 88 | +208 | ~7,300 |
+| + Italy + Greece | 85 | +183 | ~7,100 |
+| + Italy + Netherlands | 115 | +254 | ~7,600 |
+| + Netherlands + Germany | 134 | +302 | ~8,000 (too close) |
+
+- **Every 2 h instead of 3 h**: ~8,400 a day for the same four countries, over the 8,000 line.
+  It gains almost nothing: Météo-France AROME updates every 3 h and ECMWF / GFS every 6 h, so
+  one 2 h scan in three would download the same runs again.
+- Adding a country is a setting (`SCAN_COUNTRIES` in `wrangler.toml`), no code change.
+- **Speed for riders**: a search covered by the scan gets its forecasts straight from the
+  Worker's storage instead of waiting for Open-Meteo. That saves about 0.5–1 s on a cold
+  search, and the 25 s Open-Meteo stalls seen during the live test can't reach riders. Drive
+  times (Apple Maps) and scoring on the phone take the same time as before.

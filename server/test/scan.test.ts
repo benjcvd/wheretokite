@@ -127,6 +127,7 @@ describe("plan and slices", () => {
     expect(spots.length).toBeLessThanOrEqual(expected.length);
     expect(new Set(spots.map((s) => `${s.lat},${s.lon}`)).size).toBe(spots.length);
     expect(buildPlan({ spots: [{ latitude: 1, longitude: 2, country: "GB" }, { latitude: 1, longitude: 2, country: "FR", tier: "archived" }] }).tiles).toEqual({});
+    expect(Object.values(buildPlan({ spots: [{ latitude: 51, longitude: 1, country: "GB" }] }, new Set(["GB"])).tiles).flat()).toHaveLength(1);
   });
 
   it("gives every tile to exactly one slice, slice 0 to the plan, loads balanced", () => {

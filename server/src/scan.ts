@@ -22,6 +22,7 @@
 import { ENDPOINTS, type Endpoint, fetchUpstreamObjects, type Location, parseParams, tileItemKey, tileOf, type UpstreamDeps } from "./forecast";
 import type { CachedEntry } from "./util";
 
+/** Default countries; the Worker var SCAN_COUNTRIES ("FR,ES,…") overrides them. */
 export const SCAN_COUNTRIES = new Set(["FR", "ES", "PT", "MA"]);
 /** Scan hours (UTC) and slices: keep in step with `crons` in wrangler.toml. */
 export const SCAN_EVERY_HOURS = 3;
@@ -142,12 +143,12 @@ interface CatalogSpot {
   tide?: unknown;
 }
 
-export function buildPlan(catalog: { spots?: CatalogSpot[] }): Plan {
+export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<string> = SCAN_COUNTRIES): Plan {
   const tiles: Record<string, PlanSpot[]> = {};
   const seen = new Set<string>();
   for (const s of catalog.spots ?? []) {
     if (typeof s.latitude !== "number" || typeof s.longitude !== "number") continue;
-    if (!SCAN_COUNTRIES.has(String(s.country)) || s.tier === "archived") continue;
+    if (!countries.has(String(s.country)) || s.tier === "archived") continue;
     const spot: PlanSpot = {
       lat: s.latitude,
       lon: s.longitude,
@@ -412,6 +413,7 @@ function isNew(key: string, prev: Tile | undefined, job: string): boolean {
 
 export interface CronDeps extends ScanDeps {
   catalogUrl: string;
+  countries?: Set<string>;
   waves: boolean;
 }
 
@@ -421,7 +423,7 @@ export async function runScheduled(scheduledTime: number, deps: CronDeps): Promi
   if (slice === 0) {
     const res = await deps.fetch(deps.catalogUrl, { headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error(`catalogue HTTP ${res.status}`);
-    const plan = JSON.stringify(buildPlan((await res.json()) as { spots?: CatalogSpot[] }));
+    const plan = JSON.stringify(buildPlan((await res.json()) as { spots?: CatalogSpot[] }, deps.countries));
     if ((await deps.store.get(PLAN_KEY)) !== plan) await deps.store.put(PLAN_KEY, plan);
     deps.log?.({ kind: "scan_plan", tiles: Object.keys((JSON.parse(plan) as Plan).tiles).length });
     return "plan";

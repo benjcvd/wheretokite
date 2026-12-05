@@ -30,6 +30,8 @@ export interface Env extends PageEnv {
   GITHUB_REPO?: string;
   /** KV namespace of the scheduled forecast scan (WHE-303). Unbound = no scan, all on demand. */
   SCAN?: ScanStore;
+  /** Countries the scan covers, "FR,ES,PT,MA" by default (each adds ~2 Open-Meteo calls a spot a scan). */
+  SCAN_COUNTRIES?: string;
   /** "1" = the scan fetches wave height too (default: on demand, WHE-286). */
   SCAN_WAVES?: string;
 }
@@ -198,6 +200,7 @@ export default {
       apiKey: env.OPEN_METEO_API_KEY || undefined,
       catalogUrl: env.CATALOG_URL || DEFAULT_CATALOG_URL,
       waves: env.SCAN_WAVES === "1",
+      countries: env.SCAN_COUNTRIES ? new Set(env.SCAN_COUNTRIES.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean)) : undefined,
       log: (line: Record<string, unknown>) => console.log(JSON.stringify(line)),
       onQuota: (reason: string) => onUpstreamQuota(reason, env, { cache: cache ??= new TieredCache(undefined), fetch, now: Date.now, waitUntil: (p) => ctx.waitUntil(p) }),
     };
