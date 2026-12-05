@@ -248,7 +248,7 @@ private struct OptionTile: View {
 
 // MARK: - Day strip
 
-private struct DayStrip: View {
+struct DayStrip: View {
     @Binding var selection: String
     @Environment(PlanStore.self) private var plan
     @State private var showPro = false
@@ -311,7 +311,7 @@ private struct TitleOnlyIf: LabelStyle {
     }
 }
 
-private struct SlotPicker: View {
+struct SlotPicker: View {
     @Binding var options: SearchOptions
     /// The "My hours" editor, opened by tapping that session once it's selected.
     @State private var editingHours = false

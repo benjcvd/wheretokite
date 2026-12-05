@@ -7831,6 +7831,12 @@
             "state" : "translated",
             "value" : "Les modèles météo n'ont pas pu être comparés pour ce spot : il ne peut donc pas être un Go."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível comparar os modelos meteorológicos para este spot, então ele não pode ser um Go."
+          }
         }
       }
     },
@@ -7852,6 +7858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les modèles météo n'ont pas pu être comparés : la note est plafonnée à %1$lld (au lieu de %2$lld)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível comparar os modelos meteorológicos: a nota fica em %1$lld (era %2$lld)"
           }
         }
       }
@@ -10876,6 +10888,182 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vento: só %@, sua escolha em Eu."
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos"
+          }
+        }
+      }
+    },
+    "Add to favorites" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter aux favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar aos favoritos"
+          }
+        }
+      }
+    },
+    "Remove from favorites" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer des favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover dos favoritos"
+          }
+        }
+      }
+    },
+    "Couldn't check this spot right now. Pull to refresh." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido mirar este spot ahora. Desliza hacia abajo para actualizar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de vérifier ce spot pour l'instant. Tirez vers le bas pour actualiser."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível conferir este spot agora. Puxe para atualizar."
+          }
+        }
+      }
+    },
+    "Drive times from your location, with no limit. Long-press a spot to remove it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trayectos desde tu ubicación, sin límite. Mantén pulsado un spot para quitarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajets depuis votre position, sans limite. Appui long sur un spot pour le retirer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempos de viagem a partir da sua localização, sem limite. Toque e segure um spot para removê-lo."
+          }
+        }
+      }
+    },
+    "Drive times from %@, with no limit. Long-press a spot to remove it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trayectos desde %@, sin límite. Mantén pulsado un spot para quitarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajets depuis %@, sans limite. Appui long sur un spot pour le retirer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempos de viagem a partir de %@, sem limite. Toque e segure um spot para removê-lo."
+          }
+        }
+      }
+    },
+    "No favorites yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no tienes favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum favorito ainda"
+          }
+        }
+      }
+    },
+    "Tap the star on a spot's page to keep it here. You'll see the wind at all your favorites at a glance, however far they are." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la estrella en la página de un spot para guardarlo aquí. Verás el viento en todos tus favoritos de un vistazo, estén donde estén."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez l'étoile sur la page d'un spot pour le garder ici. Vous verrez le vent sur tous vos favoris d'un coup d'œil, où qu'ils soient."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque na estrela na página de um spot para guardá-lo aqui. Você verá o vento em todos os seus favoritos num relance, estejam onde estiverem."
           }
         }
       }
