@@ -248,13 +248,10 @@ final class SmokeTests: XCTestCase {
         if !topSpot.exists && !row.exists { app.swipeUp(); _ = row.waitForExistence(timeout: 5) }
         (topSpot.exists ? topSpot : row).tap()
         XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
-        // WHE-283: the chart is folded under the hour table; a tap opens it.
-        let toggle = app.buttons["windChartToggle"]
-        var swipes = 0
-        while !toggle.isHittable && swipes < 6 { app.swipeUp(); swipes += 1 }
-        if !app.segmentedControls["chartKitePicker"].exists { toggle.tap() }
-        app.swipeUp()
+        // WHE-312: the chart is open again, above the hour table.
         let picker = app.segmentedControls["chartKitePicker"]
+        var swipes = 0
+        while !picker.isHittable && swipes < 6 { app.swipeUp(); swipes += 1 }
         XCTAssertTrue(picker.waitForExistence(timeout: 3))
         sleep(1)
         snapshot(app, "kite-chart-default")
@@ -264,6 +261,12 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(other?.isSelected ?? false)
         sleep(1)
         snapshot(app, "kite-chart-other")
+        // WHE-312: each hour carries its dot, and the legend sits under the table.
+        let legend = app.descendants(matching: .any)["hourQualityLegend"]
+        swipes = 0
+        while !legend.exists && swipes < 4 { app.swipeUp(); swipes += 1 }
+        XCTAssertTrue(app.otherElements.matching(NSPredicate(format: "identifier == 'hourRow' AND (label CONTAINS ', good,' OR label CONTAINS ', marginal,' OR label CONTAINS ', not kiteable,')")).firstMatch.exists)
+        snapshot(app, "hour-dots")
     }
 
     /// WHE-156: the spot page's map shows the wind against the beach; a tap opens it full

@@ -12,9 +12,6 @@ struct SpotDetailView: View {
     /// Kite whose range the wind chart shows (nil = the suggested kite).
     @State private var chartKiteSize: Double?
     @State private var showMap = false
-    /// The wind chart repeats the hour table's hours, so it opens on a tap (WHE-283); a rider
-    /// who opens it keeps it open on the next spot.
-    @AppStorage("showWindChart") private var showChart = false
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
@@ -69,8 +66,9 @@ struct SpotDetailView: View {
                 if !VerdictBanner.repeatsHero(rec) {
                     VerdictBanner(rec: rec)
                 }
-                hourly
+                // WHE-312: the chart is back open, above the hours (Ben, 5 Dec).
                 chart
+                hourly
 
                 if let bans = rec.spot.bans, !bans.isEmpty {
                     Label(String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))"),
@@ -268,25 +266,9 @@ struct SpotDetailView: View {
 
     private var chart: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button {
-                withAnimation(.snappy) { showChart.toggle() }
-            } label: {
-                HStack {
-                    Text("Wind vs your kite").font(.headline)
-                    Spacer()
-                    Image(systemName: "chevron.down")
-                        .font(.footnote.weight(.semibold))
-                        .rotationEffect(.degrees(showChart ? 180 : 0))
-                        .foregroundStyle(.secondary)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityValue(showChart ? Text("Shown", comment: "VoiceOver: the wind chart is open") : Text("Hidden", comment: "VoiceOver: the wind chart is folded"))
-            .accessibilityIdentifier("windChartToggle")
-            if showChart {
-                chartBody
-            }
+            Text("Wind vs your kite").font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            chartBody
         }
         .padding(16)
         .card()
@@ -442,6 +424,11 @@ struct SpotDetailView: View {
     @ScaledMetric(relativeTo: .footnote) private var arrowSlot: CGFloat = 17
 
     @ScaledMetric(relativeTo: .caption2) private var badgeSlot: CGFloat = 22
+    /// WHE-312: the hour's dot, sized to the text beside it.
+    @ScaledMetric(relativeTo: .subheadline) private var dotSize: CGFloat = 9
+
+    /// Where an hour's second line starts: under the time, after the dot.
+    private var noteIndent: CGFloat { dotSize + 8 + timeColumn + 8 }
 
     /// Whether this hour gets the badge: the models 45°+ apart (WHE-242 / WHE-243).
     private func modelsSplit(_ h: HourScore) -> Bool {
@@ -471,6 +458,10 @@ struct SpotDetailView: View {
                     hourRow(h)
                     if i < rec.hours.count - 1 { Divider().padding(.leading, 14) }
                 }
+                Divider()
+                HourQualityLegend(dotSize: dotSize)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
                 if rec.hours.contains(where: modelsSplit) {
                     Divider()
                     Text("≠ The weather models disagree on direction: tap the hour to see each one. Red ≠: one of them says offshore.",
@@ -490,7 +481,7 @@ struct SpotDetailView: View {
 
     private var hourHeader: some View {
         HStack(spacing: 8) {
-            Color.clear.frame(width: timeColumn, height: 1)
+            Color.clear.frame(width: dotSize + 8 + timeColumn, height: 1)
             Text("Wind").frame(width: windColumn)
             Text("Gusts", comment: "Column title: gusts, in the wind hour by hour")
                 .frame(width: gustColumn)
@@ -517,6 +508,7 @@ struct SpotDetailView: View {
         let windColor = gustRuled ? Color.primary : fit.color
         return VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 8) {
+                HourQualityDot(quality: HourQuality(h), size: dotSize)
                 Text(String(format: "%02d:00", h.wind.hour))
                     .font(.subheadline.weight(.semibold))
                     .frame(width: timeColumn, alignment: .leading)
@@ -564,13 +556,13 @@ struct SpotDetailView: View {
             .monospacedDigit()
             if openHours.contains(h.wind.localTime), let side = hourSide(h), let winds = h.wind.modelWinds {
                 ModelWindsDetail(winds: winds, scorer: scorer, side: side)
-                    .padding(.leading, timeColumn + 8)
+                    .padding(.leading, noteIndent)
             }
             if let note = hourNote(h) {
                 Text(note)
                     .font(.caption)
                     .foregroundStyle(h.flags.isEmpty && !modelsSplit(h) ? Color.secondary : fit == .noGo ? Color.red : Color.orange)
-                    .padding(.leading, timeColumn + 8)
+                    .padding(.leading, noteIndent)
             }
         }
         .padding(.horizontal, 14)
@@ -622,7 +614,7 @@ struct SpotDetailView: View {
     }
 
     private func hourAccessibility(_ h: HourScore, speed: Int, gust: Int) -> String {
-        var parts = [String(format: "%02d:00", h.wind.hour),
+        var parts = [String(format: "%02d:00", h.wind.hour), HourQuality(h).label,
                      String(localized: "wind \(speed) knots, gusts \(gust)",
                             comment: "VoiceOver, one hour of wind: average then gusts in knots"),
                      hourDirection(h)]
@@ -983,6 +975,88 @@ extension HourScore {
     func meanFit(for kite: KiteRange?) -> WindFit {
         guard let kite else { return windFit }
         return wind.speedKn < kite.minKn ? .tooLight : wind.speedKn > kite.maxKn ? .tooStrong : .rideable
+    }
+}
+
+// MARK: - Hour quality (WHE-312)
+
+/// The hour table's dot: the hour's own score read on the spot grade's thresholds
+/// (`HourScore.verdict`), never a rule of its own. Go is good; Worth a try and Long shot
+/// are marginal; No go (including every unsafe hour, which scores 0) is not kiteable.
+enum HourQuality: CaseIterable {
+    case good, marginal, notKiteable
+
+    init(_ h: HourScore) {
+        self = switch h.verdict() {
+        case .go: .good
+        case .worthATry, .longShot: .marginal
+        case .noGo: .notKiteable
+        }
+    }
+
+    /// System colours: they adapt to dark mode and Increase Contrast.
+    var color: Color {
+        switch self {
+        case .good: .green
+        case .marginal: .orange
+        case .notKiteable: .red
+        }
+    }
+
+    /// The legend under the hour table.
+    var legend: String {
+        switch self {
+        case .good: String(localized: "Good hour", comment: "Legend under the wind hour by hour: green dot")
+        case .marginal: String(localized: "Marginal", comment: "Legend under the wind hour by hour: orange dot")
+        case .notKiteable: String(localized: "Not kiteable", comment: "Legend under the wind hour by hour: red dot")
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .good: String(localized: "good", comment: "VoiceOver, one hour of wind: this hour is good to kite (green dot)")
+        case .marginal: String(localized: "marginal", comment: "VoiceOver, one hour of wind: this hour is borderline (orange dot)")
+        case .notKiteable: String(localized: "not kiteable", comment: "VoiceOver, one hour of wind: this hour can't be ridden (red dot)")
+        }
+    }
+}
+
+struct HourQualityDot: View {
+    let quality: HourQuality
+    let size: CGFloat
+
+    var body: some View {
+        Circle()
+            .fill(quality.color)
+            // A thin rim keeps the dot crisp on both light and dark cards.
+            .overlay(Circle().strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5))
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct HourQualityLegend: View {
+    let dotSize: CGFloat
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 14) { items }
+            VStack(alignment: .leading, spacing: 4) { items }
+        }
+        .font(.caption2)
+        .foregroundStyle(.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHidden(true)  // each hour says its own quality to VoiceOver
+        .accessibilityIdentifier("hourQualityLegend")
+    }
+
+    private var items: some View {
+        ForEach(HourQuality.allCases, id: \.self) { q in
+            HStack(spacing: 5) {
+                HourQualityDot(quality: q, size: dotSize * 0.85)
+                Text(q.legend)
+            }
+        }
     }
 }
 
