@@ -667,3 +667,8 @@ own day and session, with no drive limit (KiteCore `SearchRequest.anyDistance`: 
 island or drive filter). Start point, water and weather follow the Kite tab. Favorites live on
 the phone only, so privacy texts don't change. Open question for Ben: 4th tab vs a section in
 My spots. Screens in `docs/review/whe306/`.
+
+## Lead, 5 Dec 21:25: one phone build with everything validated
+- Test builds had been per ticket, so Ben never saw the pieces together (the chart fix WHE-312 was only on its own build). Merged into main locally: Product (WHE-306 favourites, 309 gusts tag, 312 chart above the hours plus dots), Spot improvement (WHE-300 beach length), France Med (WHE-298), WHE-302 and 308 (Before you go). Conflicts: SpotDetailView order is now chart, hours, Before you go. In FR-mediterranean.csv I kept France Med's pins and notes and added 308's column. Engine 242 tests green, catalogue clean (795 spots).
+- Phone: full catalogue bundled with generatedAt 2026-12-31, debug build installed via devicectl, `Data/spots.json` restored. Left out: WHE-301 (shape scoring, waits on Ben's OK on the gust penalty) and WHE-303 (timer, server).
+- Lesson: from now on, install one combined build from main, not one per ticket.
