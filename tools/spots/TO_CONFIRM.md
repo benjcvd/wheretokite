@@ -442,3 +442,11 @@ Questions:
 ## Sweden and Norway (WHE-196, 21 Nov 2026) — settled, worst case
 - Skanör and Kämpinge archived: Falsterbohalvöns havsområde reserve bans kitesurfing all year in marked zones (Länsstyrelsen Skåne), Skanör-Höll bans it in all its marine parts. Maps 1a–1f not read past the overview; revive if a zone map shows open water at the pin.
 - Jæren (Sola, Borestranda, Brusand, Hellestø): `11-01..03-31` encoded from Statsforvalteren i Rogaland (bird-protection areas, 1 Nov–31 Mar). Beach list and Byberg come from a tourism page; read the Lovdata regulation (2003-12-12-16750) to confirm. Orrestranda archived: not on the list of kite beaches.
+
+## Leucate deep check (WHE-298), settled 3 Dec 2026
+- Parc des Dosses: Ben's 23 Nov pin kept (SurfOne shore, `w739431500`, hint NW, Apple Maps agrees). My south-shore re-pin was reverted; the south-shore launch from guides is unverified.
+- Added Port-Leucate – Aqualand (Pro, Windy ★4, Leucate OT map 2026-27). La Corrège (Port-Leucate lagoon) closed to kites per the same map.
+- Cap Coudalère (Windy ★4, UCPA base) not added: windsurf-first, no wind direction or public kite launch sourced. Worst case. Revive if a school page or UCPA kite page gives the launch and winds.
+- Étang de La Palme: pin kept, hint WNW (Ben, 23 Nov); marin offshore.
+- Not read: Leucate beach-police order A2024-008 beyond page 1 (scanned). No kite ban encoded.
+- La Palme direction (WHE-298, 3 Dec): local shore at the pin faces 296° (WNW); build gives 267° because ORIENT_WINDOW (400 m) averages the bend of the dyke. Needs a build change (card shore-direction-override for the Lead), not a CSV edit.
