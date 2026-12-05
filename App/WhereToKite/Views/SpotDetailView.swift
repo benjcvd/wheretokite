@@ -118,9 +118,18 @@ struct SpotDetailView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(verbatim: "\(ScoreStyle.label(rec.finalScore)) · \(day.longLabel)")
                             .font(.title3.bold())
-                        Text(rec.windSummary ?? rec.verdict)
+                        if rec.gustsAboveKite, let wind = rec.windRangeAndDirection {
+                            // WHE-309: gusts over the kite's top wind in their own orange tag.
+                            FlowLayout(spacing: 6) {
+                                Text(wind).opacity(0.9)
+                                GustTag(rec: rec).font(.subheadline.weight(.bold))
+                            }
                             .font(.subheadline)
-                            .opacity(0.9)
+                        } else {
+                            Text(rec.windSummary ?? rec.verdict)
+                                .font(.subheadline)
+                                .opacity(0.9)
+                        }
                     }
                     Spacer(minLength: 0)
                 }

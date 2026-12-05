@@ -50,6 +50,22 @@ final class TopCardWindTests: XCTestCase {
     func testNoWindowNoText() throws {
         XCTAssertNil(try rec([(14, 15, 20)], window: nil).windRangeWithGusts)
     }
+
+    /// WHE-309: orange only past the kite's top wind plus the level's margin (Ben: a 20 kn kite
+    /// takes gusts to 23–24), the engine's "overpowered in gusts" rule.
+    func testGustsAboveTheKitePlusMargin() throws {
+        let calm = try rec([(14, 15, 18), (15, 16, 19)], window: (14, 16))
+        let kite = try XCTUnwrap(calm.suggestedKite)
+        let margin = ScoringRules().gustOverpowerMarginKn(.intermediate, intensity: nil)
+        XCTAssertFalse(calm.gustsAboveKite)
+        let justOver = try rec([(14, 15, 18), (15, 16, kite.maxKn + 1)], window: (14, 16))
+        XCTAssertFalse(justOver.gustsAboveKite, "1 kn over the kite's top is within the margin")
+        let gusty = try rec([(14, 15, 18), (15, 16, kite.maxKn + margin + 1)], window: (14, 16))
+        XCTAssertTrue(gusty.gustsAboveKite)
+        XCTAssertEqual(gusty.windowGustKn, Int((kite.maxKn + margin + 1).rounded()))
+        XCTAssertEqual(gusty.windRangeAndDirection, "15–16 kn · \(gusty.windDirectionLabel!)")
+        XCTAssertFalse(try rec([(14, 15, 40)], window: nil).gustsAboveKite, "no window, no tag")
+    }
 }
 
 /// The spot page drops the verdict banner when it only repeats the hero (WHE-283).
