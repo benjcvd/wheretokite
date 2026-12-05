@@ -36,6 +36,8 @@ enum Vocab {
         case "offshore component", "offshore": String(localized: "offshore", comment: "Wind angle to the beach")
         case "side-offshore": String(localized: "side-offshore", comment: "Wind angle to the beach")
         case "models disagree on direction": String(localized: "models disagree on direction", comment: "Flag: the weather models forecast very different wind directions, so the worse one is scored")
+        case "open sea downwind": String(localized: "open sea downwind", comment: "Flag: this wind would carry a rider out to sea at this spot, from the measured coastline")
+        case "wind over land": String(localized: "wind over land, gusty", comment: "Flag: a cross-cove wind that comes over land: safe, it blows onto land, but gusty")
         case "beach orientation unknown": String(localized: "beach direction unknown")
         case "thunderstorm risk": String(localized: "thunderstorm risk")
         case "kiting banned": String(localized: "kiting banned")
