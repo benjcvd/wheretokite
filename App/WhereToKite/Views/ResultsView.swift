@@ -254,7 +254,11 @@ struct VerdictCard: View {
                     Text(w)
                         .font(.system(.largeTitle, design: .rounded, weight: .heavy))
                         .monospacedDigit()
-                    if let speed = rec.windRangeWithGusts {
+                    // WHE-309: gusts over the kite's top wind get their own orange tag.
+                    if rec.gustsAboveKite, let speed = rec.windRange {
+                        Text(speed).font(.title3.weight(.semibold)).opacity(0.9)
+                        GustTag(rec: rec).font(.subheadline.weight(.bold))
+                    } else if let speed = rec.windRangeWithGusts {
                         Text(speed).font(.title3.weight(.semibold)).opacity(0.9)
                     }
                 }
@@ -574,6 +578,22 @@ extension SpotRecommendation {
         guard let gust = windowHours.map(\.wind.gustKn).max() else { return speed }
         return String(localized: "\(speed) · gusts \(Int(gust.rounded()))",
                       comment: "Top spot card: wind range in the best window, then the strongest gust in knots")
+    }
+
+    /// The strongest gust in the best window, rounded as shown.
+    var windowGustKn: Int? { windowHours.map(\.wind.gustKn).max().map { Int($0.rounded()) } }
+
+    /// A window hour is "overpowered in gusts": its gusts pass the kite's top wind by more than
+    /// the level's margin (`ScoringRules.gustOverpowerMarginKn`: +5 kn beginner, +5–9
+    /// intermediate, +8–12 advanced), the same rule the score uses. Display only (WHE-309).
+    var gustsAboveKite: Bool {
+        windowGustKn != nil && windowHours.contains { $0.flags.contains("overpowered in gusts") }
+    }
+
+    /// "15–18 kn · side-onshore", for when the gusts sit in their own tag.
+    var windRangeAndDirection: String? {
+        guard let speed = windRange, let dir = windDirectionLabel else { return nil }
+        return "\(speed) · \(dir)"
     }
 
     /// "side-onshore" (the compass point, "SSW", only when the beach angle is unknown).

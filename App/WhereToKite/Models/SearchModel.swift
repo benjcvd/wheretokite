@@ -238,17 +238,28 @@ final class SearchModel {
     /// When nothing is good on the searched day: the next day (within `lookaheadDays`) that is.
     private(set) var nextWindow: (day: String, recommendation: SpotRecommendation)?
 
-    /// `lookaheadDays` 0 = no next-window search (a Pro feature).
+    /// The favourites that still exist (catalogue or own spot), in the rider's order. Starred
+    /// spots that were deleted or left the catalogue drop out.
+    func favoriteSpots(_ ids: [String], userSpots: [Spot]) -> [Spot] {
+        let pool = Dictionary(UserSpotStore.merged(catalog: catalog, user: userSpots).map { ($0.id, $0) },
+                              uniquingKeysWith: { a, _ in a })
+        return ids.compactMap { pool[$0] }
+    }
+
+    /// `lookaheadDays` 0 = no next-window search (a Pro feature). `favorites` set: only those
+    /// spots, scored wherever they are (no drive limit, no distance penalty, no look-ahead).
     func run(_ options: SearchOptions, profile: RiderProfile, windModel: WindModel = .mix, userSpots: [Spot],
              proSpots: Bool = true,
-             lookaheadDays: Int = 7) async {
+             lookaheadDays: Int = 7, favorites: [String]? = nil) async {
         latestRun += 1
         let ticket = latestRun
         /// False once a newer run has started: this one's answer, error and spinner are stale.
         var isLatest: Bool { ticket == latestRun }
         // `Entitlements.proSpots` off: famous spots only (tier "pro" = secondary ones). On for every plan today.
         let available = proSpots ? catalog : catalog.filter { $0.tier != "pro" }
-        recommender.spots = UserSpotStore.merged(catalog: available, user: userSpots)
+        recommender.spots = favorites.map { favoriteSpots($0, userSpots: userSpots) }
+            ?? UserSpotStore.merged(catalog: available, user: userSpots)
+        let lookaheadDays = favorites == nil ? lookaheadDays : 0
         if nextWindow.map({ $0.day <= (Self.testDay ?? options.day) }) ?? false { nextWindow = nil }
         error = nil
         errorIsLocation = false
@@ -274,6 +285,10 @@ final class SearchModel {
             req.weather = options.weather ?? .any
             req.customHours = options.customHours
             req.windModel = windModel
+            if favorites != nil {
+                req.anyDistance = true
+                req.distanceMatters = false
+            }
             // Today: only the hours still reachable count (WHE-161).
             if req.day == DayOption.today.id { req.now = Date() }
             let result = try await recommender.search(req, profile: profile, today: DayOption.today.id)

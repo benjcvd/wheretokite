@@ -227,8 +227,16 @@ public struct Recommender: Sendable {
     /// Step 1–2: spots in straight-line reach, nearest first, capped. Returns the kept spots
     /// and the in-reach spots dropped by the cap.
     func reachable(from origin: Coordinate, maxDriveMinutes: Double, estimator: StraightLineDriveTime,
-                   slack: Double) -> (kept: [Candidate], capped: [Candidate]) {
+                   slack: Double, anyDistance: Bool = false) -> (kept: [Candidate], capped: [Candidate]) {
         var inReach: [Candidate] = []
+        if anyDistance {
+            // Favourites: every spot counts, nearest first (no continent, island or drive filter).
+            let all = spots.map { Candidate(spot: $0, km: Geo.distanceKm(origin, $0.coordinate),
+                                            estimate: estimator.minutes(from: origin, to: $0)) }
+                .sorted { ($0.estimate, $0.spot.id) < ($1.estimate, $1.spot.id) }
+            let n = max(0, maxForecastSpots)
+            return (Array(all.prefix(n)), Array(all.dropFirst(n)))
+        }
         let originIsland = islands.first { $0.contains(origin) }?.id
         let continent = Continent.of(origin)
         for spot in spots where Continent.of(spot.coordinate) == continent
@@ -268,7 +276,7 @@ public struct Recommender: Sendable {
     }
 
     public func search(_ request: SearchRequest, profile: RiderProfile, today: String) async throws -> SearchResult {
-        let maxDrive = request.maxDriveMinutes
+        let maxDrive = request.anyDistance ? .infinity : request.maxDriveMinutes
         // A straight-line provider IS the estimate: use its calibration, no verify round.
         let estimatesOnly = driveTime.providesEstimates
         let estimator = (driveTime as? StraightLineDriveTime) ?? self.estimator
@@ -276,7 +284,7 @@ public struct Recommender: Sendable {
         var excluded: [(Spot, String)] = []
 
         let (reach, capped) = reachable(from: request.origin, maxDriveMinutes: maxDrive, estimator: estimator,
-                                        slack: estimatesOnly ? 1 : reachSlack)
+                                        slack: estimatesOnly ? 1 : reachSlack, anyDistance: request.anyDistance)
         stats.inReach = reach.count + capped.count
         stats.forecastSpots = reach.count
         excluded += capped.map { ($0.spot, "beyond the \(maxForecastSpots) nearest spots") }
@@ -438,7 +446,7 @@ public struct Recommender: Sendable {
     public func nextGoodWindow(for request: SearchRequest, days: [String], profile: RiderProfile,
                                minimum: Int, today: String) async -> (day: String, recommendation: SpotRecommendation)? {
         let (reach, _) = reachable(from: request.origin, maxDriveMinutes: request.maxDriveMinutes,
-                                   estimator: estimator, slack: 1)
+                                   estimator: estimator, slack: 1, anyDistance: request.anyDistance)
         guard !reach.isEmpty, !days.isEmpty,
               let forecasts = try? await forecast.forecasts(for: reach.map(\.spot), days: days,
                                                           waves: request.water != .either) else { return nil }

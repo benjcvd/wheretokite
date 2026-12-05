@@ -661,3 +661,9 @@ The catalogue build now traces the OSM shore 800 m each way from each pin (`shor
 ## Lead, 4 Dec 21:00: everything validated merged locally, Croissant ideas in progress
 - Merged into main, not pushed: Forecast accuracy (WHE-285, 256, 241), App reviewer (Croissant report), France Med, Spot improvement (US, AU, EG, ZA, MX and the second passes) and Product (all of 1.3). Conflicts: LV.csv (kept Spot improvement's Vecāķi, archived Vakarbuļļi row moved to OSM way w120031448) and Models.swift (kept both sides' new fields). Engine 234, server 69 plus typecheck, app build and full catalogue (794 spots, 34 countries, no PROBLEMS) all green. `docs/HANDOFF.md` now merges with union (`.git/info/attributes`).
 - Croissant ideas: wedges (WHE-301), Before you go (WHE-302 app box, WHE-308 notes), gusts in the headline and the 4-day strip go to Product, then a phone build for Ben. "Next good day for free" waits on Ben (Pro decision of 16 Nov).
+## Product, 5 Dec: favorites (WHE-306, review)
+Star on every spot page, new Favorites tab (2nd of four) ranking only the starred spots for its
+own day and session, with no drive limit (KiteCore `SearchRequest.anyDistance`: no continent,
+island or drive filter). Start point, water and weather follow the Kite tab. Favorites live on
+the phone only, so privacy texts don't change. Open question for Ben: 4th tab vs a section in
+My spots. Screens in `docs/review/whe306/`.

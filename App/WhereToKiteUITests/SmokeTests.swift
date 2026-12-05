@@ -248,13 +248,10 @@ final class SmokeTests: XCTestCase {
         if !topSpot.exists && !row.exists { app.swipeUp(); _ = row.waitForExistence(timeout: 5) }
         (topSpot.exists ? topSpot : row).tap()
         XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
-        // WHE-283: the chart is folded under the hour table; a tap opens it.
-        let toggle = app.buttons["windChartToggle"]
-        var swipes = 0
-        while !toggle.isHittable && swipes < 6 { app.swipeUp(); swipes += 1 }
-        if !app.segmentedControls["chartKitePicker"].exists { toggle.tap() }
-        app.swipeUp()
+        // WHE-312: the chart is open again, above the hour table.
         let picker = app.segmentedControls["chartKitePicker"]
+        var swipes = 0
+        while !picker.isHittable && swipes < 6 { app.swipeUp(); swipes += 1 }
         XCTAssertTrue(picker.waitForExistence(timeout: 3))
         sleep(1)
         snapshot(app, "kite-chart-default")
@@ -264,6 +261,12 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(other?.isSelected ?? false)
         sleep(1)
         snapshot(app, "kite-chart-other")
+        // WHE-312: each hour carries its dot, and the legend sits under the table.
+        let legend = app.descendants(matching: .any)["hourQualityLegend"]
+        swipes = 0
+        while !legend.exists && swipes < 4 { app.swipeUp(); swipes += 1 }
+        XCTAssertTrue(app.otherElements.matching(NSPredicate(format: "identifier == 'hourRow' AND (label CONTAINS ', good,' OR label CONTAINS ', marginal,' OR label CONTAINS ', not kiteable,')")).firstMatch.exists)
+        snapshot(app, "hour-dots")
     }
 
     /// WHE-156: the spot page's map shows the wind against the beach; a tap opens it full
@@ -316,6 +319,49 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "spot-map-standard")
         close.tap()
         XCTAssertTrue(hero.waitForExistence(timeout: 3))
+    }
+
+    /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
+    @MainActor
+    func testFavorites() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchDay", "2026-10-03",
+                                "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.tabBars.buttons["Favorites"].tap()
+        XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
+        snapshot(app, "favorites-empty")
+        app.tabBars.buttons["Kite"].tap()
+
+        let topSpot = app.buttons["topSpot"], row = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        (topSpot.exists ? topSpot : row).tap()
+        let star = app.buttons["favoriteButton"]
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        XCTAssertEqual(star.label, "Add to favorites")
+        star.tap()
+        XCTAssertEqual(star.label, "Remove from favorites")
+        snapshot(app, "favorites-starred")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.tabBars.buttons["Favorites"].tap()
+        let fav = app.buttons["favoriteRow"].firstMatch
+        XCTAssertTrue(fav.waitForExistence(timeout: 30), "the starred spot isn't in Favorites")
+        sleep(1)
+        snapshot(app, "favorites-list")
+        fav.tap()
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        XCTAssertEqual(star.label, "Remove from favorites")
+        star.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
     }
 
     /// Each not-kiteable row ends with a one-word reason (WHE-219). 24 Aug 2026 had storms
