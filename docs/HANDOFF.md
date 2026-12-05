@@ -676,3 +676,7 @@ My spots. Screens in `docs/review/whe306/`.
 ## Lead, 5 Dec 21:45: 1.3 (1) archived
 - Merged WHE-301 (wind wedges and shape scoring; it only bites once WHE-313 writes the shape fields into the catalogue). Engine 250, server 69, app 47 tests, all green. Version 1.3 (1), What's New in docs/store/RELEASE_1.3.md, archived in the Organizer.
 - `git push origin main` was blocked by the auto-mode permission guard (twice today), so main is 220+ commits ahead of origin. The archive bundles the old committed `Data/spots.json`; riders get the notes and new countries from the server once CI rebuilds after the push. The Worker deploy (WHE-291 attestation, WHE-284 tile cache) must go out before 1.3 is live.
+
+## Lead, 5 Dec 21:55: pushed and deployed
+- Ben said push and deploy. Main pushed (7951e31). Worker f7242a68 deployed after a local 100-spot check (200, then 100/100 cache hits). The deploy skill's sample request is stale: the server wants `start_date`/`end_date`/`timezone=auto`/`models`, not `forecast_days`.
+- Gotcha: right after the deploy the Worker seemed dead from this Mac. It was the LaLiga block in Spain (188.114.96.5 and .97.5 unreachable). Checking with `curl --resolve <host>:443:104.18.32.1` showed it was fine. I rolled back for nothing, then restored f7242a68. Live repeated requests show 0/100 shared-cache hits: the Cache API does nothing on workers.dev, as WHE-284 expected until the custom domain arrives. New card about the Spain block.
