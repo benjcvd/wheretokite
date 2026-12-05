@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Ireland — format: tools/spots/README.md
 IE,Dublin,Dollymount Strand,sea,osm:w16137892,SE,"Designated set-up/launch/land area at the wooden bridge end (IKSA code, dated 2008: leash compulsory, stay 200 m from swimmers and clear of lifeguard huts in summer). North Bull Island is a bird protection area; cars reported banned on the strand, so expect a walk. Flat at low tide, best in southerlies. Alternatives: Poolbeg / Shelly Banks (flat ~4 h around high tide), Sutton – Burrow Beach (N–NE), Portmarnock (SE or N–NE), Rush South Beach (waves in S–SW).",,,,
 IE,Wexford,Lady's Island Lake,lake,q:Lady's Island Lake,,"Brackish lagoon, standing depth, butter flat; best in southerlies. Keep away from the tern islands and the northern reserve (summer breeding). A kiter was badly hurt on rocks here in May (reported): check the water before riding; the lake is sometimes drained, so depth varies. Alternative: Rosslare Strand (S–SE, groynes every ~300 m).",,,,

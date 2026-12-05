@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Italy — format: tools/spots/README.md
 # Sardegna
 IT,Sardegna,Porto Pollo,sea,osm:n454209465,W,"Kite zone on the Porto Liscia (west) side of the Isola dei Gabbiani isthmus; the Porto Pollo bay itself is windsurf only (Capitaneria La Maddalena order 38/2016: no kites in the bay from Easter Sunday to 10 Nov; Porto Liscia has a buoyed kite corridor; beyond 200 m from shore otherwise). Mistral (W–NW) and libeccio; schools on site.",,,,

@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Finland — format: tools/spots/README.md
 # Checked 21 Nov 2026 (WHE-198) against guides, schools and Windguru.
 # No tide. Ice from about December to April (snowkiting then).

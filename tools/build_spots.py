@@ -916,6 +916,11 @@ def _read_csv(path):
         if r["bans"] is None:
             raise SystemExit("%s: bad banned value %r (format: MM-DD..MM-DD [HH:MM-HH:MM] [mon,...,sun]; ...)"
                              % (path, r.get("banned")))
+        byg = [x.strip() for x in (r.get("before_you_go") or "").split(" | ") if x.strip()]
+        if len(byg) > 3 or any(len(x) >= 70 for x in byg):
+            raise SystemExit("%s: before_you_go takes up to 3 lines of under 70 characters, separated by ' | ' in row %r"
+                             % (path, r.get("name")))
+        r["before_you_go"] = byg
         r["tide"] = r.get("tide") or ""
         if r["tide"] not in TIDE_RULES:
             raise SystemExit("%s: tide must be one of %s in row %r" % (path, "/".join(TIDE_RULES[1:]), r))
@@ -1351,6 +1356,8 @@ def main():
             spot["tier"] = "pro"
         if r["bans"]:
             spot["bans"] = r["bans"]
+        if r["before_you_go"]:
+            spot["beforeYouGo"] = r["before_you_go"]
         spot["_how"] = how
         spot["_hint"] = r["hint"]
         spot["_snapped"] = o["snapped"]

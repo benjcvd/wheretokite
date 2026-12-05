@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Germany — format: tools/spots/README.md
 # Wadden Sea spots lie in the national park: kite only in the marked zones, mostly in a tide
 # window. Sources: kitesurftheworld.com, kitemagazin.de (Befahrensverordnung 2023 zones),

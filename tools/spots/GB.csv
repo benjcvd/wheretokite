@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # United Kingdom — format: tools/spots/README.md
 # --- Kent / Sussex / Hampshire / Isle of Wight
 GB,East Sussex,Camber Sands,sea,osm:n420415208,SSE,"Launch only in the council kite zone at the eastern (Broomhill car park / Jury's Gap) end, third-party insurance required. Rother council says no kiting within 3 h either side of high water (groynes, boulders, sea wall): ride around low tide. Alternative: Greatstone (Littlestone), 8 km E, works in N–NE.",,not-high,,

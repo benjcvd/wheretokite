@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Norway — format: tools/spots/README.md
 # Validated 21 Nov 2026 (WHE-196), see docs/validation/se-no.md
 # Jæren (Rogaland)

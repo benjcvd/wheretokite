@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Portugal — format: tools/spots/README.md
 PT,Norte,Viana do Castelo – Cabedelo,sea,osm:w1384166636,W,"Windiest spot in the north (summer nortada, often 25 kn): kite at the north end of Cabedelo behind the big breakwater (flat water) or ride the waves outside. Schools on the beach; some rocks in the water; busy in summer. Also: Caminha – Moledo (waves).",,,,
 PT,Norte,Esposende – Ofir,sea,osm:w340980132,W,"Flat knee-deep lagoon in the Cávado estuary behind the Ofir sandspit: reached by boat only (school transfer from Esposende port), nature reserve; strong current and boat traffic at the river mouth. Waves on the sea side, over the dunes. Pin is the sea beach: the lagoon has no OSM element.",,,,

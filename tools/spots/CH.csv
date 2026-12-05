@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Switzerland — format: tools/spots/README.md
 CH,Graubünden,Silvaplana,lake,osm:w620080833,SSE,"Alpine lake at 1800 m: reliable Maloja thermal wind from the SW in the afternoon, best May–September. Cold water, wetsuit all year; kite school (Swiss Kitesurf) at the spot. Kiting only in the marked kite zone, launch and landing at marked points, and a 2021 school flyer says membership with an IKO or VDWS card and insurance is required.",,,,
 # archived: wrong place: the Strandbad Flüelen and the Gruonbach beach are kite ban zones in the Uri boating regulation (50.2115); the legal launch is Isleten (next row)

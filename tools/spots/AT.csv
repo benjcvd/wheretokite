@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Austria — format: tools/spots/README.md
 # Neusiedler See: very shallow steppe lake (mostly standing depth), kiting only in the marked zones; season roughly April–October.
 AT,Burgenland,Podersdorf am See (Neusiedler See),lake,osm:w233880218,W,"East shore, Nordstrand: the official kite beach with schools (entry fee), shallow standing water about 1.5 m deep; best in NW winds. Kiteforum says no kiting within 200 m of the shore across the lake from 10 May to 20 Sep outside the kite zone. No rescue service on the lake unless you are with a school.",,,,

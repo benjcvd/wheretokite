@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Lithuania — format: tools/spots/README.md
 LT,Klaipėda,Svencelė (Curonian Lagoon),lagoon,osm:n2034557394,W,"Kite village on the Curonian Lagoon: shallow flat water, ideal for learning; kite schools on site.",,,,
 

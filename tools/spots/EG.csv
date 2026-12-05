@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Egypt — format: tools/spots/README.md. Egypt requires kiting from a kite centre/station (local rules, one destination guide): rider access is through the centres, check with them.
 EG,Red Sea,El Gouna – Mangroovy Beach,sea,osm:w376419810,E,"Shallow flat water at the northern tip of El Gouna, home of several kite stations; best at high tide, side-shore to side-onshore in the usual north wind. Kite only inside the station's safety zone.",,,,
 EG,Red Sea,Hurghada – Kite Marine / Golden Beach,sea,osm:w588146760,E,"North Hurghada kite stations (Kite Marine, Kite Lagoon Golden Beach, Seahorse Bay area): big shallow flat area, steady NNW wind side-onshore. Many launches are on hotel beaches, so access goes through the stations.",,,,

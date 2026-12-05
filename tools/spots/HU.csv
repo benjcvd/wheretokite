@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Hungary — format: tools/spots/README.md
 # archived: no kite source confirms the Ezüstpart beach; a windsurf guide says kiting is prohibited at the Siófok launch (Sóstó) and Balaton bathing rules limit sports near shore
 HU,Somogy,Balaton – Siófok,lake,q:Ezüstpart Siófok,N,"South shore: shallow standing water, best in N–NW winds. Kiting only outside swimming areas.",,,archived,

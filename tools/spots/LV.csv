@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Latvia — format: tools/spots/README.md
 LV,Rīga,Rīga – Vecāķi,sea,osm:w1037955484,N,"Riga's best-documented kite beach on the Gulf of Riga, reached by train and a short walk through the pines. Works in N, NE and NW wind; best in spring and autumn. Check local rules in the summer bathing season.",,,,
 LV,Kurzeme,Liepāja,sea,q:Liepāja,W,"Open Baltic beach: waves in W winds, for confident riders in strong wind.",,,,
