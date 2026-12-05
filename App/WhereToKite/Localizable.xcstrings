@@ -10823,52 +10823,6 @@
         }
       }
     },
-    "Shown" : {
-      "comment" : "VoiceOver: the wind chart is open",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visible"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affiché"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrado"
-          }
-        }
-      }
-    },
-    "Hidden" : {
-      "comment" : "VoiceOver: the wind chart is folded",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oculto"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masqué"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oculto"
-          }
-        }
-      }
-    },
     "Wind: %@ only, your choice in Me." : {
       "comment" : "Under the hour table when the rider picked one forecast model (WHE-240)",
       "localizations" : {
@@ -10934,6 +10888,144 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rajadas de %1$lld nós, acima do seu kite de %2$@ m"
+          }
+        }
+      }
+    },
+    "good" : {
+      "comment" : "VoiceOver, one hour of wind: this hour is good to kite (green dot)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "buena"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "boa"
+          }
+        }
+      }
+    },
+    "marginal" : {
+      "comment" : "VoiceOver, one hour of wind: this hour is borderline (orange dot)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "justa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "limite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no limite"
+          }
+        }
+      }
+    },
+    "not kiteable" : {
+      "comment" : "VoiceOver, one hour of wind: this hour can't be ridden (red dot)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no navegable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pas navigable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem condições"
+          }
+        }
+      }
+    },
+    "Good hour" : {
+      "comment" : "Legend under the wind hour by hour: green dot",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buena hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonne heure"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora boa"
+          }
+        }
+      }
+    },
+    "Marginal" : {
+      "comment" : "Legend under the wind hour by hour: orange dot",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No limite"
+          }
+        }
+      }
+    },
+    "Not kiteable" : {
+      "comment" : "Legend under the wind hour by hour: red dot",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No navegable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas navigable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem condições"
           }
         }
       }
