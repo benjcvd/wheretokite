@@ -31,3 +31,6 @@ Sources: [es-catalunya.md](es-catalunya.md) (2026 summer zone list [wearerbels.c
 
 Not filled (no source beyond the ban or a bare mention): La Pineda, Pals, Segur, Calafell, Creixell, Altafulla, L'Hospitalet, Montgat, Vilanova, Sant Martí, L'Escala.
 Weak spots for Ben to judge: Malgrat (one line, only the zone) and Salou (one source, Kiteforum).
+
+## Rewrite, 5 Dec (Ben: "too synthetic, hard to understand")
+All 25 lines rewritten in plain words: no local wind names on their own (each is paired with its compass direction, e.g. "NW wind (tramontane)"), "blows off the land: risky" instead of "offshore", full sentences. Facts and sources unchanged. The table above still shows the topics; the exact lines are in the `before_you_go` column of `ES.csv` and `FR-mediterranean.csv`.
