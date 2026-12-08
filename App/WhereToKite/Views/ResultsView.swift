@@ -100,9 +100,8 @@ struct ResultsSection: View {
                            message: Self.outsideCoverageMessage(result.coverage))
             } else if result.recommendations.isEmpty {
                 NoSpotCard(title: String(localized: "No spot in reach"),
-                           message: options.start.isCurrentLocation
-                               ? String(localized: "No known spot within \(DriveSteps.label(result.request.maxDriveMinutes)) of you. Allow a longer drive or pick another start point.")
-                               : String(localized: "No known spot within \(DriveSteps.label(result.request.maxDriveMinutes)) of \(options.start.name). Allow a longer drive or pick another start point."))
+                           message: Self.noSpotMessage(start: model.resultStart ?? options.start,
+                                                       maxDriveMinutes: result.request.maxDriveMinutes))
             } else if !good.isEmpty {
                 NoSpotCard(title: String(localized: "No good spot"),
                            message: String(localized: "Nothing better than a long shot, listed below. Try another day or session, or allow a longer drive."))
@@ -203,6 +202,13 @@ struct ResultsSection: View {
         }
     }
 
+    /// "No spot in reach" text, naming the start point the shown result was searched from (WHE-282).
+    static func noSpotMessage(start: StartPoint, maxDriveMinutes: Double) -> String {
+        start.isCurrentLocation
+            ? String(localized: "No known spot within \(DriveSteps.label(maxDriveMinutes)) of you. Allow a longer drive or pick another start point.")
+            : String(localized: "No known spot within \(DriveSteps.label(maxDriveMinutes)) of \(start.name). Allow a longer drive or pick another start point.")
+    }
+
     /// Location problems get a location icon, everything else (network, forecast) wifi.
     static func errorSymbol(_ isLocation: Bool) -> String {
         isLocation ? "location.slash" : "wifi.exclamationmark"
@@ -248,7 +254,11 @@ struct VerdictCard: View {
                     Text(w)
                         .font(.system(.largeTitle, design: .rounded, weight: .heavy))
                         .monospacedDigit()
-                    if let speed = rec.windRangeWithGusts {
+                    // WHE-309: gusts over the kite's top wind get their own orange tag.
+                    if rec.gustsAboveKite, let speed = rec.windRange {
+                        Text(speed).font(.title3.weight(.semibold)).opacity(0.9)
+                        GustTag(rec: rec).font(.subheadline.weight(.bold))
+                    } else if let speed = rec.windRangeWithGusts {
                         Text(speed).font(.title3.weight(.semibold)).opacity(0.9)
                     }
                 }
@@ -281,9 +291,7 @@ struct VerdictCard: View {
                     .font(.footnote.weight(.semibold))
             }
 
-            Text("Forecast-based estimate. Check conditions on site; you ride at your own risk.")
-                .font(.caption2)
-                .opacity(0.75)
+            // The terms live in onboarding and About, not in every top card (WHE-283).
         }
         .foregroundStyle(.white)
         .padding(20)
@@ -392,26 +400,31 @@ private struct LoadingCard: View {
 
 struct SpotCard: View {
     let rec: SpotRecommendation
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// The score column grows with the text so the verdict ("Long shot") isn't cut (WHE-273).
+    @ScaledMetric(relativeTo: .caption2) private var column: CGFloat = 70
 
     var body: some View {
+        let big = typeSize > .large
         HStack(spacing: 12) {
             VStack(spacing: 6) {
                 ScoreBadge(score: rec.finalScore)
-                VerdictPill(rec: rec, maxWidth: 70)
+                VerdictPill(rec: rec, maxWidth: min(column, 96))
             }
-            .frame(width: 70)
+            .frame(width: min(column, 96))
             VStack(alignment: .leading, spacing: 4) {
                 Text(rec.spot.name)
                     .font(.headline)
-                    .lineLimit(1)
+                    .lineLimit(big ? 2 : 1)
                 Text(rec.windSummary ?? rec.verdict)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                HStack(spacing: 10) {
-                    if let w = rec.windowLabel { Label(w, systemImage: "clock") }
-                    Label(rec.driveLabel, systemImage: "car")
-                    if let k = rec.suggestedKite { Label("\(k.size.formatted()) m", systemImage: "wind") }
+                    .lineLimit(big ? 3 : 2)
+                // One line when it fits; with large text, one item per line rather than
+                // "17– / 18h" broken inside an item.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { meta }
+                    VStack(alignment: .leading, spacing: 2) { meta }
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -442,6 +455,16 @@ struct SpotCard: View {
         .padding(14)
         .card()
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var meta: some View {
+        Group {
+            if let w = rec.windowLabel { Label(w, systemImage: "clock") }
+            Label(rec.driveLabel, systemImage: "car")
+            if let k = rec.suggestedKite { Label("\(k.size.formatted()) m", systemImage: "wind") }
+        }
+        .lineLimit(1)
+        .fixedSize()
     }
 }
 
@@ -555,6 +578,22 @@ extension SpotRecommendation {
         guard let gust = windowHours.map(\.wind.gustKn).max() else { return speed }
         return String(localized: "\(speed) · gusts \(Int(gust.rounded()))",
                       comment: "Top spot card: wind range in the best window, then the strongest gust in knots")
+    }
+
+    /// The strongest gust in the best window, rounded as shown.
+    var windowGustKn: Int? { windowHours.map(\.wind.gustKn).max().map { Int($0.rounded()) } }
+
+    /// A window hour is "overpowered in gusts": its gusts pass the kite's top wind by more than
+    /// the level's margin (`ScoringRules.gustOverpowerMarginKn`: +5 kn beginner, +5–9
+    /// intermediate, +8–12 advanced), the same rule the score uses. Display only (WHE-309).
+    var gustsAboveKite: Bool {
+        windowGustKn != nil && windowHours.contains { $0.flags.contains("overpowered in gusts") }
+    }
+
+    /// "15–18 kn · side-onshore", for when the gusts sit in their own tag.
+    var windRangeAndDirection: String? {
+        guard let speed = windRange, let dir = windDirectionLabel else { return nil }
+        return "\(speed) · \(dir)"
     }
 
     /// "side-onshore" (the compass point, "SSW", only when the beach angle is unknown).

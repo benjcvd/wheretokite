@@ -72,14 +72,28 @@ struct OnboardingView: View {
             .controlSize(.large)
             .disabled(!accepted)
             .padding(.horizontal)
+            .padding(.top, 10)
             .padding(.bottom, 8)
             .sensoryFeedback(.success, trigger: profiles.profile != nil)
+            .acceptBar()
         }
+    }
+}
+
+extension View {
+    /// Solid strip behind a bottom accept button, so the text being accepted never shows
+    /// through the see-through (glass) button while it scrolls (WHE-282).
+    func acceptBar(_ color: Color = Color(.systemGroupedBackground)) -> some View {
+        frame(maxWidth: .infinity)
+            .background(color)
+            .overlay(alignment: .top) { Divider() }
     }
 }
 
 // MARK: - "Me" tab
 
+/// Short settings list (WHE-280): the profile editor itself lives behind the rider chip
+/// and the "Your profile" row, so it exists in one place.
 struct MeView: View {
     @Environment(ProfileStore.self) private var profiles
     @Environment(PlanStore.self) private var plan
@@ -87,11 +101,68 @@ struct MeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    RiderHero(profile: profiles.profile ?? .starter)
-                    ProfileFields(profile: profiles.editable)
-                    if plan.entitlements.scoreWeights || plan.showsPro {
+            List {
+                Section {
+                    NavigationLink {
+                        ProfileEditor()
+                            .navigationTitle("Rider profile")
+                            .navigationBarTitleDisplayMode(.inline)
+                    } label: {
+                        let profile = profiles.profile ?? .starter
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Your profile")
+                                Text(verbatim: "\(profile.level.label) · \(profile.shortSummary)")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "figure.surfing")
+                        }
+                    }
+                    .accessibilityIdentifier("meProfile")
+                } footer: {
+                    Text("Changes are saved automatically and used for your next search.")
+                }
+                Section {
+                    LanguageRow()
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Label("About, safety & privacy", systemImage: "info.circle")
+                    }
+                    .accessibilityIdentifier("about")
+                    Button { showReport = true } label: {
+                        Label("Report an issue or a missing spot", systemImage: "flag")
+                    }
+                    .accessibilityIdentifier("meReportIssue")
+                }
+                #if DEBUG
+                Section {
+                    Toggle("Unlock Pro (development builds only)",
+                           isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
+                        .font(.footnote)
+                        .accessibilityIdentifier("debugUnlockPro")
+                }
+                #endif
+            }
+            .navigationTitle("Me")
+            .sheet(isPresented: $showReport) { ReportIssueSheet() }
+        }
+    }
+}
+
+/// The one rider profile editor: gear, level, wind side, and the Pro scoring choices.
+/// Shown by the rider chip (sheet) and by Me → Your profile.
+struct ProfileEditor: View {
+    @Environment(ProfileStore.self) private var profiles
+    @Environment(PlanStore.self) private var plan
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                ProfileFields(profile: profiles.editable)
+                if plan.entitlements.scoreWeights || plan.showsPro {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("What matters to you").font(.headline)
                         if plan.entitlements.scoreWeights {
@@ -103,57 +174,26 @@ struct MeView: View {
                                 .card()
                         }
                     }
-                    }
-                    if plan.entitlements.pickModel || plan.showsPro {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("Forecast model").font(.headline)
-                            if plan.entitlements.pickModel {
-                                WindModelPicker(choice: Binding(get: { profiles.windModel },
-                                                                set: { profiles.windModel = $0 }))
-                            } else {
-                                ProLockRow(title: String(localized: "Grade spots on the forecast model you trust"),
-                                           detail: String(localized: "Free scores use our tested mix of models"))
-                                    .padding(16)
-                                    .card()
-                            }
+                }
+                if plan.entitlements.pickModel || plan.showsPro {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Forecast model").font(.headline)
+                        if plan.entitlements.pickModel {
+                            WindModelPicker(choice: Binding(get: { profiles.windModel },
+                                                            set: { profiles.windModel = $0 }))
+                        } else {
+                            ProLockRow(title: String(localized: "Grade spots on the forecast model you trust"),
+                                       detail: String(localized: "Free scores use our tested mix of models"))
+                                .padding(16)
+                                .card()
                         }
                     }
-                    #if DEBUG
-                    Toggle("Unlock Pro (development builds only)",
-                           isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
-                        .font(.footnote)
-                        .accessibilityIdentifier("debugUnlockPro")
-                    #endif
-                    LanguageRow()
-                    NavigationLink {
-                        AboutView()
-                    } label: {
-                        Label("About, safety & privacy", systemImage: "info.circle")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(14)
-                            .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("about")
-                    Button { showReport = true } label: {
-                        Label("Report an issue or a missing spot", systemImage: "flag")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(14)
-                            .card()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("meReportIssue")
-                    Text("Changes are saved automatically and used for your next search.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
                 }
-                .padding(.horizontal)
-                .padding(.bottom, 24)
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Me")
-            .sheet(isPresented: $showReport) { ReportIssueSheet() }
+            .padding(.horizontal)
+            .padding(.bottom, 24)
         }
+        .background(Color(.systemGroupedBackground))
     }
 }
 
@@ -215,7 +255,7 @@ struct WindModelPicker: View {
 enum AppLanguage {
     private static let key = "AppleLanguages"
 
-    /// The languages the app ships, e.g. ["en", "es"].
+    /// The languages the app ships, e.g. ["en", "es", "pt-BR"].
     static var available: [String] { Bundle.main.localizations.filter { $0 != "Base" }.sorted() }
 
     /// The language the screens are in now.
@@ -226,8 +266,7 @@ enum AppLanguage {
         get {
             let domain = Bundle.main.bundleIdentifier.flatMap { UserDefaults.standard.persistentDomain(forName: $0) }
             guard let first = (domain?[key] as? [String])?.first else { return nil }
-            let code = Locale(identifier: first).language.languageCode?.identifier ?? first
-            return available.contains(code) ? code : nil
+            return shipped(first)
         }
         set {
             if let newValue {
@@ -241,14 +280,23 @@ enum AppLanguage {
     /// What the screens will be in after a relaunch.
     static var next: String {
         if let chosen { return chosen }
-        let phone = Locale.preferredLanguages.compactMap { Locale(identifier: $0).language.languageCode?.identifier }
-        return phone.first(where: available.contains) ?? "en"
+        return Locale.preferredLanguages.lazy.compactMap { shipped($0) }.first ?? "en"
+    }
+
+    /// The shipped localization a language id falls back to: "pt-BR" itself, "es-MX" → "es",
+    /// "pt-PT" → "pt-BR". nil if the app doesn't speak that language.
+    static func shipped(_ id: String, in available: [String] = available) -> String? {
+        if let exact = available.first(where: { $0.caseInsensitiveCompare(id) == .orderedSame }) { return exact }
+        let language = { (s: String) in Locale(identifier: s).language.languageCode?.identifier }
+        return available.first { language($0) == language(id) }
     }
 
     /// "Español", "English": each language in its own words.
     static func name(_ code: String) -> String {
         let locale = Locale(identifier: code)
-        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
+        // "pt-BR" → "Português (Brasil)"; plain codes keep the bare language name.
+        let name = code.contains("-") ? locale.localizedString(forIdentifier: code) : locale.localizedString(forLanguageCode: code)
+        return name.map { $0.prefix(1).uppercased(with: locale) + $0.dropFirst() } ?? code
     }
 }
 
@@ -257,21 +305,16 @@ private struct LanguageRow: View {
     @State private var showReopen = false
 
     var body: some View {
-        HStack {
-            Label("Language", systemImage: "globe")
-            Spacer(minLength: 8)
-            Picker("Language", selection: Binding(get: { chosen ?? "" }, set: { pick($0.isEmpty ? nil : $0) })) {
-                Text("Same as iPhone").tag("")
-                ForEach(AppLanguage.available, id: \.self) { code in
-                    Text(verbatim: AppLanguage.name(code)).tag(code)
-                }
+        Picker(selection: Binding(get: { chosen ?? "" }, set: { pick($0.isEmpty ? nil : $0) })) {
+            Text("Same as iPhone").tag("")
+            ForEach(AppLanguage.available, id: \.self) { code in
+                Text(verbatim: AppLanguage.name(code)).tag(code)
             }
-            .pickerStyle(.menu)
-            .accessibilityIdentifier("languagePicker")
+        } label: {
+            Label("Language", systemImage: "globe")
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 6)
-        .card()
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("languagePicker")
         .alert("Reopen WhereToKite", isPresented: $showReopen) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -288,49 +331,17 @@ private struct LanguageRow: View {
 
 /// Opened from the rider chip on the search screen.
 struct ProfileSheet: View {
-    @Environment(ProfileStore.self) private var profiles
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                ProfileFields(profile: profiles.editable)
-                    .padding(.horizontal)
-                    .padding(.bottom, 24)
-            }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Rider profile")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
+            ProfileEditor()
+                .navigationTitle("Rider profile")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                }
         }
-    }
-}
-
-private struct RiderHero: View {
-    let profile: RiderProfile
-
-    var body: some View {
-        HStack(spacing: 16) {
-            Image(systemName: "figure.surfing")
-                .font(.system(size: 30, weight: .semibold))
-                .frame(width: 60, height: 60)
-                .background(.white.opacity(0.2), in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("\(profile.level.label) rider", comment: "Rider level, e.g. Intermediate rider")
-                    .font(.title3.bold())
-                Text(profile.shortSummary)
-                    .font(.subheadline)
-                    .opacity(0.9)
-            }
-            Spacer(minLength: 0)
-        }
-        .foregroundStyle(.white)
-        .padding(20)
-        .background(ScoreStyle.gradient(90), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -473,8 +484,8 @@ struct ProfileFields: View {
     private var levelFooter: String {
         let limits = ScoringRules().limits(profile.level)
         return switch profile.level {
-        case .beginner: String(localized: "Up to \(Int(limits.wind)) kn. Wind: onshore or side-onshore only.")
-        case .intermediate, .advanced: String(localized: "Up to \(Int(limits.wind)) kn.", comment: "Level limit: maximum mean wind")
+        case .beginner: String(localized: "Mean wind up to \(Int(limits.wind)) kn. Wind: onshore or side-onshore only.")
+        case .intermediate, .advanced: String(localized: "Mean wind up to \(Int(limits.wind)) kn.", comment: "Level limit: maximum mean wind (gusts can go higher)")
         }
     }
 

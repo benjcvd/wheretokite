@@ -52,10 +52,14 @@ public struct ModelWind: Sendable, Equatable {
 public struct ConfidenceQuery: Sendable, Equatable {
     public var coordinate: Coordinate
     public var hours: ClosedRange<Int>
+    /// The spot's forecast for the day, when the search already has it: its per-model winds
+    /// (`HourlyWind.modelReadings`) are the check's data, so nothing is fetched again (WHE-285).
+    public var forecast: DayForecast?
 
-    public init(coordinate: Coordinate, hours: ClosedRange<Int>) {
+    public init(coordinate: Coordinate, hours: ClosedRange<Int>, forecast: DayForecast? = nil) {
         self.coordinate = coordinate
         self.hours = hours
+        self.forecast = forecast
     }
 }
 
@@ -83,6 +87,8 @@ public struct ConfidenceEstimator: ConfidenceProvider {
     /// day 4 the check compares ECMWF and GFS only, like the wind shown.
     public var lastDayByModel: [String: Int] = ["meteofrance_seamless": 3]
     public var session: URLSession = .shared
+    /// Seconds without data before the check gives up, as the forecasts (WHE-290).
+    public var requestTimeout: TimeInterval = OpenMeteoProvider.defaultRequestTimeout
     public var server: ForecastServer
     /// When set, `server` is ignored: the failover picks the server for each request.
     public var failover: ServerFailover?
@@ -145,20 +151,54 @@ public struct ConfidenceEstimator: ConfidenceProvider {
 
     public func estimates(for queries: [ConfidenceQuery], day: String, today: String) async throws -> [ForecastConfidence] {
         guard !queries.isEmpty else { return [] }
-        if let failover {
-            return try await failover.run { server in
-                var e = self
-                e.failover = nil
-                e.server = server
-                return try await e.estimates(for: queries, day: day, today: today)
+        guard DayForecast.isValidDay(day) else { throw ForecastError.invalidDay(day) }
+        let lead = Self.daysBetween(today, day)
+        let compared = models(leadDays: lead)
+        // The search's own forecast holds the same models on the same cells: read it (WHE-285).
+        var hourly = queries.map { q in q.forecast.flatMap { localSeries($0, day: day, leadDays: lead) } }
+        let missing = hourly.indices.filter { hourly[$0] == nil }
+        if !missing.isEmpty {
+            let fetch = { (e: ConfidenceEstimator) in
+                // Spot positions are public: sent as they are (the server caches per position).
+                try await e.series(at: missing.map { queries[$0].coordinate }, day: day, leadDays: lead)
+            }
+            let fetched = if let failover {
+                try await failover.run { server in
+                    var e = self
+                    e.failover = nil
+                    e.server = server
+                    return try await fetch(e)
+                }
+            } else {
+                try await fetch(self)
+            }
+            for (i, series) in zip(missing, fetched) { hourly[i] = series }
+        }
+        return zip(hourly, queries).map {
+            Self.confidence(hourly: $0 ?? [:], models: compared, hours: $1.hours, leadDays: lead)
+        }
+    }
+
+    /// The forecast's per-model winds as the check's request would return them (series indexed
+    /// by local hour, suffixed by model), or nil when the forecast can't stand in for it: another
+    /// day, or not every compared model requested on the cell the check reads it on.
+    func localSeries(_ forecast: DayForecast, day: String, leadDays: Int) -> [String: [Double?]]? {
+        guard forecast.day == day, let cells = forecast.modelCells,
+              forecast.hours.contains(where: { $0.modelReadings != nil }) else { return nil }
+        for m in models(leadDays: leadDays) where cells[m] != (cellByModel[m] ?? cellSelection) { return nil }
+        let length = max(24, (forecast.hours.map(\.hour).max() ?? 23) + 1)
+        var out: [String: [Double?]] = [:]
+        for m in cells.keys {
+            out["wind_speed_10m_" + m] = Array(repeating: nil, count: length)
+            out["wind_direction_10m_" + m] = Array(repeating: nil, count: length)
+        }
+        for h in forecast.hours where (0..<length).contains(h.hour) {
+            for (m, r) in h.modelReadings ?? [:] where cells[m] != nil {
+                out["wind_speed_10m_" + m]?[h.hour] = r.speedKn
+                out["wind_direction_10m_" + m]?[h.hour] = r.directionDeg
             }
         }
-        guard DayForecast.isValidDay(day) else { throw ForecastError.invalidDay(day) }
-        // Spot positions are public: sent as they are (the server caches per position).
-        let lead = Self.daysBetween(today, day)
-        let hourly = try await series(at: queries.map(\.coordinate), day: day, leadDays: lead)
-        let compared = models(leadDays: lead)
-        return zip(hourly, queries).map { Self.confidence(hourly: $0, models: compared, hours: $1.hours, leadDays: lead) }
+        return out
     }
 
     /// The models compared `leadDays` ahead (`lastDayByModel` drops the ones past their range),
@@ -209,6 +249,7 @@ public struct ConfidenceEstimator: ConfidenceProvider {
         ]
         var req = URLRequest(url: server.endpoint(for: day))
         req.httpMethod = "POST"
+        req.timeoutInterval = requestTimeout
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         req.httpBody = Data((form.percentEncodedQuery ?? "").utf8)
         let (data, response) = try await session.data(for: req)

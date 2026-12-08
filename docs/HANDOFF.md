@@ -27,7 +27,7 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 
 ## What exists
 - **App** (`App/`, SwiftUI, XcodeGen): version 1.0, `PaywallMode.freeOnly` (Pro hidden).
-  Free plan: 1 own spot, 3 h drive, top 5 (only once Pro is visible: in v1 free riders see every kiteable spot, WHE-272), 4 days ahead; water sector, second side and tide
+  Free plan: 1 own spot, 3 h drive, top 5, 4 days ahead; water sector, second side and tide
   rule are free; "Next good window" and score weights are Pro.
 - **Engine** (`Sources/KiteCore`): scoring, safety (thunderstorm, dark, seasonal bans = score 0;
   rain −15% from 2 mm/h, −40% from 5 mm/h), tides, next good window. CLI in `Sources/kite`.
@@ -37,14 +37,12 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
   column; Catalan beaches banned 1 Jun–30 Sep outside authorised zones, applied by default).
 - **Server** (`server/`, Cloudflare Worker) — live at
   `https://wheretokite-api.wheretokite-api.workers.dev` and used by the app (`AppConfig.serverURL`).
-  Forecast / archive / marine proxy with a per-location cache (memory per location, shared
-  Cache API per 2-degree tile since WHE-284), `/v1/catalog` (from GitHub
+  Forecast / archive / marine proxy with a per-location cache, `/v1/catalog` (from GitHub
   `main`), `/v1/report` → GitHub issue, `/v1/feedback`, `/v1/diagnostics`, `/privacy`,
   `/support`. Deploy: `cd server && PATH=~/.local/node/bin:$PATH npx wrangler deploy`.
   Secrets set: `GITHUB_TOKEN` (Issues on the repo). Not set yet: `OPEN_METEO_API_KEY`,
   `OPERATOR_NAME` / `CONTACT_EMAIL` vars. Free plan limit: 50 subrequests per request →
-  the cache makes at most 20 Cache API lookups + 20 stores per request (none on workers.dev);
-  a 100-spot search touches 10-12 tiles. Per-location entries starved the stores (WHE-284).
+  the cache makes at most 40 Cache API calls per request (none on workers.dev).
 - **GitHub automation** (`.github/`):
   - `report-triage.yml`: a `report` issue (filed by the server as Ben) → Claude checks the claim
     with sources → PR editing `tools/spots/` only, or a comment (closed / needs-human /
@@ -617,27 +615,39 @@ Merged WHE-246 (Catalonia validated against Windy: 31 live spots, all free) and 
 ## Lead, 26 Nov: road anchors outside Europe (WHE-265)
 The build now has road anchors for EG, ZA, AU, BR, MX and US, and the kite-object search runs one Overpass box per region (a single worldwide query times out; the Europe box is unchanged so its cache still holds). ZA, EG, BR, US and AU rebuilt with 0 ferry spots; Morocco unchanged. Committed on main (4d06ba4), not pushed. A new country needs its own anchors and, if outside the boxes, a new box. Next for the Lead: WHE-266 (arcs).
 
-## Product, 26 Nov: stale searches can't overwrite newer ones (WHE-275)
-Pull-to-refresh and Retry still call `run()` directly (so the system spinner waits for the answer), but `SearchModel.run` now takes a ticket and a run that is no longer the latest drops its result, error and spinner change. Chose this over bumping the refresh key because `.refreshable` would return at once and lose its spinner.
+## Forecast accuracy, 26 Nov: one fetch per spot (WHE-285)
+The forecast now always asks for today to +6 whatever day is searched, so every rider hits the same server cache key per spot, and each hour keeps every model's own wind (`HourlyWind.modelReadings`, tagged with the cells in `DayForecast.modelCells`). The model check (`ConfidenceEstimator.estimates`) reads that instead of fetching again; it only goes to the network for a query without a usable forecast (other provider, other cells). Live at real size (100 spots near Barcelona, d0–5): identical score, models and chance on all 600 spot-days, zero check requests; the old check alone hit Open-Meteo's per-minute cap when run back to back. Phone cache key bumped to v6. Not pushed. WHE-271 (Go when the check fails) builds on it: the check can now only fail where there is no forecast at all.
 
-## Product, 26 Nov: repeated app reports (WHE-287)
-A report that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing, punctuation, country and app version) is now dropped before the daily ceiling of 15 is counted, logged as `github_issue_skipped` with `reason: "duplicate"`. It reuses the listing the Worker already fetched to count, so no extra subrequest. One phone can still send 15 different texts (2 a minute per IP): device attestation (App Attest) is the real fix, left for later. Needs a Worker deploy on Ben's word to go live.
+## Lead, 27 Nov: open water per spot (WHE-266)
+`tools/measure_sectors.py` measures each sea spot's open water from the shoreline in front of the pin. The first count, made from the pin itself, was badly wrong: pins sit inland, so slanted rays hit the beach and straight beaches read as coves. Breakwaters were making straight beaches look like coves too, so land under 80 m across is see-through. That same rule breaks estuary jetties (Ouistreham, Saint-Brevin), which is why points aren't proposed automatically: they relax safety. Report in docs/validation/sectors.md; nothing written to the CSVs until Ben chooses (`tools/apply_sectors.py`).
 
-## Product, 26 Nov: wave height only when asked (WHE-286)
-The marine wave request now runs only when the rider picked flat or wavy water (`waves:` flag from the Recommender down to `OpenMeteoProvider`). The forecast cache keeps "with waves" entries apart, so switching to flat or wavy costs one refetch of sea spots; an entry with waves still serves an "either" search. The CLI and any caller without the flag keep fetching waves.
+## Lead, 27 Nov 10:35: resume point
+- Main has 9+ local commits, not pushed: WHE-265 (road anchors and kite-object boxes outside Europe), the reviewer reports merged, and WHE-266 (sector tools and report). Push only on Ben's OK.
+- Waiting on Ben: WHE-266 (apply the 89 coves, skip the 5 points: recommended) and WHE-271 (confirm the cap when the model check can't run).
+- Ready to merge: atlas/t/whe-285 (Forecast accuracy: one fetch per spot) and Product's branch (WHE-255 world opening, WHE-276, WHE-277, WHE-281…). Use merge-workstream. Merge 285 before working on WHE-271.
+- New card: Waze in the Directions menu (Product, todo). Ben writes in French at times; Atlas wants replies in English.
+- Gotchas: Overpass needs a User-Agent (406 otherwise), and a single worldwide query times out: use one box per region. Long builds: run them in the background, the 10-minute foreground limit kills them.
 
-## Product, 27 Nov: spot page survives a failed refresh (WHE-281)
+## Lead, 3 Dec 18:30: resume point
 
-The spot page used to be looked up by id in the live result, so a failed hourly refresh (which
-clears `model.result` on purpose, so old answers never show under new settings) blanked it.
-`SearchView` now keeps a copy of each open page's recommendation, refreshed on every successful
-search, and falls back to it. The main screen still shows the error card alone.
+- **Main has 2 unpushed Lead commits**: `7e6a0ee`, where a failed model check caps the top spots at Worth a try (WHE-271, safety; engine flag `chanceUnchecked`), and `18c10ed`, the exposure measure and its report (WHE-266). Earlier unpushed: `e15fb60` (sectors pass). Nothing pushed without Ben's OK.
+- **Scale decisions (3 Dec)**: Ben expects about 20 riders at launch. Open-Meteo free tier (WHE-12) and the domain (WHE-3) are parked until traffic grows. Estimate: 20–40 first searches a day ≈ 2–8k of the 10k free calls.
+- **Open water per spot (WHE-266)**: Ben rejected "cove = fewer winds". In a cove a cross wind drifts you onto the far shore, so it's safe, only gusty. The new measure (`tools/measure_exposure.py`) works per wind: open sea within 2 km downwind = dangerous; land within 1 km downwind at 115–150° off the beach = cross-cove, gusty. It found 58 stricter spots and 92 cross-cove ones. Ben marked the card done, but **open question:** did he OK Product building the scoring change (stricter = 0, cross-cove = gust penalty of about −30 %)? Ask before dispatching. Gotcha: plain crossing parity breaks on OSM coastlines; use the way orientation (land on the left).
+- **WHE-285 is not on main**: it's merged into `atlas/forecast-accuracy` only. Merge that branch (merge-workstream skill) when Ben asks.
+- **In flight**: Leucate deep check (WHE-298, France Med: Dosses re-pinned to the south shore, Aqualand added as Pro, in review). Kite Croissant audit (WHE-299, App reviewer, in review: Croissant is better for a French weekend planner, we win on the instant answer and outside France). Spot map arrow and glow (WHE-294/295, Product).
+- **Backlog cleaned 2 Dec (WHE-293)**: closed the stale old ideas, the rest stays parked on purpose.
 
-## Product, 26 Nov: gusts on the top card (WHE-277)
-The top card now reads "13–18 kn · gusts 25", the strongest gust in the best window, the same number the rows and spot page show (`windRangeWithGusts` in `ResultsView.swift`, FR/ES strings added). In review: Ben checks it still fits on one line on a small iPhone. Don't run `xcodegen` unless files were added: it drops `DEVELOPMENT_TEAM`.
+## Lead, 4 Dec 11:20: bent shores (WHE-304), in review
+- The build now lets the straight 150 m of shore at the pin set the beach direction when the 400 m average sees a bend (dyke, point), within 10–45° of the average and 45° of the hint. La Palme 267° → 296°.
+- 33 of 753 spots move; list in `docs/validation/SHORE_BEND_WHE-304.md`. Committed on main locally (0b92b43), not pushed: pushing triggers the catalogue rebuild, so wait for Ben's OK on the list.
+- Baseline note: a full local build fails to locate `lv-riga-vakarbulli` (Overpass hiccup), so don't publish a locally built `Data/spots.json`; let CI build it.
 
-## Product, 27 Nov: one wind figure on the spot page (WHE-276)
-The spot page's map pill now shows the best window's range, the same numbers as the verdict under it, instead of a mean speed. The small preview map keeps its arrows but drops the model names and speeds (the full-screen map still has them), and the "Forecast: average of AROME…" line moved from under the chart into the ⓘ sheet. When a Pro rider picked one model (WHE-240), its orange line stays under the chart. Waiting on Ben's look in review.
+## Lead, 4 Dec 19:40: 1.3 prep, catalogue rebuild stuck
+- WHE-304 is pushed (b7a4bf9), but its catalogue build failed: Riga Vakarbulli's OSM relation r12637847 was deleted on 3 Dec ("multipolygon cleanup"), so the build couldn't locate the spot. That's why `lv-riga-vakarbulli` "could not locate" earlier: it wasn't an Overpass hiccup. The fix is on main (locator `osm:w120031448`, same pin, same 315°), not pushed: the push was blocked pending Ben's OK.
+- 1.3: nothing merged yet. Product's branch is 98 commits ahead and includes main. Forecast accuracy (WHE-285) and the App reviewer branch still need merging. Spot improvement holds half-done work (WHE-259 Brazil, WHE-300 beach length): leave it out. The Worker deploy must come before the app (WHE-291 attestation, WHE-284 cache). Card WHE-307 (`release-1-3`).
+## Forecast accuracy, 30 Nov: Go in Morocco (WHE-241)
+WHE-239's poor Morocco Go rate came from the airports, not the forecast. Against satellite wind over the sea (Copernicus ASCAT, free, no account), Dakhla airport reads 3.6 kn above the sea and Essaouira 3.5 kn below. At the spots Morocco ties Spain/France. Over open sea the models read about 1.5 kn high off Morocco, partly the satellite's own bias over cold water. Recommendation: change nothing, keeping Ben's one-model-set rule. Report: docs/MODEL_BACKTEST.md (WHE-241 section). Tools: tools/backtest/ascat.py (reads single cells remotely through netCDF4; use processes, not threads) and whe241.py.
+On iOS 26 the glass Start button is see-through, so the disclaimer showed behind it while scrolling. Bottom accept buttons now sit on a solid strip (`acceptBar()`), also used by the terms sheet. The "No spot in reach" text names the start point the result was searched from (`SearchModel.resultStart`), not one picked since. In review.
 
 ## Product, 27 Nov: app open outside Europe (WHE-255)
 The engine and app no longer assume Europe and Morocco. The out-of-coverage message lists
@@ -648,3 +658,43 @@ ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend
 confidence outside Europe (Forecast accuracy), and the US spots themselves.
 
 **WHE-237 (27 Nov):** Xcode 27 (27.2) is out and Apple requires the iOS 27 SDK for uploads from April 2027. CI's macOS jobs now run on GitHub's `xcode-27` runner label (labels are per Xcode version, not per macOS); the first push proves it. Ben's Mac still has Xcode 26.6: release archives keep using it until he installs Xcode 27, then the local build, UI tests and any deprecation fixes follow.
+## Product, 3 Dec: Brazilian Portuguese (WHE-257)
+
+The app ships a fourth language, `pt-BR` (informal "você", kite terms kept in English as Brazilian riders use them, "terral" next to offshore where it helps). It's the first region-coded localization, so Me → Language now matches ids by language as well as exactly. The store text (section 3d of the App Store doc) promises Brazil spots: paste it only once WHE-259 is live. In review for the wording.
+
+**WHE-291 (3 Dec):** app reports now carry an App Attest proof (fresh key per report, Worker checks it against Apple's pinned root with no storage, `server/src/attest.ts`). Reports without proof, from older versions or scripts, get at most `REPORT_UNVERIFIED_PER_DAY` (5) of the 15 daily issues. It only takes effect after a Worker deploy, and it hasn't yet been tested against a real attestation from Apple: the first report from an iPhone build will tell (its issue footer must not say "copy not verified").
+
+## Product, 4 Dec: real shore on the spot map (WHE-305, review)
+The catalogue build now traces the OSM shore 800 m each way from each pin (`shore`, ≤16 points) and the spot map's water glow is bounded by it, so La Palme's glow corners at the dyke instead of cutting it with a straight edge. Older catalogues, second sides and small-lake discs keep the wedge. Coordinate lists are written on one line, so `Data/spots.json` gets smaller overall (735 → 611 KB) despite the new field. Live once merged and CI rebuilds the catalogue; the Worker serves it, no app release needed beyond this build's decoding (older apps ignore the field).
+
+## Lead, 4 Dec 21:00: everything validated merged locally, Croissant ideas in progress
+- Merged into main, not pushed: Forecast accuracy (WHE-285, 256, 241), App reviewer (Croissant report), France Med, Spot improvement (US, AU, EG, ZA, MX and the second passes) and Product (all of 1.3). Conflicts: LV.csv (kept Spot improvement's Vecāķi, archived Vakarbuļļi row moved to OSM way w120031448) and Models.swift (kept both sides' new fields). Engine 234, server 69 plus typecheck, app build and full catalogue (794 spots, 34 countries, no PROBLEMS) all green. `docs/HANDOFF.md` now merges with union (`.git/info/attributes`).
+- Croissant ideas: wedges (WHE-301), Before you go (WHE-302 app box, WHE-308 notes), gusts in the headline and the 4-day strip go to Product, then a phone build for Ben. "Next good day for free" waits on Ben (Pro decision of 16 Nov).
+## Product, 5 Dec: favorites (WHE-306, review)
+Star on every spot page, new Favorites tab (2nd of four) ranking only the starred spots for its
+own day and session, with no drive limit (KiteCore `SearchRequest.anyDistance`: no continent,
+island or drive filter). Start point, water and weather follow the Kite tab. Favorites live on
+the phone only, so privacy texts don't change. Open question for Ben: 4th tab vs a section in
+My spots. Screens in `docs/review/whe306/`.
+
+## Lead, 5 Dec 21:25: one phone build with everything validated
+- Test builds had been per ticket, so Ben never saw the pieces together (the chart fix WHE-312 was only on its own build). Merged into main locally: Product (WHE-306 favourites, 309 gusts tag, 312 chart above the hours plus dots), Spot improvement (WHE-300 beach length), France Med (WHE-298), WHE-302 and 308 (Before you go). Conflicts: SpotDetailView order is now chart, hours, Before you go. In FR-mediterranean.csv I kept France Med's pins and notes and added 308's column. Engine 242 tests green, catalogue clean (795 spots).
+- Phone: full catalogue bundled with generatedAt 2026-12-31, debug build installed via devicectl, `Data/spots.json` restored. Left out: WHE-301 (shape scoring, waits on Ben's OK on the gust penalty) and WHE-303 (timer, server).
+- Lesson: from now on, install one combined build from main, not one per ticket.
+
+## Lead, 5 Dec 21:45: 1.3 (1) archived
+- Merged WHE-301 (wind wedges and shape scoring; it only bites once WHE-313 writes the shape fields into the catalogue). Engine 250, server 69, app 47 tests, all green. Version 1.3 (1), What's New in docs/store/RELEASE_1.3.md, archived in the Organizer.
+- `git push origin main` was blocked by the auto-mode permission guard (twice today), so main is 220+ commits ahead of origin. The archive bundles the old committed `Data/spots.json`; riders get the notes and new countries from the server once CI rebuilds after the push. The Worker deploy (WHE-291 attestation, WHE-284 tile cache) must go out before 1.3 is live.
+
+## Lead, 5 Dec 21:55: pushed and deployed
+- Ben said push and deploy. Main pushed (7951e31). Worker f7242a68 deployed after a local 100-spot check (200, then 100/100 cache hits). The deploy skill's sample request is stale: the server wants `start_date`/`end_date`/`timezone=auto`/`models`, not `forecast_days`.
+- Gotcha: right after the deploy the Worker seemed dead from this Mac. It was the LaLiga block in Spain (188.114.96.5 and .97.5 unreachable). Checking with `curl --resolve <host>:443:104.18.32.1` showed it was fine. I rolled back for nothing, then restored f7242a68. Live repeated requests show 0/100 shared-cache hits: the Cache API does nothing on workers.dev, as WHE-284 expected until the custom domain arrives. New card about the Spain block.
+
+## Lead, 8 Dec: resume point
+- **1.3**: main pushed, Worker f7242a68 live, 1.3 (1) archived. Waiting on Ben to upload, test one report from TestFlight and submit (WHE-307). **The catalogue build for the 1.3 push was cancelled**: rerun `gh workflow run catalog-build.yml` first thing and watch it. Until it passes, riders don't get US/AU/EG/ZA/MX, the Before you go notes, shore traces or the WHE-304 directions.
+- **Open decisions for Ben**: WHE-311 (next good day free, my pick: yes), WHE-303 (timer scan of FR/ES/PT/MA, built by Product, waits on his OK and a deploy). WHE-313 (Spot improvement writes the spot-shape fields so WHE-301's cove/spit scoring takes effect) is todo.
+- **New risk**: WHE-314, the LaLiga Cloudflare block in Spain. The server is unreachable from Spanish providers on match nights.
+- **Gotchas**: install ONE combined build from main on Ben's phone, never per ticket (he missed the WHE-312 fix that way). `git push` can be blocked by the auto-mode guard unless Ben says so explicitly in that message. The deploy skill's sample request is stale (use start_date/end_date/timezone=auto/models=best_match). Live shared cache shows 0 hits on workers.dev (expected until the custom domain). `.git/info/attributes` makes HANDOFF merge with union.
+
+## Product, 5 Dec: scheduled forecast scan (WHE-303, review)
+A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and searches read it first. Measured ~5,600 Open-Meteo calls a day, so the 4 h fallback isn't needed. Most of the saving comes from dropping sunrise/sunset from the ECMWF+GFS request (the app never reads them there); grid-cell grouping only saves 13 % because Météo-France's 1.3 km cells are rarely shared. It's off until the Lead creates the SCAN KV namespace and uncomments the blocks at the end of `server/wrangler.toml`. Watch the 10 ms CPU limit on the slice with the densest tile. Evidence: `docs/review/whe303/README.md`.

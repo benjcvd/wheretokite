@@ -85,6 +85,7 @@ second pass with web research is worth doing.
 - Narbonne – La Nautique: harbour-node pin kept (no beach mapped nearer; same forecast cell).
 - Not added: Cap d'Agde Richelieu (4 km from La Tamarissière), Lac de Jouarres (minor lake).
 - Report: [fr-narbonne](../../docs/validation/fr-narbonne.md).
+- Étang de La Palme pin checked (WHE-296, 2 Dec): `osm:n4299104622` ("Kitesurf Spot La Palme") is on the sandy dyke between the lagoon (west, shore about 40 m) and the salt pans (east). That matches the launch the tourist leaflet describes (strip between the salt works and the lagoon, launch straight from the water; [leaflet](https://crtlr.media.tourinsoft.eu/upload/Les-Sports-de-glisse---Les-spots-de-La-Palme.pdf), [Unplug](https://www.unplug-kitesurf.com/spots/etang-de-la-palme-france)). Kept. It can look inland on a base map that draws the salt pans as land. Plage du Rouet (`r16197672`) is the sea beach east of the lagoon, not an option. W hint kept: lagoon lies west of the dyke, Apple Maps agrees.
 
 ## Spain outside Catalonia / Portugal (ES.csv, PT.csv)
 - Mar Menor: rules after the lagoon's environmental crisis.
@@ -249,6 +250,8 @@ Questions:
 - Wales pass (WHE-189, 2026-11-17, settled without Ben): no `banned` encoded, no official kite text found. Kinmel Bay / West Shore: the Conwy permit (about £35 a year or £5 a day) comes from a local guide and a Daily Post proposal, no council page; softened to "reported" in notes. Black Rock Sands: Gwynedd's 2019 beach guide bans power kites and land kiting Mar–Nov, a spot site says kitesurfing is allowed: kept, with the conflict in notes. Llanddwyn: no school, no NRW kite rule found, row stays Pro. Hell's Mouth, Freshwater West, Llangennith: no kite school found (surf schools only), Pro with one local guide each, kept. Windguru has no kite-tagged markers in the zone: nothing added.
 - East England pass (WHE-190, 2026-11-17, settled without Ben): no `banned` encoded, no official kite text found. Shoebury, Cleethorpes and Kessingland "designated / zoned / council-approved" wording comes from guides and an old Waveney approval, softened in notes. Sea Palling has no kite school or rule source beyond the reefs: kept free, second pass welcome. Brancaster NT launch zone confirmed on the NT page.
 - Scotland pass (WHE-192, 2026-11-18, settled without Ben): no `banned` encoded. Lossiemouth East Beach and Dunnet Bay moved free → Pro: only a visitor review / one guide mention kiting, no kite school. Leven: faces SE so SW–W is offshore, safety note added (2019 fatality in a westerly at Largo Bay). Nairn: no school based there, mobile schools only. Windguru has no kite-tagged markers in the zone: nothing added. Tiree: The Loch and The Green are Windguru points, not added (no local kite source).
+- Ireland west pass (WHE-194, 2026-11-21, settled without Ben): no `banned` encoded. Rosses Point: a guide says Sligo bylaws bar kiting in the lifeguarded area June–September; no council page, notes only. Silverstrand tide set to not-high (IKSA guide via its forum: kiteable about 3 h either side of low water). Inch and Killahoey moved free → Pro (one or no kite source). Lissadell (IKSA + guide) and Dunmoran Strand archived: pin unchecked / one guide only. IKSA beach-guide pages returned 404 when opened. Windguru has no kite-tagged markers seen in the zone.
+- Ireland east and south pass (WHE-193, 2026-11-21, settled without Ben, partial): no `banned` encoded. Dollymount: IKSA code (2008) and car ban reported, no council kite page. Tramore moved free → Pro (no kite school or source). Ballynamona added archived (guides only, no local source). Lady's Island: May rock injury noted. Northern Ireland spots not re-verified; Windguru has no kite-tagged markers seen on the Dublin–Wexford coast.
 - Pins from village / bay names: Walney Island, Kinmel Bay, Fraserburgh, Machrihanish,
   Balephuil, Ballyholme, Cranfield, Mulranny, Portnoo (Narin), Culdaff.
 
@@ -326,11 +329,11 @@ Questions:
 
 ## Baltics / Poland / Central Europe (EE, LV, LT, PL, AT, CH, CZ, HU, DE Bavarian lakes)
 - Czarnocin (Szczecin Lagoon): really an established spot?
-- Nové Mlýny: is Pasohlávky (upper reservoir) where kiters launch?
-- Urnersee – Flüelen: kiting allowed, and is the Strandbad the launch?
+- Nové Mlýny: settled 21 Nov (WHE-199): Pasohlávky is the upper-reservoir side with the big campsite; two tourism pages name kiting there, no school or official zone found. Kept free.
+- Urnersee – Flüelen: settled 21 Nov (WHE-199): NO. Strandbad Flüelen and Gruonbachstrand are ban zones in the Uri regulation 50.2115; the only legal launch is Isleten (closed 15 Jun–31 Aug). Flüelen archived, Isleten added (pin = OSM car park of the Seegarten Isleten, Overpass was down: re-pin on a beach or kite feature when possible).
 - Chałupy, Kuźnica: exact kite-camp beaches (pins are the villages).
 - Liepāja: pin is the town centre, moved to the beach by the build.
-- Neusiedl am See: zone rules. Siófok: only Hungarian spot (Velence, other Balaton launches?).
+- Neusiedl am See: settled 21 Nov (WHE-199): no source for a kite zone at the Seebad; kept as Pro on one 2017 guide. Siófok: archived (no kite source for Ezüstpart, a windsurf guide says kiting is prohibited there); Hungary now has no active spot. Open: a Balaton launch with a school (Zamárdi, Balatonfenyves) or Lake Velence. Yvonand: archived (no source says kiting is allowed; south shore is a reserve with a 50 m closed strip).
 - Left out: Walchensee, Kochelsee, Ammersee, Lipno (kite rules unclear), Slovakia, Slovenia.
 
 ## Settled: Tarifa levante (WHE-85, 3 Nov, no change to the catalogue)
@@ -353,6 +356,11 @@ Questions:
   Cesenatico, Marina di Ravenna, Riccione), Marche (Porto Sant'Elpidio has no OSM beach, Numana, Portonovo is windsurf), Tuscany south
   (Castiglione, Baratti, Donoratico, Punta Ala banned on some beaches per one guide), Veneto (Punta Sabbioni, Cortellazzo, Bibione),
   Friuli (Marina Julia / Monfalcone, Barcola). Windy markers and reasons in docs/validation/it-north-centre.md.
+
+## Liguria, Tuscany, Romagna, Marche second pass (WHE-252, settled without Ben, 2026-11-21, rule of 2 Nov)
+- Added as Pro (8): Andora, Diano Marina, Arma di Taggia, Imperia (Spiaggia d'Oro), Voltri, Marina di Ravenna (Porto Corsini), Castiglione della Pescaia, Porto Potenza. Sources in docs/validation/it-north-pass2.md.
+- Weakest (spot-guide mentions only, no school): Porto Potenza, Imperia, Arma di Taggia, Diano Marina. No official kite-zone text found for any, so no ban encoded; Marina Romea (next to Ravenna) has a summer corridor rule, not checked for Marina di Ravenna.
+- Left out: Loano (school at the port only), Sestri Levante, Noli, Ventimiglia, San Remo, Cesenatico and Cervia (no OSM element for the launch), Feniglia (nature reserve, one guide), Marche beyond Porto Potenza.
 
 ## Gap pass Italy / Greece / Germany (WHE-91, settled without Ben, 2026-11-03)
 - Added: Kos – Psalidi (GR, basic; sportif.travel Kos Kitesurf Centre + greeka/Kos guides), Prerow (DE, pro; visit-mv.com
@@ -426,3 +434,19 @@ Questions:
 - No official kite-zone text found for any of the 16 spots, so no `banned` rule encoded; summer swim zones (Warnemünde) in notes only.
 - Chiemsee – Chieming: no new source; kept Pro (old KBC source). Kreptitz not added (kiting prohibited per one listing).
 - Not added, no Windguru marker: Born, Dierhagen, Loissin, Boiensdorf (school on site each). Add if wanted.
+- Southern Italy second pass (WHE-253, 2026-11-21, docs/validation/it-south.md): settled without Ben. Added Gabella (Crotone) and
+  Steccato di Cutro as Pro (schools on site, two sources each). Left out Le Castella, Capo Bianco, Sellia Marina, Chiatona and
+  Marina di Lizzano: no school or club page naming a kite launch / wind. Steccato and Gabella pins are the nearest cached beach
+  elements (Overpass down): check launch on satellite when it recovers.
+
+## Sweden and Norway (WHE-196, 21 Nov 2026) — settled, worst case
+- Skanör and Kämpinge archived: Falsterbohalvöns havsområde reserve bans kitesurfing all year in marked zones (Länsstyrelsen Skåne), Skanör-Höll bans it in all its marine parts. Maps 1a–1f not read past the overview; revive if a zone map shows open water at the pin.
+- Jæren (Sola, Borestranda, Brusand, Hellestø): `11-01..03-31` encoded from Statsforvalteren i Rogaland (bird-protection areas, 1 Nov–31 Mar). Beach list and Byberg come from a tourism page; read the Lovdata regulation (2003-12-12-16750) to confirm. Orrestranda archived: not on the list of kite beaches.
+
+## Leucate deep check (WHE-298), settled 3 Dec 2026
+- Parc des Dosses: Ben's 23 Nov pin kept (SurfOne shore, `w739431500`, hint NW, Apple Maps agrees). My south-shore re-pin was reverted; the south-shore launch from guides is unverified.
+- Added Port-Leucate – Aqualand (Pro, Windy ★4, Leucate OT map 2026-27). La Corrège (Port-Leucate lagoon) closed to kites per the same map.
+- Cap Coudalère (Windy ★4, UCPA base) not added: windsurf-first, no wind direction or public kite launch sourced. Worst case. Revive if a school page or UCPA kite page gives the launch and winds.
+- Étang de La Palme: pin kept, hint WNW (Ben, 23 Nov); marin offshore.
+- Not read: Leucate beach-police order A2024-008 beyond page 1 (scanned). No kite ban encoded.
+- La Palme direction (WHE-298, 3 Dec): local shore at the pin faces 296° (WNW); build gives 267° because ORIENT_WINDOW (400 m) averages the bend of the dyke. Needs a build change (card shore-direction-override for the Lead), not a CSV edit.

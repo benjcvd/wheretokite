@@ -33,6 +33,9 @@ public struct SpotRecommendation: Sendable, Identifiable {
     public var chance: KiteChance? = nil
     /// The grade before uncertain / unlikely wind capped it (nil = not capped).
     public var scoreBeforeChance: Int? = nil
+    /// The model check couldn't run here (offline, server down, quota hit): the grade is capped
+    /// at Worth a try, since a Go can't be promised without comparing the models (WHE-271).
+    public var chanceUnchecked = false
     /// Go / Worth a try / Long shot / No go, read off the final grade.
     public var kiteVerdict: KiteVerdict { KiteVerdict(grade: finalScore) }
     /// Set when this spot would be a Go but the day is too far ahead to promise one: the grade
@@ -224,8 +227,16 @@ public struct Recommender: Sendable {
     /// Step 1–2: spots in straight-line reach, nearest first, capped. Returns the kept spots
     /// and the in-reach spots dropped by the cap.
     func reachable(from origin: Coordinate, maxDriveMinutes: Double, estimator: StraightLineDriveTime,
-                   slack: Double) -> (kept: [Candidate], capped: [Candidate]) {
+                   slack: Double, anyDistance: Bool = false) -> (kept: [Candidate], capped: [Candidate]) {
         var inReach: [Candidate] = []
+        if anyDistance {
+            // Favourites: every spot counts, nearest first (no continent, island or drive filter).
+            let all = spots.map { Candidate(spot: $0, km: Geo.distanceKm(origin, $0.coordinate),
+                                            estimate: estimator.minutes(from: origin, to: $0)) }
+                .sorted { ($0.estimate, $0.spot.id) < ($1.estimate, $1.spot.id) }
+            let n = max(0, maxForecastSpots)
+            return (Array(all.prefix(n)), Array(all.dropFirst(n)))
+        }
         let originIsland = islands.first { $0.contains(origin) }?.id
         let continent = Continent.of(origin)
         for spot in spots where Continent.of(spot.coordinate) == continent
@@ -265,7 +276,7 @@ public struct Recommender: Sendable {
     }
 
     public func search(_ request: SearchRequest, profile: RiderProfile, today: String) async throws -> SearchResult {
-        let maxDrive = request.maxDriveMinutes
+        let maxDrive = request.anyDistance ? .infinity : request.maxDriveMinutes
         // A straight-line provider IS the estimate: use its calibration, no verify round.
         let estimatesOnly = driveTime.providesEstimates
         let estimator = (driveTime as? StraightLineDriveTime) ?? self.estimator
@@ -273,7 +284,7 @@ public struct Recommender: Sendable {
         var excluded: [(Spot, String)] = []
 
         let (reach, capped) = reachable(from: request.origin, maxDriveMinutes: maxDrive, estimator: estimator,
-                                        slack: estimatesOnly ? 1 : reachSlack)
+                                        slack: estimatesOnly ? 1 : reachSlack, anyDistance: request.anyDistance)
         stats.inReach = reach.count + capped.count
         stats.forecastSpots = reach.count
         excluded += capped.map { ($0.spot, "beyond the \(maxForecastSpots) nearest spots") }
@@ -359,7 +370,8 @@ public struct Recommender: Sendable {
         }
         recs.sort(by: Self.ranks)
         if let confidence {
-            recs = await checkChance(recs, confidence: confidence, scorer: scorer, request: request, today: today)
+            recs = await checkChance(recs, confidence: confidence, scorer: scorer, request: request, today: today,
+                                     forecasts: forecasts)
         }
 
         var result = SearchResult(request: request, recommendations: recs, excluded: excluded, stats: stats)
@@ -371,9 +383,11 @@ public struct Recommender: Sendable {
 
     /// Step 6: compare the models at the top spots that score, turn their agreement into a
     /// chance to kite, cap the grade where wind is uncertain / unlikely and re-rank. Repeats for
-    /// spots that move up into the top. A failed check changes nothing.
+    /// spots that move up into the top. A failed check caps those spots at Worth a try and flags
+    /// them (`chanceUnchecked`): no Go without the models compared (WHE-271).
     func checkChance(_ ranked: [SpotRecommendation], confidence: ConfidenceProvider, scorer: Scorer,
-                     request: SearchRequest, today: String) async -> [SpotRecommendation] {
+                     request: SearchRequest, today: String,
+                     forecasts: [String: DayForecast] = [:]) async -> [SpotRecommendation] {
         var out = ranked
         var checked = Set<String>()
         for _ in 0..<max(0, chanceRounds) {
@@ -381,9 +395,23 @@ public struct Recommender: Sendable {
             guard !todo.isEmpty else { break }
             checked.formUnion(todo.map(\.id))
             // Each model's best 2 h is looked for over the searched hours, as in the tuning.
-            let queries = todo.map { ConfidenceQuery(coordinate: $0.spot.coordinate, hours: request.hours) }
+            // The models' winds come with the forecast already fetched: no second request (WHE-285).
+            let queries = todo.map {
+                ConfidenceQuery(coordinate: $0.spot.coordinate, hours: request.hours, forecast: forecasts[$0.id])
+            }
             guard let confs = try? await confidence.estimates(for: queries, day: request.day, today: today),
-                  confs.count == queries.count else { break }
+                  confs.count == queries.count else {
+                for rec in todo {
+                    guard let i = out.firstIndex(where: { $0.id == rec.id }) else { continue }
+                    out[i].chanceUnchecked = true
+                    if out[i].finalScore > rules.uncertainWindMaxScore {
+                        out[i].scoreBeforeChance = out[i].finalScore
+                        out[i].finalScore = rules.uncertainWindMaxScore
+                    }
+                }
+                out.sort(by: Self.ranks)
+                break
+            }
             for (rec, c) in zip(todo, confs) {
                 guard let i = out.firstIndex(where: { $0.id == rec.id }) else { continue }
                 out[i].confidence = c
@@ -418,7 +446,7 @@ public struct Recommender: Sendable {
     public func nextGoodWindow(for request: SearchRequest, days: [String], profile: RiderProfile,
                                minimum: Int, today: String) async -> (day: String, recommendation: SpotRecommendation)? {
         let (reach, _) = reachable(from: request.origin, maxDriveMinutes: request.maxDriveMinutes,
-                                   estimator: estimator, slack: 1)
+                                   estimator: estimator, slack: 1, anyDistance: request.anyDistance)
         guard !reach.isEmpty, !days.isEmpty,
               let forecasts = try? await forecast.forecasts(for: reach.map(\.spot), days: days,
                                                           waves: request.water != .either) else { return nil }

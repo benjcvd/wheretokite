@@ -91,6 +91,29 @@ Limits and errors. Errors use Open-Meteo's shape, `{"error":true,"reason":"..."}
 - Errors from Open-Meteo are passed through unchanged (status and body), and nothing is cached
   for them. If Open-Meteo can't be reached the Worker returns 502, and 504 after 25 s.
 
+### Scheduled scan (WHE-303)
+
+Every catalogue spot of France, Spain, Portugal and Morocco (339 spots, 47 two-degree tiles) is
+fetched every 3 h by a cron and stored in KV (binding `SCAN`, one value per tile). The forecast
+route reads it before the caches: a search whose request matches what the app sends for today
+to +6 (Paris date) is answered from the scan, `X-Scan-Hits: n/N`. Everything else (other
+countries, user spots, other dates, the archive, waves unless `SCAN_WAVES=1`) goes on demand as
+before. A scanned answer is served for 4 h at most.
+
+- **Timing**: UTC 01, 04, …, 22, a cron every 2 minutes: minute 0 rebuilds the plan from the
+  catalogue, minutes 2–58 scan one slice of tiles each (<= 50 subrequests, about 10 ms CPU).
+  Météo-France AROME runs land about 3 h 50 after their run time (00, 03 … UTC), ECMWF 6 h 40,
+  GFS 7 h 20, so each scan has the latest AROME and every other one new ECMWF / GFS.
+- **One fetch per grid cell**: spots of a tile whose answers were identical (timezone, hourly
+  series, and for Météo-France sunrise / sunset) share one fetch. Groups are rebuilt from scratch
+  about weekly; a new spot joins a group only once its own answer matched.
+- **ECMWF + GFS request without `daily`**: the app reads sunrise / sunset from the Météo-France
+  request, so the scan drops them there (12 variables, 1.2 calls a location instead of 1.6).
+- **Cost, measured on 5 Dec 2026** ([probe](scripts/scan_probe.py), [numbers](../docs/review/whe303/README.md)):
+  about 700 Open-Meteo calls a scan, about 5,600 a day, against 914 a scan (7,300 a day) for
+  the same spots fetched one by one as the app does.
+- Setup and switching off: see the comments at the end of `wrangler.toml`.
+
 Upstream. When the secret `OPEN_METEO_API_KEY` is set, the Worker calls the customer endpoints
 (`customer-api.open-meteo.com`, `customer-historical-forecast-api.open-meteo.com`,
 `customer-marine-api.open-meteo.com`) with `apikey=`. Otherwise it calls the free endpoints.
@@ -124,6 +147,15 @@ the last good copy keeps being served, so a broken push can't break the app.
   that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing,
   punctuation, country and app version) is dropped before counting (`reason: "duplicate"`), so
   one phone resending the same text can't use up the day. The app still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+- **Genuine copies only** (App Attest, `src/attest.ts`, WHE-291). The app makes a fresh
+  Secure Enclave key per report, has Apple attest it with SHA-256 of the exact body as client
+  data, and sends `X-App-Attest-Key` + `X-App-Attest` (base64). The Worker checks the chain to
+  Apple's pinned App Attestation root, the nonce (binds the body), the key id, the app id
+  (`YMM4B4C582.com.benjcvd.wheretokite`), counter 0 and the environment; no storage needed.
+  A forged attestation is only logged (`reason: "attestation_<why>"`). A report with no
+  attestation (older versions, scripts) is filed only while fewer than
+  `REPORT_UNVERIFIED_PER_DAY` (default 5) such issues exist today (`reason: "unverified_cap"`);
+  their footer says "copy not verified". Set it to `"0"` once old versions are gone.
 
 ## Deploying (owner)
 

@@ -14,6 +14,12 @@
             "state" : "translated",
             "value" : "Europe"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Europa"
+          }
         }
       }
     },
@@ -29,6 +35,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore de spot de kite près de ce point de départ. Choisis-en un autre pour voir où rider."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há spot de kite perto deste ponto de partida. Escolha outro ponto de partida para ver onde velejar."
           }
         }
       }
@@ -47,6 +59,12 @@
             "state" : "translated",
             "value" : " · %@ chez toi"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · %@ no seu horário"
+          }
         }
       }
     },
@@ -60,6 +78,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kn"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld kn"
@@ -81,6 +105,12 @@
             "state" : "translated",
             "value" : "%lld kn · %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kn · %@"
+          }
         }
       }
     },
@@ -97,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld kn · rafales %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld kn · rajadas %2$lld"
           }
         }
       }
@@ -120,6 +156,12 @@
             "state" : "translated",
             "value" : "**%1$@** (%2$@) : %3$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**%1$@** (%2$@): %3$@"
+          }
         }
       }
     },
@@ -134,7 +176,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Direction** : le side-on est idéal, l'onshore pur passe, le side-shore est plus exigeant, l'offshore vaut 0."
+            "value" : "**Direction** : le side-onshore est idéal, l'onshore pur passe, le side-shore est plus exigeant, l'offshore vaut 0."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Direção**: side-onshore é o ideal, onshore puro serve, side-shore é mais difícil, offshore vale 0."
           }
         }
       }
@@ -152,6 +200,12 @@
             "state" : "translated",
             "value" : "**Prometteur** : un Go à plus de %lld jours. Si loin, les prévisions sont trop incertaines pour en promettre un."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Promissor**: um Go a mais de %lld dias. Previsões tão distantes são incertas demais para prometer um."
+          }
         }
       }
     },
@@ -168,6 +222,12 @@
             "state" : "translated",
             "value" : "**Vent régulier** : les rafales comparées au vent moyen."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Vento constante**: as rajadas comparadas com o vento médio."
+          }
         }
       }
     },
@@ -183,6 +243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · « Au plus près » activé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · “Mais perto é melhor” ativado"
           }
         }
       }
@@ -201,6 +267,12 @@
             "state" : "translated",
             "value" : "%1$@ · rafales %2$lld"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · rajadas %2$lld"
+          }
         }
       }
     },
@@ -216,6 +288,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · rafales %2$lld · %3$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · rajadas %2$lld · %3$@"
           }
         }
       }
@@ -233,6 +311,12 @@
             "state" : "translated",
             "value" : "%1$@ · à moins de %2$@ de %3$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · a até %2$@ de %3$@"
+          }
         }
       }
     },
@@ -248,6 +332,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · à moins de %2$@ de toi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · a até %2$@ de você"
           }
         }
       }
@@ -265,6 +355,12 @@
             "state" : "translated",
             "value" : "%1$@ kn (rafales %2$lld) %3$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn (rajadas %2$lld) %3$@"
+          }
         }
       }
     },
@@ -277,6 +373,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ m"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ m"
@@ -297,6 +399,12 @@
             "state" : "translated",
             "value" : "Aile de %@ m"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kite de %@ m"
+          }
         }
       }
     },
@@ -312,6 +420,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plage de la %@ m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faixa do %@ m"
           }
         }
       }
@@ -329,22 +443,11 @@
             "state" : "translated",
             "value" : "Aile de %1$@ mètres : de %2$lld à %3$lld nœuds"
           }
-        }
-      }
-    },
-    "%@ rider" : {
-      "comment" : "Rider level, e.g. Intermediate rider",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nivel %@"
-          }
         },
-        "fr" : {
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niveau %@"
+            "value" : "Kite de %1$@ metros: de %2$lld a %3$lld nós"
           }
         }
       }
@@ -362,6 +465,12 @@
             "state" : "translated",
             "value" : "Aile de %@ mètres carrés"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kite de %@ metros quadrados"
+          }
         }
       }
     },
@@ -378,6 +487,12 @@
             "state" : "translated",
             "value" : "%1$@, %2$lld degrés"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld graus"
+          }
         }
       }
     },
@@ -390,6 +505,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Pro"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, Pro"
@@ -410,6 +531,12 @@
             "state" : "translated",
             "value" : "%lld"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
         }
       }
     },
@@ -426,6 +553,12 @@
             "state" : "translated",
             "value" : "%1$lld degrés, %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld graus, %2$@"
+          }
         }
       }
     },
@@ -441,6 +574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld kilos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld quilos"
           }
         }
       }
@@ -500,6 +639,24 @@
               }
             }
           }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld spot não pôde ser conferido agora (serviço de previsão ocupado). Puxe para atualizar daqui a um minuto."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld spots não puderam ser conferidos agora (serviço de previsão ocupado). Puxe para atualizar daqui a um minuto."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -517,6 +674,12 @@
             "state" : "translated",
             "value" : "%1$lld–%2$lldh heure locale"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lldh hora local"
+          }
         }
       }
     },
@@ -529,6 +692,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld° · %2$@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld° · %2$@"
@@ -549,6 +718,12 @@
             "state" : "translated",
             "value" : "%lld° · fais glisser la flèche pour ajuster"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld° · arraste a seta para ajustar"
+          }
         }
       }
     },
@@ -565,6 +740,12 @@
             "state" : "translated",
             "value" : "%lld° · déduit du trait de côte, fais glisser pour ajuster"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld° · estimado pelo litoral, arraste para ajustar"
+          }
         }
       }
     },
@@ -580,6 +761,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "**Force du vent** : à quel point le vent convient à la meilleure aile de ton quiver."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Força do vento**: o quanto o vento combina com o melhor kite do seu quiver."
           }
         }
       }
@@ -639,6 +826,24 @@
               }
             }
           }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "+%lld spot velejável a mais"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "+%lld spots velejáveis a mais"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -655,6 +860,12 @@
             "state" : "translated",
             "value" : "Prévisions sur 7 jours"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsão de 7 dias"
+          }
         }
       }
     },
@@ -667,6 +878,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 min"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "15 min"
@@ -687,6 +904,12 @@
             "state" : "translated",
             "value" : "30°"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30°"
+          }
         }
       }
     },
@@ -699,6 +922,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "360°"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "360°"
@@ -720,6 +949,12 @@
             "state" : "translated",
             "value" : "Beaucoup"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muito"
+          }
         }
       }
     },
@@ -735,6 +970,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quand un No go vient d'une règle de sécurité (orage, interdiction, nuit, vent offshore), on te dit laquelle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando um No go vem de uma regra de segurança (tempestade, proibição, escuridão, vento offshore), dizemos qual."
           }
         }
       }
@@ -752,6 +993,12 @@
             "state" : "translated",
             "value" : "Une notification quand tes spots s'allument pour tes ailes (avec Pro)."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma notificação quando seus spots bombam para os seus kites (em breve, com o Pro)."
+          }
         }
       }
     },
@@ -767,6 +1014,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il manque un spot"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falta um spot"
           }
         }
       }
@@ -784,6 +1037,12 @@
             "state" : "translated",
             "value" : "À propos"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
         }
       }
     },
@@ -799,6 +1058,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos, sécurité et confidentialité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre, segurança e privacidade"
           }
         }
       }
@@ -816,6 +1081,12 @@
             "state" : "translated",
             "value" : "Accès, parking, dangers, meilleur vent…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso, estacionamento, perigos, melhor vento…"
+          }
         }
       }
     },
@@ -831,6 +1102,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter un spot"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar um spot"
           }
         }
       }
@@ -848,6 +1125,12 @@
             "state" : "translated",
             "value" : "Ajoute tous tes spots secrets (1 gratuit)."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione todos os seus spots secretos (1 grátis)."
+          }
         }
       }
     },
@@ -863,6 +1146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter d'autres spots"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar mais spots"
           }
         }
       }
@@ -880,6 +1169,12 @@
             "state" : "translated",
             "value" : "Ajouter un spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar spot"
+          }
         }
       }
     },
@@ -895,6 +1190,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avançado"
           }
         }
       }
@@ -913,6 +1214,12 @@
             "state" : "translated",
             "value" : "Après-midi"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarde"
+          }
         }
       }
     },
@@ -930,6 +1237,12 @@
             "state" : "translated",
             "value" : "tout autour"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em toda a volta"
+          }
         }
       }
     },
@@ -945,6 +1258,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tout autour, par ex. un petit lac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em toda a volta, ex.: um lago pequeno"
           }
         }
       }
@@ -962,6 +1281,12 @@
             "state" : "translated",
             "value" : "Vérifie toujours les conditions sur place avant de naviguer, ne navigue jamais seul par vent fort ou offshore, et reste dans ton niveau."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre confira as condições no local antes de velejar, nunca veleje sozinho com vento forte ou offshore, e respeite o seu nível."
+          }
         }
       }
     },
@@ -977,6 +1302,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toutes conditions"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualquer condição"
           }
         }
       }
@@ -994,6 +1325,12 @@
             "state" : "translated",
             "value" : "Tous temps"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualquer tempo"
+          }
         }
       }
     },
@@ -1009,6 +1346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Problème dans l'app"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problema no app"
           }
         }
       }
@@ -1026,6 +1369,12 @@
             "state" : "translated",
             "value" : "Plans"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas da Apple"
+          }
         }
       }
     },
@@ -1041,6 +1390,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "autour de la marée haute"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perto da maré alta"
           }
         }
       }
@@ -1058,6 +1413,12 @@
             "state" : "translated",
             "value" : "Autour de la marée haute"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perto da maré alta"
+          }
         }
       }
     },
@@ -1073,6 +1434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "autour de la marée basse"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perto da maré baixa"
           }
         }
       }
@@ -1090,6 +1457,12 @@
             "state" : "translated",
             "value" : "Autour de la marée basse"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perto da maré baixa"
+          }
         }
       }
     },
@@ -1105,6 +1478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "à toute marée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em qualquer maré"
           }
         }
       }
@@ -1122,6 +1501,12 @@
             "state" : "translated",
             "value" : "À toute marée"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em qualquer maré"
+          }
         }
       }
     },
@@ -1137,6 +1522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "à mi-marée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na meia-maré"
           }
         }
       }
@@ -1154,6 +1545,12 @@
             "state" : "translated",
             "value" : "À mi-marée"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na meia-maré"
+          }
         }
       }
     },
@@ -1169,6 +1566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moyennes sur les heures du créneau. La note les multiplie, élevées à tes poids."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médias das horas da janela. A nota multiplica essas médias, elevadas aos seus pesos."
           }
         }
       }
@@ -1187,6 +1590,12 @@
             "state" : "translated",
             "value" : "Interdit"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proibido"
+          }
         }
       }
     },
@@ -1202,6 +1611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Barres : vent moyen (kn) · Points : rafales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barras: vento médio (kn) · Pontos: rajadas"
           }
         }
       }
@@ -1219,6 +1634,12 @@
             "state" : "translated",
             "value" : "Orientation de la plage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientação da praia"
+          }
         }
       }
     },
@@ -1234,6 +1655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "orientation de la plage inconnue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "orientação da praia desconhecida"
           }
         }
       }
@@ -1251,6 +1678,12 @@
             "state" : "translated",
             "value" : "Orientation de la plage inconnue"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientação da praia desconhecida"
+          }
         }
       }
     },
@@ -1266,6 +1699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L'orientation des plages, la position des spots et les règles viennent de données cartographiques et de recherches qui peuvent être incomplètes ou dépassées. Les zones de kite, les interdictions et les règles d'accès changent : suis la signalisation et les autorités locales."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A orientação das praias, a posição dos spots e as regras vêm de dados de mapas e de pesquisas que podem estar incompletos ou desatualizados. Zonas de kite, proibições e regras de acesso mudam: siga a sinalização e as autoridades locais."
           }
         }
       }
@@ -1283,6 +1722,12 @@
             "state" : "translated",
             "value" : "La plage regarde"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A praia está voltada para"
+          }
         }
       }
     },
@@ -1298,6 +1743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La plage regarde au %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A praia está voltada para %@"
           }
         }
       }
@@ -1315,6 +1766,12 @@
             "state" : "translated",
             "value" : "Avant d'y aller"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de ir"
+          }
         }
       }
     },
@@ -1330,6 +1787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Débutant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciante"
           }
         }
       }
@@ -1348,6 +1811,12 @@
             "state" : "translated",
             "value" : "Meilleures %1$lld h par modèle : %2$@ kn. Il te faut %3$lld kn."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhores %1$lld h por modelo: %2$@ kn. Você precisa de %3$lld kn."
+          }
         }
       }
     },
@@ -1363,6 +1832,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meilleur créneau"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhor janela"
           }
         }
       }
@@ -1380,6 +1855,12 @@
             "state" : "translated",
             "value" : "Meilleur créneau · heure du spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhor janela · hora do spot"
+          }
         }
       }
     },
@@ -1395,6 +1876,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meilleur créneau %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhor janela %@"
           }
         }
       }
@@ -1413,6 +1900,12 @@
             "state" : "translated",
             "value" : "Pas navigable"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem condições"
+          }
         }
       }
     },
@@ -1428,6 +1921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuler"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         }
       }
@@ -1445,6 +1944,12 @@
             "state" : "translated",
             "value" : "Catalogue : %1$lld spots, mis à jour le %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catálogo: %1$lld spots, atualizado em %2$@"
+          }
         }
       }
     },
@@ -1460,6 +1965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les changements sont enregistrés tout seuls et servent à ta prochaine recherche."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As alterações são salvas automaticamente e usadas na sua próxima busca."
           }
         }
       }
@@ -1477,6 +1988,12 @@
             "state" : "translated",
             "value" : "Changer tes poids met à jour toutes les notes à ta prochaine recherche."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar seus pesos atualiza todas as notas na sua próxima busca."
+          }
         }
       }
     },
@@ -1492,6 +2009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On regarde le vent sur les spots proches…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferindo o vento nos spots próximos…"
           }
         }
       }
@@ -1509,6 +2032,12 @@
             "state" : "translated",
             "value" : "On regarde le vent…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferindo o vento…"
+          }
         }
       }
     },
@@ -1524,6 +2053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
           }
         }
       }
@@ -1541,6 +2076,12 @@
             "state" : "translated",
             "value" : "Au plus près"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais perto é melhor"
+          }
         }
       }
     },
@@ -1556,6 +2097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les nuages et la petite pluie ne changent pas le classement. Les orages valent toujours 0."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuvens e chuva fraca não mudam o ranking. Tempestades sempre valem 0."
           }
         }
       }
@@ -1573,6 +2120,12 @@
             "state" : "translated",
             "value" : "Bientôt. Tout ce que tu utilises aujourd'hui reste gratuit."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve. Tudo o que você usa hoje continua grátis."
+          }
         }
       }
     },
@@ -1588,6 +2141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ça peut le faire, mais la prévision peut encore bouger. De bonnes chances, sans garantie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pode rolar, mas a previsão ainda pode mudar. Boas chances, sem garantia."
           }
         }
       }
@@ -1605,6 +2164,12 @@
             "state" : "translated",
             "value" : "Impossible d'obtenir ta position. Choisis plutôt un point de départ."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível obter sua localização. Escolha um ponto de partida."
+          }
         }
       }
     },
@@ -1620,6 +2185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "crique ou baie étroite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "enseada ou baía estreita"
           }
         }
       }
@@ -1637,6 +2208,12 @@
             "state" : "translated",
             "value" : "Criques, pointes, lacs, bancs de sable et créneaux de marée avec Pro"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enseadas, pontas, lagos, bancos de areia e janelas de maré com o Pro"
+          }
         }
       }
     },
@@ -1650,6 +2227,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "side-shore"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "side-shore"
@@ -1670,6 +2253,12 @@
             "state" : "translated",
             "value" : "Position actuelle"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localização atual"
+          }
         }
       }
     },
@@ -1686,6 +2275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nuit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "escuro"
           }
         }
       }
@@ -1704,6 +2299,12 @@
             "state" : "translated",
             "value" : "Nuit"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuro"
+          }
         }
       }
     },
@@ -1719,6 +2320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados"
           }
         }
       }
@@ -1736,6 +2343,12 @@
             "state" : "translated",
             "value" : "Supprimer"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar"
+          }
         }
       }
     },
@@ -1751,6 +2364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer %@ ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar %@?"
           }
         }
       }
@@ -1768,6 +2387,12 @@
             "state" : "translated",
             "value" : "Supprimer le spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar spot"
+          }
         }
       }
     },
@@ -1783,6 +2408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails (facultatif) : zone de décollage, orientations de vent, règles…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes (opcional): área de decolagem, direções de vento, regras…"
           }
         }
       }
@@ -1800,6 +2431,12 @@
             "state" : "translated",
             "value" : "Détails (facultatif) : les vraies dates et heures, la règle ou le panneau…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes (opcional): as datas e horários reais, a regra ou a placa…"
+          }
         }
       }
     },
@@ -1815,6 +2452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails (facultatif) : où les kiteurs décollent vraiment, les règles…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes (opcional): onde os kiters realmente decolam, as regras…"
           }
         }
       }
@@ -1832,6 +2475,12 @@
             "state" : "translated",
             "value" : "Pas allé"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não fui"
+          }
         }
       }
     },
@@ -1847,6 +2496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Direction"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direção"
           }
         }
       }
@@ -1864,6 +2519,12 @@
             "state" : "translated",
             "value" : "Orientation inconnue"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientação desconhecida"
+          }
         }
       }
     },
@@ -1880,6 +2541,12 @@
             "state" : "translated",
             "value" : "Itinéraire"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotas"
+          }
         }
       }
     },
@@ -1892,6 +2559,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -1912,6 +2585,12 @@
             "state" : "translated",
             "value" : "Trajet"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajeto"
+          }
         }
       }
     },
@@ -1927,6 +2606,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trajets jusqu'à 10 h"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajetos de até 10 h"
           }
         }
       }
@@ -1944,6 +2629,12 @@
             "state" : "translated",
             "value" : "est"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leste"
+          }
         }
       }
     },
@@ -1959,6 +2650,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "est-nord-est"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lés-nordeste"
           }
         }
       }
@@ -1976,6 +2673,12 @@
             "state" : "translated",
             "value" : "est-sud-est"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lés-sudeste"
+          }
         }
       }
     },
@@ -1991,6 +2694,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar"
           }
         }
       }
@@ -2008,6 +2717,12 @@
             "state" : "translated",
             "value" : "Modifier le spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar spot"
+          }
         }
       }
     },
@@ -2023,6 +2738,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier tes heures"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar seus horários"
           }
         }
       }
@@ -2041,6 +2762,12 @@
             "state" : "translated",
             "value" : "Peu importe"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanto faz"
+          }
         }
       }
     },
@@ -2058,6 +2785,12 @@
             "state" : "translated",
             "value" : "Soir"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fim de tarde"
+          }
         }
       }
     },
@@ -2073,6 +2806,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque heure de ta session reçoit trois notes de 0 à 100 % :"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada hora da sua sessão recebe três notas de 0 a 100 %:"
           }
         }
       }
@@ -2090,6 +2829,12 @@
             "state" : "translated",
             "value" : "Tous les spots"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os spots"
+          }
         }
       }
     },
@@ -2105,6 +2850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout est réuni : attends-toi à une bonne session."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo se encaixa: espere uma boa sessão."
           }
         }
       }
@@ -2122,6 +2873,12 @@
             "state" : "translated",
             "value" : "sauf à marée haute"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "exceto na maré alta"
+          }
         }
       }
     },
@@ -2137,6 +2894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sauf à marée haute"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exceto na maré alta"
           }
         }
       }
@@ -2154,6 +2917,12 @@
             "state" : "translated",
             "value" : "sauf à marée basse"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "exceto na maré baixa"
+          }
         }
       }
     },
@@ -2169,6 +2938,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sauf à marée basse"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exceto na maré baixa"
           }
         }
       }
@@ -2186,6 +2961,12 @@
             "state" : "translated",
             "value" : "Regarde au %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltado para %@"
+          }
         }
       }
     },
@@ -2201,6 +2982,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peu de rafales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poucas rajadas"
           }
         }
       }
@@ -2218,6 +3005,12 @@
             "state" : "translated",
             "value" : "Recherche de ta position…"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando sua localização…"
+          }
         }
       }
     },
@@ -2233,6 +3026,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adéquation avec ta %@ m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adequação ao seu %@ m"
           }
         }
       }
@@ -2251,6 +3050,12 @@
             "state" : "translated",
             "value" : "Plat"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat"
+          }
         }
       }
     },
@@ -2266,6 +3071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plat ou vagues, c'est le vent qui décide."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat ou com ondas, quem decide é o vento."
           }
         }
       }
@@ -2283,6 +3094,12 @@
             "state" : "translated",
             "value" : "Pour un banc de sable, un isthme ou une plage avec une lagune derrière. Chaque heure est notée du côté où le vent marche le mieux."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para um banco de areia, um istmo ou uma praia com uma lagoa atrás. Cada hora recebe a nota do lado onde o vento funciona melhor."
+          }
         }
       }
     },
@@ -2299,21 +3116,11 @@
             "state" : "translated",
             "value" : "Pour les estrans, les baies qui se vident ou les bancs de sable. Les heures hors créneau valent 0."
           }
-        }
-      }
-    },
-    "Forecast-based estimate. Check conditions on site; you ride at your own risk." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estimación basada en la previsión. Comprueba las condiciones en el spot; navegas bajo tu propia responsabilidad."
-          }
         },
-        "fr" : {
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estimation fondée sur les prévisions. Vérifie les conditions sur place ; tu navigues à tes risques."
+            "value" : "Para baixios de maré, baías que secam ou bancos de areia. As horas fora da janela valem 0."
           }
         }
       }
@@ -2332,6 +3139,12 @@
             "state" : "translated",
             "value" : "Prévision"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsão"
+          }
         }
       }
     },
@@ -2348,6 +3161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prévision : %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsão: %@"
           }
         }
       }
@@ -2366,6 +3185,12 @@
             "state" : "translated",
             "value" : "Prévision : moyenne de %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsão: média de %@"
+          }
         }
       }
     },
@@ -2381,6 +3206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les prévisions ne sont jamais parfaites : c'est notre meilleure estimation. Dans nos tests sur des jours passés, le vent que les modèles donnaient probable est venu environ 85 % du temps. Plus le jour est loin, moins une prévision est sûre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsões nunca são perfeitas: esta é a nossa melhor estimativa. Nos nossos testes com dias passados, o vento que os modelos davam como provável se confirmou cerca de 85 % das vezes. Quanto mais distante o dia, menos certa é qualquer previsão."
           }
         }
       }
@@ -2399,6 +3230,12 @@
             "state" : "translated",
             "value" : "Départ"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partida"
+          }
         }
       }
     },
@@ -2414,6 +3251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De %lld:00"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das %lld:00"
           }
         }
       }
@@ -2432,6 +3275,12 @@
             "state" : "translated",
             "value" : "Journée"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dia inteiro"
+          }
         }
       }
     },
@@ -2448,6 +3297,12 @@
             "state" : "translated",
             "value" : "Itinéraire avec"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotas com"
+          }
         }
       }
     },
@@ -2461,6 +3316,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go"
@@ -2482,6 +3343,12 @@
             "state" : "translated",
             "value" : "Bien"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bom"
+          }
         }
       }
     },
@@ -2497,6 +3364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beau temps"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo bom"
           }
         }
       }
@@ -2514,6 +3387,12 @@
             "state" : "translated",
             "value" : "Beau temps seulement"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só com tempo bom"
+          }
         }
       }
     },
@@ -2530,6 +3409,34 @@
             "state" : "translated",
             "value" : "Google Maps"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Maps"
+          }
+        }
+      }
+    },
+    "Waze" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waze"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waze"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waze"
+          }
         }
       }
     },
@@ -2545,6 +3452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendi"
           }
         }
       }
@@ -2563,6 +3476,12 @@
             "state" : "translated",
             "value" : "temps gris"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tempo nublado"
+          }
         }
       }
     },
@@ -2578,6 +3497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rafale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajada"
           }
         }
       }
@@ -2596,6 +3521,12 @@
             "state" : "translated",
             "value" : "Rafales"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajadas"
+          }
         }
       }
     },
@@ -2613,6 +3544,12 @@
             "state" : "translated",
             "value" : "rafales trop fortes pour ton niveau"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rajadas fortes demais para o seu nível"
+          }
         }
       }
     },
@@ -2629,6 +3566,12 @@
             "state" : "translated",
             "value" : "rafaleux"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com rajadas"
+          }
         }
       }
     },
@@ -2644,6 +3587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "forte pluie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chuva forte"
           }
         }
       }
@@ -2662,6 +3611,12 @@
             "state" : "translated",
             "value" : "Pleine mer %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maré alta %@"
+          }
         }
       }
     },
@@ -2677,6 +3632,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heure"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora"
           }
         }
       }
@@ -2694,6 +3655,12 @@
             "state" : "translated",
             "value" : "Les heures après le coucher du soleil ne comptent jamais."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As horas depois do pôr do sol nunca contam."
+          }
         }
       }
     },
@@ -2709,6 +3676,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment c'est noté ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como é calculada a nota?"
           }
         }
       }
@@ -2726,6 +3699,12 @@
             "state" : "translated",
             "value" : "Combien perdent les spots lointains avec « Au plus près »"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto os spots distantes perdem com “Mais perto é melhor”"
+          }
         }
       }
     },
@@ -2741,6 +3720,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment marche la note"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como funciona a nota"
           }
         }
       }
@@ -2758,6 +3743,12 @@
             "state" : "translated",
             "value" : "C'était comment, %1$@ %2$@ ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como estava %1$@ (%2$@)?"
+          }
         }
       }
     },
@@ -2774,6 +3765,12 @@
             "state" : "translated",
             "value" : "J'ai compris"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendi"
+          }
         }
       }
     },
@@ -2789,6 +3786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si tu choisis plat ou vagues, ou beau temps seulement, les heures qui ne correspondent pas valent moins."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você escolher água flat ou com ondas, ou só tempo bom, as horas que não combinam valem menos."
           }
         }
       }
@@ -2807,6 +3810,12 @@
             "state" : "translated",
             "value" : "Ignorer"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar"
+          }
         }
       }
     },
@@ -2824,6 +3833,12 @@
             "state" : "translated",
             "value" : "en nœuds"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em nós"
+          }
         }
       }
     },
@@ -2839,6 +3854,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intermédiaire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediário"
           }
         }
       }
@@ -2856,6 +3877,12 @@
             "state" : "translated",
             "value" : "Problème"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problema"
+          }
         }
       }
     },
@@ -2871,6 +3898,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il fait nuit à ces heures-là."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Está escuro nesses horários."
           }
         }
       }
@@ -2888,6 +3921,12 @@
             "state" : "translated",
             "value" : "Alertes « It's on »"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas “It's on”"
+          }
         }
       }
     },
@@ -2904,6 +3943,12 @@
             "state" : "translated",
             "value" : "Garde au moins une aile : ajoute une autre taille avant de retirer celle-ci."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenha pelo menos um kite: adicione outro tamanho antes de remover este."
+          }
         }
       }
     },
@@ -2916,6 +3961,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "kg"
@@ -2936,6 +3987,12 @@
             "state" : "translated",
             "value" : "Navigable aussi d'un autre côté"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Também dá para velejar de outro lado"
+          }
         }
       }
     },
@@ -2948,6 +4005,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kite"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kite"
@@ -2968,6 +4031,12 @@
             "state" : "translated",
             "value" : "Kites"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kites"
+          }
         }
       }
     },
@@ -2983,6 +4052,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "kite interdit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kite proibido"
           }
         }
       }
@@ -3000,6 +4075,12 @@
             "state" : "translated",
             "value" : "Kite interdit %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kite proibido %@"
+          }
         }
       }
     },
@@ -3015,6 +4096,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le kite est interdit ici"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O kite é proibido aqui"
           }
         }
       }
@@ -3032,6 +4119,12 @@
             "state" : "translated",
             "value" : "Le kite est interdit ici à ces heures-là."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O kite é proibido aqui nesses horários."
+          }
         }
       }
     },
@@ -3047,6 +4140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lagune : plan d'eau plat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagoa: água flat"
           }
         }
       }
@@ -3064,6 +4163,12 @@
             "state" : "translated",
             "value" : "Lagunes, lacs et mer calme passent devant."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagoas, lagos e mar calmo ficam mais acima."
+          }
         }
       }
     },
@@ -3080,6 +4185,12 @@
             "state" : "translated",
             "value" : "Lac : plan d'eau plat"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lago: água flat"
+          }
         }
       }
     },
@@ -3095,6 +4206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Langue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
           }
         }
       }
@@ -3113,6 +4230,12 @@
             "state" : "translated",
             "value" : "Moins"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menos"
+          }
         }
       }
     },
@@ -3128,6 +4251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niveau"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nível"
           }
         }
       }
@@ -3145,6 +4274,12 @@
             "state" : "translated",
             "value" : "Liste"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista"
+          }
         }
       }
     },
@@ -3161,6 +4296,12 @@
             "state" : "translated",
             "value" : "L'accès à la position est désactivé. Autorise-le dans Réglages, ou choisis un point de départ."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso à localização está desativado. Permita em Ajustes ou escolha um ponto de partida."
+          }
         }
       }
     },
@@ -3176,6 +4317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Position indisponible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localização indisponível"
           }
         }
       }
@@ -3194,6 +4341,12 @@
             "state" : "translated",
             "value" : "Peu probable"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouco provável"
+          }
         }
       }
     },
@@ -3210,6 +4363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prometteur"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promissor"
           }
         }
       }
@@ -3228,6 +4387,12 @@
             "state" : "translated",
             "value" : "Basse mer %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maré baixa %@"
+          }
         }
       }
     },
@@ -3243,6 +4408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa"
           }
         }
       }
@@ -3260,6 +4431,12 @@
             "state" : "translated",
             "value" : "Style de carte"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estilo do mapa"
+          }
         }
       }
     },
@@ -3275,6 +4452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cartes et temps de trajet : Apple Plans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas e tempos de trajeto: Mapas da Apple"
           }
         }
       }
@@ -3292,6 +4475,12 @@
             "state" : "translated",
             "value" : "App de cartes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App de mapas"
+          }
         }
       }
     },
@@ -3307,6 +4496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Max"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máx."
           }
         }
       }
@@ -3324,6 +4519,12 @@
             "state" : "translated",
             "value" : "Trajet max"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajeto máx."
+          }
         }
       }
     },
@@ -3339,6 +4540,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trajet max %@. Modifier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajeto máx. %@. Editar"
           }
         }
       }
@@ -3356,6 +4563,12 @@
             "state" : "translated",
             "value" : "Moi"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu"
+          }
         }
       }
     },
@@ -3371,6 +4584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Min"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mín."
           }
         }
       }
@@ -3389,6 +4608,12 @@
             "state" : "translated",
             "value" : "Modèles de %1$lld à %2$lld nœuds"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de %1$lld a %2$lld nós"
+          }
         }
       }
     },
@@ -3405,6 +4630,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les modèles s'accordent sur %1$lld–%2$lld kn, juste au-dessus de ton minimum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os modelos concordam em %1$lld–%2$lld kn, logo acima do seu mínimo"
           }
         }
       }
@@ -3423,6 +4654,12 @@
             "state" : "translated",
             "value" : "Les modèles s'accordent sur environ %lld kn, juste au-dessus de ton minimum"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os modelos concordam em cerca de %lld kn, logo acima do seu mínimo"
+          }
         }
       }
     },
@@ -3439,6 +4676,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les modèles divergent : %1$lld–%2$lld kn"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os modelos divergem: %1$lld–%2$lld kn"
           }
         }
       }
@@ -3457,6 +4700,12 @@
             "state" : "translated",
             "value" : "Plus"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais"
+          }
         }
       }
     },
@@ -3474,6 +4723,12 @@
             "state" : "translated",
             "value" : "Matin"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manhã"
+          }
         }
       }
     },
@@ -3490,6 +4745,12 @@
             "state" : "translated",
             "value" : "Déplace la carte pour mettre l'épingle là où tu décolles."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mova o mapa para colocar o alfinete onde você decola."
+          }
         }
       }
     },
@@ -3505,6 +4766,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déplacer l'épingle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o alfinete"
           }
         }
       }
@@ -3523,6 +4790,12 @@
             "state" : "translated",
             "value" : "Mes heures"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meus horários"
+          }
         }
       }
     },
@@ -3538,6 +4811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mes spots"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meus spots"
           }
         }
       }
@@ -3556,6 +4835,12 @@
             "state" : "translated",
             "value" : "N NNE NE ENE E ESE SE SSE S SSO SO OSO O ONO NO NNO"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N NNE NE ENE L ESE SE SSE S SSO SO OSO O ONO NO NNO"
+          }
         }
       }
     },
@@ -3571,6 +4856,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
           }
         }
       }
@@ -3588,6 +4879,12 @@
             "state" : "translated",
             "value" : "Près de moi"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perto de mim"
+          }
         }
       }
     },
@@ -3603,6 +4900,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À vent égal, les spots les plus proches passent devant."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com vento parecido, os spots mais próximos ficam mais acima."
           }
         }
       }
@@ -3620,6 +4923,12 @@
             "state" : "translated",
             "value" : "Nouveau spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo spot"
+          }
         }
       }
     },
@@ -3635,6 +4944,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suivant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo"
           }
         }
       }
@@ -3652,6 +4967,12 @@
             "state" : "translated",
             "value" : "Prochain bon créneau"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima boa janela"
+          }
         }
       }
     },
@@ -3667,6 +4988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas de compte, pas de pistage. Ton profil et tes spots restent sur ce téléphone. Pour obtenir les prévisions, l'app envoie la position des spots et la zone approximative de ton point de départ (environ 10 km) au service de prévisions, et ton point de départ à Apple Plans pour les temps de trajet. Si tu réponds à « C'était comment ? », la réponse part sans rien qui t'identifie. Les rapports de plantage d'iOS sont envoyés anonymement pour aider à corriger les bugs. Les signalements que tu envoies sont publiés sur GitHub, sans ton nom ni ta position."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conta e sem rastreamento. Seu perfil e seus próprios spots ficam neste celular. Para obter as previsões, o app envia a posição dos spots e a área aproximada do seu ponto de partida (cerca de 10 km) ao serviço de previsão, e o seu ponto de partida aos Mapas da Apple para os tempos de trajeto. Se você responder “Como estava?”, a resposta é enviada sem nada que identifique você. Os relatórios de falhas do iOS são enviados de forma anônima para ajudar a corrigir bugs. Os relatos que você envia são publicados no GitHub, sem seu nome nem sua posição."
           }
         }
       }
@@ -3685,6 +5012,12 @@
             "state" : "translated",
             "value" : "Pas de données"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados"
+          }
         }
       }
     },
@@ -3701,6 +5034,12 @@
             "state" : "translated",
             "value" : "pas de prévision"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem previsão"
+          }
         }
       }
     },
@@ -3714,6 +5053,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No go"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No go"
@@ -3734,6 +5079,12 @@
             "state" : "translated",
             "value" : "Aucun bon spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum spot bom"
+          }
         }
       }
     },
@@ -3749,6 +5100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun spot navigable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum spot velejável"
           }
         }
       }
@@ -3766,6 +5123,12 @@
             "state" : "translated",
             "value" : "Aucun spot connu à moins de %1$@ de %2$@. Accepte un trajet plus long ou choisis un autre point de départ."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum spot conhecido a até %1$@ de %2$@. Aceite um trajeto mais longo ou escolha outro ponto de partida."
+          }
         }
       }
     },
@@ -3781,6 +5144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun spot connu à moins de %@ de toi. Accepte un trajet plus long ou choisis un autre point de départ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum spot conhecido a até %@ de você. Aceite um trajeto mais longo ou escolha outro ponto de partida."
           }
         }
       }
@@ -3798,6 +5167,12 @@
             "state" : "translated",
             "value" : "Aucun spot n'est atteignable avant la fin de cette session. Essaie une session plus tard ou demain."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não dá para chegar a nenhum spot antes do fim desta sessão. Tente uma sessão mais tarde ou amanhã."
+          }
         }
       }
     },
@@ -3813,6 +5188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun spot à portée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum spot ao alcance"
           }
         }
       }
@@ -3831,6 +5212,12 @@
             "state" : "translated",
             "value" : "pas de vagues"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem ondas"
+          }
         }
       }
     },
@@ -3848,6 +5235,12 @@
             "state" : "translated",
             "value" : "Aucun des %lld modèles qu'on consulte ne voit assez de vent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum dos %lld modelos que consultamos vê vento suficiente"
+          }
         }
       }
     },
@@ -3861,6 +5254,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Normal"
@@ -3881,6 +5280,12 @@
             "state" : "translated",
             "value" : "nord"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "norte"
+          }
         }
       }
     },
@@ -3896,6 +5301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nord-nord-est"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nor-nordeste"
           }
         }
       }
@@ -3913,6 +5324,12 @@
             "state" : "translated",
             "value" : "nord-nord-ouest"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nor-noroeste"
+          }
         }
       }
     },
@@ -3928,6 +5345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nord-est"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nordeste"
           }
         }
       }
@@ -3945,6 +5368,12 @@
             "state" : "translated",
             "value" : "nord-ouest"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noroeste"
+          }
         }
       }
     },
@@ -3960,6 +5389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas un spot de kite connu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é um spot de kite conhecido"
           }
         }
       }
@@ -3977,6 +5412,12 @@
             "state" : "translated",
             "value" : "Pas assez de bon vent. Essaie un autre jour ou une autre session, ou accepte un trajet plus long."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há vento bom suficiente. Tente outro dia ou outra sessão, ou aceite um trajeto mais longo."
+          }
         }
       }
     },
@@ -3992,6 +5433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bof"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraco"
           }
         }
       }
@@ -4009,6 +5456,12 @@
             "state" : "translated",
             "value" : "Pas navigables (%lld)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem condições (%lld)"
+          }
         }
       }
     },
@@ -4024,6 +5477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non défini"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não definido"
           }
         }
       }
@@ -4041,6 +5500,12 @@
             "state" : "translated",
             "value" : "Pas encore défini"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não definido"
+          }
         }
       }
     },
@@ -4056,6 +5521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas la peine de faire la route aujourd'hui."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não vale a viagem hoje."
           }
         }
       }
@@ -4073,6 +5544,12 @@
             "state" : "translated",
             "value" : "Notes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas"
+          }
         }
       }
     },
@@ -4089,6 +5566,12 @@
             "state" : "translated",
             "value" : "Rien de mieux que peu probable, listé plus bas. Essaie un autre jour ou une autre session, ou accepte plus de route."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada melhor que pouco provável, listado abaixo. Tente outro dia ou outra sessão, ou aceite um trajeto mais longo."
+          }
         }
       }
     },
@@ -4102,6 +5585,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "offshore"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "offshore"
@@ -4123,6 +5612,12 @@
             "state" : "translated",
             "value" : "Offshore"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offshore"
+          }
         }
       }
     },
@@ -4139,6 +5634,12 @@
             "state" : "translated",
             "value" : "Vent offshore : il te pousserait vers le large."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento offshore (terral): ele levaria você para o alto-mar."
+          }
         }
       }
     },
@@ -4151,6 +5652,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -4171,6 +5678,12 @@
             "state" : "translated",
             "value" : "Sur la carte"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No mapa"
+          }
         }
       }
     },
@@ -4187,6 +5700,12 @@
             "state" : "translated",
             "value" : "Un spot pour l'instant"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um spot por enquanto"
+          }
         }
       }
     },
@@ -4202,6 +5721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un spot gratuit, illimité avec Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um spot grátis, ilimitados com o Pro"
           }
         }
       }
@@ -4220,6 +5745,12 @@
             "state" : "translated",
             "value" : "Seuls %1$lld modèles sur %2$lld voient assez de vent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só %1$lld de %2$lld modelos veem vento suficiente"
+          }
         }
       }
     },
@@ -4237,6 +5768,12 @@
             "state" : "translated",
             "value" : "Seul 1 modèle sur %lld voit assez de vent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só 1 de %lld modelos vê vento suficiente"
+          }
         }
       }
     },
@@ -4250,6 +5787,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "onshore"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "onshore"
@@ -4270,6 +5813,12 @@
             "state" : "translated",
             "value" : "Ouvrir la carte en plein écran"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o mapa em tela cheia"
+          }
         }
       }
     },
@@ -4285,6 +5834,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plan d'eau ouvert"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mar aberto"
           }
         }
       }
@@ -4302,6 +5857,12 @@
             "state" : "translated",
             "value" : "Plan d'eau, second côté, marée"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mar aberto, segundo lado, maré"
+          }
         }
       }
     },
@@ -4317,6 +5878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Orientation de l'autre côté"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientação do outro lado"
           }
         }
       }
@@ -4334,6 +5901,12 @@
             "state" : "translated",
             "value" : "L'autre côté regarde au %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O outro lado está voltado para %@"
+          }
         }
       }
     },
@@ -4349,6 +5922,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres spots"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros spots"
           }
         }
       }
@@ -4366,6 +5945,12 @@
             "state" : "translated",
             "value" : "Hors de la zone couverte"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fora da área que cobrimos"
+          }
         }
       }
     },
@@ -4381,6 +5966,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "surtoilé dans les rafales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sobrecarregado nas rajadas"
           }
         }
       }
@@ -4398,6 +5989,12 @@
             "state" : "translated",
             "value" : "Lieu"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local"
+          }
         }
       }
     },
@@ -4413,6 +6010,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prévois plus loin, navigue plus."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planeje mais longe, veleje mais."
           }
         }
       }
@@ -4430,6 +6033,12 @@
             "state" : "translated",
             "value" : "Prévois d'être sorti de l'eau avant. Les orages peuvent arriver plus tôt, avec de fortes rafales devant eux."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planeje sair da água antes. Tempestades podem chegar mais cedo, com rajadas fortes à frente."
+          }
         }
       }
     },
@@ -4446,6 +6055,12 @@
             "state" : "translated",
             "value" : "pointe ou cap"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ponta ou cabo"
+          }
         }
       }
     },
@@ -4461,6 +6076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pointe la flèche de la plage vers le large, puis indique quelle part de l'horizon est de l'eau : moins de 180° pour une crique, plus pour une pointe, 360° pour un petit lac navigable de partout. C'est ce qui distingue le vent onshore, side-shore et offshore."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aponte a seta da praia para o mar aberto e depois indique quanto do horizonte é água: menos de 180° para uma enseada, mais para uma ponta, 360° para um lago pequeno onde dá para velejar de qualquer lado. É isso que distingue vento onshore, side-shore e offshore."
           }
         }
       }
@@ -4479,6 +6100,12 @@
             "state" : "translated",
             "value" : "Médiocre"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruim"
+          }
         }
       }
     },
@@ -4494,6 +6121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "mauvaises conditions"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "condições ruins"
           }
         }
       }
@@ -4511,6 +6144,12 @@
             "state" : "translated",
             "value" : "Confidentialité"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
         }
       }
     },
@@ -4523,6 +6162,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro"
@@ -4543,6 +6188,12 @@
             "state" : "translated",
             "value" : "Fonction Pro"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recurso Pro"
+          }
         }
       }
     },
@@ -4558,6 +6209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sûrement pas assez, mais il reste une petite chance. Seulement si tu ne veux surtout pas le rater."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provavelmente não vai dar, mas existe uma pequena chance. Só se você não quiser perder de jeito nenhum."
           }
         }
       }
@@ -4575,6 +6232,12 @@
             "state" : "translated",
             "value" : "pluie"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chuva"
+          }
         }
       }
     },
@@ -4590,6 +6253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lecture du trait de côte…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lendo o litoral…"
           }
         }
       }
@@ -4607,6 +6276,12 @@
             "state" : "translated",
             "value" : "Rouvre WhereToKite"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reabra o WhereToKite"
+          }
         }
       }
     },
@@ -4622,6 +6297,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signaler un problème"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatar um problema"
           }
         }
       }
@@ -4639,6 +6320,12 @@
             "state" : "translated",
             "value" : "Signaler un problème ou un spot manquant"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatar um problema ou um spot que falta"
+          }
         }
       }
     },
@@ -4655,6 +6342,12 @@
             "state" : "translated",
             "value" : "Signaler un problème sur ce spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatar um problema com este spot"
+          }
         }
       }
     },
@@ -4670,6 +6363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialiser"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar padrão"
           }
         }
       }
@@ -4688,6 +6387,12 @@
             "state" : "translated",
             "value" : "Navigable"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velejável"
+          }
         }
       }
     },
@@ -4701,6 +6406,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rider"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rider"
@@ -4721,6 +6432,12 @@
             "state" : "translated",
             "value" : "Profil de rider"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil de rider"
+          }
         }
       }
     },
@@ -4737,6 +6454,12 @@
             "state" : "translated",
             "value" : "Profil de rider : %@. Modifier"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil de rider: %@. Editar"
+          }
         }
       }
     },
@@ -4752,6 +6475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se navigue %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velejável %@"
           }
         }
       }
@@ -4770,6 +6499,12 @@
             "state" : "translated",
             "value" : "Remonte au vent, transitions, premiers sauts"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orça, faz transições, primeiros saltos"
+          }
         }
       }
     },
@@ -4785,6 +6520,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sécurité"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segurança"
           }
         }
       }
@@ -4802,6 +6543,12 @@
             "state" : "translated",
             "value" : "Comme l'iPhone"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igual ao iPhone"
+          }
         }
       }
     },
@@ -4817,6 +6564,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satellite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satélite"
           }
         }
       }
@@ -4834,6 +6587,12 @@
             "state" : "translated",
             "value" : "Enregistrer"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar"
+          }
         }
       }
     },
@@ -4849,6 +6608,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Score"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota"
           }
         }
       }
@@ -4866,6 +6631,12 @@
             "state" : "translated",
             "value" : "Note %1$lld sur 100, %2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nota %1$lld de 100, %2$@"
+          }
         }
       }
     },
@@ -4881,6 +6652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les notes sont calculées à partir de prévisions météo, qui peuvent se tromper, surtout pour les rafales, les effets locaux, les orages et les grains."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notas são calculadas a partir de previsões do tempo, que podem errar, principalmente nas rajadas, nos efeitos locais, nas tempestades e nos temporais."
           }
         }
       }
@@ -4898,6 +6675,12 @@
             "state" : "translated",
             "value" : "Avec l'offre gratuite, les notes utilisent les poids standard"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No plano grátis, as notas usam os pesos padrão"
+          }
         }
       }
     },
@@ -4913,6 +6696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cherche une plage ou une ville"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busque uma praia ou cidade"
           }
         }
       }
@@ -4930,6 +6719,12 @@
             "state" : "translated",
             "value" : "La recherche a échoué"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A busca falhou"
+          }
         }
       }
     },
@@ -4945,6 +6740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir demain"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver amanhã"
           }
         }
       }
@@ -4962,6 +6763,12 @@
             "state" : "translated",
             "value" : "Envoyer"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar"
+          }
         }
       }
     },
@@ -4977,6 +6784,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyé sans ton nom ni ta position, et publié comme ticket public sur GitHub pour que les corrections soient traçables. N'y mets pas d'informations personnelles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviado sem seu nome nem sua posição, e publicado como issue pública no GitHub para que as correções possam ser acompanhadas. Não inclua dados pessoais."
           }
         }
       }
@@ -4994,6 +6807,12 @@
             "state" : "translated",
             "value" : "Trajet court"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajeto curto"
+          }
         }
       }
     },
@@ -5009,6 +6828,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Affiche ce jour"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra esse dia"
           }
         }
       }
@@ -5026,6 +6851,12 @@
             "state" : "translated",
             "value" : "Affiche la prévision heure par heure et l'itinéraire"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra a previsão hora a hora e as rotas"
+          }
         }
       }
     },
@@ -5041,6 +6872,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Affiche ce que contient Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o que o Pro inclui"
           }
         }
       }
@@ -5059,6 +6896,12 @@
             "state" : "translated",
             "value" : "side-off"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "side-offshore"
+          }
         }
       }
     },
@@ -5074,7 +6917,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "side-on"
+            "value" : "side-onshore"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "side-onshore"
           }
         }
       }
@@ -5090,7 +6939,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Side-on plutôt qu'onshore ou side-shore"
+            "value" : "Side-onshore plutôt qu'onshore ou side-shore"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-onshore em vez de onshore ou side-shore"
           }
         }
       }
@@ -5108,6 +6963,12 @@
             "state" : "translated",
             "value" : "Les côtés regardent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os lados estão voltados para"
+          }
         }
       }
     },
@@ -5123,6 +6984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Certaines limites ne bougent jamais : le vent ou les rafales au-dessus de la limite de ton niveau, et le vent offshore, valent toujours 0."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguns limites nunca mudam: vento ou rajadas acima do limite do seu nível e vento offshore sempre valem 0."
           }
         }
       }
@@ -5140,6 +7007,12 @@
             "state" : "translated",
             "value" : "Autre chose"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outra coisa"
+          }
         }
       }
     },
@@ -5155,6 +7028,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sud"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sul"
           }
         }
       }
@@ -5172,6 +7051,12 @@
             "state" : "translated",
             "value" : "sud-sud-est"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "su-sudeste"
+          }
         }
       }
     },
@@ -5187,6 +7072,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sud-sud-ouest"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "su-sudoeste"
           }
         }
       }
@@ -5204,6 +7095,12 @@
             "state" : "translated",
             "value" : "sud-est"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sudeste"
+          }
         }
       }
     },
@@ -5219,6 +7116,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sud-ouest"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sudoeste"
           }
         }
       }
@@ -5236,6 +7139,12 @@
             "state" : "translated",
             "value" : "Nom du spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do spot"
+          }
         }
       }
     },
@@ -5251,6 +7160,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du spot et où (ville, plage)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do spot e onde fica (cidade, praia)"
           }
         }
       }
@@ -5268,6 +7183,12 @@
             "state" : "translated",
             "value" : "Les spots et les heures sous les nuages ou la pluie descendent dans la liste. Les orages valent toujours 0."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots e horas com nuvens ou chuva ficam mais abaixo. Tempestades sempre valem 0."
+          }
         }
       }
     },
@@ -5283,6 +7204,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spots et traits de côte : © contributeurs OpenStreetMap (ODbL)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots e litoral: © colaboradores do OpenStreetMap (ODbL)"
           }
         }
       }
@@ -5300,6 +7227,12 @@
             "state" : "translated",
             "value" : "Les spots sont classés sur les conditions seulement."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os spots são classificados só pelas condições."
+          }
         }
       }
     },
@@ -5315,6 +7248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spots à portée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots ao alcance"
           }
         }
       }
@@ -5332,6 +7271,12 @@
             "state" : "translated",
             "value" : "Les spots où des vagues sont prévues passent devant."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots com previsão de ondas ficam mais acima."
+          }
         }
       }
     },
@@ -5347,6 +7292,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "C'est parti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começar"
           }
         }
       }
@@ -5364,6 +7315,12 @@
             "state" : "translated",
             "value" : "Partir de"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair de"
+          }
         }
       }
     },
@@ -5379,6 +7336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partir de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair de %@"
           }
         }
       }
@@ -5396,6 +7359,12 @@
             "state" : "translated",
             "value" : "Partir de ta position actuelle"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair da sua localização atual"
+          }
         }
       }
     },
@@ -5411,6 +7380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vent régulier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento constante"
           }
         }
       }
@@ -5429,6 +7404,12 @@
             "state" : "translated",
             "value" : "Orage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempestade"
+          }
         }
       }
     },
@@ -5445,6 +7426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Orage à partir de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempestade a partir de %@"
           }
         }
       }
@@ -5463,6 +7450,12 @@
             "state" : "translated",
             "value" : "orage l'heure suivante"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tempestade na próxima hora"
+          }
         }
       }
     },
@@ -5478,6 +7471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "plage droite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "praia reta"
           }
         }
       }
@@ -5496,6 +7495,12 @@
             "state" : "translated",
             "value" : "Vent fort et rafaleux, sauts, vagues"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento forte com rajadas, saltos, ondas"
+          }
         }
       }
     },
@@ -5511,6 +7516,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "S'abonner"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinar"
           }
         }
       }
@@ -5528,6 +7539,12 @@
             "state" : "translated",
             "value" : "Touche chaque taille que tu as."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em cada tamanho que você tem."
+          }
         }
       }
     },
@@ -5543,6 +7560,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touche la carte côté eau"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no mapa do lado da água"
           }
         }
       }
@@ -5560,6 +7583,12 @@
             "state" : "translated",
             "value" : "Parle-nous une fois de toi et de tes ailes. On compare le vent de chaque spot à ton matériel et on te donne une réponse claire."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conte uma vez sobre você e seus kites. Comparamos o vento de cada spot com o seu equipamento e damos uma resposta direta."
+          }
         }
       }
     },
@@ -5575,6 +7604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Merci ! On regarde ça."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeu! Vamos dar uma olhada."
           }
         }
       }
@@ -5592,6 +7627,12 @@
             "state" : "translated",
             "value" : "Pas de prévision pour ce jour."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há previsão para esse dia."
+          }
         }
       }
     },
@@ -5607,6 +7648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le service de prévisions n'a pas répondu correctement. Réessaie dans une minute."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O serviço de previsão não respondeu direito. Tente de novo em um minuto."
           }
         }
       }
@@ -5624,6 +7671,12 @@
             "state" : "translated",
             "value" : "Le classement et la carte complets (top 5 gratuit)."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ranking e o mapa completos (top 5 grátis)."
+          }
         }
       }
     },
@@ -5639,6 +7692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le classement et la carte complets avec Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ranking e o mapa completos com o Pro"
           }
         }
       }
@@ -5662,6 +7721,12 @@
             "state" : "translated",
             "value" : "La note donne l'étiquette, de **Go** (%1$@) à **No go** (%2$@). Quatre modèles météo vérifient le vent : s'ils ne sont pas sûrs, la note s'arrête à %3$lld ; s'ils voient trop peu de vent, à %4$lld."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A nota define o rótulo, de **Go** (%1$@) até **No go** (%2$@). Quatro modelos meteorológicos conferem o vento: quando não têm certeza, a nota para em %3$lld; quando veem pouco vento, em %4$lld."
+          }
         }
       }
     },
@@ -5677,6 +7742,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La note tient compte du vent, des rafales et de la direction pour toi, et de la probabilité d'avoir du vent. On compare quatre modèles météo : s'ils ne sont pas sûrs, le spot est au mieux Ça vaut le coup ; s'ils voient trop peu de vent, au mieux Peu probable."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A nota pesa o vento, as rajadas e a direção para você, e a probabilidade de ter vento. Comparamos quatro modelos meteorológicos: quando não têm certeza, o spot fica no máximo em Vale a tentativa; quando veem pouco vento, no máximo em Pouco provável."
           }
         }
       }
@@ -5694,6 +7765,12 @@
             "state" : "translated",
             "value" : "La nouvelle langue s'affiche à la prochaine ouverture : ferme l'app depuis le sélecteur d'apps, puis rouvre-la."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O novo idioma aparece na próxima vez que você abrir o app: feche-o no alternador de apps e abra de novo."
+          }
         }
       }
     },
@@ -5709,6 +7786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le prochain jour de la semaine qui marche, et où."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O próximo dia da semana que funciona, e onde."
           }
         }
       }
@@ -5726,6 +7809,62 @@
             "state" : "translated",
             "value" : "Le catalogue des spots (données ouvertes, ODbL)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O catálogo de spots (dados abertos, ODbL)"
+          }
+        }
+      }
+    },
+    "The weather models couldn't be compared for this spot, so it can't be a Go." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron comparar los modelos meteorológicos para este spot, así que no puede ser un Go."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les modèles météo n'ont pas pu être comparés pour ce spot : il ne peut donc pas être un Go."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível comparar os modelos meteorológicos para este spot, então ele não pode ser um Go."
+          }
+        }
+      }
+    },
+    "The weather models couldn't be compared: the grade is held at %lld (was %lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The weather models couldn't be compared: the grade is held at %1$lld (was %2$lld)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron comparar los modelos meteorológicos: la nota se queda en %1$lld (era %2$lld)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les modèles météo n'ont pas pu être comparés : la note est plafonnée à %1$lld (au lieu de %2$lld)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível comparar os modelos meteorológicos: a nota fica em %1$lld (era %2$lld)"
+          }
         }
       }
     },
@@ -5741,6 +7880,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toute la semaine, pas seulement les quatre prochains jours."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A semana inteira, não só os próximos quatro dias."
           }
         }
       }
@@ -5758,6 +7903,12 @@
             "state" : "translated",
             "value" : "Le vent vient en partie de la terre : plus de rafales, et il te pousse vers le large. Ne navigue que si tu sais toujours remonter au vent."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O vento vem em parte da terra: mais rajadas, e ele empurra você para longe da praia. Só veleje se você sempre conseguir voltar orçando."
+          }
         }
       }
     },
@@ -5773,6 +7924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le vent s'annonce bien, mais c'est trop tôt pour promettre un Go : revérifie %lld jours avant."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O vento parece bom, mas ainda é cedo para prometer um Go: confira de novo %lld dias antes."
           }
         }
       }
@@ -5790,6 +7947,12 @@
             "state" : "translated",
             "value" : "Elles sont multipliées selon tes poids. La note d'un spot est celle de ses deux meilleures heures d'affilée. Les spots qui demandent une certaine marée perdent les heures en dehors et, avec **Au plus près**, les spots lointains perdent jusqu'à %lld %%."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elas são multiplicadas usando seus pesos. A nota de um spot é a das suas duas melhores horas seguidas. Spots que precisam de uma certa maré perdem as horas fora dela e, com **Mais perto é melhor**, os spots distantes perdem até %lld %%."
+          }
         }
       }
     },
@@ -5805,6 +7968,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette session est finie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta sessão acabou"
           }
         }
       }
@@ -5822,6 +7991,12 @@
             "state" : "translated",
             "value" : "Ce spot"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este spot"
+          }
         }
       }
     },
@@ -5837,6 +8012,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce spot, %1$lld–%2$lldh"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este spot, %1$lld–%2$lldh"
           }
         }
       }
@@ -5854,6 +8035,12 @@
             "state" : "translated",
             "value" : "Ce spot, meilleur créneau"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este spot, melhor janela"
+          }
         }
       }
     },
@@ -5869,6 +8056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "risque d'orage"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "risco de tempestade"
           }
         }
       }
@@ -5886,6 +8079,12 @@
             "state" : "translated",
             "value" : "Risque d'orage : reste à terre."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risco de tempestade: fique fora da água."
+          }
         }
       }
     },
@@ -5901,6 +8100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maré"
           }
         }
       }
@@ -5918,6 +8123,12 @@
             "state" : "translated",
             "value" : "Marée · se navigue %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maré · velejável %@"
+          }
         }
       }
     },
@@ -5933,6 +8144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "marée trop haute"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maré alta demais"
           }
         }
       }
@@ -5950,6 +8167,12 @@
             "state" : "translated",
             "value" : "marée trop basse"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maré baixa demais"
+          }
         }
       }
     },
@@ -5965,6 +8188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aujourd'hui"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoje"
           }
         }
       }
@@ -5983,6 +8212,12 @@
             "state" : "translated",
             "value" : "Demain"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amanhã"
+          }
         }
       }
     },
@@ -5999,6 +8234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "trop tard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tarde demais"
           }
         }
       }
@@ -6017,6 +8258,12 @@
             "state" : "translated",
             "value" : "Trop tard"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarde demais"
+          }
         }
       }
     },
@@ -6032,6 +8279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trop tard : tu n'arrives pas avant la fin de ces heures."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarde demais: você não chega lá antes de essas horas acabarem."
           }
         }
       }
@@ -6050,6 +8303,12 @@
             "state" : "translated",
             "value" : "trop léger"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vento fraco demais"
+          }
         }
       }
     },
@@ -6066,6 +8325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trop léger"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraco demais"
           }
         }
       }
@@ -6089,6 +8354,12 @@
             "state" : "translated",
             "value" : "Trop peu de vent probable : la note est plafonnée à %1$lld (au lieu de %2$lld)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouco vento provável: a nota fica limitada a %1$lld (era %2$lld)"
+          }
         }
       }
     },
@@ -6106,6 +8377,12 @@
             "state" : "translated",
             "value" : "Trop fort"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forte demais"
+          }
         }
       }
     },
@@ -6121,6 +8398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "trop fort pour tes ailes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "forte demais para os seus kites"
           }
         }
       }
@@ -6138,6 +8421,12 @@
             "state" : "translated",
             "value" : "trop fort pour ton niveau"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "forte demais para o seu nível"
+          }
         }
       }
     },
@@ -6153,6 +8442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ville, adresse…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cidade, endereço…"
           }
         }
       }
@@ -6170,6 +8465,12 @@
             "state" : "translated",
             "value" : "Réessayer"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
         }
       }
     },
@@ -6186,6 +8487,12 @@
             "state" : "translated",
             "value" : "Inconnue"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconhecida"
+          }
         }
       }
     },
@@ -6201,6 +8508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spots perso illimités"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots próprios ilimitados"
           }
         }
       }
@@ -6219,6 +8532,12 @@
             "state" : "translated",
             "value" : "air instable"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ar instável"
+          }
         }
       }
     },
@@ -6235,21 +8554,11 @@
             "state" : "translated",
             "value" : "Jusqu'à %lld:00"
           }
-        }
-      }
-    },
-    "Up to %lld kn. Wind: onshore or side-onshore only." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hasta %lld kn. Viento: onshore o side-onshore solamente."
-          }
         },
-        "fr" : {
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jusqu'à %lld kn. Vent : onshore ou side-onshore uniquement."
+            "value" : "Até %lld:00"
           }
         }
       }
@@ -6267,6 +8576,12 @@
             "state" : "translated",
             "value" : "Mise à jour"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizando"
+          }
         }
       }
     },
@@ -6282,6 +8597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utiliser ma position"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar minha localização"
           }
         }
       }
@@ -6299,6 +8620,12 @@
             "state" : "translated",
             "value" : "Pour la session « Mes heures ». Les heures après le coucher du soleil ne comptent jamais."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado pela sessão “Meus horários”. As horas depois do pôr do sol nunca contam."
+          }
         }
       }
     },
@@ -6314,6 +8641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão"
           }
         }
       }
@@ -6331,6 +8664,12 @@
             "state" : "translated",
             "value" : "Affichage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualização"
+          }
         }
       }
     },
@@ -6346,6 +8685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eau"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Água"
           }
         }
       }
@@ -6363,6 +8708,12 @@
             "state" : "translated",
             "value" : "Eau et météo"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Água e tempo"
+          }
         }
       }
     },
@@ -6378,6 +8729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eau et météo : %@. Modifier"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Água e tempo: %@. Editar"
           }
         }
       }
@@ -6396,6 +8753,12 @@
             "state" : "translated",
             "value" : "Waterstart, petits bords, pas encore de remontée au vent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waterstart, bordos curtos, ainda sem orçar"
+          }
         }
       }
     },
@@ -6411,6 +8774,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prévision de vagues indisponible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsão de ondas indisponível"
           }
         }
       }
@@ -6429,6 +8798,12 @@
             "state" : "translated",
             "value" : "vagues"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ondas"
+          }
         }
       }
     },
@@ -6444,6 +8819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vagues jusqu'à %@ m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ondas de até %@ m"
           }
         }
       }
@@ -6462,6 +8843,12 @@
             "state" : "translated",
             "value" : "Vagues"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com ondas"
+          }
         }
       }
     },
@@ -6477,6 +8864,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On liste les spots connus. Tu en connais un plus tranquille ? Ajoute-le : il sera classé à chaque recherche, comme les autres."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listamos os spots conhecidos. Conhece um mais tranquilo? Adicione e ele entra no ranking de cada busca, como os outros."
           }
         }
       }
@@ -6494,6 +8887,12 @@
             "state" : "translated",
             "value" : "Météo"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo"
+          }
         }
       }
     },
@@ -6509,6 +8908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données météo Open-Meteo.com · Spots © contributeurs OpenStreetMap"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados meteorológicos por Open-Meteo.com · Spots © colaboradores do OpenStreetMap"
           }
         }
       }
@@ -6526,6 +8931,12 @@
             "state" : "translated",
             "value" : "Prévisions météo : Open-Meteo.com (CC BY 4.0)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previsões do tempo: Open-Meteo.com (CC BY 4.0)"
+          }
         }
       }
     },
@@ -6541,6 +8952,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modèles météo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos meteorológicos"
           }
         }
       }
@@ -6558,6 +8975,12 @@
             "state" : "translated",
             "value" : "Les week-ends lointains avec Pro"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viagens de fim de semana com o Pro"
+          }
         }
       }
     },
@@ -6573,6 +8996,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les week-ends lointains, pas seulement les spots du coin (3 h en gratuit)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viagens de fim de semana, não só os spots locais (3 h grátis)."
           }
         }
       }
@@ -6590,6 +9019,12 @@
             "state" : "translated",
             "value" : "Pondère à ta façon la force, la régularité et la direction du vent, et le trajet."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pese do seu jeito a força, a constância e a direção do vento, e o trajeto."
+          }
         }
       }
     },
@@ -6605,6 +9040,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pondère à ta façon vent, rafales, direction et trajet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pese do seu jeito vento, rajadas, direção e trajeto"
           }
         }
       }
@@ -6622,6 +9063,12 @@
             "state" : "translated",
             "value" : "Poids"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso"
+          }
         }
       }
     },
@@ -6637,6 +9084,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ouest"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oeste"
           }
         }
       }
@@ -6654,6 +9107,12 @@
             "state" : "translated",
             "value" : "ouest-nord-ouest"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oés-noroeste"
+          }
         }
       }
     },
@@ -6669,6 +9128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ouest-sud-ouest"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oés-sudoeste"
           }
         }
       }
@@ -6686,6 +9151,12 @@
             "state" : "translated",
             "value" : "Que s'est-il passé ? Qu'attendais-tu ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que aconteceu? O que você esperava?"
+          }
         }
       }
     },
@@ -6701,6 +9172,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce qui compte pour toi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que importa para você"
           }
         }
       }
@@ -6718,6 +9195,12 @@
             "state" : "translated",
             "value" : "Ce que veulent dire les étiquettes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que os rótulos significam"
+          }
         }
       }
     },
@@ -6733,6 +9216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qu'est-ce qui ne va pas ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que está errado?"
           }
         }
       }
@@ -6750,6 +9239,12 @@
             "state" : "translated",
             "value" : "Quand c'est pétole aujourd'hui, le prochain jour de la semaine qui marche, et où."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando hoje não tem vento, o próximo dia da semana que funciona, e onde."
+          }
         }
       }
     },
@@ -6765,6 +9260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "C'est où ?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onde fica?"
           }
         }
       }
@@ -6782,6 +9283,12 @@
             "state" : "translated",
             "value" : "On ride où ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onde velejar?"
+          }
         }
       }
     },
@@ -6797,6 +9304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zones couvertes par WhereToKite : %@. Choisis un point de départ dans cette zone pour voir où rider."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O WhereToKite cobre spots de kite em: %@. Escolha um ponto de partida nessa área para ver onde velejar."
           }
         }
       }
@@ -6814,6 +9327,12 @@
             "state" : "translated",
             "value" : "WhereToKite donne des estimations à partir de prévisions météo, pas des conseils de sécurité. Les conditions sur l'eau peuvent être différentes : vérifie le vent, la météo et les règles locales sur place. C'est toi qui décides de naviguer, à tes risques."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O WhereToKite dá estimativas a partir de previsões do tempo, não conselhos de segurança. As condições na água podem ser diferentes: confira o vento, o tempo e as regras locais no lugar. Você decide se vai velejar, por sua conta e risco."
+          }
         }
       }
     },
@@ -6826,6 +9345,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhereToKite Pro"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "WhereToKite Pro"
@@ -6846,6 +9371,12 @@
             "state" : "translated",
             "value" : "Où regarde la plage ?"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para onde a praia está voltada?"
+          }
         }
       }
     },
@@ -6862,6 +9393,12 @@
             "state" : "translated",
             "value" : "Vent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento"
+          }
         }
       }
     },
@@ -6877,6 +9414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vent %1$@ kn, rafales jusqu'à %2$lld kn"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento %1$@ kn, rajadas de até %2$lld kn"
           }
         }
       }
@@ -6895,6 +9438,12 @@
             "state" : "translated",
             "value" : "vent %lld nœuds, rafales %lld"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vento %lld nós, rajadas %lld"
+          }
         }
       }
     },
@@ -6910,6 +9459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Direction du vent"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direção do vento"
           }
         }
       }
@@ -6927,6 +9482,12 @@
             "state" : "translated",
             "value" : "Vent de %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento de %@"
+          }
         }
       }
     },
@@ -6942,6 +9503,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vent heure par heure"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento hora a hora"
           }
         }
       }
@@ -6959,6 +9526,12 @@
             "state" : "translated",
             "value" : "Plage de vent par aile"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faixa de vento por kite"
+          }
         }
       }
     },
@@ -6975,6 +9548,12 @@
             "state" : "translated",
             "value" : "Force du vent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Força do vento"
+          }
         }
       }
     },
@@ -6990,6 +9569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un vent adapté à tes ailes et à ton style"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento que combina com seus kites e seu estilo"
           }
         }
       }
@@ -7013,6 +9598,12 @@
             "state" : "translated",
             "value" : "Vent incertain : la note est plafonnée à %1$lld (au lieu de %2$lld)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento incerto: a nota fica limitada a %1$lld (era %2$lld)"
+          }
         }
       }
     },
@@ -7028,6 +9619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le vent face à ton aile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O vento e o seu kite"
           }
         }
       }
@@ -7046,6 +9643,12 @@
             "state" : "translated",
             "value" : "Ça vaut le coup"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale a tentativa"
+          }
         }
       }
     },
@@ -7061,6 +9664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Interdiction ou dates erronées"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proibição ou datas erradas"
           }
         }
       }
@@ -7078,6 +9687,12 @@
             "state" : "translated",
             "value" : "Mauvaise orientation de la plage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientação da praia errada"
+          }
         }
       }
     },
@@ -7093,6 +9708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mauvaise position"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posição errada"
           }
         }
       }
@@ -7110,6 +9731,12 @@
             "state" : "translated",
             "value" : "Tu as demandé beau temps seulement"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pediu só tempo bom"
+          }
         }
       }
     },
@@ -7125,6 +9752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu peux garder un spot perso. Modifie-le, ou supprime-le pour en ajouter un autre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode ter um spot próprio. Edite-o ou apague-o para adicionar outro."
           }
         }
       }
@@ -7142,6 +9775,12 @@
             "state" : "translated",
             "value" : "C'est toi qui décides de naviguer, et tu le fais à tes risques. WhereToKite et ses auteurs déclinent toute responsabilité en cas d'accident, de blessure, de dommage ou d'amende."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você decide se vai velejar e faz isso por sua conta e risco. O WhereToKite e seus autores não se responsabilizam por acidentes, lesões, danos ou multas."
+          }
         }
       }
     },
@@ -7157,6 +9796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ta réponse aide à affiner les notes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua resposta ajuda a ajustar as notas."
           }
         }
       }
@@ -7174,6 +9819,12 @@
             "state" : "translated",
             "value" : "Tes ailes"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus kites"
+          }
         }
       }
     },
@@ -7189,6 +9840,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tes propres poids avec Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus próprios pesos com o Pro"
+          }
+        }
+      }
+    },
+    "Your profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu perfil"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton profil"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu perfil"
           }
         }
       }
@@ -7206,6 +9885,12 @@
             "state" : "translated",
             "value" : "Tes spots secrets"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus spots secretos"
+          }
         }
       }
     },
@@ -7222,6 +9907,12 @@
             "state" : "translated",
             "value" : "Tes spots sont inclus dans chaque recherche. Balaie un spot vers la gauche pour le supprimer."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus spots entram em todas as buscas. Deslize um spot para a esquerda para apagá-lo."
+          }
         }
       }
     },
@@ -7237,6 +9928,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoome sur la plage pour placer l'épingle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aproxime o mapa da praia para colocar o alfinete."
           }
         }
       }
@@ -7255,22 +9952,11 @@
             "state" : "translated",
             "value" : "Side-off : reste au vent"
           }
-        }
-      }
-    },
-    "Up to %lld kn." : {
-      "comment" : "Level limit: maximum mean wind",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hasta %lld kn."
-          }
         },
-        "fr" : {
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jusqu'à %lld kn."
+            "value" : "Side-offshore: fique a barlavento"
           }
         }
       }
@@ -7288,6 +9974,12 @@
             "state" : "translated",
             "value" : "D'où le vent peut venir"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De onde o vento pode vir"
+          }
         }
       }
     },
@@ -7303,6 +9995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De la mer seulement"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só do mar"
           }
         }
       }
@@ -7320,6 +10018,12 @@
             "state" : "translated",
             "value" : "Un peu de la terre aussi"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um pouco da terra também"
+          }
         }
       }
     },
@@ -7336,6 +10040,12 @@
             "state" : "translated",
             "value" : "Les spots ne comptent que quand le vent souffle vers la plage ou le long de celle-ci."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os spots só contam quando o vento sopra em direção à praia ou ao longo dela."
+          }
         }
       }
     },
@@ -7351,6 +10061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les spots comptent aussi quand le vent vient un peu de la terre. Ce vent est plus rafaleux et te pousse vers le large, donc ils sont signalés. Le vent qui vient droit de la terre ne compte jamais."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os spots também contam quando o vento vem um pouco da terra. Esse vento tem mais rajadas e empurra você para fora, por isso eles recebem um aviso. Vento vindo direto da terra nunca conta."
           }
         }
       }
@@ -7369,6 +10085,12 @@
             "state" : "translated",
             "value" : "les modèles divergent sur la direction"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "os modelos divergem sobre a direção"
+          }
         }
       }
     },
@@ -7386,6 +10108,12 @@
             "state" : "translated",
             "value" : "Direction incertaine"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direção incerta"
+          }
         }
       }
     },
@@ -7401,6 +10129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les modèles ne sont pas d'accord sur la direction du vent, et l'un d'eux annonce de l'offshore."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os modelos meteorológicos divergem sobre a direção do vento, e um deles indica offshore."
           }
         }
       }
@@ -7419,6 +10153,12 @@
             "state" : "translated",
             "value" : "Bande grise : du plus bas au plus haut des %lld modèles"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faixa cinza: do menor ao maior dos %lld modelos"
+          }
         }
       }
     },
@@ -7435,6 +10175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No go : %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No go: %@"
           }
         }
       }
@@ -7453,6 +10199,12 @@
             "state" : "translated",
             "value" : "orage"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tempestade"
+          }
         }
       }
     },
@@ -7469,6 +10221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "interdit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "proibido"
           }
         }
       }
@@ -7487,6 +10245,12 @@
             "state" : "translated",
             "value" : "direction incertaine"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "direção incerta"
+          }
         }
       }
     },
@@ -7503,6 +10267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "marée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maré"
           }
         }
       }
@@ -7521,6 +10291,12 @@
             "state" : "translated",
             "value" : "les modèles divergent sur la direction : la pire compte"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "os modelos divergem sobre a direção: vale o pior"
+          }
         }
       }
     },
@@ -7538,6 +10314,12 @@
             "state" : "translated",
             "value" : "Éventail : modèles %1$@–%2$@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leque: modelos %1$@–%2$@"
+          }
         }
       }
     },
@@ -7551,6 +10333,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ offshore"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ offshore"
@@ -7572,6 +10360,12 @@
             "state" : "translated",
             "value" : "Modèles : %@"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos: %@"
+          }
         }
       }
     },
@@ -7588,6 +10382,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld nœuds"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nós"
           }
         }
       }
@@ -7606,6 +10406,12 @@
             "state" : "translated",
             "value" : "trop faible pour le dire"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fraco demais para dizer"
+          }
         }
       }
     },
@@ -7622,6 +10428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "≠ Les modèles météo divergent sur la direction : touche l’heure pour voir chacun. ≠ rouge : l’un d’eux annonce de l’offshore."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "≠ Os modelos meteorológicos divergem sobre a direção: toque na hora para ver cada um. ≠ vermelho: um deles indica offshore."
           }
         }
       }
@@ -7640,6 +10452,12 @@
             "state" : "translated",
             "value" : "Les modèles divergent : une flèche par modèle"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os modelos divergem: uma seta por modelo"
+          }
         }
       }
     },
@@ -7657,6 +10475,12 @@
             "state" : "translated",
             "value" : "les modèles divergent"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "os modelos divergem"
+          }
         }
       }
     },
@@ -7672,6 +10496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modèle de prévision"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo de previsão"
           }
         }
       }
@@ -7689,6 +10519,12 @@
             "state" : "translated",
             "value" : "Note les spots avec le modèle auquel tu fais confiance"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê nota aos spots com o modelo de previsão em que você confia"
+          }
         }
       }
     },
@@ -7704,6 +10540,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La version gratuite utilise notre mélange de modèles testé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notas grátis usam a nossa combinação testada de modelos"
           }
         }
       }
@@ -7722,6 +10564,12 @@
             "state" : "translated",
             "value" : "Mélange WhereToKite (recommandé)"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combinação WhereToKite (recomendado)"
+          }
         }
       }
     },
@@ -7738,6 +10586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Météo-France seul (AROME, ARPEGE)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só Météo-France (AROME, ARPEGE)"
           }
         }
       }
@@ -7756,6 +10610,12 @@
             "state" : "translated",
             "value" : "ECMWF seul"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só ECMWF"
+          }
         }
       }
     },
@@ -7772,6 +10632,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GFS seul"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só GFS"
           }
         }
       }
@@ -7790,6 +10656,12 @@
             "state" : "translated",
             "value" : "Dans nos tests, un modèle seul a moins bien prévu le vent réel que notre mélange. Le badge de fiabilité compare toujours tous les modèles."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos nossos testes, um modelo sozinho previu o vento real pior do que a nossa combinação. O selo de confiabilidade continua comparando todos os modelos."
+          }
         }
       }
     },
@@ -7807,22 +10679,11 @@
             "state" : "translated",
             "value" : "Météo-France va jusqu'à 3 jours : au-delà, le mélange prend le relais."
           }
-        }
-      }
-    },
-    "Wind: %@ only, your choice in Me. The grey band still shows every model." : {
-      "comment" : "Under the wind chart when the rider picked one forecast model (WHE-240)",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viento: solo %@, tu elección en Yo. La banda gris sigue mostrando todos los modelos."
-          }
         },
-        "fr" : {
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vent : %@ seul, ton choix dans Moi. La bande grise montre toujours tous les modèles."
+            "value" : "A Météo-France vai até 3 dias à frente: depois disso, a combinação assume."
           }
         }
       }
@@ -7841,6 +10702,12 @@
             "state" : "translated",
             "value" : "Vent : %@ seul là où il va, ton choix dans Moi ; notre mélange ailleurs."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento: só %@ onde ele alcança, sua escolha em Eu; nossa combinação no resto."
+          }
         }
       }
     },
@@ -7856,6 +10723,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton modèle de prévision"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu modelo de previsão"
           }
         }
       }
@@ -7873,6 +10746,12 @@
             "state" : "translated",
             "value" : "Note les spots avec Météo-France, ECMWF ou GFS seul au lieu de notre mélange."
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dê nota aos spots só com Météo-France, ECMWF ou GFS, em vez da nossa combinação."
+          }
         }
       }
     },
@@ -7889,6 +10768,486 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Barres : vent (kn) · Points : rafales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barras: vento (kn) · Pontos: rajadas"
+          }
+        }
+      }
+    },
+    "Mean wind up to %lld kn. Wind: onshore or side-onshore only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento medio hasta %lld kn. Viento: onshore o side-onshore solamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent moyen jusqu'à %lld kn. Vent : onshore ou side-onshore uniquement."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento médio de até %lld kn. Vento: só onshore ou side-onshore."
+          }
+        }
+      }
+    },
+    "Mean wind up to %lld kn." : {
+      "comment" : "Level limit: maximum mean wind (gusts can go higher)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento medio hasta %lld kn."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent moyen jusqu'à %lld kn."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento médio de até %lld kn."
+          }
+        }
+      }
+    },
+    "Wind: %@ only, your choice in Me." : {
+      "comment" : "Under the hour table when the rider picked one forecast model (WHE-240)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento: solo %@, tu elección en Yo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent : %@ seul, ton choix dans Moi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento: só %@, sua escolha em Eu."
+          }
+        }
+      }
+    },
+    "gusts %lld" : {
+      "comment" : "Top card and spot page: the strongest gust in knots, over the kite's range (WHE-309)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rachas %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rafales %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rajadas %lld"
+          }
+        }
+      }
+    },
+    "Gusts %lld knots, above your %@ m kite" : {
+      "comment" : "VoiceOver: the gusts are over the suggested kite's range (WHE-309)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rachas de %1$lld nudos, por encima de tu cometa de %2$@ m"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rafales à %1$lld nœuds, au-dessus de ton aile de %2$@ m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajadas de %1$lld nós, acima do seu kite de %2$@ m"
+          }
+        }
+      }
+    },
+    "good" : {
+      "comment" : "VoiceOver, one hour of wind: this hour is good to kite (green dot)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "buena"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "boa"
+          }
+        }
+      }
+    },
+    "marginal" : {
+      "comment" : "VoiceOver, one hour of wind: this hour is borderline (orange dot)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "justa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "limite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no limite"
+          }
+        }
+      }
+    },
+    "not kiteable" : {
+      "comment" : "VoiceOver, one hour of wind: this hour can't be ridden (red dot)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no navegable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pas navigable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem condições"
+          }
+        }
+      }
+    },
+    "Good hour" : {
+      "comment" : "Legend under the wind hour by hour: green dot",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buena hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonne heure"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora boa"
+          }
+        }
+      }
+    },
+    "Marginal" : {
+      "comment" : "Legend under the wind hour by hour: orange dot",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No limite"
+          }
+        }
+      }
+    },
+    "Not kiteable" : {
+      "comment" : "Legend under the wind hour by hour: red dot",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No navegable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas navigable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem condições"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos"
+          }
+        }
+      }
+    },
+    "Add to favorites" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir a favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter aux favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar aos favoritos"
+          }
+        }
+      }
+    },
+    "Remove from favorites" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer des favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover dos favoritos"
+          }
+        }
+      }
+    },
+    "Couldn't check this spot right now. Pull to refresh." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido mirar este spot ahora. Desliza hacia abajo para actualizar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de vérifier ce spot pour l'instant. Tirez vers le bas pour actualiser."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível conferir este spot agora. Puxe para atualizar."
+          }
+        }
+      }
+    },
+    "Drive times from your location, with no limit. Long-press a spot to remove it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trayectos desde tu ubicación, sin límite. Mantén pulsado un spot para quitarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajets depuis votre position, sans limite. Appui long sur un spot pour le retirer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempos de viagem a partir da sua localização, sem limite. Toque e segure um spot para removê-lo."
+          }
+        }
+      }
+    },
+    "Drive times from %@, with no limit. Long-press a spot to remove it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trayectos desde %@, sin límite. Mantén pulsado un spot para quitarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trajets depuis %@, sans limite. Appui long sur un spot pour le retirer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempos de viagem a partir de %@, sem limite. Toque e segure um spot para removê-lo."
+          }
+        }
+      }
+    },
+    "No favorites yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no tienes favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum favorito ainda"
+          }
+        }
+      }
+    },
+    "Tap the star on a spot's page to keep it here. You'll see the wind at all your favorites at a glance, however far they are." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la estrella en la página de un spot para guardarlo aquí. Verás el viento en todos tus favoritos de un vistazo, estén donde estén."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez l'étoile sur la page d'un spot pour le garder ici. Vous verrez le vent sur tous vos favoris d'un coup d'œil, où qu'ils soient."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque na estrela na página de um spot para guardá-lo aqui. Você verá o vento em todos os seus favoritos num relance, estejam onde estiverem."
+          }
+        }
+      }
+    },
+    "open sea downwind" : {
+      "comment" : "Flag: this wind would carry a rider out to sea at this spot, from the measured coastline",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar abierto a sotavento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mer ouverte sous le vent"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar aberto a sotavento"
+          }
+        }
+      }
+    },
+    "wind over land, gusty" : {
+      "comment" : "Flag: a cross-cove wind that comes over land: safe, it blows onto land, but gusty",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "viento desde tierra, racheado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vent venant de la terre, rafaleux"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vento vindo da terra, com rajadas"
           }
         }
       }

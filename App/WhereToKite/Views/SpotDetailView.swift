@@ -15,6 +15,7 @@ struct SpotDetailView: View {
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
+    @Environment(FavoriteStore.self) private var favorites
 
     private var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: rec.spot.latitude, longitude: rec.spot.longitude)
@@ -62,17 +63,15 @@ struct SpotDetailView: View {
                     modelDoubtNote(doubt, chance: chance)
                 }
                 facts
-                VerdictBanner(rec: rec)
+                // A Go banner only repeats the hero's "Go · 81" (WHE-283).
+                if !VerdictBanner.repeatsHero(rec) {
+                    VerdictBanner(rec: rec)
+                }
+                // WHE-312: the chart is back open, above the hours (Ben, 5 Dec).
                 chart
                 hourly
+                beforeYouGo
 
-                if let bans = rec.spot.bans, !bans.isEmpty {
-                    Label(String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))"),
-                          systemImage: "nosign")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.orange)
-                        .accessibilityIdentifier("spotBans")
-                }
                 // Curation notes are internal; only the rider's own notes on their own spots show.
                 if rec.spot.isUserSpot {
                     if let notes = rec.spot.notes {
@@ -94,9 +93,23 @@ struct SpotDetailView: View {
         .safeAreaInset(edge: .bottom) { directionsButton }
         .sheet(isPresented: $showScoreInfo) { ScoreInfoSheet(rec: rec) }
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
-        .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec) }
+        .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
         .toolbar(.hidden, for: .tabBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                let starred = favorites.contains(rec.spot.id)
+                Button {
+                    favorites.toggle(rec.spot.id)
+                } label: {
+                    Image(systemName: starred ? "star.fill" : "star")
+                        .foregroundStyle(starred ? .yellow : .accentColor)
+                }
+                .sensoryFeedback(.selection, trigger: starred)
+                .accessibilityLabel(starred ? String(localized: "Remove from favorites") : String(localized: "Add to favorites"))
+                .accessibilityIdentifier("favoriteButton")
+            }
+        }
     }
 
     // MARK: Hero: map with the verdict on top
@@ -112,9 +125,18 @@ struct SpotDetailView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(verbatim: "\(ScoreStyle.label(rec.finalScore)) · \(day.longLabel)")
                             .font(.title3.bold())
-                        Text(rec.windSummary ?? rec.verdict)
+                        if rec.gustsAboveKite, let wind = rec.windRangeAndDirection {
+                            // WHE-309: gusts over the kite's top wind in their own orange tag.
+                            FlowLayout(spacing: 6) {
+                                Text(wind).opacity(0.9)
+                                GustTag(rec: rec).font(.subheadline.weight(.bold))
+                            }
                             .font(.subheadline)
-                            .opacity(0.9)
+                        } else {
+                            Text(rec.windSummary ?? rec.verdict)
+                                .font(.subheadline)
+                                .opacity(0.9)
+                        }
                     }
                     Spacer(minLength: 0)
                 }
@@ -136,17 +158,20 @@ struct SpotDetailView: View {
     }
 
     /// Not draggable inside the scrolling page: a tap opens the full-screen map (WHE-156).
-    /// One wind figure only, the pill's range (WHE-276): the arrows stay, one per model when
-    /// they blow different ways, but without model names or speeds; the full-screen map has them.
+    /// One wind figure only, the pill's range (WHE-276). One arrow when the models agree, with
+    /// no tag; one per model when they blow different ways, each named (WHE-294).
     private var heroMap: some View {
         let hours = MapWind.highlightedHours(rec)
         let wind = MapWind.summary(hours)
         let models = wind.flatMap { MapWind.modelArrows(hours, spot: rec.spot, side: $0.side, onlyWhenApart: false) }
-        return Map(initialPosition: .region(MKCoordinateRegion(
-            center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
-            Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
-                .tint(ScoreStyle.color(rec.finalScore))
-            if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models) }
+        return MapReader { proxy in
+            Map(initialPosition: .region(MKCoordinateRegion(
+                center: coordinate, latitudinalMeters: 4000, longitudinalMeters: 4000)), interactionModes: []) {
+                Marker(rec.spot.name, systemImage: "wind", coordinate: coordinate)
+                    .tint(ScoreStyle.color(rec.finalScore))
+                if let wind { SpotWindOverlay(spot: rec.spot, wind: wind, modelArrows: models, scorer: scorer, shaftWidthM: 120) }
+            }
+            .overlay { SpotWindTags(proxy: proxy, spot: rec.spot, modelArrows: models) }
         }
         .mapStyle(.hybrid(elevation: .realistic))
         .frame(height: 210)
@@ -201,6 +226,50 @@ struct SpotDetailView: View {
                         .gridCellColumns(2)
                 }
             }
+        }
+    }
+
+    // MARK: Before you go (WHE-302)
+
+    private var bansLabel: String? {
+        guard let bans = rec.spot.bans, !bans.isEmpty else { return nil }
+        return String(localized: "Kiting banned \(bans.map(Self.banLabel).joined(separator: "; "))")
+    }
+
+    /// The catalogue's rider notes (level, hazards, winds to avoid) with the bans, in one box
+    /// below the wind, above the directions button. Bans alone keep their orange line.
+    @ViewBuilder private var beforeYouGo: some View {
+        let lines = rec.spot.isUserSpot ? [] : rec.spot.beforeYouGoLines
+        if !lines.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Before you go", systemImage: "info.circle.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.blue)
+                ForEach(lines, id: \.self) { line in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(verbatim: "•").foregroundStyle(.secondary)
+                        Text(verbatim: line)   // catalogue text, English for now
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .font(.footnote)
+                }
+                if let bansLabel {
+                    Label(bansLabel, systemImage: "nosign")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .accessibilityIdentifier("spotBans")
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("beforeYouGo")
+        } else if let bansLabel {
+            Label(bansLabel, systemImage: "nosign")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.orange)
+                .accessibilityIdentifier("spotBans")
         }
     }
 
@@ -260,6 +329,15 @@ struct SpotDetailView: View {
     private var chart: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Wind vs your kite").font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            chartBody
+        }
+        .padding(16)
+        .card()
+    }
+
+    private var chartBody: some View {
+        VStack(alignment: .leading, spacing: 8) {
             if quiver.count > 1 {
                 Picker("Kite", selection: Binding(get: { chartKite?.size ?? 0 }, set: { chartKiteSize = $0 })) {
                     ForEach(quiver, id: \.size) { k in Text(verbatim: "\(k.size.formatted()) m").tag(k.size) }
@@ -333,26 +411,30 @@ struct SpotDetailView: View {
                 } else {
                     Text("Bars: average wind (kn) · Dots: gusts")
                 }
-                if let pinned = rec.pinnedSource {
-                    Group {
-                        if pinned.allHours {
-                            Text("Wind: \(pinned.name) only, your choice in Me. The grey band still shows every model.",
-                                 comment: "Under the wind chart when the rider picked one forecast model (WHE-240)")
-                        } else {
-                            Text("Wind: \(pinned.name) only where it reaches, your choice in Me; our mix elsewhere.",
-                                 comment: "Under the wind chart when the rider's model covers only some hours (WHE-240)")
-                        }
-                    }
-                    .foregroundStyle(.orange)
-                    .accessibilityIdentifier("chartModels")
-                }
-                // Which models the mix averages lives in the ⓘ sheet (WHE-276).
+                // Which models the mix averages lives in the ⓘ sheet (WHE-276); the Pro model
+                // choice (WHE-240) sits under the hour table, which stays open.
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
         }
-        .padding(16)
-        .card()
+    }
+
+    /// WHE-240: a Pro rider who picked one model sees it named, in orange, under the hours.
+    @ViewBuilder private var pinnedModelNote: some View {
+        if let pinned = rec.pinnedSource {
+            Group {
+                if pinned.allHours {
+                    Text("Wind: \(pinned.name) only, your choice in Me.",
+                         comment: "Under the hour table when the rider picked one forecast model (WHE-240)")
+                } else {
+                    Text("Wind: \(pinned.name) only where it reaches, your choice in Me; our mix elsewhere.",
+                         comment: "Under the wind chart when the rider's model covers only some hours (WHE-240)")
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.orange)
+            .accessibilityIdentifier("chartModels")
+        }
     }
 
     /// The rider's kites, smallest first, as the chart's switch shows them.
@@ -404,6 +486,11 @@ struct SpotDetailView: View {
     @ScaledMetric(relativeTo: .footnote) private var arrowSlot: CGFloat = 17
 
     @ScaledMetric(relativeTo: .caption2) private var badgeSlot: CGFloat = 22
+    /// WHE-312: the hour's dot, sized to the text beside it.
+    @ScaledMetric(relativeTo: .subheadline) private var dotSize: CGFloat = 9
+
+    /// Where an hour's second line starts: under the time, after the dot.
+    private var noteIndent: CGFloat { dotSize + 8 + timeColumn + 8 }
 
     /// Whether this hour gets the badge: the models 45°+ apart (WHE-242 / WHE-243).
     private func modelsSplit(_ h: HourScore) -> Bool {
@@ -433,6 +520,10 @@ struct SpotDetailView: View {
                     hourRow(h)
                     if i < rec.hours.count - 1 { Divider().padding(.leading, 14) }
                 }
+                Divider()
+                HourQualityLegend(dotSize: dotSize)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
                 if rec.hours.contains(where: modelsSplit) {
                     Divider()
                     Text("≠ The weather models disagree on direction: tap the hour to see each one. Red ≠: one of them says offshore.",
@@ -446,12 +537,13 @@ struct SpotDetailView: View {
                 }
             }
             .card()
+            pinnedModelNote
         }
     }
 
     private var hourHeader: some View {
         HStack(spacing: 8) {
-            Color.clear.frame(width: timeColumn, height: 1)
+            Color.clear.frame(width: dotSize + 8 + timeColumn, height: 1)
             Text("Wind").frame(width: windColumn)
             Text("Gusts", comment: "Column title: gusts, in the wind hour by hour")
                 .frame(width: gustColumn)
@@ -478,6 +570,7 @@ struct SpotDetailView: View {
         let windColor = gustRuled ? Color.primary : fit.color
         return VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 8) {
+                HourQualityDot(quality: HourQuality(h), size: dotSize)
                 Text(String(format: "%02d:00", h.wind.hour))
                     .font(.subheadline.weight(.semibold))
                     .frame(width: timeColumn, alignment: .leading)
@@ -525,13 +618,13 @@ struct SpotDetailView: View {
             .monospacedDigit()
             if openHours.contains(h.wind.localTime), let side = hourSide(h), let winds = h.wind.modelWinds {
                 ModelWindsDetail(winds: winds, scorer: scorer, side: side)
-                    .padding(.leading, timeColumn + 8)
+                    .padding(.leading, noteIndent)
             }
             if let note = hourNote(h) {
                 Text(note)
                     .font(.caption)
                     .foregroundStyle(h.flags.isEmpty && !modelsSplit(h) ? Color.secondary : fit == .noGo ? Color.red : Color.orange)
-                    .padding(.leading, timeColumn + 8)
+                    .padding(.leading, noteIndent)
             }
         }
         .padding(.horizontal, 14)
@@ -583,7 +676,7 @@ struct SpotDetailView: View {
     }
 
     private func hourAccessibility(_ h: HourScore, speed: Int, gust: Int) -> String {
-        var parts = [String(format: "%02d:00", h.wind.hour),
+        var parts = [String(format: "%02d:00", h.wind.hour), HourQuality(h).label,
                      String(localized: "wind \(speed) knots, gusts \(gust)",
                             comment: "VoiceOver, one hour of wind: average then gusts in knots"),
                      hourDirection(h)]
@@ -600,7 +693,7 @@ struct SpotDetailView: View {
     }
 
     /// Directions asks which maps app to use on every tap (Ben's call: no remembered choice).
-    /// Google's link opens the Google Maps app when installed, the website otherwise.
+    /// Google and Waze links open their app when installed, the website otherwise.
     private var directionsButton: some View {
         Menu {
             Section("Get directions with") {
@@ -726,6 +819,20 @@ struct ScoreInfoSheet: View {
                                       detail: outlook == .unlikely
                                         ? String(localized: "Too little wind likely: the grade is held at \(rec.finalScore) (was \(before))")
                                         : String(localized: "Wind uncertain: the grade is held at \(rec.finalScore) (was \(before))"))
+                        } else if rec.chanceUnchecked {
+                            // The model check failed (offline, server down): no Go without it (WHE-271, WHE-297).
+                            Group {
+                                if let before = rec.scoreBeforeChance, before > 0 {
+                                    FactorRow(title: String(localized: "Weather models"),
+                                              value: Double(rec.finalScore) / Double(before), weight: nil,
+                                              detail: String(localized: "The weather models couldn't be compared: the grade is held at \(rec.finalScore) (was \(before))"))
+                                } else {
+                                    Text("The weather models couldn't be compared for this spot, so it can't be a Go.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .accessibilityIdentifier("infoModelsUnchecked")
                         }
                         if rec.distanceFactor < 1 {
                             FactorRow(title: String(localized: "Drive"), value: rec.distanceFactor, weight: weights.distance,
@@ -930,6 +1037,88 @@ extension HourScore {
     func meanFit(for kite: KiteRange?) -> WindFit {
         guard let kite else { return windFit }
         return wind.speedKn < kite.minKn ? .tooLight : wind.speedKn > kite.maxKn ? .tooStrong : .rideable
+    }
+}
+
+// MARK: - Hour quality (WHE-312)
+
+/// The hour table's dot: the hour's own score read on the spot grade's thresholds
+/// (`HourScore.verdict`), never a rule of its own. Go is good; Worth a try and Long shot
+/// are marginal; No go (including every unsafe hour, which scores 0) is not kiteable.
+enum HourQuality: CaseIterable {
+    case good, marginal, notKiteable
+
+    init(_ h: HourScore) {
+        self = switch h.verdict() {
+        case .go: .good
+        case .worthATry, .longShot: .marginal
+        case .noGo: .notKiteable
+        }
+    }
+
+    /// System colours: they adapt to dark mode and Increase Contrast.
+    var color: Color {
+        switch self {
+        case .good: .green
+        case .marginal: .orange
+        case .notKiteable: .red
+        }
+    }
+
+    /// The legend under the hour table.
+    var legend: String {
+        switch self {
+        case .good: String(localized: "Good hour", comment: "Legend under the wind hour by hour: green dot")
+        case .marginal: String(localized: "Marginal", comment: "Legend under the wind hour by hour: orange dot")
+        case .notKiteable: String(localized: "Not kiteable", comment: "Legend under the wind hour by hour: red dot")
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .good: String(localized: "good", comment: "VoiceOver, one hour of wind: this hour is good to kite (green dot)")
+        case .marginal: String(localized: "marginal", comment: "VoiceOver, one hour of wind: this hour is borderline (orange dot)")
+        case .notKiteable: String(localized: "not kiteable", comment: "VoiceOver, one hour of wind: this hour can't be ridden (red dot)")
+        }
+    }
+}
+
+struct HourQualityDot: View {
+    let quality: HourQuality
+    let size: CGFloat
+
+    var body: some View {
+        Circle()
+            .fill(quality.color)
+            // A thin rim keeps the dot crisp on both light and dark cards.
+            .overlay(Circle().strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5))
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct HourQualityLegend: View {
+    let dotSize: CGFloat
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 14) { items }
+            VStack(alignment: .leading, spacing: 4) { items }
+        }
+        .font(.caption2)
+        .foregroundStyle(.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHidden(true)  // each hour says its own quality to VoiceOver
+        .accessibilityIdentifier("hourQualityLegend")
+    }
+
+    private var items: some View {
+        ForEach(HourQuality.allCases, id: \.self) { q in
+            HStack(spacing: 5) {
+                HourQualityDot(quality: q, size: dotSize * 0.85)
+                Text(q.legend)
+            }
+        }
     }
 }
 

@@ -13,6 +13,9 @@ CATALOG_URL = "https://raw.githubusercontent.com/benjcvd/wheretokite/main/Data/s
 GITHUB_REPO = "benjcvd/wheretokite"
 # At most this many app reports become GitHub issues per rolling 24 h; the rest are only logged.
 REPORT_ISSUES_PER_DAY = "15"
+# Of those, how many may come from copies of the app that don't prove they're genuine with
+# App Attest (older versions, or a script). Set to "0" once old versions are gone.
+REPORT_UNVERIFIED_PER_DAY = "5"
 # Shown on /privacy and /support (the App Store links to both).
 OPERATOR_NAME = "Benjamin Chevignard"
 # CONTACT_EMAIL is a secret (the repo is public): npx wrangler secret put CONTACT_EMAIL
@@ -44,3 +47,20 @@ simple = { limit = 100, period = 60 }
 
 # Uncomment once the domain is on Cloudflare (needed for the shared Cache API, see README).
 # routes = [{ pattern = "api.example.com", custom_domain = true }]
+
+# Scheduled forecast scan (WHE-303): every catalogue spot of FR, ES, PT and MA fetched every 3 h
+# for everyone, stored in KV, read by searches before the caches (src/scan.ts). To switch on:
+#   1. npx wrangler kv namespace create SCAN   → paste the id below and uncomment both blocks
+#   2. deploy, then watch `kind:"scan_slice"` lines in the logs (calls per slice, failures)
+# Off (blocks commented, or no SCAN binding) = everything on demand, as before.
+# Cron: every 2 minutes during UTC hours 1, 4, …, 22 (just after the Météo-France AROME runs land,
+# ECMWF / GFS every other scan). Minute 0 rebuilds the plan, each other minute scans one slice of
+# tiles (<= 50 subrequests, ~10 ms CPU). Scan every 4 h instead: "*/2 1-21/4 * * *" and set
+# SCAN_EVERY_HOURS = 4 in src/scan.ts. More countries: SCAN_COUNTRIES = "FR,ES,PT,MA,GB" in [vars]
+# (measured per scan: IT +107 calls, GR +76, GB +208, NL +147, DE +155; keep the total under ~1,000). Waves are on demand unless SCAN_WAVES = "1" (+~2,000 calls a day).
+# [[kv_namespaces]]
+# binding = "SCAN"
+# id = "<from wrangler kv namespace create SCAN>"
+#
+# [triggers]
+# crons = ["*/2 1-22/3 * * *"]

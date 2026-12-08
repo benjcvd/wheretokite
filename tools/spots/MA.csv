@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Morocco — format: tools/spots/README.md
 MA,Dakhla,Dakhla – Speed Spot (PK25 camps),lagoon,osm:n5249527142,W,"Flat shallow lagoon in front of the PK25 camps (Dakhla Attitude), NNE wind side-off; rideable at all tides, standing depth at low tide. The Speed Spot proper (round the corner, behind a sandbar) works only at low tide in offshore wind: advanced riders, no rescue boat.",,,,
 MA,Dakhla,Dakhla – Dune Blanche,lagoon,osm:n5303302622,W,"Flat water behind the white dune, reached by car from the N1 or by downwinder; the dune is only surrounded by water around high tide. Offshore wind, advanced riders.",,high,,

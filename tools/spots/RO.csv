@@ -1,9 +1,9 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Romania — format: tools/spots/README.md
-RO,Constanța,Vadu,sea,q:Plaja Vadu,E,"Wild beach north of Năvodari; shallow water, NE–SE winds onshore. Main Romanian kite spot, schools in summer. Also: Corbu, the wild beach just north.",,,,
-RO,Constanța,Mamaia Nord,sea,osm:n9497355155,E,"North end of Mamaia resort; NE–SE onshore winds, waves. Kite school in summer, crowded beach in July–August.",,,,
+RO,Constanța,Vadu,sea,q:Plaja Vadu,E,"Wild, wide beach north of Năvodari, few people and no lifeguards. No school is based on the beach itself: Extreme Sports Academy and The Spot Kitesurf (Năvodari) give lessons around Năvodari, Corbu and Vadu. Checked 21 Nov 2026 (tabmedia.ro, Extreme Sports Academy).",,,,
+RO,Constanța,Mamaia Nord,sea,osm:n9497355155,E,"North end of Mamaia resort on the open sea beach (not the lake); NE and E winds, April to November. Schools: H2O Kite School, The Spot / AKA Kiteboarding, WEGO. July–August swimmers and boats leave little room. Checked 21 Nov 2026 (Kite Insider, Let's Kite).",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: near a kept spot — next to Vadu (kept), mentioned in its notes
-# archived: no source recorded for this wild beach (WHE-214, 16 Nov 2026)
-RO,Constanța,Corbu,sea,q:Plaja Corbu,E,"Wild beach next to Vadu; shallow, works with NE–SE winds.",,,archived,
+# pro: revived 21 Nov 2026 (WHE-197): Windguru marker "Kitezone Corbu", Unplug and Kiteforum spot pages, The Spot Kitesurf school covers Corbu
+RO,Constanța,Corbu,sea,q:Plaja Corbu,E,"Large sandy beach between Mamaia and Vadu with a school and rescue post per Kiteforum and Unplug; any level, ENE and E winds onshore. Checked 21 Nov 2026.",,,pro,

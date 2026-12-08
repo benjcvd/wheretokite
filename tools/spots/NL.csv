@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Netherlands — format: tools/spots/README.md
 # Sources: NKV kitespot map (kitesurfvereniging.nl, official zones + seasons), kitegids.nl,
 # kitesurftheworld.com, 35knots.com. Spots marked "verboden" by the NKV are left out.

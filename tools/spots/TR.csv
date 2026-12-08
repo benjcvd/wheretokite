@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Turkey — format: tools/spots/README.md. Sources: kitejungle.com/kite-places/turkey, Daily Sabah kite guides (2016, 2018, 2019), wannakitesurf, unplug-kitesurf, IKO school page for Alaçatı, iksurfmag Gökova guide; schools on site at each spot.
 TR,Aegean coast,Alaçatı,sea,osm:n7132072402,NE,"Shallow flat-water bay (0.5–2 m, sandy) with a dozen kite and windsurf schools; Turkey's best-known spot. Summer meltemi (N) from about 11:00, 15–25 kn June–October, strongest in the afternoon. Water is shallower and the wind weaker towards the south end of the bay; crowded with windsurfers in season.",,,,
 TR,Aegean coast,Akyaka (Gökova),sea,osm:w1539006366,W,"Long sandy shallow beach (about 3 km) at the head of the Gulf of Gökova, called Kite Plajı, with several schools. Daily thermal wind blowing onshore from noon to about 17:00, April–October, best May–September. Flat water, no waves, suits all levels.",,,,

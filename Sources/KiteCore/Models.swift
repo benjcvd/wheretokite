@@ -57,6 +57,36 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// Beach direction cross-checked against Apple Maps: "agrees" | "uncertain" |
     /// "disagrees" | "unchecked". nil for user spots.
     public var directionCheck: String?
+    /// Length of the beach along the shore, from its OpenStreetMap outline (WHE-295). Sizes the
+    /// open-water glow on the spot map so it spans the beach, not more. nil = unknown.
+    public var beachLengthM: Double?
+    /// The shore next to the launch as [latitude, longitude] pairs, from OpenStreetMap (WHE-305):
+    /// about 900 m each way along the coastline or lake edge, simplified to ~20 points. The spot
+    /// map draws the water against it instead of a straight edge. nil = not in this catalogue.
+    public var shore: [[Double]]?
+    /// "Before you go" lines for riders (WHE-302): level, hazards, winds to avoid. Up to
+    /// `beforeYouGoMax` short sentences, each sourced like a ban. nil = nothing known.
+    public var beforeYouGo: [String]?
+
+    public static let beforeYouGoMax = 3
+
+    /// The lines to show on the spot page: trimmed, blanks dropped, at most `beforeYouGoMax`
+    /// (the catalogue is downloaded, so the app doesn't trust it to respect the limit).
+    public var beforeYouGoLines: [String] {
+        let lines = (beforeYouGo ?? [])
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        return Array(lines.prefix(Self.beforeYouGoMax))
+    }
+
+    /// Winds (where they come FROM, 5° steps) that point the beach direction alone calls fine but
+    /// that have open sea downwind: you would drift out. Measured from the real coastline
+    /// (WHE-266, `tools/measure_exposure.py`); single-sided sea spots only. They score 0.
+    public var openSeaWindsDeg: [Int]?
+    /// Winds the beach direction alone calls offshore but that blow across a cove onto land
+    /// within 1 km: safe, gusty (WHE-266, Ben's rule 3 Dec). They score as side-shore, less
+    /// `ScoringRules.overLandPenalty`. Never beyond 150° off the beach.
+    public var overLandWindsDeg: [Int]?
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
 
@@ -70,7 +100,12 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// The sides to score: `sides` if set, else the single `seaFacingDeg` (if known).
     public var allSides: [SpotSide] {
         if let sides, !sides.isEmpty { return sides }
-        return seaFacingDeg.map { [SpotSide(name: nil, seaFacingDeg: $0, waterSectorDeg: waterSectorDeg)] } ?? []
+        return seaFacingDeg.map {
+            var side = SpotSide(name: nil, seaFacingDeg: $0, waterSectorDeg: waterSectorDeg)
+            side.openSeaWindsDeg = openSeaWindsDeg
+            side.overLandWindsDeg = overLandWindsDeg
+            return [side]
+        } ?? []
     }
 }
 
@@ -82,6 +117,14 @@ public struct SpotSide: Codable, Hashable, Sendable {
     public var seaFacingDeg: Double
     /// Width of open water, see `Spot.waterSectorDeg`. nil = 180.
     public var waterSectorDeg: Double?
+    /// The spot's measured shape, for a single-sided spot (see `Spot.openSeaWindsDeg`).
+    public var openSeaWindsDeg: [Int]?
+    public var overLandWindsDeg: [Int]?
+
+    /// The 5° step a wind direction falls in, as the shape lists store it.
+    public static func shapeStep(_ directionDeg: Double) -> Int {
+        (Int((directionDeg / 5).rounded()) * 5 % 360 + 360) % 360
+    }
 
     public init(name: String?, seaFacingDeg: Double, waterSectorDeg: Double? = nil) {
         self.name = name
@@ -320,6 +363,9 @@ public struct SearchRequest: Sendable {
     /// rider can reach (now + drive, rounded up to the hour) are scored; earlier ones score 0,
     /// flagged "too late" (WHE-161). nil = no clock (past days in the CLI, tests).
     public var now: Date?
+    /// Score every spot given, whatever the drive, the continent or the island (WHE-306: the
+    /// rider's favourites). `maxDriveMinutes` then drops nothing; set `distanceMatters` false.
+    public var anyDistance = false
 
     public init(origin: Coordinate, maxDriveMinutes: Double, day: String, slot: SessionSlot,
                 intensity: Double?, distanceMatters: Bool) {
@@ -374,6 +420,11 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     /// Each blended model's mean wind this hour, kn, in the same order as `models` (WHE-238:
     /// the spot page's low–high band). nil for a single model and in old caches.
     public var modelSpeedsKn: [Double]?
+    /// Every requested model's own wind this hour, by Open-Meteo model id ("ecmwf_ifs"), models
+    /// past their `lastDayByModel` included; implausible values left out. The model check
+    /// (`ConfidenceEstimator`) reads it instead of fetching the same wind again (WHE-285).
+    /// nil for a single model and in old caches.
+    public var modelReadings: [String: ModelReading]?
     /// Each blended model's gusts and direction this hour, in the same order as `models`
     /// (direction kept even under `directionMinKn`), so a rider's own model choice can replace
     /// the blend (WHE-240). nil for a single model and in old caches.
@@ -500,11 +551,25 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     }
 }
 
-public struct DayForecast: Codable, Sendable {
+/// One model's wind for one hour (`HourlyWind.modelReadings`).
+public struct ModelReading: Codable, Hashable, Sendable {
+    public var speedKn: Double
+    public var directionDeg: Double
+
+    public init(speedKn: Double, directionDeg: Double) {
+        self.speedKn = speedKn
+        self.directionDeg = directionDeg
+    }
+}
+
+public struct DayForecast: Codable, Equatable, Sendable {
     public var day: String
     public var hours: [HourlyWind]
     /// The spot's UTC offset that day (hours are the spot's local time). nil in old caches.
     public var utcOffsetSeconds: Int?
+    /// The Open-Meteo models requested for these hours (`modelReadings`' keys can only be these),
+    /// with the cell each was read on ("ecmwf_ifs" -> "sea"). nil for a single model and in old caches.
+    public var modelCells: [String: String]?
 
     public init(day: String, hours: [HourlyWind], utcOffsetSeconds: Int? = nil) {
         self.day = day

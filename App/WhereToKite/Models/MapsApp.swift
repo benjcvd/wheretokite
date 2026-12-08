@@ -7,6 +7,7 @@ import UIKit
 enum MapsApp: String, CaseIterable, Identifiable {
     case apple
     case google
+    case waze
 
     var id: String { rawValue }
 
@@ -14,6 +15,7 @@ enum MapsApp: String, CaseIterable, Identifiable {
         switch self {
         case .apple: String(localized: "Apple Maps")
         case .google: String(localized: "Google Maps")
+        case .waze: String(localized: "Waze")
         }
     }
 
@@ -26,6 +28,18 @@ enum MapsApp: String, CaseIterable, Identifiable {
             URLQueryItem(name: "api", value: "1"),
             URLQueryItem(name: "destination", value: String(format: "%.6f,%.6f", latitude, longitude)),
             URLQueryItem(name: "travelmode", value: "driving"),
+        ]
+        return c.url!
+    }
+
+    /// Waze's public deep link, navigating to the spot's pin. iOS hands it to the Waze app
+    /// when it's installed (universal link), Safari otherwise (Waze's web page, which offers
+    /// the app). No URL scheme to declare, no permission.
+    static func wazeDirectionsURL(latitude: Double, longitude: Double) -> URL {
+        var c = URLComponents(string: "https://waze.com/ul")!
+        c.queryItems = [
+            URLQueryItem(name: "ll", value: String(format: "%.6f,%.6f", latitude, longitude)),
+            URLQueryItem(name: "navigate", value: "yes"),
         ]
         return c.url!
     }
@@ -44,6 +58,8 @@ enum MapsApp: String, CaseIterable, Identifiable {
             item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDriving])
         case .google:
             UIApplication.shared.open(Self.googleDirectionsURL(latitude: latitude, longitude: longitude))
+        case .waze:
+            UIApplication.shared.open(Self.wazeDirectionsURL(latitude: latitude, longitude: longitude))
         }
     }
 }
