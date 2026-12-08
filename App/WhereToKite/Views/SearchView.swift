@@ -140,7 +140,7 @@ struct SearchView: View {
 
     /// Under this height (points) the screen counts as small: iPhone SE is 667, the smallest
     /// current iPhones about 812.
-    static let shortScreenHeight: CGFloat = 700
+    nonisolated static let shortScreenHeight: CGFloat = 700
 
     private func run() async {
         guard let profile = profiles.profile else { return }

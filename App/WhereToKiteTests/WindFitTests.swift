@@ -69,6 +69,7 @@ final class TopCardWindTests: XCTestCase {
 }
 
 /// The spot page drops the verdict banner when it only repeats the hero (WHE-283).
+@MainActor
 final class VerdictBannerTests: XCTestCase {
     private func rec(score: Int) throws -> SpotRecommendation {
         let spot = try JSONDecoder().decode(Spot.self, from: Data(#"{"id":"x","name":"X","latitude":0,"longitude":0}"#.utf8))
