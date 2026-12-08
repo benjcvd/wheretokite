@@ -1567,6 +1567,28 @@ def main():
     for b_, a_ in alias.items():
         islands[b_]["id"] = a_
 
+    # Shape of each single-sided sea spot (WHE-266 measure, WHE-313): winds with open sea
+    # downwind (score 0) and cross-cove winds that blow onto land (gusty, not dangerous).
+    try:
+        import measure_exposure as ME
+    except ImportError:
+        ME = None
+    for s_ in spots if ME else []:
+        if s_.get("orientationSource") != "osm-coastline" or s_.get("sides"):
+            continue
+        try:
+            m = ME.measure(s_)
+        except Exception as e:  # noqa: BLE001
+            warnings.append("%s: shape not measured (%s)" % (s_["id"], e))
+            continue
+        if not m or "dirs" not in m:
+            continue
+        stricter, gusty, _ = ME.classify(m)
+        if stricter:
+            s_["openSeaWindsDeg"] = sorted(stricter)
+        if gusty:
+            s_["overLandWindsDeg"] = sorted(gusty)
+
     # duplicates
     ids = set()
     for i, a in enumerate(spots):
