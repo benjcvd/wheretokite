@@ -3,6 +3,9 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Lead, 8 Dec (late)
+Catalogue rebuilt locally (CI run kept hitting its 2 h limit) and pushed with the WHE-303 merge (scan off until KV + cron). The new list drops Hungary (Siófok archived), so phones whose bundled list has HU refuse it: 1.3 build 1 must not ship; build number bumped to 1.3 (2), CI green. Ben archives and submits build 2. Xcode licence needed re-accepting; until then use `DEVELOPER_DIR=/Library/Developer/CommandLineTools` for git/python.
+
 ## Working with Ben
 - Ben is the kite domain expert (rides around Barcelona). Claude builds the code and explains
   the decisions; Ben decides on spots, rules and product.
