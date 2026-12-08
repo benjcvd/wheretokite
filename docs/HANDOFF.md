@@ -3,8 +3,12 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 8 Dec (late)
-Catalogue rebuilt locally (CI run kept hitting its 2 h limit) and pushed with the WHE-303 merge (scan off until KV + cron). The new list drops Hungary (Siófok archived), so phones whose bundled list has HU refuse it: 1.3 build 1 must not ship; build number bumped to 1.3 (2), CI green. Ben archives and submits build 2. Xcode licence needed re-accepting; until then use `DEVELOPER_DIR=/Library/Developer/CommandLineTools` for git/python.
+## Lead, 9 Dec (resume here)
+- Catalogue rebuilt locally (the CI run kept hitting its 2 h limit) and pushed: 795 spots. It drops Hungary (Siófok archived), and phones refuse a download that loses a country compared with their bundled list. So 1.3 build 1 must never ship: the build number is now 1.3 (2), CI is green, and Ben archives and submits build 2 (WHE-307).
+- WHE-303 forecast scan is live (Worker c1a7c919, SCAN KV 87afa4d7…, cron every 3 h from 01:00 UTC, 7 countries, about 8,700 Open-Meteo calls a day). Not yet seen running: check the logs for scan_slice lines, X-Scan-Hits > 0 on a Spain search and the daily call count. Lever if the quota bites: SCAN_SLOW_COUNTRIES="GB". Rollback: `npx wrangler rollback`.
+- Gotcha: Xcode's licence needs re-accepting (`sudo xcodebuild -license`, Ben only). Until then git, python3 and swift fail; prefix commands with `DEVELOPER_DIR=/Library/Developer/CommandLineTools` (swift test still fails: no XCTest there, so CI runs the tests).
+- Gotcha: /v1/forecast rejects forecast_days; use start_date/end_date in test requests.
+- WHE-311 parked by Ben. Product is on the Xcode 27 work and has been told to merge main.
 
 ## Working with Ben
 - Ben is the kite domain expert (rides around Barcelona). Claude builds the code and explains
