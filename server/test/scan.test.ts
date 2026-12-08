@@ -121,12 +121,16 @@ describe("plan and slices", () => {
   const plan = buildPlan(CATALOG);
   const spots = Object.values(plan.tiles).flat();
 
-  it("takes every live spot of France, Spain, Portugal and Morocco, once", () => {
-    const expected = CATALOG.spots.filter((s) => ["FR", "ES", "PT", "MA"].includes(s.country) && s.tier !== "archived");
-    expect(spots.length).toBeGreaterThan(300);
+  it("takes every live spot of the scanned countries, once; same rhythm everywhere by default", () => {
+    const expected = CATALOG.spots.filter((s) => ["FR", "ES", "PT", "MA", "GR", "IT", "GB"].includes(s.country) && s.tier !== "archived");
+    expect(spots.length).toBeGreaterThan(450);
+    expect(plan.slow).toBeUndefined();
+    const gbSlow = buildPlan(CATALOG, undefined, new Set(["GB"]));
+    expect(gbSlow.slow?.length).toBeGreaterThan(5);
+    for (const t of gbSlow.slow!) for (const s of gbSlow.tiles[t]) expect(s.lat).toBeGreaterThan(49); // British Isles
     expect(spots.length).toBeLessThanOrEqual(expected.length);
     expect(new Set(spots.map((s) => `${s.lat},${s.lon}`)).size).toBe(spots.length);
-    expect(buildPlan({ spots: [{ latitude: 1, longitude: 2, country: "GB" }, { latitude: 1, longitude: 2, country: "FR", tier: "archived" }] }).tiles).toEqual({});
+    expect(buildPlan({ spots: [{ latitude: 1, longitude: 2, country: "DE" }, { latitude: 1, longitude: 2, country: "FR", tier: "archived" }] }).tiles).toEqual({});
     expect(Object.values(buildPlan({ spots: [{ latitude: 51, longitude: 1, country: "GB" }] }, new Set(["GB"])).tiles).flat()).toHaveLength(1);
   });
 
@@ -188,7 +192,7 @@ describe("a full scan", () => {
     const kv = new FakeKV();
     await scanAll(plan, kv, fakeGrid(), T0);
     const up = fakeGrid(5); // the next model run
-    const later = T0 + 3 * 3600_000;
+    const later = T0 + 6 * 3600_000; // 19:00 UTC: slow tiles are due too
     const first = await scanAll(plan, new FakeKV(), fakeGrid(5), later);
     const second = await scanAll(plan, kv, up, later);
     expect(second.calls).toBeLessThan(first.calls);
@@ -299,6 +303,34 @@ describe("groups over time", () => {
   });
 });
 
+describe("6 h tiles (optional, e.g. Great Britain)", () => {
+  const gb = { lat: 50.8, lon: -1.2, sea: true, tide: false };
+  const fr = { lat: 43.3, lon: 3.5, sea: true, tide: false };
+  const plan: Plan = { v: 1, tiles: { "25_-1": [gb], "27_-1": [{ ...gb, lat: 55.5 }], "21_1": [fr] }, slow: ["25_-1"] };
+  const run = async (kv: FakeKV, now: number) => {
+    let tiles = 0;
+    for (let slice = 1; slice < SLICES; slice++) tiles += (await runSlice(plan, slice, { store: kv, fetch: fakeGrid().fetch, now: () => now }, scanJobs(false))).tiles;
+    return tiles;
+  };
+
+  it("are scanned at UTC 01, 07, 13, 19 only, and served for 7 h", async () => {
+    const kv = new FakeKV();
+    kv.data.set(PLAN_KEY, JSON.stringify(plan));
+    expect(await run(kv, T0)).toBe(3); // 13:00
+    expect(await run(kv, T0 + 3 * 3600_000)).toBe(2); // 16:00: the slow tile waits
+    const start = scanStart(T0);
+    const at = (h: number) => handle(appRequest("forecast", APP_MF, [gb], start), {}, deps(fakeGrid().fetch, T0 + h * 3600_000, new ScanReader(kv)));
+    expect((await at(5)).headers.get("X-Scan-Hits")).toBe("1/1");
+    expect((await at(7.5)).headers.get("X-Scan-Hits")).toBe("0/1");
+  });
+
+  it("a tile shared with a 3 h country stays at 3 h", () => {
+    const p = buildPlan({ spots: [{ latitude: 51.1, longitude: 1.3, country: "GB" }, { latitude: 50.9, longitude: 1.7, country: "FR" }, { latitude: 54, longitude: -3, country: "GB" }] }, undefined, new Set(["GB"]));
+    expect(Object.keys(p.tiles)).toHaveLength(2);
+    expect(p.slow).toEqual(["27_-2"]);
+  });
+});
+
 describe("reading the scan", () => {
   const a = { lat: 41.3, lon: 2.1, sea: true, tide: true };
   const p: Plan = { v: 1, tiles: { "20_1": [a] } };
@@ -358,7 +390,7 @@ describe("cron", () => {
     expect(await runScheduled(T0, d)).toBe("plan");
     expect(JSON.parse(kv.data.get(PLAN_KEY)!)).toEqual(buildPlan(CATALOG));
     const r = await runScheduled(T0 + 6 * 60_000, d);
-    expect(r).toMatchObject({ slice: 3 });
+    expect(r).toMatchObject({ slice: 6 });
     expect(queryId("forecast", [["a", "b"]])).toBe("forecast?a=b");
   });
 });
