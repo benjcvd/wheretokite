@@ -86,3 +86,39 @@ Measured per country (scan without waves, grouping included):
   Worker's storage instead of waiting for Open-Meteo. That saves about 0.5–1 s on a cold
   search, and the 25 s Open-Meteo stalls seen during the live test can't reach riders. Drive
   times (Apple Maps) and scoring on the phone take the same time as before.
+
+## Coverage chosen (Ben, 8 Dec): Greece, Italy, Great Britain, Netherlands, as many as fit
+
+| Countries | How often | Calls a scan | Calls a day |
+|---|---|---|---|
+| France, Spain, Portugal, Morocco, Greece, Italy | every 3 h | ~883 | ~7,060 |
+| Great Britain | every 6 h (UTC 01, 07, 13, 19) | ~208 | ~830 |
+| **Total** | | | **~7,900** (under the 8,000 line) |
+| Netherlands, if added | every 6 h | ~147 | +590 → ~8,480: doesn't fit |
+
+- 512 spots, 90 tiles (14 British-only tiles on the 6 h round). KV: 672 writes a day (free limit
+  1,000). The cron now fires every minute in a scan hour, so a slice holds about 6 spots
+  (26 for the densest tile).
+- **Why not "today and tomorrow every 3 h, later days every 6 h"**: Open-Meteo bills at least one
+  call per spot per request, whatever the number of days (its pricing page: more than 7 days or
+  10 variables costs more, fewer doesn't cost less). Fetching days 0–1 apart would add a request
+  per spot every 3 h: about 12 calls a spot a day instead of 8, so 50 % more for the same
+  countries. One request for the whole week every 3 h is both fresher and cheaper. Great Britain
+  gets the whole week every 6 h, the scans when new ECMWF and GFS runs are in.
+- A tile shared by Great Britain and a 3 h country (Kent and the Côte d'Opale) stays at 3 h.
+
+## Same rule for every country (Ben, 8 Dec, second answer)
+
+Ben's rule: today and tomorrow refreshed every 3 h, later days every 6 h, for every country.
+Open-Meteo bills one call per spot per request whatever the number of days, so the cheapest way to
+follow it is: whole week at UTC 01, 07, 13, 19, and today + tomorrow alone at UTC 04, 10, 16, 22.
+That is 8 requests per spot a day, the same as the whole week every 3 h. So the scan fetches the
+whole week every 3 h: the same price, and later days come out fresher than asked.
+
+| Countries, all every 3 h | Calls a day |
+|---|---|
+| France, Spain, Portugal, Morocco, Greece, Italy, Great Britain (512 spots) | **~8,700** |
+| + Netherlands | ~9,900: too close to 10,000 once searches outside these countries and user spots are added |
+
+KV: 728 writes a day (limit 1,000). If the quota alert fires, `SCAN_SLOW_COUNTRIES="GB"` moves a
+country to every 6 h without a code change (~830 calls a day saved).

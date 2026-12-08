@@ -1,10 +1,10 @@
 // Scheduled forecast scan (WHE-303): one fetch every 3 h for every catalogue spot of the busiest
 // countries, shared by all riders, so the Open-Meteo bill stays flat whatever the number of users.
 //
-// - When: a cron fires every 2 minutes during the scan hours (UTC 1, 4, …, 22: just after
+// - When: a cron fires every minute during the scan hours (UTC 1, 4, …, 22: just after
 //   Météo-France AROME runs land, and ECMWF / GFS ones for every other scan). Minute 0 rebuilds
 //   the plan from the catalogue; each later minute is one slice of the 2-degree tiles. Slices keep
-//   every invocation under the free plan's 50 subrequests and 10 ms of CPU (~11 spots each), with no shared state.
+//   every invocation under the free plan's 50 subrequests and 10 ms of CPU (~9 spots each), with no shared state.
 // - What: exactly what the app asks for (`OpenMeteoProvider.formBody`, `fetchMarine`), today to +6
 //   in Paris time, so a search's request matches the stored answers key for key.
 // - Cheaper: spots of one tile whose answers were identical at the last calibration share one
@@ -22,14 +22,31 @@
 import { ENDPOINTS, type Endpoint, fetchUpstreamObjects, type Location, parseParams, tileItemKey, tileOf, type UpstreamDeps } from "./forecast";
 import type { CachedEntry } from "./util";
 
-/** Default countries; the Worker var SCAN_COUNTRIES ("FR,ES,…") overrides them. */
-export const SCAN_COUNTRIES = new Set(["FR", "ES", "PT", "MA"]);
+/**
+ * Default countries (Ben, 8 Dec: add Greece, Italy, Great Britain, Netherlands in that order, as
+ * many as fit): ~8,700 Open-Meteo calls a day. The Netherlands would bring it to ~9,900, too close
+ * to the 10,000 free limit with on-demand searches on top. Var SCAN_COUNTRIES overrides them.
+ */
+export const SCAN_COUNTRIES = new Set(["FR", "ES", "PT", "MA", "GR", "IT", "GB"]);
+/**
+ * Countries scanned only every other scan (6 h, at UTC 01, 07, 13, 19: the scans with fresh ECMWF
+ * and GFS runs). None by default: Ben wants the same rule everywhere (8 Dec), and the whole week
+ * every 3 h already refreshes every day every 3 h. A lever if the quota bites (var
+ * SCAN_SLOW_COUNTRIES, e.g. "NL"). A tile shared with a 3 h country stays at 3 h.
+ */
+export const SLOW_COUNTRIES = new Set<string>();
 /** Scan hours (UTC) and slices: keep in step with `crons` in wrangler.toml. */
 export const SCAN_EVERY_HOURS = 3;
-export const SLICE_MINUTES = 2;
+export const SLICE_MINUTES = 1;
 export const SLICES = 60 / SLICE_MINUTES;
 /** A scanned answer is served up to the next scan plus an hour of grace, then on demand. */
 export const SCAN_MAX_AGE_S = (SCAN_EVERY_HOURS + 1) * 3600;
+export const SLOW_MAX_AGE_S = (2 * SCAN_EVERY_HOURS + 1) * 3600;
+
+/** Slow tiles are scanned at UTC 01, 07, 13 and 19 only. */
+export function slowScanDue(now: number): boolean {
+  return Math.floor(new Date(now).getUTCHours() / SCAN_EVERY_HOURS) % 2 === 0;
+}
 /** Every tile's groups are rebuilt from scratch about weekly (spread over a day per tile). */
 export const RECALIBRATE_MS = 6 * 86_400_000;
 const RECALIBRATE_SPREAD_MS = 86_400_000;
@@ -132,6 +149,8 @@ export interface Plan {
   v: 1;
   /** Tile → its spots; tiles sorted. */
   tiles: Record<string, PlanSpot[]>;
+  /** Tiles scanned every other scan (only slow-country spots in them). */
+  slow?: string[];
 }
 
 interface CatalogSpot {
@@ -143,8 +162,9 @@ interface CatalogSpot {
   tide?: unknown;
 }
 
-export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<string> = SCAN_COUNTRIES): Plan {
+export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<string> = SCAN_COUNTRIES, slowCountries: Set<string> = SLOW_COUNTRIES): Plan {
   const tiles: Record<string, PlanSpot[]> = {};
+  const fast = new Set<string>();
   const seen = new Set<string>();
   for (const s of catalog.spots ?? []) {
     if (typeof s.latitude !== "number" || typeof s.longitude !== "number") continue;
@@ -160,8 +180,11 @@ export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<str
     seen.add(id);
     const tile = tileOf({ lat: spot.lat.toFixed(4), lon: spot.lon.toFixed(4), extra: [] });
     (tiles[tile] ??= []).push(spot);
+    if (!slowCountries.has(String(s.country))) fast.add(tile);
   }
-  return { v: 1, tiles: Object.fromEntries(Object.entries(tiles).sort(([a], [b]) => (a < b ? -1 : 1))) };
+  const names = Object.keys(tiles).sort();
+  const slow = names.filter((t) => !fast.has(t));
+  return { v: 1, tiles: Object.fromEntries(names.map((t) => [t, tiles[t]])), ...(slow.length ? { slow } : {}) };
 }
 
 /** Tiles per slice 1…SLICES-1, balanced by spot count (slice 0 builds the plan). */
@@ -185,6 +208,8 @@ export function assignSlices(plan: Plan, slices = SLICES): string[][] {
 export interface TileMeta {
   v: 1;
   calibratedAt: number;
+  /** Seconds an answer of this tile is served (longer for slow tiles). */
+  maxAgeS?: number;
   /** Job id → query id (endpoint, parameters, dates) its answers were fetched for. */
   queries: Record<string, string>;
   /** `job|itemKey` → [offset, length, fetchedAt] in the bodies. */
@@ -282,7 +307,8 @@ interface TileWork {
 export async function runSlice(plan: Plan, slice: number, deps: ScanDeps, jobs: Job[]): Promise<SliceReport> {
   const now = deps.now();
   const start = scanStart(now);
-  const tiles = assignSlices(plan)[slice] ?? [];
+  const slowDue = slowScanDue(now);
+  const tiles = (assignSlices(plan)[slice] ?? []).filter((t) => slowDue || !plan.slow?.includes(t));
   const report: SliceReport = { slice, tiles: tiles.length, spots: 0, fetched: {}, calls: 0, calibrated: 0, failed: [] };
   if (tiles.length === 0) return report;
 
@@ -336,7 +362,14 @@ export async function runSlice(plan: Plan, slice: number, deps: ScanDeps, jobs: 
   // Build and store each tile.
   await Promise.all(
     work.map(async (w) => {
-      const meta: TileMeta = { v: 1, calibratedAt: w.calibrate ? now : w.prev!.meta.calibratedAt, queries: {}, items: {}, groups: {} };
+      const meta: TileMeta = {
+        v: 1,
+        calibratedAt: w.calibrate ? now : w.prev!.meta.calibratedAt,
+        maxAgeS: plan.slow?.includes(w.tile) ? SLOW_MAX_AGE_S : SCAN_MAX_AGE_S,
+        queries: {},
+        items: {},
+        groups: {},
+      };
       const parts: string[] = [];
       let offset = 0;
       const add = (body: string): [number, number] => {
@@ -414,6 +447,7 @@ function isNew(key: string, prev: Tile | undefined, job: string): boolean {
 export interface CronDeps extends ScanDeps {
   catalogUrl: string;
   countries?: Set<string>;
+  slowCountries?: Set<string>;
   waves: boolean;
 }
 
@@ -423,7 +457,7 @@ export async function runScheduled(scheduledTime: number, deps: CronDeps): Promi
   if (slice === 0) {
     const res = await deps.fetch(deps.catalogUrl, { headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error(`catalogue HTTP ${res.status}`);
-    const plan = JSON.stringify(buildPlan((await res.json()) as { spots?: CatalogSpot[] }, deps.countries));
+    const plan = JSON.stringify(buildPlan((await res.json()) as { spots?: CatalogSpot[] }, deps.countries, deps.slowCountries));
     if ((await deps.store.get(PLAN_KEY)) !== plan) await deps.store.put(PLAN_KEY, plan);
     deps.log?.({ kind: "scan_plan", tiles: Object.keys((JSON.parse(plan) as Plan).tiles).length });
     return "plan";
@@ -497,7 +531,7 @@ export class ScanReader {
         if (!tile || !job) return;
         for (const l of ls) {
           const e = tileEntry(tile, job, tileItemKey(l));
-          if (e && now >= e.fetchedAt && now - e.fetchedAt < SCAN_MAX_AGE_S * 1000) out.set(tileItemKey(l), e);
+          if (e && now >= e.fetchedAt && now - e.fetchedAt < (tile.meta.maxAgeS ?? SCAN_MAX_AGE_S) * 1000) out.set(tileItemKey(l), e);
         }
       }),
     );

@@ -30,8 +30,10 @@ export interface Env extends PageEnv {
   GITHUB_REPO?: string;
   /** KV namespace of the scheduled forecast scan (WHE-303). Unbound = no scan, all on demand. */
   SCAN?: ScanStore;
-  /** Countries the scan covers, "FR,ES,PT,MA" by default (each adds ~2 Open-Meteo calls a spot a scan). */
+  /** Countries the scan covers (default: scan.ts SCAN_COUNTRIES; each adds ~2 Open-Meteo calls a spot a scan). */
   SCAN_COUNTRIES?: string;
+  /** Of those, scanned every 6 h instead of 3 h (default: scan.ts SLOW_COUNTRIES; "" = none). */
+  SCAN_SLOW_COUNTRIES?: string;
   /** "1" = the scan fetches wave height too (default: on demand, WHE-286). */
   SCAN_WAVES?: string;
 }
@@ -167,6 +169,11 @@ export const EDGE_BUDGET_WITH_SCAN = { reads: 13, writes: 13 } as const;
 const _budgetCheck: true = (SCAN_READS_PER_REQUEST + 1 + EDGE_BUDGET_WITH_SCAN.reads + EDGE_BUDGET_WITH_SCAN.writes + 5 <= 50) as true;
 void _budgetCheck;
 
+/** "FR, es" → {"FR", "ES"}; unset → undefined (the defaults in scan.ts); "" → none. */
+function countrySet(value: string | undefined): Set<string> | undefined {
+  return value === undefined ? undefined : new Set(value.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean));
+}
+
 // One per isolate, so the in-memory tier is shared by all requests the isolate serves.
 let cache: TieredCache | undefined;
 let scanReader: ScanReader | undefined;
@@ -200,7 +207,8 @@ export default {
       apiKey: env.OPEN_METEO_API_KEY || undefined,
       catalogUrl: env.CATALOG_URL || DEFAULT_CATALOG_URL,
       waves: env.SCAN_WAVES === "1",
-      countries: env.SCAN_COUNTRIES ? new Set(env.SCAN_COUNTRIES.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean)) : undefined,
+      countries: countrySet(env.SCAN_COUNTRIES),
+      slowCountries: countrySet(env.SCAN_SLOW_COUNTRIES),
       log: (line: Record<string, unknown>) => console.log(JSON.stringify(line)),
       onQuota: (reason: string) => onUpstreamQuota(reason, env, { cache: cache ??= new TieredCache(undefined), fetch, now: Date.now, waitUntil: (p) => ctx.waitUntil(p) }),
     };
