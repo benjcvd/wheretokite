@@ -667,3 +667,6 @@ own day and session, with no drive limit (KiteCore `SearchRequest.anyDistance`: 
 island or drive filter). Start point, water and weather follow the Kite tab. Favorites live on
 the phone only, so privacy texts don't change. Open question for Ben: 4th tab vs a section in
 My spots. Screens in `docs/review/whe306/`.
+
+## Product, 5 Dec: scheduled forecast scan (WHE-303, review)
+A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and searches read it first. Measured ~5,600 Open-Meteo calls a day, so the 4 h fallback isn't needed. Most of the saving comes from dropping sunrise/sunset from the ECMWF+GFS request (the app never reads them there); grid-cell grouping only saves 13 % because Météo-France's 1.3 km cells are rarely shared. It's off until the Lead creates the SCAN KV namespace and uncomments the blocks at the end of `server/wrangler.toml`. Watch the 10 ms CPU limit on the slice with the densest tile. Evidence: `docs/review/whe303/README.md`.

@@ -14,7 +14,7 @@ import { type Cache, type CachedEntry, apiError, ApiError, json, readLimited } f
 
 export type Endpoint = "forecast" | "archive" | "marine";
 
-interface EndpointConfig {
+export interface EndpointConfig {
   free: string;
   customer: string;
   /** Seconds a location stays cached. */
@@ -308,10 +308,10 @@ export function upstreamBody(shared: [string, string][], locs: Location[], apiKe
 }
 
 /**
- * Splits an upstream response into one JSON string per location. `location_id` (Open-Meteo's
- * index within that upstream request) is removed: it is re-added for the caller's order.
+ * Splits an upstream response into one object per location. `location_id` (Open-Meteo's index
+ * within that upstream request) is removed: it is re-added for the caller's order.
  */
-export function splitUpstream(body: unknown, expected: number): string[] {
+export function splitUpstreamObjects(body: unknown, expected: number): Record<string, unknown>[] {
   const items = expected === 1 && !Array.isArray(body) ? [body] : body;
   if (!Array.isArray(items) || items.length !== expected) {
     throw new ApiError(502, `Upstream returned ${Array.isArray(items) ? items.length : "no"} locations, expected ${expected}`);
@@ -321,8 +321,13 @@ export function splitUpstream(body: unknown, expected: number): string[] {
       throw new ApiError(502, "Upstream returned an unexpected location entry");
     }
     const { location_id: _ignored, ...rest } = item as Record<string, unknown>;
-    return JSON.stringify(rest);
+    return rest;
   });
+}
+
+/** Same as `splitUpstreamObjects`, one JSON string per location. */
+export function splitUpstream(body: unknown, expected: number): string[] {
+  return splitUpstreamObjects(body, expected).map((o) => JSON.stringify(o));
 }
 
 /**
@@ -356,6 +361,10 @@ export interface ForecastDeps {
   limit?: () => Promise<boolean>;
   /** Called when Open-Meteo answers 429 (quota or rate limit hit), with its error text. */
   onQuota?: (reason: string) => void;
+  /** Answers of the scheduled scan (WHE-303), read before the shared cache. */
+  scan?: { lookup(endpoint: Endpoint, shared: [string, string][], locs: Location[], now: number): Promise<Map<string, CachedEntry>> };
+  /** How long a scanned answer is served (seconds). */
+  scanMaxAge?: number;
 }
 
 /** Reads GET query or POST form body (query string parameters are merged in). */
@@ -394,6 +403,19 @@ export async function handleForecast(
   for (const key of unique) {
     const entry = deps.cache.getLocal(key);
     if (fresh(entry)) found.set(key, entry);
+  }
+
+  // 1b. The scheduled scan (WHE-303): whole countries fetched every 3 h, for everyone.
+  const fromScan = new Set<string>();
+  if (deps.scan) {
+    const want = unique.filter((k) => !found.has(k));
+    const got = await deps.scan.lookup(endpoint, parsed.shared, want.map((k) => locOf.get(k)!), now);
+    for (const key of want) {
+      const e = got.get(tileItemKey(locOf.get(key)!));
+      if (!e) continue;
+      found.set(key, e);
+      fromScan.add(key);
+    }
   }
 
   // 2. Shared-cache lookups, one per tile that still misses a location (in parallel). What the
@@ -461,14 +483,15 @@ export async function handleForecast(
   // 3. Reassemble in the caller's order.
   const items = keys.map((k) => found.get(k)!.body);
   const hits = keys.filter((k) => !fetched.has(k)).length;
-  const oldest = Math.min(...keys.map((k) => found.get(k)!.fetchedAt));
-  const maxAge = Math.max(0, Math.floor(config.ttl - (now - oldest) / 1000));
+  const lifetime = (k: string) => (fromScan.has(k) ? (deps.scanMaxAge ?? config.ttl) : config.ttl);
+  const maxAge = Math.max(0, Math.floor(Math.min(...keys.map((k) => lifetime(k) - (now - found.get(k)!.fetchedAt) / 1000))));
   return new Response(reassemble(items), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": `public, max-age=${maxAge}`,
       "X-Cache": hits === keys.length ? "HIT" : hits === 0 ? "MISS" : "PARTIAL",
       "X-Cache-Hits": `${hits}/${keys.length}`,
+      "X-Scan-Hits": `${keys.filter((k) => fromScan.has(k)).length}/${keys.length}`,
     },
   });
 }
@@ -491,6 +514,19 @@ async function fetchUpstream(
   locs: Location[],
   deps: ForecastDeps,
 ): Promise<string[] | Response> {
+  const r = await fetchUpstreamObjects(config, shared, locs, deps);
+  return r instanceof Response ? r : r.map((o) => JSON.stringify(o));
+}
+
+export type UpstreamDeps = Pick<ForecastDeps, "fetch" | "apiKey" | "upstreamTimeoutMs" | "onQuota">;
+
+/** One upstream request: one object per location, or an error Response to pass through. */
+export async function fetchUpstreamObjects(
+  config: EndpointConfig,
+  shared: [string, string][],
+  locs: Location[],
+  deps: UpstreamDeps,
+): Promise<Record<string, unknown>[] | Response> {
   const url = deps.apiKey ? config.customer : config.free;
   let res: Response;
   try {
@@ -518,7 +554,7 @@ async function fetchUpstream(
     });
   }
   try {
-    return splitUpstream(JSON.parse(text), locs.length);
+    return splitUpstreamObjects(JSON.parse(text), locs.length);
   } catch (e) {
     if (e instanceof ApiError) return json({ error: true, reason: e.message }, e.status);
     return apiError(502, "Upstream returned invalid JSON");
