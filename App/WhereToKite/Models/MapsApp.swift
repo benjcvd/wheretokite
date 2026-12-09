@@ -19,6 +19,23 @@ enum MapsApp: String, CaseIterable, Identifiable {
         }
     }
 
+    /// One line under the name in the Directions sheet: what tapping does.
+    var caption: String {
+        switch self {
+        case .apple: String(localized: "Built into your iPhone", comment: "Directions sheet: Apple Maps row")
+        case .google, .waze: String(localized: "Opens the app, or its website", comment: "Directions sheet: Google Maps and Waze rows (universal links)")
+        }
+    }
+
+    /// Plain SF Symbol tile for the row (not the brands' logos).
+    var symbol: String {
+        switch self {
+        case .apple: "map.fill"
+        case .google: "mappin.and.ellipse"
+        case .waze: "car.fill"
+        }
+    }
+
     /// Google's public directions link, driving, to the spot's pin. iOS hands it to the
     /// Google Maps app when it's installed (universal link), Safari otherwise. No origin:
     /// Google starts from the rider's current position.

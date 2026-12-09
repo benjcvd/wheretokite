@@ -598,6 +598,33 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "model-spot-page")
     }
 
+    /// WHE-325: Directions opens a sheet with the three maps apps as big rows, at normal and
+    /// accessibility text sizes. Snapshots: directions, directions-xl.
+    @MainActor
+    func testDirectionsChoice() throws {
+        for (name, size) in [("directions", "UICTContentSizeCategoryL"), ("directions-xl", "UICTContentSizeCategoryAccessibilityL")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-resetProfile", "-unlockPro", "-searchDay", "2026-10-03", "-searchOrigin", "41.3874,2.1686",
+                                   "-UIPreferredContentSizeCategoryName", size]
+            app.launch()
+            acceptTerms(app)
+            app.buttons["Start"].tap()
+            let topSpot = app.buttons["topSpot"], spotRow = app.buttons["spotRow"].firstMatch
+            let deadline = Date().addingTimeInterval(60)
+            while !topSpot.exists && !spotRow.exists && Date() < deadline { _ = spotRow.waitForExistence(timeout: 1) }
+            let row = topSpot.exists ? topSpot : spotRow
+            if !row.isHittable { app.swipeUp() }
+            row.tap()
+            let directions = app.buttons["directions"]
+            XCTAssertTrue(directions.waitForExistence(timeout: 5))
+            directions.tap()
+            XCTAssertTrue(app.buttons["Waze"].waitForExistence(timeout: 3))
+            sleep(1)
+            snapshot(app, name)
+            app.terminate()
+        }
+    }
+
     @MainActor
     private func snapshot(_ app: XCUIApplication, _ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot())

@@ -12,6 +12,7 @@ struct SpotDetailView: View {
     /// Kite whose range the wind chart shows (nil = the suggested kite).
     @State private var chartKiteSize: Double?
     @State private var showMap = false
+    @State private var showDirections = false
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
@@ -93,6 +94,7 @@ struct SpotDetailView: View {
         .safeAreaInset(edge: .bottom) { directionsButton }
         .sheet(isPresented: $showScoreInfo) { ScoreInfoSheet(rec: rec) }
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
+        .sheet(isPresented: $showDirections) { DirectionsSheet(spot: rec.spot) }
         .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
         .toolbar(.hidden, for: .tabBar)
@@ -694,16 +696,9 @@ struct SpotDetailView: View {
 
     /// Directions asks which maps app to use on every tap (Ben's call: no remembered choice).
     /// Google and Waze links open their app when installed, the website otherwise.
+    /// WHE-325: a sheet with big rows instead of the small system menu.
     private var directionsButton: some View {
-        Menu {
-            Section("Get directions with") {
-                ForEach(MapsApp.allCases) { app in
-                    Button(app.title) {
-                        app.open(name: rec.spot.name, latitude: rec.spot.latitude, longitude: rec.spot.longitude)
-                    }
-                }
-            }
-        } label: {
+        Button { showDirections = true } label: {
             Label("Directions", systemImage: "car.fill")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -1147,6 +1142,88 @@ private struct WindFitLegend: View {
                 Circle().fill(f.color).frame(width: 8, height: 8)
                 Text(f == .noGo ? noGoLabel : f.label)
             }
+        }
+    }
+}
+
+/// WHE-325: the maps app choice as a bottom sheet with one big row per app (icon tile, name,
+/// what tapping does). Sized to its content; scrolls at accessibility text sizes.
+private struct DirectionsSheet: View {
+    let spot: Spot
+    @Environment(\.dismiss) private var dismiss
+    @ScaledMetric(relativeTo: .body) private var tile: CGFloat = 44
+    @State private var contentHeight: CGFloat = 380
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Get directions with").font(.title3.bold())
+                    Text(spot.name).font(.subheadline).foregroundStyle(.secondary)
+                }
+                .padding(.bottom, 4)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+
+                ForEach(MapsApp.allCases) { app in
+                    Button {
+                        app.open(name: spot.name, latitude: spot.latitude, longitude: spot.longitude)
+                        dismiss()
+                    } label: {
+                        row(app)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(app.title)
+                    .accessibilityHint(app.caption)
+                    .accessibilityIdentifier("directions-\(app.rawValue)")
+                }
+
+                Button("Cancel", role: .cancel) { dismiss() }
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .padding(.top, 4)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 28)
+            .padding(.bottom, 12)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .presentationDetents([.height(contentHeight)])
+        .presentationDragIndicator(.visible)
+        .presentationCornerRadius(28)
+    }
+
+    private func row(_ app: MapsApp) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: app.symbol)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: tile, height: tile)
+                .background(tint(app).gradient, in: RoundedRectangle(cornerRadius: tile * 0.24, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(app.title).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                Text(app.caption).font(.subheadline).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: "arrow.up.forward")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .frame(minHeight: 68)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func tint(_ app: MapsApp) -> Color {
+        switch app {
+        case .apple: .green
+        case .google: .red
+        case .waze: .cyan
         }
     }
 }

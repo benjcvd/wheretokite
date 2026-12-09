@@ -11343,6 +11343,52 @@
           }
         }
       }
+    },
+    "Built into your iPhone" : {
+      "comment" : "Directions sheet: Apple Maps row",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluida en tu iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intégrée à ton iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já vem no seu iPhone"
+          }
+        }
+      }
+    },
+    "Opens the app, or its website" : {
+      "comment" : "Directions sheet: Google Maps and Waze rows (universal links)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre la app o su web"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre l'app ou son site web"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o app ou o site"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
