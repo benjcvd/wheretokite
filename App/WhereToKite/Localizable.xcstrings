@@ -11251,6 +11251,98 @@
           }
         }
       }
+    },
+    "Ring: where the wind comes from" : {
+      "comment" : "Spot map legend title: the coloured ring round the wind arrows",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anillo: de dónde viene el viento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anneau : d'où vient le vent"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anel: de onde vem o vento"
+          }
+        }
+      }
+    },
+    "Works here" : {
+      "comment" : "Spot map legend: green ring, winds the spot works in",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona aquí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marche ici"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona aqui"
+          }
+        }
+      }
+    },
+    "Side-offshore" : {
+      "comment" : "Spot map legend: orange ring, side-offshore winds",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-offshore"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-off"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-offshore"
+          }
+        }
+      }
+    },
+    "No ring: offshore, don't go" : {
+      "comment" : "Spot map legend: no ring means offshore wind",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin anillo: offshore, no vayas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d'anneau : offshore, n'y va pas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem anel: offshore, não vá"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

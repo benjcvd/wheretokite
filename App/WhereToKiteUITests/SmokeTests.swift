@@ -253,7 +253,9 @@ final class SmokeTests: XCTestCase {
         if allow.waitForExistence(timeout: 4) { allow.tap() }
         let noSpot = app.descendants(matching: .any)["noSpot"]
         XCTAssertTrue(noSpot.waitForExistence(timeout: 30), "no empty-state card")
-        XCTAssertTrue(noSpot.label.contains("Europe and Morocco"), noSpot.label)
+        // WHE-255: the covered areas now come from the catalogue ("Europe, Australia, Morocco, …").
+        XCTAssertTrue(noSpot.label.contains("Outside the area we cover"), noSpot.label)
+        XCTAssertTrue(noSpot.label.contains("Europe") && noSpot.label.contains("Morocco"), noSpot.label)
         snapshot(app, "outside-coverage")
     }
 
