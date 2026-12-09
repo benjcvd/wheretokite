@@ -1,12 +1,12 @@
 # Release 1.3.1: upload and submit
 
-Build **1.3.1 (1)**, archived from local `main` at `851d5c3` or later (merge of WHE-320). Same catalogue as 1.3 (2), so the bundled spot list is safe. What changes since 1.3: the blue water zone on the spot map follows the real shore even when the pin sits in the sea (135 spots, 15 near Barcelona: L'Escala, Palamós, Salou, Cambrils, Agde…), and the full-screen map has a legend for the wind ring and the water.
+Build **1.3.1 (1)**, archived from local `main` at `9b6c30e` or later (WHE-320 water zone, WHE-324 wording, WHE-315 coverage message). Same catalogue as 1.3 (2), so the bundled spot list is safe. What changes since 1.3: the blue water zone on the spot map follows the real shore even when the pin sits in the sea (135 spots, 15 near Barcelona: L'Escala, Palamós, Salou, Cambrils, Agde…), and the full-screen map has a legend for the wind ring and the water.
 
 The 1.4 (1) build already in TestFlight is the same code under the old number: ignore it, never attach it to a version.
 
 ## 1. Upload (5 min)
 
-1. Open `App/WhereToKite.xcodeproj` in the main folder. Target → General: version **1.3.1**, build **1**. Signing team still set (it is at `851d5c3`).
+1. Open `App/WhereToKite.xcodeproj` in the main folder. Target → General: version **1.3.1**, build **1**. Signing team still set (it is at `9b6c30e`).
 2. Scheme destination **Any iOS Device (arm64)** → **Product → Archive**.
 3. Organizer → WhereToKite **1.3.1 (1)** → **Distribute App** → **App Store Connect** → Upload.
 4. Wait for Apple's "processing complete" email (10–30 min).
