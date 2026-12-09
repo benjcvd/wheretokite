@@ -273,6 +273,7 @@ struct SpotMapScreen: View {
             MapScaleView()
         }
         .safeAreaInset(edge: .top) {
+          VStack(alignment: .trailing, spacing: 8) {
             HStack {
                 Picker("Map style", selection: $satellite) {
                     Text("Map").tag(false)
@@ -293,6 +294,13 @@ struct SpotMapScreen: View {
                 .accessibilityLabel("Close")
                 .accessibilityIdentifier("spotMapClose")
             }
+            // Top right, apart from the hour's figures (Ben, 9 Dec).
+            MapRingLegend()
+                .padding(.horizontal, 10)
+                .padding(.vertical, 7)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .accessibilityIdentifier("spotMapRingLegend")
+          }
             .padding(.horizontal)
             .padding(.top, 4)
         }
@@ -329,8 +337,6 @@ struct SpotMapScreen: View {
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("spotMapModelFan")
                 }
-                MapRingLegend()
-                    .accessibilityIdentifier("spotMapRingLegend")
                 if rec.hours.count > 1 {
                     Slider(value: $index, in: 0...Double(rec.hours.count - 1), step: 1) {
                         Text("Hour")
@@ -351,23 +357,30 @@ struct SpotMapScreen: View {
     }
 }
 
-/// What the ring round the arrows' tails and the blue zone mean (Ben, 9 Dec): the ring is
+/// What the ring round the arrows' tails means (Ben, 9 Dec): the ring is
 /// read where the wind comes from, green where the spot works, orange side-offshore, none offshore.
 private struct MapRingLegend: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
             Text("Ring: where the wind comes from", comment: "Spot map legend title: the coloured ring round the wind arrows")
                 .foregroundStyle(.secondary)
-            FlowLayout(spacing: 12) {
-                swatch(ShoreAngleStyle.good, Text("Works here", comment: "Spot map legend: green ring, winds the spot works in"))
-                swatch(.orange, Text("Side-offshore", comment: "Spot map legend: orange ring, side-offshore winds"))
-                swatch(SpotWindOverlay.waterBlue, Text("Water", comment: "Spot map legend: the blue zone is the water near the launch"))
+            // One row, or stacked at large text sizes.
+            ViewThatFits {
+                HStack(spacing: 12) { works; sideOff }
+                VStack(alignment: .leading, spacing: 3) { works; sideOff }
             }
             Text("No ring: offshore, don't go", comment: "Spot map legend: no ring means offshore wind")
                 .foregroundStyle(.secondary)
         }
         .font(.caption)
         .accessibilityElement(children: .combine)
+    }
+
+    private var works: some View {
+        swatch(ShoreAngleStyle.good, Text("Works here", comment: "Spot map legend: green ring, winds the spot works in"))
+    }
+    private var sideOff: some View {
+        swatch(.orange, Text("Side-offshore", comment: "Spot map legend: orange ring, side-offshore winds"))
     }
 
     private func swatch(_ color: Color, _ label: Text) -> some View {
