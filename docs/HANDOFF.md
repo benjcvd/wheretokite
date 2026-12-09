@@ -3,8 +3,12 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 8 Dec (late)
-Catalogue rebuilt locally (CI run kept hitting its 2 h limit) and pushed with the WHE-303 merge (scan off until KV + cron). The new list drops Hungary (Siófok archived), so phones whose bundled list has HU refuse it: 1.3 build 1 must not ship; build number bumped to 1.3 (2), CI green. Ben archives and submits build 2. Xcode licence needed re-accepting; until then use `DEVELOPER_DIR=/Library/Developer/CommandLineTools` for git/python.
+## Lead, 9 Dec (resume here)
+- Catalogue rebuilt locally (the CI run kept hitting its 2 h limit) and pushed: 795 spots. It drops Hungary (Siófok archived), and phones refuse a download that loses a country compared with their bundled list. So 1.3 build 1 must never ship: the build number is now 1.3 (2), CI is green, and Ben archives and submits build 2 (WHE-307).
+- WHE-303 forecast scan is live (Worker c1a7c919, SCAN KV 87afa4d7…, cron every 3 h from 01:00 UTC, 7 countries, about 8,700 Open-Meteo calls a day). Not yet seen running: check the logs for scan_slice lines, X-Scan-Hits > 0 on a Spain search and the daily call count. Lever if the quota bites: SCAN_SLOW_COUNTRIES="GB". Rollback: `npx wrangler rollback`.
+- Gotcha: Xcode's licence needs re-accepting (`sudo xcodebuild -license`, Ben only). Until then git, python3 and swift fail; prefix commands with `DEVELOPER_DIR=/Library/Developer/CommandLineTools` (swift test still fails: no XCTest there, so CI runs the tests).
+- Gotcha: /v1/forecast rejects forecast_days; use start_date/end_date in test requests.
+- WHE-311 parked by Ben. Product is on the Xcode 27 work and has been told to merge main.
 
 ## Working with Ben
 - Ben is the kite domain expert (rides around Barcelona). Claude builds the code and explains
@@ -705,3 +709,11 @@ A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and s
 A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and searches read it first. Measured ~5,600 Open-Meteo calls a day, so the 4 h fallback isn't needed. Most of the saving comes from dropping sunrise/sunset from the ECMWF+GFS request (the app never reads them there); grid-cell grouping only saves 13 % because Météo-France's 1.3 km cells are rarely shared. It's off until the Lead creates the SCAN KV namespace and uncomments the blocks at the end of `server/wrangler.toml`. Watch the 10 ms CPU limit on the slice with the densest tile. Evidence: `docs/review/whe303/README.md`.
 
 **WHE-237 done (9 Dec):** this Mac now runs macOS 27.2.1 with Xcode 27.2 (Xcode 27.2 needs macOS 26.6+; the licence must be accepted once or even git stops working). The app builds with the iOS 27 SDK without warnings after small main-actor/Sendable fixes. iOS 27's accessibility reports a `DisclosureGroup` header as a disclosure triangle, not a button, which may matter for UI test queries. `testKiteSwitchOnWindChart` is flaky against the live forecast. The spot-map slider and Not kiteable UI tests fail on iOS 26.5 too: separate card.
+## Lead, 9 Dec 17:35: 1.3 approved
+
+1.3 (2) was approved by Apple on 9 Dec (archive built by the Lead, uploaded and submitted by Ben). The scan is confirmed working (90 areas, 525 spots, refreshed every 3 h, no quota alert). LaLiga blocks need no work: the 3 s fallback to Open-Meteo already covers them, and Ben accepts the rest. Reports do arrive (#6, #8 were Ben's tests from 1.2); the app still says "sent" when the server drops a report after accepting it (not carded, Ben's call). Pro: [plan](PRO_STRATEGY.md) waits for Ben's picks (WHE-317). Product's Xcode 27 clean-up (WHE-237) is still unmerged on `atlas/product`. Main has local docs commits not pushed.
+
+Later on 9 Dec: 1.3 auto-released (live within ~24 h). Waiting on Ben's yes for three small things asked twice: push main's local docs commits, merge `atlas/product` (Xcode 27 clean-up, WHE-237) into main, close test issues #6 and #8. Gotchas: Cloudflare dashboard in Chrome isn't signed in, and the wrangler OAuth token can't read Workers Logs (observability API says auth error), so past server logs are out of reach; `wrangler tail` works live only. Agents can archive the iOS app themselves (`xcodebuild archive … -allowProvisioningUpdates` into `~/Library/Developer/Xcode/Archives/<date>/`); the upload stays with Ben.
+
+## Product, 9 Dec 21:50: water zone when the pin is in the sea (WHE-320, review)
+The blue zone fell back to a straight wedge on 135 spots because their pin sits out in the sea, so every seaward ray started in the water. Rays now start just inland of the nearest shore point, with a check that keeps the old start when the result points inland or is a sliver (Calonge's jagged harbour trace stays a wedge until WHE-318 cleans the trace). 6 wedges left of 791. Version 1.4 (1) was uploaded to TestFlight from the command line: `xcodebuild -exportArchive` with `destination upload` works now (it used to fail with "Failed to Use Accounts"). Don't pipe it into `head`: that kills the upload.
