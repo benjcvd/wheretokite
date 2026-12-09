@@ -1726,6 +1726,24 @@ gusts 36–38 kn (was 29), intermediate hours 14:00–16:00 now "too strong for 
 
 ## Which models the app uses, where and when (9 Dec 2026)
 
+### How the gust is calculated (worked example, L'Escala, Friday 11 Dec, 15:00)
+
+Each model gives its own gust per hour (Open-Meteo `wind_gusts_10m`: the strongest gust the
+model expects in the past hour). We don't compute gusts ourselves; we only combine them.
+
+| | Mean wind | Gust |
+|---|---|---|
+| Météo-France (AROME, beach cell) | 26 kn | 38 kn |
+| ECMWF (sea cell) | 15 kn | 22 kn |
+| GFS (sea cell) | 25 kn | 26 kn |
+| **Before:** average of the three | (26+15+25)/3 = 22 | (38+22+26)/3 = **29** |
+| **Now:** mean wind still averaged, gust from Météo-France | 22 | **38** |
+
+AROME was always in, but only as one third of the gust: its 38 was pulled down by ECMWF's 22
+(a coarse model, smooth gusts) and GFS's 26 (GFS gusts are barely above its mean wind). From
+day 4, when Météo-France leaves the mix, the gust is the average of ECMWF and GFS.
+
+
 Source: Open-Meteo only (through our Worker). Three models are read for every spot and mixed;
 the rider can also pick one model on the spot card.
 
