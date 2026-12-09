@@ -1,6 +1,7 @@
 // WhereToKite API (Cloudflare Worker). See ../README.md.
 
-import { handleCatalog } from "./catalog";
+import { DEFAULT_CATALOG_URL, handleCatalog } from "./catalog";
+import { runScheduled, SCAN_MAX_AGE_S, SCAN_READS_PER_REQUEST, ScanReader, type ScanStore } from "./scan";
 import { type Endpoint, handleForecast } from "./forecast";
 import { handleIngest, type IngestKind } from "./ingest";
 import { type AttestConfig, checkReportAttestation, DEFAULT_APP_ATTEST_APP_ID, APPLE_APP_ATTEST_ROOT_PEM, pemToDer } from "./attest";
@@ -27,6 +28,14 @@ export interface Env extends PageEnv {
   GITHUB_TOKEN?: string;
   /** "owner/repo" for report issues (default benjcvd/wheretokite). */
   GITHUB_REPO?: string;
+  /** KV namespace of the scheduled forecast scan (WHE-303). Unbound = no scan, all on demand. */
+  SCAN?: ScanStore;
+  /** Countries the scan covers (default: scan.ts SCAN_COUNTRIES; each adds ~2 Open-Meteo calls a spot a scan). */
+  SCAN_COUNTRIES?: string;
+  /** Of those, scanned every 6 h instead of 3 h (default: scan.ts SLOW_COUNTRIES; "" = none). */
+  SCAN_SLOW_COUNTRIES?: string;
+  /** "1" = the scan fetches wave height too (default: on demand, WHE-286). */
+  SCAN_WAVES?: string;
 }
 
 export interface RateLimiter {
@@ -40,6 +49,8 @@ export interface Deps {
   waitUntil: (p: Promise<unknown>) => void;
   /** App Attest settings for reports; tests swap in their own root. Default: Apple's root, this app. */
   appAttest?: Omit<AttestConfig, "now">;
+  /** Reader of the scheduled scan (one per isolate); unset = no scan. */
+  scan?: ScanReader;
 }
 
 let appleRoot: Uint8Array | undefined;
@@ -102,6 +113,8 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
         apiKey: env.OPEN_METEO_API_KEY || undefined,
         limit: limiter ? async () => (await limiter.limit({ key })).success : undefined,
         onQuota: (reason) => onUpstreamQuota(reason, env, deps),
+        scan: deps.scan,
+        scanMaxAge: SCAN_MAX_AGE_S,
       });
     }
     const kind = INGEST_ROUTES[path];
@@ -148,25 +161,59 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
 /**
  * Cache API calls allowed per request (subrequest limit 50 on the free plan), lookups and
  * stores apart so lookups never starve the stores (WHE-284). Forecasts use one call per
- * 2-degree tile, about 4 to 12 for a 100-spot search.
+ * 2-degree tile, about 4 to 12 for a 100-spot search. With the scan on, KV takes up to
+ * SCAN_READS_PER_REQUEST + 1 more: 15 + 13 + 13 + 2 upstream + 3 rate limit = 46.
  */
 export const EDGE_BUDGET = { reads: 20, writes: 20 } as const;
+export const EDGE_BUDGET_WITH_SCAN = { reads: 13, writes: 13 } as const;
+const _budgetCheck: true = (SCAN_READS_PER_REQUEST + 1 + EDGE_BUDGET_WITH_SCAN.reads + EDGE_BUDGET_WITH_SCAN.writes + 5 <= 50) as true;
+void _budgetCheck;
+
+/** "FR, es" → {"FR", "ES"}; unset → undefined (the defaults in scan.ts); "" → none. */
+function countrySet(value: string | undefined): Set<string> | undefined {
+  return value === undefined ? undefined : new Set(value.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean));
+}
 
 // One per isolate, so the in-memory tier is shared by all requests the isolate serves.
 let cache: TieredCache | undefined;
+let scanReader: ScanReader | undefined;
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     cache ??= new TieredCache(caches.default);
+    if (env.SCAN) scanReader ??= new ScanReader(env.SCAN);
     // The Cache API does nothing on *.workers.dev, and each call costs one of the request's
     // subrequests (50 on the free plan): keep room for the upstream fetches (<= 2) and the
     // forecast rate limit (<= 3 calls).
     const onWorkersDev = new URL(request.url).hostname.endsWith(".workers.dev");
+    const budget = onWorkersDev ? { reads: 0, writes: 0 } : env.SCAN ? EDGE_BUDGET_WITH_SCAN : EDGE_BUDGET;
     return handle(request, env, {
-      cache: cache.forRequest(onWorkersDev ? { reads: 0, writes: 0 } : EDGE_BUDGET),
+      cache: cache.forRequest(budget),
       fetch: (input, init) => fetch(input, init),
       now: Date.now,
       waitUntil: (p) => ctx.waitUntil(p.catch((e) => console.error(JSON.stringify({ kind: "cache_put_error", error: String(e) })))),
+      scan: env.SCAN ? scanReader : undefined,
     });
+  },
+
+  // Scheduled forecast scan (WHE-303): crons in wrangler.toml, one slice per invocation.
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    if (!env.SCAN) return;
+    const store = env.SCAN;
+    const deps = {
+      store,
+      fetch: (input: RequestInfo | URL, init?: RequestInit) => fetch(input, init),
+      now: Date.now,
+      apiKey: env.OPEN_METEO_API_KEY || undefined,
+      catalogUrl: env.CATALOG_URL || DEFAULT_CATALOG_URL,
+      waves: env.SCAN_WAVES === "1",
+      countries: countrySet(env.SCAN_COUNTRIES),
+      slowCountries: countrySet(env.SCAN_SLOW_COUNTRIES),
+      log: (line: Record<string, unknown>) => console.log(JSON.stringify(line)),
+      onQuota: (reason: string) => onUpstreamQuota(reason, env, { cache: cache ??= new TieredCache(undefined), fetch, now: Date.now, waitUntil: (p) => ctx.waitUntil(p) }),
+    };
+    ctx.waitUntil(
+      runScheduled(controller.scheduledTime, deps).catch((e) => console.error(JSON.stringify({ kind: "scan_error", error: String(e) }))),
+    );
   },
 } satisfies ExportedHandler<Env>;
