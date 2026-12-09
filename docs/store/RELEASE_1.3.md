@@ -1,19 +1,21 @@
 # Release 1.3: upload and submit
 
-Build **1.3 (1)**, archived on 5 Dec from main. Since 1.2: favourites, "Before you go" notes, wind wedges and spot shapes on the map, gusts in the headline, the wind chart above the hours with a dot per hour, Waze, large text, Brazilian Portuguese, the first spots outside Europe, report attestation, and the safety cap when the model check can't run.
+Build **1.3 (2)**, archived from main after the 8 Dec catalogue push (795 spots). Build 1 must never ship: its bundled list makes phones refuse every new catalogue. Since 1.2: favourites, "Before you go" notes, wind wedges and spot shapes on the map, gusts in the headline, the wind chart above the hours with a dot per hour, Waze, large text, Brazilian Portuguese, the first spots outside Europe, report attestation, and the safety cap when the model check can't run.
 
 ## 1. Upload (5 min)
 
-1. Xcode → **Window → Organizer** → WhereToKite **1.3 (1)** → **Distribute App** → **App Store Connect** → Upload.
-2. Wait for the "processing complete" email from Apple (10–30 min).
-3. Install it from TestFlight and **send one report** from a spot page (flag icon). It proves App Attest works on a real build (WHE-291). If it doesn't show up as a GitHub issue within a minute, tell the Lead before submitting.
+0. Terminal: `sudo xcodebuild -license`, then type `agree` (Xcode was updated; nothing builds until this is done).
+1. Terminal: `cd ~/Documents/claude_projects/wheretokite && git pull` (main must be at 6536845 or later).
+2. Open `App/WhereToKite.xcodeproj`, check the target says version 1.3, build 2. Scheme destination **Any iOS Device (arm64)** → **Product → Archive**.
+3. Organizer opens → WhereToKite **1.3 (2)** → **Distribute App** → **App Store Connect** → Upload.
+4. Wait for the "processing complete" email from Apple (10–30 min). App Attest was already proven on build 1, so no test report is needed.
 
 ## 2. Create the version (5 min)
 
-1. App Store Connect → WhereToKite → **+ Version** → `1.3`.
-2. Under **Build**, pick 1.3 (1).
+1. App Store Connect → WhereToKite → **+ Version** → `1.3` (if 1.3 already exists, open it).
+2. Under **Build**, pick **1.3 (2)**. If build 1 is attached, remove it first (the minus next to it).
 3. Paste **What's New** below, once per language. Portuguese (Brazil) is new: add it under App Information → Localizable information if it isn't there yet (store texts in [the store page doc](../APP_STORE_CONNECT.md)).
-4. **Add for Review** → **Submit**.
+4. **Add for Review** → **Submit**. If the button stays grey after edits, click **Update Review** on the version page first.
 
 ## What's New
 
