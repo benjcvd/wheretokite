@@ -1146,84 +1146,36 @@ private struct WindFitLegend: View {
     }
 }
 
-/// WHE-325: the maps app choice as a bottom sheet with one big row per app (icon tile, name,
-/// what tapping does). Sized to its content; scrolls at accessibility text sizes.
+/// WHE-325: the maps app choice as a plain list in a half-height sheet (Ben: simple, nothing
+/// fancy). One row per app, the app's name beside a small symbol.
 private struct DirectionsSheet: View {
     let spot: Spot
     @Environment(\.dismiss) private var dismiss
-    @ScaledMetric(relativeTo: .body) private var tile: CGFloat = 56
-    @State private var contentHeight: CGFloat = 380
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Get directions with").font(.title3.bold())
-                    Text(spot.name).font(.subheadline).foregroundStyle(.secondary)
-                }
-                .padding(.bottom, 4)
-                .accessibilityElement(children: .combine)
-                .accessibilityAddTraits(.isHeader)
-
-                ForEach(MapsApp.allCases) { app in
-                    Button {
-                        app.open(name: spot.name, latitude: spot.latitude, longitude: spot.longitude)
-                        dismiss()
-                    } label: {
-                        row(app)
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(MapsApp.allCases) { app in
+                        Button {
+                            app.open(name: spot.name, latitude: spot.latitude, longitude: spot.longitude)
+                            dismiss()
+                        } label: {
+                            Label(app.title, systemImage: app.symbol)
+                                .foregroundStyle(.primary)
+                        }
+                        .accessibilityIdentifier("directions-\(app.rawValue)")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(app.title)
-                    .accessibilityHint(app.caption)
-                    .accessibilityIdentifier("directions-\(app.rawValue)")
+                } footer: {
+                    Text("Google Maps and Waze open their website if the app isn't installed.")
                 }
-
-                Button("Cancel", role: .cancel) { dismiss() }
-                    .font(.body.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .padding(.top, 4)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 28)
-            .padding(.bottom, 12)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .presentationDetents([.height(contentHeight)])
-        .presentationDragIndicator(.visible)
-        .presentationCornerRadius(28)
-    }
-
-    private func row(_ app: MapsApp) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: app.symbol)
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(width: tile, height: tile)
-                .background(tint(app).gradient, in: RoundedRectangle(cornerRadius: tile * 0.24, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(app.title).font(.title3.weight(.semibold)).foregroundStyle(.primary)
-                Text(app.caption).font(.subheadline).foregroundStyle(.secondary)
+            .navigationTitle("Get directions with")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "arrow.up.forward")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 18)
-        .frame(minHeight: 92)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-
-    private func tint(_ app: MapsApp) -> Color {
-        switch app {
-        case .apple: .green
-        case .google: .red
-        case .waze: .cyan
-        }
+        .presentationDetents([.medium, .large])
     }
 }

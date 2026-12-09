@@ -19,15 +19,7 @@ enum MapsApp: String, CaseIterable, Identifiable {
         }
     }
 
-    /// One line under the name in the Directions sheet: what tapping does.
-    var caption: String {
-        switch self {
-        case .apple: String(localized: "Built into your iPhone", comment: "Directions sheet: Apple Maps row")
-        case .google, .waze: String(localized: "Opens the app, or its website", comment: "Directions sheet: Google Maps and Waze rows (universal links)")
-        }
-    }
-
-    /// Plain SF Symbol tile for the row (not the brands' logos).
+    /// Plain SF Symbol for the row (not the brands' logos).
     var symbol: String {
         switch self {
         case .apple: "map.fill"
