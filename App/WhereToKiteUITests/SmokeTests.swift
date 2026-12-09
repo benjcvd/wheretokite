@@ -256,6 +256,8 @@ final class SmokeTests: XCTestCase {
         // WHE-255: the covered areas now come from the catalogue ("Europe, Australia, Morocco, …").
         XCTAssertTrue(noSpot.label.contains("Outside the area we cover"), noSpot.label)
         XCTAssertTrue(noSpot.label.contains("Europe") && noSpot.label.contains("Morocco"), noSpot.label)
+        // WHE-315: the US is only partly covered, so the message says where.
+        XCTAssertTrue(noSpot.label.contains("Outer Banks"), noSpot.label)
         snapshot(app, "outside-coverage")
     }
 

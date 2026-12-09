@@ -335,10 +335,14 @@ extension ResultsSection {
         guard !areas.isEmpty else {
             return String(localized: "No kite spot near this start point yet. Pick another start point to see where to ride.")
         }
-        let names = areas.map { area in
+        let names = areas.map { area -> String in
             switch area {
-            case .europe: String(localized: "Europe")
-            case .country(let code): locale.localizedString(forRegionCode: code) ?? code
+            case .europe: return String(localized: "Europe")
+            case .country(let code, let regions):
+                let country = locale.localizedString(forRegionCode: code) ?? code
+                // "United States (Outer Banks NC)": a partly covered country names where (WHE-315).
+                return regions.isEmpty ? country
+                    : "\(country) (\(ListFormatter.localizedString(byJoining: regions)))"
             }
         }
         let list = ListFormatter.localizedString(byJoining: names)
