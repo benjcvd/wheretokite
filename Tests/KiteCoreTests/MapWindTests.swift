@@ -186,6 +186,33 @@ final class MapWindTests: XCTestCase {
         XCTAssertTrue(west.allSatisfy { metres($0, from: pin).x < 16 })
     }
 
+    /// WHE-320: pins up to 100 m out in the sea (15 spots near Barcelona) used to fall back to
+    /// the straight wedge, because every seaward ray started in the water and never crossed the
+    /// shore. The rays now start 15 m inland of the nearest shore point.
+    func testPinOutInTheSeaStillFollowsTheShore() throws {
+        let beach = Coordinate(latitude: 41, longitude: 2)
+        let shore = [Geo.destination(beach, bearingDeg: 0, distanceM: 900), Geo.destination(beach, bearingDeg: 180, distanceM: 900)]
+        let pin = Geo.destination(beach, bearingDeg: 90, distanceM: 60)          // 60 m out, water east
+        let ring = try XCTUnwrap(MapWind.waterShape(at: pin, seaFacingDeg: 90, shore: shore, radiusM: 500))
+        for p in ring { XCTAssertGreaterThan(metres(p, from: beach).x, -16) }   // nothing on land
+        XCTAssertTrue(ring.contains { metres($0, from: beach).x > 400 })       // reaches open water
+        // The trace's direction doesn't matter: the facing picks the land side.
+        XCTAssertNotNil(MapWind.waterShape(at: pin, seaFacingDeg: 90, shore: shore.reversed(), radiusM: 500))
+    }
+
+    /// Salou – Platja de Llevant: the pin is ~40 m out in the sea, south of the traced shore.
+    func testSalouPinInTheSeaGetsTheShoreShape() throws {
+        let pin = Coordinate(latitude: 41.07246, longitude: 1.13871)
+        let shore = [[41.07311, 1.12982], [41.07293, 1.13212], [41.07339, 1.13274], [41.07343, 1.13542],
+                     [41.07253, 1.14161], [41.07218, 1.14291], [41.07137, 1.14451], [41.07067, 1.14484],
+                     [41.07046, 1.14475], [41.07053, 1.14426], [41.07032, 1.14421], [41.06968, 1.14507]]
+            .map { Coordinate(latitude: $0[0], longitude: $0[1]) }
+        let ring = try XCTUnwrap(MapWind.waterShape(at: pin, seaFacingDeg: 191.8, shore: shore, radiusM: 750))
+        XCTAssertTrue(inside(ring, 41.0690, 1.1385))      // the bay, 400 m south
+        XCTAssertFalse(inside(ring, 41.0745, 1.1385))     // the town behind the beach
+        XCTAssertFalse(inside(ring, 41.0735, 1.1330))     // land west, north of the shore
+    }
+
     func testLakeShoreAndFallbacks() throws {
         // A lake edge curving round the launch (a bay of the lake): the shape follows it.
         let pin = Coordinate(latitude: 44.9, longitude: 5.67)
