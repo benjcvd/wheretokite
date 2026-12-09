@@ -4594,25 +4594,25 @@
         }
       }
     },
-    "Models %lld to %lld knots" : {
-      "comment" : "VoiceOver, wind chart: lowest to highest weather model this hour",
+    "Possible wind %lld to %lld knots" : {
+      "comment" : "VoiceOver, wind chart: lowest to highest wind the weather models give this hour",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelos de %1$lld a %2$lld nudos"
+            "value" : "Viento posible de %1$lld a %2$lld nudos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modèles de %1$lld à %2$lld nœuds"
+            "value" : "Vent possible de %1$lld à %2$lld nœuds"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelos de %1$lld a %2$lld nós"
+            "value" : "Vento possível de %1$lld a %2$lld nós"
           }
         }
       }
@@ -10139,25 +10139,25 @@
         }
       }
     },
-    "Grey band: lowest to highest of the %lld models" : {
-      "comment" : "Wind chart legend: the grey band behind each bar spans the weather models' winds",
+    "Grey band: possible wind range" : {
+      "comment" : "Wind chart legend: the grey band behind each bar shows how low or high the wind could be, from the weather models (WHE-324)",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Banda gris: del más bajo al más alto de los %lld modelos"
+            "value" : "Banda gris: rango de viento posible"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bande grise : du plus bas au plus haut des %lld modèles"
+            "value" : "Bande grise : vent possible, du plus faible au plus fort"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faixa cinza: do menor ao maior dos %lld modelos"
+            "value" : "Faixa cinza: variação possível do vento"
           }
         }
       }
@@ -11202,6 +11202,144 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque na estrela na página de um spot para guardá-lo aqui. Você verá o vento em todos os seus favoritos num relance, estejam onde estiverem."
+          }
+        }
+      }
+    },
+    "open sea downwind" : {
+      "comment" : "Flag: this wind would carry a rider out to sea at this spot, from the measured coastline",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar abierto a sotavento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mer ouverte sous le vent"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar aberto a sotavento"
+          }
+        }
+      }
+    },
+    "wind over land, gusty" : {
+      "comment" : "Flag: a cross-cove wind that comes over land: safe, it blows onto land, but gusty",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "viento desde tierra, racheado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vent venant de la terre, rafaleux"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vento vindo da terra, com rajadas"
+          }
+        }
+      }
+    },
+    "Ring: where the wind comes from" : {
+      "comment" : "Spot map legend title: the coloured ring round the wind arrows",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anillo: de dónde viene el viento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anneau : d'où vient le vent"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anel: de onde vem o vento"
+          }
+        }
+      }
+    },
+    "Works here" : {
+      "comment" : "Spot map legend: green ring, winds the spot works in",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona aquí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marche ici"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona aqui"
+          }
+        }
+      }
+    },
+    "Side-offshore" : {
+      "comment" : "Spot map legend: orange ring, side-offshore winds",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-offshore"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-off"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side-offshore"
+          }
+        }
+      }
+    },
+    "No ring: offshore, don't go" : {
+      "comment" : "Spot map legend: no ring means offshore wind",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin anillo: offshore, no vayas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d'anneau : offshore, n'y va pas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem anel: offshore, não vá"
           }
         }
       }

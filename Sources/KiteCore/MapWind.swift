@@ -170,9 +170,35 @@ public enum MapWind {
     public static func waterShape(at spot: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
                                   radiusM: Double) -> [Coordinate]? {
         guard shore.count >= 2, radiusM > 0 else { return nil }
+        // A pin out in the sea (WHE-320: 135 spots, 15 near Barcelona, fell back to the wedge):
+        // cast from 15 m inland of the nearest shore point instead, as long as the water found
+        // still lies towards the sea (a jagged harbour trace can turn it inland: Calonge) and
+        // reaches open water (not a sliver between two bits of trace: Nags Head).
+        if let start = rayStart(pin: spot, seaFacingDeg: seaFacingDeg, shore: shore),
+           let ring = waterShape(from: start, seaFacingDeg: seaFacingDeg, shore: shore, radiusM: radiusM),
+           faces(ring, from: start, seaFacingDeg: seaFacingDeg),
+           ring.contains(where: { Geo.distanceKm(start, $0) * 1000 >= radiusM / 2 }) {
+            return ring
+        }
         // Rays start 15 m inland of the pin, so a pin right on the shore line (or a few metres
         // off it) still looks across the shore at the water.
-        let spot = Geo.destination(spot, bearingDeg: seaFacingDeg + 180, distanceM: 15)
+        return waterShape(from: Geo.destination(spot, bearingDeg: seaFacingDeg + 180, distanceM: 15),
+                          seaFacingDeg: seaFacingDeg, shore: shore, radiusM: radiusM)
+    }
+
+    /// The water bulks towards the sea: its centre lies within 75° of `seaFacingDeg` from `start`.
+    static func faces(_ ring: [Coordinate], from start: Coordinate, seaFacingDeg: Double) -> Bool {
+        let kx = cos(start.latitude * .pi / 180)
+        let x = ring.map { ($0.longitude - start.longitude) * kx }.reduce(0, +)
+        let y = ring.map { $0.latitude - start.latitude }.reduce(0, +)
+        guard x * x + y * y > 0 else { return false }
+        let bearing = atan2(x, y) * 180 / .pi
+        return Geo.angleDiff(bearing, seaFacingDeg) <= 75
+    }
+
+    /// `waterShape` with the rays cast from `spot`.
+    static func waterShape(from spot: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
+                           radiusM: Double) -> [Coordinate]? {
         // Flat metres around the launch: fine over a kilometre.
         let ky = 111_320.0, kx = 111_320.0 * cos(spot.latitude * .pi / 180)
         let pts = shore.map { (x: ($0.longitude - spot.longitude) * kx, y: ($0.latitude - spot.latitude) * ky) }
@@ -216,6 +242,37 @@ public enum MapWind {
         return run.map { at($0, lit[$0]!.far) } + run.reversed().map { at($0, lit[$0]!.near) }
     }
 
+    /// Where `waterShape` casts its rays from (WHE-320): 15 m landward of the nearest point of
+    /// the shore, across the nearest shore segment. Landward is the side of that segment facing
+    /// away from `seaFacingDeg` (the trace's direction isn't fixed by the build). Only for a pin
+    /// on the water side of that segment: a pin on land, a segment running along the facing (no
+    /// clear land side) or a shore more than `maxSnapM` away give nil (cast from behind the pin).
+    static func rayStart(pin: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
+                         insetM: Double = 15, maxSnapM: Double = 400) -> Coordinate? {
+        let ky = 111_320.0, kx = 111_320.0 * cos(pin.latitude * .pi / 180)
+        let pts = shore.map { (x: ($0.longitude - pin.longitude) * kx, y: ($0.latitude - pin.latitude) * ky) }
+        var best: (d: Double, x: Double, y: Double, ex: Double, ey: Double)?
+        for i in 0..<(pts.count - 1) {
+            let a = pts[i], b = pts[i + 1]
+            let ex = b.x - a.x, ey = b.y - a.y, len2 = ex * ex + ey * ey
+            guard len2 > 1e-9 else { continue }
+            let u = min(1, max(0, -(a.x * ex + a.y * ey) / len2))
+            let x = a.x + u * ex, y = a.y + u * ey, d = (x * x + y * y).squareRoot()
+            if best == nil || d < best!.d { best = (d, x, y, ex, ey) }
+        }
+        guard let n = best, n.d <= maxSnapM else { return nil }
+        let len = (n.ex * n.ex + n.ey * n.ey).squareRoot()
+        var nx = -n.ey / len, ny = n.ex / len                         // left of the segment
+        let fx = sin(seaFacingDeg * .pi / 180), fy = cos(seaFacingDeg * .pi / 180)
+        let dot = nx * fx + ny * fy
+        guard abs(dot) > 0.26 else { return nil }               // within ~15° of along-shore
+        if dot > 0 { nx = -nx; ny = -ny }                             // turn it to the land
+        // A pin on the land side already looks across the shore: keep the old start (WHE-305).
+        if -n.x * nx - n.y * ny >= 0 { return nil }
+        let x = n.x + nx * insetM, y = n.y + ny * insetM
+        return Coordinate(latitude: pin.latitude + y / ky, longitude: pin.longitude + x / kx)
+    }
+
     /// The open water as a wedge on the map, like the My spots dial (WHE-267): a pie slice
     /// `sectorDeg` wide centred on the way the beach faces, `radiusM` long. Half a disc for a
     /// straight beach (nil = 180), narrower for a cove, wider for a point, a full disc for a
@@ -244,5 +301,90 @@ extension Geo {
         let lat2 = asin(sin(lat1) * cos(d) + cos(lat1) * sin(d) * cos(b))
         let lon2 = lon1 + atan2(sin(b) * sin(d) * cos(lat1), cos(d) - sin(lat1) * sin(lat2))
         return Coordinate(latitude: lat2 * 180 / .pi, longitude: lon2 * 180 / .pi)
+    }
+}
+
+// MARK: - Wind sectors (WHE-301)
+
+extension MapWind {
+    /// How a wind direction sits for this rider at this spot, by the scorer's own rule.
+    public enum SectorKind: Sendable, Equatable {
+        /// Onshore to side-shore on at least one side: the direction can score.
+        case good
+        /// Scores only because the rider accepts side-offshore (orange on the map).
+        case sideOffshore
+        /// Offshore by the beach direction, but it blows across a cove onto land: safe, gusty
+        /// (WHE-266). Orange on the map.
+        case overLand
+    }
+
+    /// A run of wind directions (where the wind comes FROM, clockwise `fromDeg` → `toDeg`).
+    public struct WindSector: Sendable, Equatable {
+        public var fromDeg: Double
+        public var toDeg: Double
+        public var kind: SectorKind
+        public var widthDeg: Double { ((toDeg - fromDeg).truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360) }
+    }
+
+    /// Step of the sampling behind `windSectors`, degrees.
+    static let sectorStepDeg = 0.5
+
+    /// The kind of a wind from `directionDeg`, nil when it scores 0 on every side (offshore, or
+    /// open sea downwind). Asks the scorer itself, with a wind the rider's kite handles, so the
+    /// map follows the spot's measured shape (WHE-266) exactly as the score does.
+    public static func sectorKind(directionDeg: Double, sides: [SpotSide], scorer: Scorer) -> SectorKind? {
+        let h = scorer.score(scorer.directionProbe(directionDeg), sides: sides)
+        guard (h.directionFactor ?? 0) > 0, h.score > 0 else { return nil }
+        if h.flags.contains(Scorer.overLandFlag) { return .overLand }   // before the angle: it reads cross-shore
+        return (h.relativeAngle ?? 0) < scorer.rules.sideShoreMaxDeg ? .good : .sideOffshore
+    }
+
+    /// The wind directions this spot works in for this rider, as wedges for the map (WHE-301):
+    /// green where the scorer accepts the wind, orange where only side-offshore makes it work,
+    /// nothing where it is offshore. Sampled every half degree; a wedge only spans gaps between
+    /// two samples that both score, so it never claims a direction the score refuses. Empty
+    /// when the beach direction is unknown or every direction works (a small lake).
+    public static func windSectors(_ spot: Spot, scorer: Scorer) -> [WindSector] {
+        let sides = spot.allSides
+        guard !sides.isEmpty else { return [] }
+        let n = Int(360 / sectorStepDeg)
+        let kinds = (0..<n).map { sectorKind(directionDeg: Double($0) * sectorStepDeg, sides: sides, scorer: scorer) }
+        if kinds.allSatisfy({ $0 == .good }) || kinds.allSatisfy({ $0 == nil }) { return [] }
+        // Start where the kind changes, so no run straddles north.
+        let start = (0..<n).first { kinds[$0] != kinds[($0 - 1 + n) % n] }!
+        var out: [WindSector] = []
+        var i = 0
+        while i < n {
+            let k = kinds[(start + i) % n]
+            var j = i
+            while j + 1 < n, kinds[(start + j + 1) % n] == k { j += 1 }
+            if let k {
+                let from = Double((start + i) % n) * sectorStepDeg
+                let to = Double((start + j) % n) * sectorStepDeg
+                out.append(WindSector(fromDeg: from, toDeg: to, kind: k))
+            }
+            i = j + 1
+        }
+        // Neighbouring green and orange runs share a sample edge: close the half-degree gap
+        // between them by extending the orange run back to the green's last sample (both score).
+        return out.map { s in
+            guard s.kind != .good else { return s }
+            var s = s
+            let before = (s.fromDeg - sectorStepDeg + 360).truncatingRemainder(dividingBy: 360)
+            if out.contains(where: { $0.kind == .good && abs($0.toDeg - before) < 1e-9 }) { s.fromDeg = before }
+            let after = (s.toDeg + sectorStepDeg).truncatingRemainder(dividingBy: 360)
+            if out.contains(where: { $0.kind == .good && abs($0.fromDeg - after) < 1e-9 }) { s.toDeg = after }
+            return s
+        }
+    }
+
+    /// A wedge as a band on the map: the ring between `innerM` and `outerM` around the launch,
+    /// over the directions the wind comes from (so a wind that works has its arrow's tail in it).
+    public static func sectorBand(at spot: Coordinate, _ s: WindSector, innerM: Double, outerM: Double) -> [Coordinate] {
+        let width = max(sectorStepDeg, s.widthDeg)
+        let steps = max(2, Int((width / 4).rounded(.up)))
+        let bearings = (0...steps).map { s.fromDeg + width * Double($0) / Double(steps) }
+        return bearings.map { Geo.destination(spot, bearingDeg: $0, distanceM: outerM) }
+            + bearings.reversed().map { Geo.destination(spot, bearingDeg: $0, distanceM: innerM) }
     }
 }

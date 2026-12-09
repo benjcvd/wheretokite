@@ -60,7 +60,7 @@ final class RecommenderScaleTests: XCTestCase {
     }
 
     /// Wind 10…19 kn varying by spot index, so scores differ.
-    static func varied(_ s: Spot) -> Double { 10 + Double(Int(s.id.dropFirst())! * 7 % 10) }
+    @Sendable static func varied(_ s: Spot) -> Double { 10 + Double(Int(s.id.dropFirst())! * 7 % 10) }
 
     // MARK: Estimator
 
