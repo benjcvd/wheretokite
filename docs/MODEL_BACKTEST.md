@@ -1653,3 +1653,69 @@ App minus tuned: Go came true +4…+8 pts (intervals clear of 0 except day 3), k
 of a bias rather than by design); 3) re-tune the cut-offs on the beach-cell setup (Scoring change).
 Server: the chance now makes two Open-Meteo requests per search instead of one (new cache key for
 the ECMWF sea-cell request; no Worker code change).
+
+## WHE-326: gusts too low in strong wind (L'Escala, 9 Dec 2026)
+
+**In plain words.** The app's gust is the *average* of three models' gusts. On Friday 11 Dec at
+L'Escala, Météo-France's AROME reads 38 kn, ECMWF (sea cell) 23 kn and GFS (sea cell) 26 kn:
+the average is 29, which is exactly what the app shows. ECMWF and GFS make smoother, lower gusts
+than AROME, so averaging pulls the peak down. Measured gusts on past tramuntana days agree with
+Météo-France on its own, not with the average.
+
+**Friday 11 Dec, 14:00–16:00 (forecast fetched 9 Dec 23:30, kn, mean/gust):** MF seamless
+26/38 · AROME 1.3 km 31/39 · ECMWF sea 16/23 · GFS sea 25/26 → app 22/29. Windguru's 38–39 is
+AROME, same as ours before averaging (benchmark only, not evidence of accuracy).
+
+**Measured (3 s gusts, the WMO gust models aim at; 1 Sep → 8 Dec 2026, day 0).** Stations:
+Météo-France Leucate (42 m, cliff) and Torreilles (coast), Meteocat Roses (D4) and Sant Pere
+Pescador (U2). 53 station-days with a gust of 30 kn+, on 35 dates. Full tables:
+`tools/backtest/results/whe326.md`.
+
+| Gust estimate | Strongest gust of the day, bias (95 % by date) | Days ≥ 5 kn low | 30 kn+ hours caught | Forecast 30+ but measured < 25 |
+|---|---|---|---|---|
+| App today: mean of 3 | −3.6 (−4.7 … −2.7) | 16/53 | 66 % | 13 % |
+| **Météo-France alone** | −0.2 (−1.4 … +0.9) | 7/53 | 77 % | 15 % |
+| Highest of the 3 | +1.0 (0.0 … +1.9) | 2/53 | 86 % | 39 % |
+| AROME 1.3 km alone | +0.9 (−0.2 … +1.9) | 3/53 | 84 % | 21 % |
+| ECMWF alone | −4.7 | 25/53 | 48 % | 11 % |
+
+At the rider gust limits (daytime hours): beginner 25 kn, Météo-France gust catches 86 % of the
+hours measured over the limit vs 74 % today, with the same precision (91 % of its warnings had a
+measured gust within 5 kn of the limit). Intermediate 37 kn: 65 vs 63 %, only 54 hours, too few to
+call. "Highest of the 3" catches most, but 30–47 % of its warnings are clear false alarms (mostly
+GFS's sea-cell gusts): it would score 0 on days people can ride. Day 1 (previous day's run, MF and
+GFS only: ECMWF gusts aren't archived past day 0) gives the same ranking: mean −2.7, MF −0.5.
+
+**Three concrete days (strongest gust of the day, kn: measured / app / MF).** Leucate 22 Nov
+storm 59 / 52 / 61. Leucate 12 Nov 43 / 33 / 36 (both low, MF less). Torreilles 19 Nov
+42 / 41 / 53: here MF over-warned by 11 kn while the average was right. MF is not always better,
+it is better on average and much less often far too low.
+
+**Recommendation.**
+1. Gust = Météo-France's gust while it is in the mix (days 0–3), mean of ECMWF/GFS after, as today
+   **(recommended)**. Fixes the missing peaks without adding false alarms. Mean wind unchanged.
+2. Gust = highest of the models. Safest on paper, but about one warning in three is wrong.
+3. Keep the average.
+
+**What changes for riders (option 1).** Gusts read about 3–4 kn higher on strong days, up to
+9 kn on tramuntana days like Friday. At L'Escala on Friday an intermediate rider's hours go from
+"rideable" (29 kn gusts) to "too strong for your level" (38 > 37). The gust tolerance in
+`ScoringRules` was calibrated on the averaged gust; Météo-France's gust factor is a bit higher
+(median 1.57× the mean vs 1.50× here), so a few more hours get the "gusty" penalty. Scoring
+itself is not changed.
+
+**What could make this wrong.**
+- Truth leans on Leucate (34 of 53 strong station-days), a cliff-top mast in France. Without it
+  the conclusion holds (Torreilles: mean −2.9, MF 0.0; Roses: −4.0 vs +0.1), but the stations
+  near L'Escala are sheltered (Sant Pere reads 0.41× the forecast mean) and gave 1 strong day.
+- Gusts on the water are usually smaller than over land; station gusts may overstate what a rider
+  meets offshore. It would make MF's
+  false alarms slightly worse than measured here.
+- Meteocat's "ratxa màxima" averaging time isn't documented in the open data; Météo-France's FXI
+  (instantaneous) is ~10 kn above its 3 s gust and must not be used.
+- ECMWF checked at day 0 only; days 4+ untested (Go is held back there anyway).
+- Side finding: on Friday the "seamless" Météo-France series is AROME 2.5 km, not 1.3 km (on
+  Thursday it is 1.3 km). 1.3 km reads ~5 kn more mean wind on Friday. Not acted on here.
+
+**Reproduce:** `python3 tools/backtest/whe326.py --start 2026-09-01 --end 2026-12-08`
+(~5 min uncached, ~150 Open-Meteo calls).
