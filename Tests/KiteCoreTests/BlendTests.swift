@@ -19,6 +19,34 @@ final class BlendTests: XCTestCase {
         XCTAssertEqual(w.directionDeg, 90, accuracy: 1e-9)
     }
 
+    /// WHE-326, L'Escala 11 Dec 2026: Météo-France 38, ECMWF 23, GFS 26 kn. The mean (29) read
+    /// low against measured peaks; Météo-France's gust is used when it has one.
+    func testMeteoFranceGustWins() throws {
+        let m = ["meteofrance_seamless", "ecmwf_ifs", "gfs_seamless"]
+        let w = try XCTUnwrap(Blend.hour(series([
+            "wind_speed_10m_meteofrance_seamless": 26, "wind_speed_10m_ecmwf_ifs": 16, "wind_speed_10m_gfs_seamless": 24,
+            "wind_gusts_10m_meteofrance_seamless": 38, "wind_gusts_10m_ecmwf_ifs": 23, "wind_gusts_10m_gfs_seamless": 26,
+            "wind_direction_10m_meteofrance_seamless": 347, "wind_direction_10m_ecmwf_ifs": 352, "wind_direction_10m_gfs_seamless": 347,
+        ]), index: 0, models: m, localTime: "2026-12-11T14:00"))
+        XCTAssertEqual(w.speedKn, 22, accuracy: 1e-9)
+        XCTAssertEqual(w.gustKn, 38)
+        XCTAssertEqual(w.modelGustsKn, [38, 23, 26])
+        // Day 4+: Météo-France is skipped, the others' mean takes over.
+        let late = try XCTUnwrap(Blend.hour(series([
+            "wind_speed_10m_meteofrance_seamless": 26, "wind_speed_10m_ecmwf_ifs": 16, "wind_speed_10m_gfs_seamless": 24,
+            "wind_gusts_10m_meteofrance_seamless": 38, "wind_gusts_10m_ecmwf_ifs": 23, "wind_gusts_10m_gfs_seamless": 27,
+            "wind_direction_10m_meteofrance_seamless": 347, "wind_direction_10m_ecmwf_ifs": 352, "wind_direction_10m_gfs_seamless": 347,
+        ]), index: 0, models: m, localTime: "2026-12-14T14:00", skip: ["meteofrance_seamless"]))
+        XCTAssertEqual(late.gustKn, 25, accuracy: 1e-9)
+        // Météo-France without a gust value: the mean, not its mean wind.
+        let noGust = try XCTUnwrap(Blend.hour(series([
+            "wind_speed_10m_meteofrance_seamless": 20, "wind_speed_10m_ecmwf_ifs": 20,
+            "wind_gusts_10m_ecmwf_ifs": 30,
+            "wind_direction_10m_meteofrance_seamless": 90, "wind_direction_10m_ecmwf_ifs": 90,
+        ]), index: 0, models: ["meteofrance_seamless", "ecmwf_ifs"], localTime: "2026-12-11T14:00"))
+        XCTAssertEqual(noGust.gustKn, 25, accuracy: 1e-9)
+    }
+
     func testDirectionAcrossNorth() throws {
         let w = try XCTUnwrap(Blend.hour(series([
             "wind_speed_10m_a": 15, "wind_speed_10m_b": 15,

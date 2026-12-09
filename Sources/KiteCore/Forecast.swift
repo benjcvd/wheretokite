@@ -566,10 +566,17 @@ public struct OpenMeteoProvider: ForecastProvider {
     }
 }
 
-/// Several models' hours combined into one. Wind: mean speed and gusts, direction from the
-/// mean wind vector. Safety errs on the cautious side: the worst weather code and the highest
+/// Several models' hours combined into one. Wind: mean speed, direction from the mean wind
+/// vector; gusts from `gustModel` when it gave a gust this hour, else the mean of the models'
+/// gusts. Safety errs on the cautious side: the worst weather code and the highest
 /// CAPE of any model (a storm one model sees is a storm), mean rain.
 enum Blend {
+    /// WHE-326: Météo-France (AROME, then ARPEGE) makes the gusts that match the measured peaks;
+    /// ECMWF and GFS gusts are smooth, and averaging them in read 3.6 kn low on strong days
+    /// (L'Escala 11 Dec 2026: 38 / 23 / 26 kn → 29). It leaves the mix after day 3
+    /// (`lastDayByModel`), and the mean takes over.
+    static let gustModel = "meteofrance_seamless"
+
     /// `skip`: models left out of this hour (past their `lastDayByModel`), unless that would
     /// leave none.
     static func hour(_ series: [String: [Double?]], index i: Int, models: [String], localTime: String,
@@ -582,6 +589,7 @@ enum Blend {
         }
         var winds: [(speed: Double, gust: Double, dir: Double)] = []
         var used: [String] = []
+        var modelGust: Double?
         for (suffix, id) in zip(suffixes, models.count > 1 ? (kept.isEmpty ? models : kept) : models) {
             guard let s = series["wind_speed_10m" + suffix]?[safe: i] ?? nil,
                   let d = series["wind_direction_10m" + suffix]?[safe: i] ?? nil else { continue }
@@ -590,11 +598,14 @@ enum Blend {
             guard HourlyWind.isPlausible(speedKn: s, gustKn: g, directionDeg: d) else { continue }
             winds.append((s, g, d))
             used.append(id)
+            if id == gustModel, models.count > 1, (series["wind_gusts_10m" + suffix]?[safe: i] ?? nil) != nil {
+                modelGust = g
+            }
         }
         guard !winds.isEmpty else { return nil }
         let n = Double(winds.count)
         let speed = winds.map(\.speed).reduce(0, +) / n
-        let gust = winds.map(\.gust).reduce(0, +) / n
+        let gust = modelGust ?? winds.map(\.gust).reduce(0, +) / n
         let u = winds.map { $0.speed * sin($0.dir * .pi / 180) }.reduce(0, +)
         let v = winds.map { $0.speed * cos($0.dir * .pi / 180) }.reduce(0, +)
         let dir = (u == 0 && v == 0) ? winds[0].dir
@@ -675,7 +686,8 @@ public struct CachedForecastProvider: ForecastProvider {
         // spot that just got a rule (user spot edited) would reuse a tideless entry. "v3":
         // AROME + ICON on the beach cell, ECMWF on its sea cell (v3 had ECMWF on land).
         // "v6": each model's own wind kept per hour, for the model check (WHE-285).
-        let key = String(format: "v6_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
+        // "v7": gusts from Météo-France, not the mean of the models (WHE-326).
+        let key = String(format: "v7_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
             + (spot.tide == nil ? "" : "_tide")
             + (waves && OpenMeteoProvider.wantsWaves(spot) ? "_waves" : "")
         return directory.appendingPathComponent(key + ".json")

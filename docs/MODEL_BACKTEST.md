@@ -1719,3 +1719,33 @@ itself is not changed.
 
 **Reproduce:** `python3 tools/backtest/whe326.py --start 2026-09-01 --end 2026-12-08`
 (~5 min uncached, ~150 Open-Meteo calls).
+
+**Decision (Ben, 9 Dec):** "keep the one with the best results" → option 1, built: `Blend.gustModel`
+= `meteofrance_seamless`; phone cache key v7. Live check, Friday 11 Dec, L'Escala afternoon:
+gusts 36–38 kn (was 29), intermediate hours 14:00–16:00 now "too strong for level".
+
+## Which models the app uses, where and when (9 Dec 2026)
+
+Source: Open-Meteo only (through our Worker). Three models are read for every spot and mixed;
+the rider can also pick one model on the spot card.
+
+| Model | Grid | Where | Days ahead | Grid point | Mean wind | Gusts | Direction |
+|---|---|---|---|---|---|---|---|
+| Météo-France AROME | 1.3 km (2.5 km on some runs) | France, Catalonia, Balearics edge, Belgium, Channel coast (`AromeCoverage`) | 0 to ~1.5 | beach | ⅓ of the mix | **the gust** | ⅓ |
+| Météo-France ARPEGE | 11 km (Europe), 25 km (world) | everywhere, and after AROME runs out | to day 3 | beach | ⅓ | **the gust** | ⅓ |
+| ECMWF IFS | 9 km | everywhere | 0 to 6 | nearest sea cell | ⅓ (½ from day 4) | mean with GFS from day 4 | ⅓ |
+| GFS | 13–25 km | everywhere | 0 to 6 | nearest sea cell | ⅓ (½ from day 4) | mean with ECMWF from day 4 | ⅓ |
+
+Storms: the worst weather code and highest CAPE of any model. The chance badge uses the same
+three models (WHE-239).
+
+**Why not more or "better" models.** AROME 1.3 km, the model Windguru shows, is already in.
+Tested and dropped: ICON (D2 doesn't reach L'Escala, ICON-EU read low on our beaches), Open-Meteo
+"best match" (an unnamed, place-dependent model), AROME alone (+2.7 kn high on most masts,
+WHE-78), ECMWF ensemble (WHE-81). For mean wind the three-model mix beat every single model on
+every day ahead (WHE-87). For gusts, Météo-France alone wins (this section). ALADIN 2.3 km
+(on Windguru, likely AEMET's or another national service's run) isn't offered by Open-Meteo, so
+we can't test or use it; on Friday its gusts match AROME's, so it wouldn't change the answer.
+
+**Known gap.** On Friday Open-Meteo's Météo-France series is AROME 2.5 km, while the card says
+"AROME 1.3 km". 1.3 km reads ~5 kn more mean wind that day. Worth its own check.
