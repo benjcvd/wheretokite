@@ -717,3 +717,9 @@ Later on 9 Dec: 1.3 auto-released (live within ~24 h). Waiting on Ben's yes for 
 
 ## Product, 9 Dec 21:50: water zone when the pin is in the sea (WHE-320, review)
 The blue zone fell back to a straight wedge on 135 spots because their pin sits out in the sea, so every seaward ray started in the water. Rays now start just inland of the nearest shore point, with a check that keeps the old start when the result points inland or is a sliver (Calonge's jagged harbour trace stays a wedge until WHE-318 cleans the trace). 6 wedges left of 791. Version 1.4 (1) was uploaded to TestFlight from the command line: `xcodebuild -exportArchive` with `destination upload` works now (it used to fail with "Failed to Use Accounts"). Don't pipe it into `head`: that kills the upload.
+
+## 9 Dec, late: 1.3.1 ready
+
+The water-zone fix (WHE-320) is merged on local main with a map legend for the wind ring, as version 1.3.1 (1) (Ben wanted a patch number, not 1.4). Not pushed yet. Ben approved it on his phone; it was installed straight from the Mac with `devicectl`, because the TestFlight Internal group has no testers and CLI uploads skip the automatic hand-out. The 1.4 (1) build in TestFlight is dead: never attach it. Steps are in `docs/store/RELEASE_1.3.1.md`. Xcode's re-sorted `Localizable.xcstrings` on main was set aside (copy in `/tmp/Localizable.main-uncommitted.xcstrings`; it only held stale markers).
+
+Weekend forecast check against Windy's model comparison (Leucate, Sat 12 and Sun 13): our blend sits inside the spread of the models on Saturday and about 2–3 kn above their middle on Sunday, which the app already flags as uncertain. Our ECMWF-only run reads 22–23 kn where Windy's ECMWF shows 17–21: worth a look by Forecast accuracy (grid point or resolution).
