@@ -364,8 +364,8 @@ struct SpotDetailView: View {
                             .foregroundStyle(Color.gray.opacity(0.3))
                             .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                             .accessibilityLabel(Text(verbatim: "\(h.wind.hour)h"))
-                            .accessibilityValue(Text("Models \(Int(r.lowerBound.rounded())) to \(Int(r.upperBound.rounded())) knots",
-                                                     comment: "VoiceOver, wind chart: lowest to highest weather model this hour"))
+                            .accessibilityValue(Text("Possible wind \(Int(r.lowerBound.rounded())) to \(Int(r.upperBound.rounded())) knots",
+                                                     comment: "VoiceOver, wind chart: lowest to highest wind the weather models give this hour"))
                     }
                 }
                 ForEach(rec.hours, id: \.wind.localTime) { h in
@@ -392,13 +392,14 @@ struct SpotDetailView: View {
             .frame(height: 190)
             WindFitLegend(fits: Set(rec.hours.map { $0.windFit(for: chartKite) }), noGoLabel: noGoLegend)
             if modelBandCount > 1 {
-                // WHE-242: the band says what it is where it's drawn.
+                // WHE-242: the band says what it is where it's drawn. WHE-324: in rider words, not
+                // "lowest to highest of the N models".
                 HStack(spacing: 4) {
                     RoundedRectangle(cornerRadius: 2, style: .continuous)
                         .fill(Color.gray.opacity(0.3))
                         .frame(width: 12, height: 8)
-                    Text("Grey band: lowest to highest of the \(modelBandCount) models",
-                         comment: "Wind chart legend: the grey band behind each bar spans the weather models' winds")
+                    Text("Grey band: possible wind range",
+                         comment: "Wind chart legend: the grey band behind each bar shows how low or high the wind could be, from the weather models (WHE-324)")
                 }
                 .font(.caption2)
                 .foregroundStyle(.secondary)
