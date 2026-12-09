@@ -4594,25 +4594,25 @@
         }
       }
     },
-    "Models %lld to %lld knots" : {
-      "comment" : "VoiceOver, wind chart: lowest to highest weather model this hour",
+    "Possible wind %lld to %lld knots" : {
+      "comment" : "VoiceOver, wind chart: lowest to highest wind the weather models give this hour",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelos de %1$lld a %2$lld nudos"
+            "value" : "Viento posible de %1$lld a %2$lld nudos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modèles de %1$lld à %2$lld nœuds"
+            "value" : "Vent possible de %1$lld à %2$lld nœuds"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelos de %1$lld a %2$lld nós"
+            "value" : "Vento possível de %1$lld a %2$lld nós"
           }
         }
       }
@@ -10139,25 +10139,25 @@
         }
       }
     },
-    "Grey band: lowest to highest of the %lld models" : {
-      "comment" : "Wind chart legend: the grey band behind each bar spans the weather models' winds",
+    "Grey band: possible wind range" : {
+      "comment" : "Wind chart legend: the grey band behind each bar shows how low or high the wind could be, from the weather models (WHE-324)",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Banda gris: del más bajo al más alto de los %lld modelos"
+            "value" : "Banda gris: rango de viento posible"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bande grise : du plus bas au plus haut des %lld modèles"
+            "value" : "Bande grise : vent possible, du plus faible au plus fort"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faixa cinza: do menor ao maior dos %lld modelos"
+            "value" : "Faixa cinza: variação possível do vento"
           }
         }
       }
