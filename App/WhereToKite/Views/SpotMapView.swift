@@ -329,6 +329,8 @@ struct SpotMapScreen: View {
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("spotMapModelFan")
                 }
+                MapRingLegend()
+                    .accessibilityIdentifier("spotMapRingLegend")
                 if rec.hours.count > 1 {
                     Slider(value: $index, in: 0...Double(rec.hours.count - 1), step: 1) {
                         Text("Hour")
@@ -345,6 +347,33 @@ struct SpotMapScreen: View {
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .padding(.horizontal)
             .padding(.bottom, 8)
+        }
+    }
+}
+
+/// What the ring round the arrows' tails and the blue zone mean (Ben, 9 Dec): the ring is
+/// read where the wind comes from, green where the spot works, orange side-offshore, none offshore.
+private struct MapRingLegend: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Ring: where the wind comes from", comment: "Spot map legend title: the coloured ring round the wind arrows")
+                .foregroundStyle(.secondary)
+            FlowLayout(spacing: 12) {
+                swatch(ShoreAngleStyle.good, Text("Works here", comment: "Spot map legend: green ring, winds the spot works in"))
+                swatch(.orange, Text("Side-offshore", comment: "Spot map legend: orange ring, side-offshore winds"))
+                swatch(SpotWindOverlay.waterBlue, Text("Water", comment: "Spot map legend: the blue zone is the water near the launch"))
+            }
+            Text("No ring: offshore, don't go", comment: "Spot map legend: no ring means offshore wind")
+                .foregroundStyle(.secondary)
+        }
+        .font(.caption)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func swatch(_ color: Color, _ label: Text) -> some View {
+        HStack(spacing: 5) {
+            Circle().fill(color).frame(width: 9, height: 9)
+            label
         }
     }
 }
