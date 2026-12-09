@@ -696,3 +696,7 @@ My spots. Screens in `docs/review/whe306/`.
 
 ## Product, 5 Dec: scheduled forecast scan (WHE-303, review)
 A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and searches read it first. Measured ~5,600 Open-Meteo calls a day, so the 4 h fallback isn't needed. Most of the saving comes from dropping sunrise/sunset from the ECMWF+GFS request (the app never reads them there); grid-cell grouping only saves 13 % because Météo-France's 1.3 km cells are rarely shared. It's off until the Lead creates the SCAN KV namespace and uncomments the blocks at the end of `server/wrangler.toml`. Watch the 10 ms CPU limit on the slice with the densest tile. Evidence: `docs/review/whe303/README.md`.
+
+## Lead, 9 Dec 17:35: 1.3 approved
+
+1.3 (2) was approved by Apple on 9 Dec (archive built by the Lead, uploaded and submitted by Ben). The scan is confirmed working (90 areas, 525 spots, refreshed every 3 h, no quota alert). LaLiga blocks need no work: the 3 s fallback to Open-Meteo already covers them, and Ben accepts the rest. Reports do arrive (#6, #8 were Ben's tests from 1.2); the app still says "sent" when the server drops a report after accepting it (not carded, Ben's call). Pro: [plan](PRO_STRATEGY.md) waits for Ben's picks (WHE-317). Product's Xcode 27 clean-up (WHE-237) is still unmerged on `atlas/product`. Main has local docs commits not pushed.
