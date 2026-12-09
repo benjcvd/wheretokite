@@ -1151,12 +1151,12 @@ private struct WindFitLegend: View {
 private struct DirectionsSheet: View {
     let spot: Spot
     @Environment(\.dismiss) private var dismiss
-    @ScaledMetric(relativeTo: .body) private var tile: CGFloat = 44
+    @ScaledMetric(relativeTo: .body) private var tile: CGFloat = 56
     @State private var contentHeight: CGFloat = 380
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Get directions with").font(.title3.bold())
                     Text(spot.name).font(.subheadline).foregroundStyle(.secondary)
@@ -1180,7 +1180,7 @@ private struct DirectionsSheet: View {
 
                 Button("Cancel", role: .cancel) { dismiss() }
                     .font(.body.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .frame(maxWidth: .infinity, minHeight: 52)
                     .padding(.top, 4)
             }
             .padding(.horizontal, 20)
@@ -1197,13 +1197,13 @@ private struct DirectionsSheet: View {
     private func row(_ app: MapsApp) -> some View {
         HStack(spacing: 14) {
             Image(systemName: app.symbol)
-                .font(.title3.weight(.semibold))
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(width: tile, height: tile)
                 .background(tint(app).gradient, in: RoundedRectangle(cornerRadius: tile * 0.24, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(app.title).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                Text(app.title).font(.title3.weight(.semibold)).foregroundStyle(.primary)
                 Text(app.caption).font(.subheadline).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1212,9 +1212,9 @@ private struct DirectionsSheet: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .frame(minHeight: 68)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 18)
+        .frame(minHeight: 92)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
