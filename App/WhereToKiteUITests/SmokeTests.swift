@@ -598,7 +598,7 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "model-spot-page")
     }
 
-    /// WHE-325: Directions opens a sheet with the three maps apps as big rows, at normal and
+    /// WHE-325: Directions offers the three maps apps, at normal and
     /// accessibility text sizes. Snapshots: directions, directions-xl.
     @MainActor
     func testDirectionsChoice() throws {

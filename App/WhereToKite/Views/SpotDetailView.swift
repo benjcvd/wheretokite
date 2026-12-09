@@ -12,7 +12,6 @@ struct SpotDetailView: View {
     /// Kite whose range the wind chart shows (nil = the suggested kite).
     @State private var chartKiteSize: Double?
     @State private var showMap = false
-    @State private var showDirections = false
     /// Hours whose model winds are open (WHE-243: tap a row with the badge).
     @State private var openHours: Set<String> = []
     @Environment(FeedbackStore.self) private var feedback
@@ -94,7 +93,6 @@ struct SpotDetailView: View {
         .safeAreaInset(edge: .bottom) { directionsButton }
         .sheet(isPresented: $showScoreInfo) { ScoreInfoSheet(rec: rec) }
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
-        .sheet(isPresented: $showDirections) { DirectionsSheet(spot: rec.spot) }
         .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
         .toolbar(.hidden, for: .tabBar)
@@ -697,9 +695,16 @@ struct SpotDetailView: View {
 
     /// Directions asks which maps app to use on every tap (Ben's call: no remembered choice).
     /// Google and Waze links open their app when installed, the website otherwise.
-    /// WHE-325: a sheet with big rows instead of the small system menu.
     private var directionsButton: some View {
-        Button { showDirections = true } label: {
+        Menu {
+            Section("Get directions with") {
+                ForEach(MapsApp.allCases) { app in
+                    Button(app.title) {
+                        app.open(name: rec.spot.name, latitude: rec.spot.latitude, longitude: rec.spot.longitude)
+                    }
+                }
+            }
+        } label: {
             Label("Directions", systemImage: "car.fill")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -1144,39 +1149,5 @@ private struct WindFitLegend: View {
                 Text(f == .noGo ? noGoLabel : f.label)
             }
         }
-    }
-}
-
-/// WHE-325: the maps app choice as a plain list in a half-height sheet (Ben: simple, nothing
-/// fancy). One row per app, the app's name beside a small symbol.
-private struct DirectionsSheet: View {
-    let spot: Spot
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(MapsApp.allCases) { app in
-                        Button {
-                            app.open(name: spot.name, latitude: spot.latitude, longitude: spot.longitude)
-                            dismiss()
-                        } label: {
-                            Label(app.title, systemImage: app.symbol)
-                                .foregroundStyle(.primary)
-                        }
-                        .accessibilityIdentifier("directions-\(app.rawValue)")
-                    }
-                } footer: {
-                    Text("Google Maps and Waze open their website if the app isn't installed.")
-                }
-            }
-            .navigationTitle("Get directions with")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-            }
-        }
-        .presentationDetents([.medium, .large])
     }
 }

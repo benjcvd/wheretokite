@@ -19,15 +19,6 @@ enum MapsApp: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Plain SF Symbol for the row (not the brands' logos).
-    var symbol: String {
-        switch self {
-        case .apple: "map.fill"
-        case .google: "mappin.and.ellipse"
-        case .waze: "car.fill"
-        }
-    }
-
     /// Google's public directions link, driving, to the spot's pin. iOS hands it to the
     /// Google Maps app when it's installed (universal link), Safari otherwise. No origin:
     /// Google starts from the rider's current position.

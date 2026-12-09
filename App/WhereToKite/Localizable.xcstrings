@@ -11343,29 +11343,6 @@
           }
         }
       }
-    },
-    "Google Maps and Waze open their website if the app isn't installed." : {
-      "comment" : "Directions sheet footer (universal links)",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google Maps y Waze abren su web si la app no está instalada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google Maps et Waze ouvrent leur site web si l'app n'est pas installée."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Google Maps e o Waze abrem o site se o app não estiver instalado."
-          }
-        }
-      }
     }
   },
   "version" : "1.0"
