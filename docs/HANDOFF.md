@@ -3,6 +3,13 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Lead, 9 Dec (resume here)
+- Catalogue rebuilt locally (the CI run kept hitting its 2 h limit) and pushed: 795 spots. It drops Hungary (Siófok archived), and phones refuse a download that loses a country compared with their bundled list. So 1.3 build 1 must never ship: the build number is now 1.3 (2), CI is green, and Ben archives and submits build 2 (WHE-307).
+- WHE-303 forecast scan is live (Worker c1a7c919, SCAN KV 87afa4d7…, cron every 3 h from 01:00 UTC, 7 countries, about 8,700 Open-Meteo calls a day). Not yet seen running: check the logs for scan_slice lines, X-Scan-Hits > 0 on a Spain search and the daily call count. Lever if the quota bites: SCAN_SLOW_COUNTRIES="GB". Rollback: `npx wrangler rollback`.
+- Gotcha: Xcode's licence needs re-accepting (`sudo xcodebuild -license`, Ben only). Until then git, python3 and swift fail; prefix commands with `DEVELOPER_DIR=/Library/Developer/CommandLineTools` (swift test still fails: no XCTest there, so CI runs the tests).
+- Gotcha: /v1/forecast rejects forecast_days; use start_date/end_date in test requests.
+- WHE-311 parked by Ben. Product is on the Xcode 27 work and has been told to merge main.
+
 ## Working with Ben
 - Ben is the kite domain expert (rides around Barcelona). Claude builds the code and explains
   the decisions; Ben decides on spots, rules and product.
@@ -649,6 +656,15 @@ The forecast now always asks for today to +6 whatever day is searched, so every 
 WHE-239's poor Morocco Go rate came from the airports, not the forecast. Against satellite wind over the sea (Copernicus ASCAT, free, no account), Dakhla airport reads 3.6 kn above the sea and Essaouira 3.5 kn below. At the spots Morocco ties Spain/France. Over open sea the models read about 1.5 kn high off Morocco, partly the satellite's own bias over cold water. Recommendation: change nothing, keeping Ben's one-model-set rule. Report: docs/MODEL_BACKTEST.md (WHE-241 section). Tools: tools/backtest/ascat.py (reads single cells remotely through netCDF4; use processes, not threads) and whe241.py.
 On iOS 26 the glass Start button is see-through, so the disclaimer showed behind it while scrolling. Bottom accept buttons now sit on a solid strip (`acceptBar()`), also used by the terms sheet. The "No spot in reach" text names the start point the result was searched from (`SearchModel.resultStart`), not one picked since. In review.
 
+## Product, 27 Nov: app open outside Europe (WHE-255)
+The engine and app no longer assume Europe and Morocco. The out-of-coverage message lists
+what the catalogue covers (Europe as one area, then each other country), so a new country
+appears in it as soon as its spots ship. The road check has separate mainlands for the
+Americas, Australia and North Africa up to Egypt and Sinai, and Météo-France is labelled
+ARPEGE 25 km outside Europe. Still open before the US launch: the forecast blend and
+confidence outside Europe (Forecast accuracy), and the US spots themselves.
+
+**WHE-237 (27 Nov):** Xcode 27 (27.2) is out and Apple requires the iOS 27 SDK for uploads from April 2027. CI's macOS jobs now run on GitHub's `xcode-27` runner label (labels are per Xcode version, not per macOS); the first push proves it. Ben's Mac still has Xcode 26.6: release archives keep using it until he installs Xcode 27, then the local build, UI tests and any deprecation fixes follow.
 ## Product, 3 Dec: Brazilian Portuguese (WHE-257)
 
 The app ships a fourth language, `pt-BR` (informal "você", kite terms kept in English as Brazilian riders use them, "terral" next to offshore where it helps). It's the first region-coded localization, so Me → Language now matches ids by language as well as exactly. The store text (section 3d of the App Store doc) promises Brazil spots: paste it only once WHE-259 is live. In review for the wording.
@@ -667,3 +683,43 @@ own day and session, with no drive limit (KiteCore `SearchRequest.anyDistance`: 
 island or drive filter). Start point, water and weather follow the Kite tab. Favorites live on
 the phone only, so privacy texts don't change. Open question for Ben: 4th tab vs a section in
 My spots. Screens in `docs/review/whe306/`.
+
+## Product, 5 Dec: scheduled forecast scan (WHE-303, review)
+A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and searches read it first. Measured ~5,600 Open-Meteo calls a day, so the 4 h fallback isn't needed. Most of the saving comes from dropping sunrise/sunset from the ECMWF+GFS request (the app never reads them there); grid-cell grouping only saves 13 % because Météo-France's 1.3 km cells are rarely shared. It's off until the Lead creates the SCAN KV namespace and uncomments the blocks at the end of `server/wrangler.toml`. Watch the 10 ms CPU limit on the slice with the densest tile. Evidence: `docs/review/whe303/README.md`.
+## Lead, 5 Dec 21:25: one phone build with everything validated
+- Test builds had been per ticket, so Ben never saw the pieces together (the chart fix WHE-312 was only on its own build). Merged into main locally: Product (WHE-306 favourites, 309 gusts tag, 312 chart above the hours plus dots), Spot improvement (WHE-300 beach length), France Med (WHE-298), WHE-302 and 308 (Before you go). Conflicts: SpotDetailView order is now chart, hours, Before you go. In FR-mediterranean.csv I kept France Med's pins and notes and added 308's column. Engine 242 tests green, catalogue clean (795 spots).
+- Phone: full catalogue bundled with generatedAt 2026-12-31, debug build installed via devicectl, `Data/spots.json` restored. Left out: WHE-301 (shape scoring, waits on Ben's OK on the gust penalty) and WHE-303 (timer, server).
+- Lesson: from now on, install one combined build from main, not one per ticket.
+
+## Lead, 5 Dec 21:45: 1.3 (1) archived
+- Merged WHE-301 (wind wedges and shape scoring; it only bites once WHE-313 writes the shape fields into the catalogue). Engine 250, server 69, app 47 tests, all green. Version 1.3 (1), What's New in docs/store/RELEASE_1.3.md, archived in the Organizer.
+- `git push origin main` was blocked by the auto-mode permission guard (twice today), so main is 220+ commits ahead of origin. The archive bundles the old committed `Data/spots.json`; riders get the notes and new countries from the server once CI rebuilds after the push. The Worker deploy (WHE-291 attestation, WHE-284 tile cache) must go out before 1.3 is live.
+
+## Lead, 5 Dec 21:55: pushed and deployed
+- Ben said push and deploy. Main pushed (7951e31). Worker f7242a68 deployed after a local 100-spot check (200, then 100/100 cache hits). The deploy skill's sample request is stale: the server wants `start_date`/`end_date`/`timezone=auto`/`models`, not `forecast_days`.
+- Gotcha: right after the deploy the Worker seemed dead from this Mac. It was the LaLiga block in Spain (188.114.96.5 and .97.5 unreachable). Checking with `curl --resolve <host>:443:104.18.32.1` showed it was fine. I rolled back for nothing, then restored f7242a68. Live repeated requests show 0/100 shared-cache hits: the Cache API does nothing on workers.dev, as WHE-284 expected until the custom domain arrives. New card about the Spain block.
+
+## Lead, 8 Dec: resume point
+- **1.3**: main pushed, Worker f7242a68 live, 1.3 (1) archived. Waiting on Ben to upload, test one report from TestFlight and submit (WHE-307). **The catalogue build for the 1.3 push was cancelled**: rerun `gh workflow run catalog-build.yml` first thing and watch it. Until it passes, riders don't get US/AU/EG/ZA/MX, the Before you go notes, shore traces or the WHE-304 directions.
+- **Open decisions for Ben**: WHE-311 (next good day free, my pick: yes), WHE-303 (timer scan of FR/ES/PT/MA, built by Product, waits on his OK and a deploy). WHE-313 (Spot improvement writes the spot-shape fields so WHE-301's cove/spit scoring takes effect) is todo.
+- **New risk**: WHE-314, the LaLiga Cloudflare block in Spain. The server is unreachable from Spanish providers on match nights.
+- **Gotchas**: install ONE combined build from main on Ben's phone, never per ticket (he missed the WHE-312 fix that way). `git push` can be blocked by the auto-mode guard unless Ben says so explicitly in that message. The deploy skill's sample request is stale (use start_date/end_date/timezone=auto/models=best_match). Live shared cache shows 0 hits on workers.dev (expected until the custom domain). `.git/info/attributes` makes HANDOFF merge with union.
+
+## Product, 5 Dec: scheduled forecast scan (WHE-303, review)
+A Worker cron now fetches FR, ES, PT and MA (339 spots) every 3 h into KV, and searches read it first. Measured ~5,600 Open-Meteo calls a day, so the 4 h fallback isn't needed. Most of the saving comes from dropping sunrise/sunset from the ECMWF+GFS request (the app never reads them there); grid-cell grouping only saves 13 % because Météo-France's 1.3 km cells are rarely shared. It's off until the Lead creates the SCAN KV namespace and uncomments the blocks at the end of `server/wrangler.toml`. Watch the 10 ms CPU limit on the slice with the densest tile. Evidence: `docs/review/whe303/README.md`.
+
+**WHE-237 done (9 Dec):** this Mac now runs macOS 27.2.1 with Xcode 27.2 (Xcode 27.2 needs macOS 26.6+; the licence must be accepted once or even git stops working). The app builds with the iOS 27 SDK without warnings after small main-actor/Sendable fixes. iOS 27's accessibility reports a `DisclosureGroup` header as a disclosure triangle, not a button, which may matter for UI test queries. `testKiteSwitchOnWindChart` is flaky against the live forecast. The spot-map slider and Not kiteable UI tests fail on iOS 26.5 too: separate card.
+## Lead, 9 Dec 17:35: 1.3 approved
+
+1.3 (2) was approved by Apple on 9 Dec (archive built by the Lead, uploaded and submitted by Ben). The scan is confirmed working (90 areas, 525 spots, refreshed every 3 h, no quota alert). LaLiga blocks need no work: the 3 s fallback to Open-Meteo already covers them, and Ben accepts the rest. Reports do arrive (#6, #8 were Ben's tests from 1.2); the app still says "sent" when the server drops a report after accepting it (not carded, Ben's call). Pro: [plan](PRO_STRATEGY.md) waits for Ben's picks (WHE-317). Product's Xcode 27 clean-up (WHE-237) is still unmerged on `atlas/product`. Main has local docs commits not pushed.
+
+Later on 9 Dec: 1.3 auto-released (live within ~24 h). Waiting on Ben's yes for three small things asked twice: push main's local docs commits, merge `atlas/product` (Xcode 27 clean-up, WHE-237) into main, close test issues #6 and #8. Gotchas: Cloudflare dashboard in Chrome isn't signed in, and the wrangler OAuth token can't read Workers Logs (observability API says auth error), so past server logs are out of reach; `wrangler tail` works live only. Agents can archive the iOS app themselves (`xcodebuild archive … -allowProvisioningUpdates` into `~/Library/Developer/Xcode/Archives/<date>/`); the upload stays with Ben.
+
+## Product, 9 Dec 21:50: water zone when the pin is in the sea (WHE-320, review)
+The blue zone fell back to a straight wedge on 135 spots because their pin sits out in the sea, so every seaward ray started in the water. Rays now start just inland of the nearest shore point, with a check that keeps the old start when the result points inland or is a sliver (Calonge's jagged harbour trace stays a wedge until WHE-318 cleans the trace). 6 wedges left of 791. Version 1.4 (1) was uploaded to TestFlight from the command line: `xcodebuild -exportArchive` with `destination upload` works now (it used to fail with "Failed to Use Accounts"). Don't pipe it into `head`: that kills the upload.
+
+## 9 Dec, late: 1.3.1 ready
+
+The water-zone fix (WHE-320) is merged on local main with a map legend for the wind ring, as version 1.3.1 (1) (Ben wanted a patch number, not 1.4). Not pushed yet. Ben approved it on his phone; it was installed straight from the Mac with `devicectl`, because the TestFlight Internal group has no testers and CLI uploads skip the automatic hand-out. The 1.4 (1) build in TestFlight is dead: never attach it. Steps are in `docs/store/RELEASE_1.3.1.md`. Xcode's re-sorted `Localizable.xcstrings` on main was set aside (copy in `/tmp/Localizable.main-uncommitted.xcstrings`; it only held stale markers).
+
+Weekend forecast check against Windy's model comparison (Leucate, Sat 12 and Sun 13): our blend sits inside the spread of the models on Saturday and about 2–3 kn above their middle on Sunday, which the app already flags as uncertain. Our ECMWF-only run reads 22–23 kn where Windy's ECMWF shows 17–21: worth a look by Forecast accuracy (grid point or resolution).

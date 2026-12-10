@@ -23,7 +23,7 @@ import json
 s = json.load(open("Data/spots.json"))["spots"][:100]
 print("latitude=" + ",".join(f"{x['latitude']:.4f}" for x in s)
       + "&longitude=" + ",".join(f"{x['longitude']:.4f}" for x in s)
-      + "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&forecast_days=2&wind_speed_unit=kn")
+      + "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&start_date=" + __import__("datetime").date.today().isoformat() + "&wind_speed_unit=kn")
 EOF
 curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" -D - -X POST \
   -H "Content-Type: application/x-www-form-urlencoded" --data @/tmp/body.txt \

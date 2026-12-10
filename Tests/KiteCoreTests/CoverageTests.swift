@@ -43,6 +43,26 @@ final class CoverageTests: XCTestCase {
         XCTAssertEqual(CoverageArea.areas(of: []), [])
     }
 
+    /// WHE-315: outside Europe a country is named with its regions when there are few, so a
+    /// Californian isn't told "United States" is covered when only the Outer Banks are.
+    func testCoverageNamesTheRegionsOfAPartlyCoveredCountry() {
+        func s(_ country: String, _ region: String?) -> Spot {
+            var spot = Spot(id: UUID().uuidString, name: "x", latitude: 0, longitude: 0, seaFacingDeg: 0)
+            spot.country = country
+            spot.region = region
+            return spot
+        }
+        let au = ["Queensland", "Queensland", "Perth", "Melbourne", "Sydney"].map { s("AU", $0) }
+        let areas = CoverageArea.areas(of: [s("FR", "Bretagne"), s("FR", "Var")] + au
+            + [s("US", "Outer Banks NC"), s("US", "Outer Banks NC"), s("EG", "Red Sea"), s("EG", "Red Sea"),
+               s("EG", "Sinai"), s("MX", "Yucatán"), s("MX", nil)])
+        XCTAssertEqual(areas, [.europe,
+                               .country("AU"),                                  // 4 regions: name the country
+                               .country("EG", regions: ["Red Sea", "Sinai"]),   // most spots first
+                               .country("MX"),                                  // a spot without a region
+                               .country("US", regions: ["Outer Banks NC"])])
+    }
+
     /// A rider on the Outer Banks with US spots in the catalogue gets results, not the coverage message.
     func testStartNearNewCountryIsCovered() async throws {
         var capeHatteras = Spot(id: "us-hatteras", name: "Cape Hatteras", latitude: 35.25, longitude: -75.53, seaFacingDeg: 90)
