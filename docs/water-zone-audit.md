@@ -20,3 +20,12 @@ then add this check to the build). That is WHE-318's job (same code); this card 
 ## Next, once WHE-318 lands
 Rebuild, rerun the audit, then review the remaining flags by region with satellite imagery
 (real wrong stretch, inland-lake outlines, sand bars with two sides).
+
+## Update 10 Dec: what WHE-318 found
+WHE-318 closed with a different main cause: pins sitting in the sea (135 spots, 15 near Barcelona).
+The drawing fix (WHE-320, in 1.3.1) handles it for the whole catalogue, and pin snapping for the
+rest is WHE-321 (pipeline). So the catalogue-wide pin problem needs no separate pass here.
+
+The groyne / jetty hairpins above (185 spots) are a separate, still unverified suspicion: nobody
+has looked at them in the app yet. Check 5 samples (nl-westkapelle, it-torre-canne,
+gb-beadnell-bay, nl-strand-horst, L'Escala) in the simulator on 1.3.1 before changing any code.
