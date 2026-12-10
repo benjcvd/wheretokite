@@ -170,9 +170,35 @@ public enum MapWind {
     public static func waterShape(at spot: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
                                   radiusM: Double) -> [Coordinate]? {
         guard shore.count >= 2, radiusM > 0 else { return nil }
+        // A pin out in the sea (WHE-320: 135 spots, 15 near Barcelona, fell back to the wedge):
+        // cast from 15 m inland of the nearest shore point instead, as long as the water found
+        // still lies towards the sea (a jagged harbour trace can turn it inland: Calonge) and
+        // reaches open water (not a sliver between two bits of trace: Nags Head).
+        if let start = rayStart(pin: spot, seaFacingDeg: seaFacingDeg, shore: shore),
+           let ring = waterShape(from: start, seaFacingDeg: seaFacingDeg, shore: shore, radiusM: radiusM),
+           faces(ring, from: start, seaFacingDeg: seaFacingDeg),
+           ring.contains(where: { Geo.distanceKm(start, $0) * 1000 >= radiusM / 2 }) {
+            return ring
+        }
         // Rays start 15 m inland of the pin, so a pin right on the shore line (or a few metres
         // off it) still looks across the shore at the water.
-        let spot = Geo.destination(spot, bearingDeg: seaFacingDeg + 180, distanceM: 15)
+        return waterShape(from: Geo.destination(spot, bearingDeg: seaFacingDeg + 180, distanceM: 15),
+                          seaFacingDeg: seaFacingDeg, shore: shore, radiusM: radiusM)
+    }
+
+    /// The water bulks towards the sea: its centre lies within 75° of `seaFacingDeg` from `start`.
+    static func faces(_ ring: [Coordinate], from start: Coordinate, seaFacingDeg: Double) -> Bool {
+        let kx = cos(start.latitude * .pi / 180)
+        let x = ring.map { ($0.longitude - start.longitude) * kx }.reduce(0, +)
+        let y = ring.map { $0.latitude - start.latitude }.reduce(0, +)
+        guard x * x + y * y > 0 else { return false }
+        let bearing = atan2(x, y) * 180 / .pi
+        return Geo.angleDiff(bearing, seaFacingDeg) <= 75
+    }
+
+    /// `waterShape` with the rays cast from `spot`.
+    static func waterShape(from spot: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
+                           radiusM: Double) -> [Coordinate]? {
         // Flat metres around the launch: fine over a kilometre.
         let ky = 111_320.0, kx = 111_320.0 * cos(spot.latitude * .pi / 180)
         let pts = shore.map { (x: ($0.longitude - spot.longitude) * kx, y: ($0.latitude - spot.latitude) * ky) }
@@ -214,6 +240,37 @@ public enum MapWind {
         let run = (0..<count).map { (lo + $0) % n }
         func at(_ i: Int, _ d: Double) -> Coordinate { Geo.destination(spot, bearingDeg: Double(i) * step, distanceM: d) }
         return run.map { at($0, lit[$0]!.far) } + run.reversed().map { at($0, lit[$0]!.near) }
+    }
+
+    /// Where `waterShape` casts its rays from (WHE-320): 15 m landward of the nearest point of
+    /// the shore, across the nearest shore segment. Landward is the side of that segment facing
+    /// away from `seaFacingDeg` (the trace's direction isn't fixed by the build). Only for a pin
+    /// on the water side of that segment: a pin on land, a segment running along the facing (no
+    /// clear land side) or a shore more than `maxSnapM` away give nil (cast from behind the pin).
+    static func rayStart(pin: Coordinate, seaFacingDeg: Double, shore: [Coordinate],
+                         insetM: Double = 15, maxSnapM: Double = 400) -> Coordinate? {
+        let ky = 111_320.0, kx = 111_320.0 * cos(pin.latitude * .pi / 180)
+        let pts = shore.map { (x: ($0.longitude - pin.longitude) * kx, y: ($0.latitude - pin.latitude) * ky) }
+        var best: (d: Double, x: Double, y: Double, ex: Double, ey: Double)?
+        for i in 0..<(pts.count - 1) {
+            let a = pts[i], b = pts[i + 1]
+            let ex = b.x - a.x, ey = b.y - a.y, len2 = ex * ex + ey * ey
+            guard len2 > 1e-9 else { continue }
+            let u = min(1, max(0, -(a.x * ex + a.y * ey) / len2))
+            let x = a.x + u * ex, y = a.y + u * ey, d = (x * x + y * y).squareRoot()
+            if best == nil || d < best!.d { best = (d, x, y, ex, ey) }
+        }
+        guard let n = best, n.d <= maxSnapM else { return nil }
+        let len = (n.ex * n.ex + n.ey * n.ey).squareRoot()
+        var nx = -n.ey / len, ny = n.ex / len                         // left of the segment
+        let fx = sin(seaFacingDeg * .pi / 180), fy = cos(seaFacingDeg * .pi / 180)
+        let dot = nx * fx + ny * fy
+        guard abs(dot) > 0.26 else { return nil }               // within ~15° of along-shore
+        if dot > 0 { nx = -nx; ny = -ny }                             // turn it to the land
+        // A pin on the land side already looks across the shore: keep the old start (WHE-305).
+        if -n.x * nx - n.y * ny >= 0 { return nil }
+        let x = n.x + nx * insetM, y = n.y + ny * insetM
+        return Coordinate(latitude: pin.latitude + y / ky, longitude: pin.longitude + x / kx)
     }
 
     /// The open water as a wedge on the map, like the My spots dial (WHE-267): a pie slice

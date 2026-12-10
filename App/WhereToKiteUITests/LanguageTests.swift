@@ -35,7 +35,7 @@ final class LanguageTests: XCTestCase {
         XCTAssertTrue(shows(openPicker(app), "Same as iPhone"), "still on Spanish after going back")
     }
 
-    private func openPicker(_ app: XCUIApplication) -> XCUIElement {
+    @MainActor private func openPicker(_ app: XCUIApplication) -> XCUIElement {
         XCTAssertTrue(app.tabBars.buttons["Me"].waitForExistence(timeout: 5))
         app.tabBars.buttons["Me"].tap()
         let picker = app.buttons["languagePicker"]
@@ -44,7 +44,7 @@ final class LanguageTests: XCTestCase {
         return picker
     }
 
-    private func shows(_ picker: XCUIElement, _ text: String) -> Bool {
+    @MainActor private func shows(_ picker: XCUIElement, _ text: String) -> Bool {
         picker.label.contains(text) || (picker.value as? String)?.contains(text) == true
     }
 }
