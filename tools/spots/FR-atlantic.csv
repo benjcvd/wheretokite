@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # France: North Sea, Channel, Atlantic coasts and northern / western inland lakes — format: tools/spots/README.md
 FR,Côte d'Opale,Malo-les-Bains (Dunkerque),sea,osm:w520745148,N,"Dunkerque Flysurfing Club beach; wide sand flats at low tide, shared with sand yachts and wingers. Local guides say 1 Jul–31 Aug the kite zone shrinks to about 500 m west of the Terminus lifeguard post (prefect's order, text not found: ask the town), the dune zone east towards Leffrinckoucke stays open all year. Short chop in strong wind; offshore and gusty in south wind. Also: Bray-Dunes 12 km east.",,,,
 FR,Côte d'Opale,Les Hemmes de Marck,sea,osm:n7141980706,N,"Very wide gently sloping beach (sand-yacht base on it), flattish water behind sandbanks; best in NW to NE winds, quiet, good for freeride and beginners. Platier d'Oye nature reserve nearby: stay on the beach. Also: Calais – Blériot-Plage 8 km west; Gravelines – Petit-Fort-Philippe 12 km east.",,,,

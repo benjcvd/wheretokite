@@ -1,9 +1,13 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Latvia — format: tools/spots/README.md
-LV,Rīga,Rīga – Vakarbuļļi,sea,osm:r12637847,NW,"Riga's main kite beach (Daugavgrīva): wide sandy beach, shallow, wind waves in onshore winds. Also: Jūrmala beaches (e.g. Bulduri) on the Gulf of Riga, shallow sandbars.",,,,
+LV,Rīga,Rīga – Vecāķi,sea,osm:w1037955484,N,"Riga's best-documented kite beach on the Gulf of Riga, reached by train and a short walk through the pines. Works in N, NE and NW wind; best in spring and autumn. Check local rules in the summer bathing season.",,,,
 LV,Kurzeme,Liepāja,sea,q:Liepāja,W,"Open Baltic beach: waves in W winds, for confident riders in strong wind.",,,,
 LV,Kurzeme,Ventspils,sea,q:Ventspils pludmale,W,"Open Baltic beach south of the harbour mole: waves in W winds.",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: near a kept spot — secondary beach near Riga Vakarbuļļi (kept), mentioned in its notes
-LV,Rīga,Jūrmala – Bulduri,sea,q:Bulduru pludmale,N,"Long sandy beach on the Gulf of Riga: shallow sandbars, small waves.",,,pro,
+# archived: no kite source found (only bathing-beach listings), so not rideable until a local source says otherwise (WHE-198)
+LV,Rīga,Jūrmala – Bulduri,sea,q:Bulduru pludmale,N,"Long sandy beach on the Gulf of Riga: shallow sandbars, small waves.",,,archived,
+LV,Kurzeme,Pāvilosta,sea,osm:w157860142,W,"Small west-coast town between Liepāja and Ventspils, known for surf, windsurf and kite: chop and small to medium waves, piers either side of the river mouth. Intermediate and up; best May to September.",,,pro,
+# archived: no kite source found for this beach (Blue Flag bathing beach per the city guides); kiters ride Vecāķi, Daugavgrīva and Bolderāja shores (WHE-198)
+LV,Rīga,Rīga – Vakarbuļļi,sea,osm:w120031448,NW,"Blue Flag bathing beach at Daugavgrīva. No kite page names it, so it is archived until a local source confirms kiting.",,,archived,

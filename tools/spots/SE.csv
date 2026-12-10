@@ -1,16 +1,18 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Sweden — format: tools/spots/README.md
-# Not web-verified: well-known spots from general knowledge, pinned with OSM kite / beach features.
+# Validated 21 Nov 2026 (WHE-196), see docs/validation/se-no.md
 # Halland
-SE,Halland,Varberg – Apelviken,sea,osm:r13068283,SW,"Sweden's best-known surf bay: waves in SW–W winds, rocks at the edges. Kite zone; keep clear of surfers and bathers.",,,,
-SE,Halland,Mellbystrand,sea,osm:r10230257,W,"Very long, shallow sand beach on Laholmsbukten; flat to small waves, good for learning. Summer bathing zones.",,,,
+SE,Halland,Varberg – Apelviken,sea,osm:r13068283,SW,"Sweden's best-known west-coast surf bay, shared by kiters, surfers and windsurfers; Surfers Center at the south end. Waves in SW–NW winds, rocks at the edges. No official kite zone found: keep clear of surfers and bathers.",,,,
+SE,Halland,Mellbystrand,sea,osm:r10230257,W,"Very long shallow sand beach on Laholmsbukten, flat water to small waves, any level. Works in SW–NW winds. IKO school (Mellby Kite) on site. Check the local bathing zones in summer.",,,,
 # Skåne
-SE,Skåne,Skanör,sea,osm:w28640699,W,"Shallow sandbars off Falsterbonäset, flat to choppy; all levels. Seal and bird protection areas on the reefs.",,,,
-SE,Skåne,Kämpinge,sea,osm:w28640654,S,"Shallow sandy bay on the Baltic side of Höllviken, flat water close in; good for learning.",,,,
-SE,Skåne,Lomma,sea,osm:w69072856,W,"Shallow beach on Lommabukten, flat to choppy; popular with Malmö kiters. Kite zone outside the bathing area. Also: Malmö – Ribersborg city beach (shallow and flat, summer bathing zones).",,,,
+# archived: Skanör-Höll nature reserve bans kitesurfing all year in its marine parts and Falsterbohalvöns havsområde bans it in marked zones; kite-ban map not read, assume the worst (WHE-196, 21 Nov 2026)
+SE,Skåne,Skanör,sea,osm:w28640699,W,"Shallow sandbars off Falsterbonäset, flat to choppy; all levels. Seal and bird protection areas on the reefs.",,,archived,
+# archived: Kämpinge strandbad lies partly inside Falsterbohalvöns havsområde reserve, which bans kitesurfing all year in marked zones; kite-ban map not read, assume the worst (WHE-196, 21 Nov 2026)
+SE,Skåne,Kämpinge,sea,osm:w28640654,S,"Shallow sandy bay on the Baltic side of Höllviken, flat water close in; good for learning.",,,archived,
+SE,Skåne,Lomma,sea,osm:w69072856,W,"Shallow beach on Lommabukten, flat to choppy. SW–NW winds. Kite school (Kite.se) at Lomma Beach House; the municipality names Lomma beach and Habo Ljung as its kite places. Keep clear of bathers. Also: Malmö – Ribersborg city beach (archived).",,,,
 # Baltic islands
-SE,Kalmar,Öland – Böda,sea,osm:w1537654612,E,"Long sand beach on Böda bay, northern Öland; shallow, flat to small waves in easterlies.",,,,
-SE,Gotland,Gotland – Tofta,sea,osm:w116575228,W,"Long sand beach south of Visby, shallow; flat to small waves in westerlies.",,,,
+SE,Kalmar,Öland – Böda,sea,osm:w1537654612,E,"Long shallow sand beach on Böda bay, northern Öland; flat to small waves, 0.5–1 m swell when onshore in strong winds. No school at Böda (schools are in the south of the island); guides only.",,,,
+SE,Gotland,Gotland – Tofta,sea,osm:w116575228,W,"Large bay south of Visby, shallow; SW and NW winds are side-shore and give a good beach break. Gotlands Kiteskola on the island. A posted no-surf zone and many families in summer: go elsewhere if crowded.",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: near a kept spot — ~10 km from Lomma (kept), mentioned in its notes

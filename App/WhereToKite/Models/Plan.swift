@@ -32,11 +32,13 @@ struct Entitlements: Equatable {
     var proSpots: Bool = true
     /// "Next good window": when the searched day is poor, the next day in the week that works.
     var nextWindow: Bool = false
+    /// Grade on one forecast model instead of the tested mix (WHE-240).
+    var pickModel: Bool = false
 
     static let free = Entitlements(maxDriveMinutes: 180, forecastDays: 4, maxUserSpots: 1, maxResults: 5,
                                    scoreWeights: false, advancedSpotSettings: true)
     static let pro = Entitlements(maxDriveMinutes: nil, forecastDays: 7, maxUserSpots: nil, maxResults: nil,
-                                  scoreWeights: true, advancedSpotSettings: true, nextWindow: true)
+                                  scoreWeights: true, advancedSpotSettings: true, nextWindow: true, pickModel: true)
 }
 
 @MainActor @Observable
@@ -61,6 +63,8 @@ final class PlanStore {
 
     init() {
         #if DEBUG
+        // A fresh install state starts free: the saved development unlock would leak from one UI test to the next.
+        if ProcessInfo.processInfo.arguments.contains("-resetProfile") { UserDefaults.standard.removeObject(forKey: Self.debugKey) }
         isPro = ProcessInfo.processInfo.arguments.contains("-unlockPro")
             || UserDefaults.standard.bool(forKey: Self.debugKey)
         #else
@@ -77,6 +81,15 @@ final class PlanStore {
     /// Pro is visible in the UI (locks, Pro sheet, "+N more" line).
     var showsPro: Bool { Self.mode == .proComingSoon || Self.mode == .proForSale }
 
+    /// How many kiteable spots the results list and map show; nil = all of them.
+    /// The plan's cap only applies while Pro is visible: with Pro hidden (v1, `.freeOnly`)
+    /// there is no "+N more" line, so a cap would silently drop good spots (WHE-272).
+    var resultCap: Int? { Self.resultCap(entitlements, showsPro: showsPro) }
+
+    nonisolated static func resultCap(_ e: Entitlements, showsPro: Bool) -> Int? {
+        showsPro ? e.maxResults : nil
+    }
+
     /// Search options within the plan: drive capped, day kept within the plan's forecast days.
     func clamp(_ options: SearchOptions) -> SearchOptions {
         var o = options
@@ -84,6 +97,11 @@ final class PlanStore {
         let days = DayOption.next(entitlements.forecastDays).map(\.id)
         if !days.contains(o.day), let first = days.first { o.day = first }
         return o
+    }
+
+    /// The model the search grades on: the rider's choice with Pro, else the mix.
+    func windModel(_ chosen: WindModel) -> WindModel {
+        entitlements.pickModel ? chosen : .mix
     }
 
     /// The profile used for scoring: without the weights feature, default weights.
@@ -123,6 +141,7 @@ struct ProSheet: View {
         ("list.number", String(localized: "Every spot"), String(localized: "The full ranking and map (top 5 free).")),
         ("mappin.and.ellipse", String(localized: "Unlimited own spots"), String(localized: "Add all your secret spots (1 free).")),
         ("slider.horizontal.3", String(localized: "What matters to you"), String(localized: "Weigh wind strength, steadiness, direction and drive your way.")),
+        ("cloud.sun.fill", String(localized: "Your forecast model"), String(localized: "Grade spots on Météo-France, ECMWF or GFS alone instead of our mix.")),
     ]
 
     var body: some View {

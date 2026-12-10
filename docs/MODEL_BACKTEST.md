@@ -1,7 +1,186 @@
-# Which forecast model predicts the real wind best? (WHE-58, WHE-61, WHE-72, WHE-78, WHE-81, WHE-84, WHE-86, WHE-80, WHE-88, WHE-87, WHE-79, WHE-218, WHE-239)
+# Which forecast model predicts the real wind best? (WHE-58, WHE-61, WHE-72, WHE-78, WHE-81, WHE-84, WHE-86, WHE-80, WHE-88, WHE-87, WHE-79, WHE-218, WHE-239, WHE-241, WHE-256)
 
 27 Oct 2026. The question: should the app keep Open-Meteo's "best match" model on the offshore
 grid cell, or use another model, a mix, or the beach cell?
+
+## Forecast models outside Europe: the US, Brazil, Australia (WHE-256, 3 Dec): keep today's mix
+
+**In plain words.** The worry was that outside Europe the app quietly falls back to two models
+with an untested chance badge. I replayed 15 Aug → 30 Nov at 23 spots (11 US, 5 Brazil, 7
+Australia, hand-placed for this study) against 29 official stations, with forecasts made 0–5 days
+ahead, 11 models and 5 mixes.
+- **Météo-France doesn't drop out abroad (measured).** It switches to its world model (ARPEGE
+  World, 25 km). In the US the GFS part is NOAA's 3 km HRRR model for the first 2 days. So the
+  app still blends three models everywhere.
+- **No other mix wins (measured, 26 trusted pairs, days 1–3).** Dropping Météo-France, or adding
+  the ECMWF AI model, ICON or the UK Met Office model, all score the same as today's mix within
+  the noise: kite-day score (CSI) 0.65–0.66, ±0.01.
+- **Region by region it pulls both ways.** Without Météo-France, Brazil and Australia get a bit
+  better (+0.03 CSI each, intervals clear of zero), and the US gets a bit worse (−0.02). On its
+  own the world model is the weakest one in Brazil (+2.6 kn too high) and Australia (−3.1 kn too
+  low), but averaging with the other two hides most of that.
+- **The chance badge holds abroad (measured).** At trusted stations a Go came true 87–88 % of the
+  time in the US, 92–95 % in Brazil and 93–96 % in Australia on days 0–3, against 84–85 % in Europe.
+  It errs on the safe side: in Australia it catches only about a third of kite days, because the
+  mix reads 1.6 kn low there.
+- **Bad stations were the first trap (measured).** The two Outer Banks airports read about half
+  the wind. On 17 Oct they had 10–19 kn while Duck pier and the Hatteras Coast Guard station
+  measured 25–36 kn and the forecast said 33. With them, the US Go looked like 78 %. Without
+  them it's 87–88 %.
+
+**Decided (Ben, 3 Dec): option 1, keep today's mix everywhere.** Recommendation was: change nothing for the US, Brazil or Australia launch. It keeps one model set
+everywhere, as you asked, and nothing beats it beyond the noise.
+
+### Options
+
+1. **Keep today's mix and chance numbers everywhere (recommended).** Tie with every alternative.
+   The Go promise holds in all three regions.
+2. Drop Météo-France where it's only its 25 km world model, i.e. outside its Europe models. Brazil
+   and Australia +0.03 CSI, US −0.02, pooled +0.01 (−0.00…+0.02): a tie. It would also need a
+   model rule keyed on coverage in KiteCore.
+3. Add the ECMWF AI model (AIFS) as a fourth model. Brazil +0.05, Australia +0.02, US 0.00:
+   promising, but it isn't tested in Europe yet. Worth its own card after launch.
+
+### Results, trusted stations, days 1–3 (same spot-days for every mix)
+
+| Mix | Bias (kn) | Mean abs error | Go days caught | False gos | CSI | CSI vs today (95 %) |
+|---|---|---|---|---|---|---|
+| Today: MF + ECMWF + GFS | −0.3 | 2.9 | 78 % | 20 % | 0.65 | – |
+| ECMWF + GFS | +0.2 | 2.9 | 81 % | 22 % | 0.66 | +0.01 (−0.00…+0.02) |
+| ECMWF + GFS + AIFS | −0.6 | 2.7 | 77 % | 18 % | 0.66 | +0.01 (+0.00…+0.02) |
+| ECMWF + GFS + ICON | −0.5 | 2.8 | 76 % | 18 % | 0.65 | +0.00 (−0.01…+0.01) |
+| ECMWF + GFS + UKMO | −0.2 | 2.9 | 78 % | 20 % | 0.65 | −0.00 (−0.01…+0.01) |
+
+Per region, without Météo-France: US −0.02 (−0.03…−0.00), Brazil +0.03 (+0.01…+0.06),
+Australia +0.03 (+0.01…+0.05). Today and days 4–5 tell the same story. From day 4 the app
+already drops Météo-France, so there today's mix *is* ECMWF + GFS.
+
+**Chance badge, trusted stations, shipped numbers (Go came true, 95 %):** US 88 % (84–91) days
+0–1, 87 % (83–90) days 2–3; Brazil 95 % / 92 %; Australia 96 % / 93 %. Kite days caught by a
+Go: US 52–58 %, Brazil 72–74 %, Australia 34–36 %.
+
+**Places worth knowing (measured, app mix, days 1–3):**
+- Melbourne reads 4 kn low at both the St Kilda harbour station and Fawkner Beacon out in the bay.
+- Adelaide (−2.9 kn) and Garden Island off Perth (−3.1) also read low.
+- Perth City Beach (Swanbourne, 2 km) reads +1.9 kn high, and the forecast catches 98 % of kite days there.
+- Cumbuco: 0.0 kn bias, CSI 0.98 (trade winds, easy).
+- Maui and Oahu: CSI 0.74–0.85.
+
+The full tables are in [whe256 results](tools/backtest/results/whe256.md).
+
+### What could make this wrong
+
+- **Brazil is judged on airports only**, 5–28 km from the beaches. Brazil's station service
+  didn't answer, and its coastal station reports come only twice a day. Cumbuco's station is 28 km
+  away. A satellite check like Morocco's (WHE-241) would firm this up.
+- **US NBM looks best at sheltered airports because it's tuned on those very airports.** That's a
+  circular check. At water-side stations it was worse (CSI 0.37 vs 0.64), so I left it out.
+- **Three doubtful stations are left out of "trusted"** (two Outer Banks airports and Fort Point
+  under the Golden Gate Bridge, where August afternoons average 11 kn). Including them lowers the
+  US Go to 78–79 % but changes no ranking between mixes.
+- **One season only:** northern autumn and southern spring. Brazil's windy season and Perth's
+  sea-breeze season are in; Hawaii's summer trades and Crissy Field's summer are only partly in.
+- **The spot positions are mine, not the catalogue's.** When these countries are added, the
+  pipeline will place the spots from OpenStreetMap, which can shift the grid cells.
+- Three spots had no usable data (Jericoacoara and Búzios airports, Redcliffe station) and were dropped.
+
+### Reproduce
+
+```sh
+python3 tools/backtest/whe256.py --fetch          # ~1,100 Open-Meteo archive requests + stations
+BACKTEST_OFFLINE=1 python3 tools/backtest/whe256.py > tools/backtest/results/whe256.md
+```
+
+## Go in Morocco, judged by satellite wind over the sea (WHE-241, 30 Nov): the airports were the problem, change nothing
+
+**In plain words.** WHE-239 said a Go in Morocco came true only 65–74 % of the time, against
+85 % in Spain and France. That figure leaned on two airports. I swapped them for wind that
+satellites measure over the sea itself (Metop ASCAT, open Copernicus data, the same yardstick in
+every country) and compared Morocco, the Canaries and Spain/France side by side.
+- **The airports were wrong in opposite directions (measured).** At the same moment, Dakhla
+  airport read 3.6 kn *more* than the sea and Essaouira airport 3.5 kn *less*. The app's forecast
+  for the spot matched the sea at both (+0.1 and 0.0 kn). So the 65–74 % says more about the
+  airports than the forecast.
+- **At the spots, Morocco is as good as Europe, within the noise.** When the app's forecast for a
+  Moroccan spot said 15 kn or more, the sea nearby had 12 kn or more 88 % of the time
+  (Spain/France 94 %; difference −6 points, interval −15…+2: a tie). The forecast's level matches
+  the sea (−0.1 kn).
+- **Over open sea, the models do run a little hot off Morocco (measured, partly explained).**
+  Read at the satellite's own point 20–25 km out, they are 1.5 kn above the measurement (Spain/France
+  −0.1, Canaries +0.6), and a "15 kn" there comes true 87 % of the time against 95–97 %. Part of this
+  is the satellite itself, I think: over Morocco's cold upwelling water it reads a few tenths of a
+  m/s low.
+
+**Your rule holds: one model set everywhere, and there's nothing Morocco-specific to fix.** A
+universal "stricter Go where the forecast is coarse" would hurt the Canaries most. They are just as
+far outside Météo-France's 1.3 km model, yet a Go there comes true 97–99 % of the time.
+
+**Recommendation.**
+1. **Change nothing (recommended).** Go stays as it is in Morocco. Don't use airport-only
+   numbers for Go reliability again: in the report, Morocco's abroad line now points here.
+2. Lower Go in Morocco only. That's a country switch you ruled out, and the at-spot numbers don't
+   justify it.
+3. A stricter Go everywhere outside AROME. It would cost the Canaries real Go days to buy about
+   5 points in Morocco.
+
+### Evidence
+
+Period 8 Aug – 16 Nov 2026 (same as WHE-239), 27 spots: 10 in Morocco, 4 in the Canaries, 13 in
+Spain/France. Truth: Copernicus Marine L3 scatterometer wind (stress-equivalent 10 m), nearest sea
+cell that passed quality control. Forecast: the app's mix (Météo-France seamless beach cell to day
+3, ECMWF 9 km and GFS sea cells), Open-Meteo Previous Runs, interpolated to the pass minute. Hit
+rates: 90 % intervals, bootstrapped by date. Scripts `tools/backtest/ascat.py` and
+`tools/backtest/whe241.py`, full output in `tools/backtest/results/whe241.md`.
+
+Metop ASCAT, 12.5 km grid, passes about 10 UTC, days ahead 1–3:
+
+| Region | passes (dates) | sea point, median km out | App forecast at spot − sea (kn) | Forecast ≥ 15 → sea ≥ 12 | Models at sea point − sea | Same, models at sea point |
+|---|---|---|---|---|---|---|
+| Morocco | 1,921 (101) | 25 | −0.1 (−0.4…+0.4) | 88 % (79…95) | +1.5 | 87 % (81…92) |
+| Canaries | 747 (81) | 19 | −2.0 | 99 % (97…100) | +0.6 | 97 % (95…99) |
+| Spain/France | 2,462 (100) | 22 | −2.9 | 94 % (90…97) | −0.1 | 95 % (92…97) |
+
+HY-2C (25 km grid, any hour, so afternoons too, but 60–75 km out) tells the same story: models
+at the sea point read +1.3 kn off Morocco, +0.2 Canaries, +0.3 Spain/France, and the forecast at
+the spot is level with the sea in Morocco (+0.2).
+
+Why the "forecast at spot − sea" column isn't a skill score: near the beach the wind really is
+weaker than 20 km out, and the app reads beach cells. Europe's −2.9 kn is mostly that. Morocco's
+trade wind loses less on the way in (or the models put less loss in). The models-at-sea-point
+columns compare like with like.
+
+Airports against the sea at the same Metop pass (day 1): Dakhla GMMH (70 passes) +3.6 kn,
+Essaouira GMMI (47) −3.5 kn. Forecast minus sea at those spots: +0.1 and 0.0.
+
+Per spot: Tangier Cap Spartel is the outlier (forecast at spot 3.7 kn under the sea, models at
+the sea point −1.1 kn, only 45 passes). The Strait funnels the wind and the models underplay it,
+as at Tarifa (−5.3 kn at the spot).
+
+### Three passes, by hand
+
+- **Sidi Kaouki, 25 Oct 10:54 UTC:** spot forecast 11.1 kn, sea 19.6, models at the sea point
+  19.1. The models had the sea right, and the beach cell reads much lighter. A rider would have
+  had more than the app showed.
+- **Dakhla, 18 Sep 10:22 UTC:** all four Dakhla spots forecast 15–16 kn, sea 4.7–6.6, models at
+  the sea point 13–15. A real miss by every model. It counts four times because the four spots
+  share almost the same sea point.
+- **Essaouira:** over the period the airport reads 3.5 kn below the sea, the main reason WHE-239
+  found "forecast too high" there.
+
+### What could make this wrong
+
+- **Morning only, for the sharp data.** Metop passes at about 10–11 local time. Moroccan
+  afternoons (thermal boost) are only covered by HY-2C, which is coarser and further out.
+- **20–25 km out is not the beach.** The satellite can't see the last stretch, which is where
+  Dakhla's lagoon and Essaouira's bay change the wind. The lagoon spots are measured on the ocean
+  side of the peninsula.
+- **The satellite's own bias.** Stress-equivalent wind runs low in stable air over cold water
+  (Morocco, and less so the Canaries), which inflates "models too high" there by an amount I can't
+  measure here.
+- **A proxy, not the app's Go.** "Forecast ≥ 15 → sea ≥ 12 at one moment" stands in for the
+  chance badge and the best 2 h window. It's fair across regions, but it isn't the WHE-239 metric.
+- **Few independent cases.** The four Dakhla spots share sea points, and 100 days give one
+  season (late summer to autumn), without spring.
 
 ## One model set for the wind shown and the wind check (WHE-239, 19 Nov): switch, it's a tie
 
@@ -91,7 +270,7 @@ the spot) in the Netherlands, airport METARs at Paros, Karpathos, Rhodes and Nax
 
 The forecast mix itself holds up abroad: a tie in the Netherlands, clearly better in Greece.
 Morocco is poor for every model, but the truth there is weak: both airports are inland of the kite
-beaches, and Dakhla's lagoon wind isn't the city's. On days 0, 2 and 3 the abroad differences are inside
+beaches, and Dakhla's lagoon wind isn't the city's. WHE-241 checked it against satellite wind over the sea: the airports err by ±3.5 kn in opposite directions, and Morocco ties with Europe ([WHE-241](#go-in-morocco-judged-by-satellite-wind-over-the-sea-whe-241-30-nov-the-airports-were-the-problem-change-nothing)). On days 0, 2 and 3 the abroad differences are inside
 the noise, except Morocco at +3 (−19…−5).
 
 ### Three days, by hand (day-ahead forecast)

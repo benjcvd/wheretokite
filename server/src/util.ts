@@ -57,8 +57,22 @@ export interface CachedEntry {
 
 /** Key-value cache of response bodies (keys are URLs). */
 export interface Cache {
+  /** Memory tier, then the shared tier (remembered in memory when found there). */
   get(key: string): Promise<CachedEntry | undefined>;
+  /** Both tiers. */
   put(key: string, entry: CachedEntry, ttlSeconds: number): Promise<void>;
+  /** Memory tier only: free, no subrequest. */
+  getLocal(key: string): CachedEntry | undefined;
+  putLocal(key: string, entry: CachedEntry, ttlSeconds: number): void;
+  /** Shared tier only, not remembered in memory (for large grouped entries). */
+  getShared(key: string): Promise<CachedEntry | undefined>;
+  putShared(key: string, entry: CachedEntry, ttlSeconds: number): Promise<void>;
+}
+
+/** Cache API calls one request may make, lookups and stores counted apart. */
+export interface EdgeBudget {
+  reads: number;
+  writes: number;
 }
 
 /**
@@ -71,7 +85,7 @@ export interface Cache {
 export class TieredCache implements Cache {
   private memory = new Map<string, CachedEntry & { expiresAt: number }>();
   /** Edge (Cache API) operations left for the current request; Infinity = no limit. */
-  private edgeBudget = Infinity;
+  private budget: EdgeBudget = { reads: Infinity, writes: Infinity };
 
   constructor(
     private edge: globalThis.Cache | undefined,
@@ -80,49 +94,59 @@ export class TieredCache implements Cache {
   ) {}
 
   /**
-   * A view for one request that shares the memory tier but makes at most `edgeOps` Cache API
-   * calls: each one counts as a subrequest, and Workers allow 50 per request on the free plan
-   * (1000 paid). Past the budget, lookups are misses and stores stay in memory.
+   * A view for one request that shares the memory tier but makes at most `budget.reads` lookups
+   * and `budget.writes` stores in the Cache API: each call counts as a subrequest, and Workers
+   * allow 50 per request on the free plan (1000 paid). Separate budgets, so lookups can never
+   * starve the stores (WHE-284). Past a budget, lookups are misses and stores stay in memory.
    */
-  forRequest(edgeOps: number): TieredCache {
+  forRequest(budget: EdgeBudget): TieredCache {
     const view = Object.create(this) as TieredCache;
-    view.edgeBudget = edgeOps;
+    view.budget = { ...budget };
     return view;
   }
 
-  private takeEdge(): globalThis.Cache | undefined {
-    if (!this.edge || this.edgeBudget <= 0) return undefined;
-    this.edgeBudget -= 1;
+  private takeEdge(kind: keyof EdgeBudget): globalThis.Cache | undefined {
+    if (!this.edge || this.budget[kind] <= 0) return undefined;
+    this.budget[kind] -= 1;
     return this.edge;
   }
 
-  async get(key: string): Promise<CachedEntry | undefined> {
+  getLocal(key: string): CachedEntry | undefined {
     const m = this.memory.get(key);
-    if (m) {
-      this.memory.delete(key);
-      if (m.expiresAt > this.now()) {
-        this.memory.set(key, m); // most recently used goes last
-        return m;
-      }
+    if (!m) return undefined;
+    this.memory.delete(key);
+    if (m.expiresAt <= this.now()) return undefined;
+    this.memory.set(key, m); // most recently used goes last
+    return m;
+  }
+
+  putLocal(key: string, entry: CachedEntry, ttlSeconds: number): void {
+    this.memory.delete(key);
+    this.memory.set(key, { ...entry, expiresAt: entry.fetchedAt + ttlSeconds * 1000 });
+    while (this.memory.size > this.maxEntries) {
+      this.memory.delete(this.memory.keys().next().value!);
     }
-    const edge = this.takeEdge();
-    if (!edge) return undefined;
-    const res = await edge.match(new Request(key));
-    if (!res) return undefined;
-    const fetchedAt = Number(res.headers.get("x-fetched-at"));
-    const ttl = Number(res.headers.get("x-ttl"));
-    const entry: CachedEntry = {
-      body: await res.text(),
-      fetchedAt: Number.isFinite(fetchedAt) ? fetchedAt : 0,
-      etag: res.headers.get("etag") ?? undefined,
-    };
-    if (Number.isFinite(ttl)) this.remember(key, entry, ttl);
-    return entry;
+  }
+
+  async get(key: string): Promise<CachedEntry | undefined> {
+    const local = this.getLocal(key);
+    if (local) return local;
+    const found = await this.readEdge(key);
+    if (found && Number.isFinite(found.ttl)) this.putLocal(key, found.entry, found.ttl);
+    return found?.entry;
   }
 
   async put(key: string, entry: CachedEntry, ttlSeconds: number): Promise<void> {
-    this.remember(key, entry, ttlSeconds);
-    const edge = this.takeEdge();
+    this.putLocal(key, entry, ttlSeconds);
+    await this.putShared(key, entry, ttlSeconds);
+  }
+
+  async getShared(key: string): Promise<CachedEntry | undefined> {
+    return (await this.readEdge(key))?.entry;
+  }
+
+  async putShared(key: string, entry: CachedEntry, ttlSeconds: number): Promise<void> {
+    const edge = this.takeEdge("writes");
     if (!edge) return;
     const headers: Record<string, string> = {
       "Content-Type": "application/json; charset=utf-8",
@@ -134,12 +158,20 @@ export class TieredCache implements Cache {
     await edge.put(new Request(key), new Response(entry.body, { headers }));
   }
 
-  private remember(key: string, entry: CachedEntry, ttlSeconds: number) {
-    this.memory.delete(key);
-    this.memory.set(key, { ...entry, expiresAt: entry.fetchedAt + ttlSeconds * 1000 });
-    while (this.memory.size > this.maxEntries) {
-      this.memory.delete(this.memory.keys().next().value!);
-    }
+  /** One Cache API lookup; `ttl` is NaN when the stored entry didn't say. */
+  private async readEdge(key: string): Promise<{ entry: CachedEntry; ttl: number } | undefined> {
+    const edge = this.takeEdge("reads");
+    if (!edge) return undefined;
+    const res = await edge.match(new Request(key));
+    if (!res) return undefined;
+    const fetchedAt = Number(res.headers.get("x-fetched-at"));
+    const ttl = Number(res.headers.get("x-ttl"));
+    const entry: CachedEntry = {
+      body: await res.text(),
+      fetchedAt: Number.isFinite(fetchedAt) ? fetchedAt : 0,
+      etag: res.headers.get("etag") ?? undefined,
+    };
+    return { entry, ttl: Number.isFinite(ttl) ? ttl : NaN };
   }
 }
 

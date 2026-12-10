@@ -19,6 +19,8 @@ Pipeline
        is (b + 90) mod 360. We walk the joined coastline +-400 m from the
        nearest point and take a length-weighted circular mean of the normals
        (+-800 m when groynes make the line zig-zag, i.e. resultant < 0.7).
+       When the shore bends inside that window but runs straight for the
+       +-150 m around the pin, the local facing wins (WHE-304).
      - lake / lagoon: nearest large OSM natural=water polygon (ways and
        multipolygon relations); each boundary segment's normal is oriented
        into the water with a point-in-polygon test. Falls back to coastline
@@ -42,6 +44,9 @@ Pipeline
   5. Checks: distance to shore, duplicate spots (< 1 km, same water and facing), OSM kite objects
      nearby (corroboration), and reference orientations; the script exits 1 if
      a reference is off by more than 30 deg or a spot is unusable.
+  6. Shore: the coastline or lake edge 800 m each way from the pin, simplified to at
+     most 16 points, in `shore` ([lat, lon] pairs): the spot map draws the water
+     against it (WHE-305).
 """
 
 import argparse
@@ -87,7 +92,14 @@ SNAP_IF_FARTHER = 300.0    # move located points this far from the shore onto it
 SNAP_CLOSE = 100.0         # ...or this far, if that keeps the facing and the pin nearby (WHE-245)
 SNAP_CLOSE_MAX_TURN = 10.0   # degrees the facing may turn when the closer snap applies
 SNAP_CLOSE_MAX_MOVE = 500.0  # metres the pin may move when the closer snap applies
+LOCAL_WINDOW = 150.0        # a bent shore: the facing of the straight bit at the pin (WHE-304)
+LOCAL_STRAIGHT_R = 0.97     # ...only if the shore is this straight within LOCAL_WINDOW
+LOCAL_MIN_TURN = 10.0       # ...and it differs this much from the wide average
+LOCAL_MAX_TURN = 45.0       # ...but not more (the side of a jetty is not the beach)
 MIN_WATER_EXTENT = 800.0    # ignore ponds smaller than this (bbox diagonal)
+SHORE_TRACE_M = 800.0       # shore drawn on the spot map: this far each side of the pin (WHE-305)
+SHORE_MAX_POINTS = 16       # ...simplified to at most this many points
+SHORE_TOLERANCE_M = 15.0    # ...dropping bends smaller than this (raised until it fits)
 
 COMPASS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
              "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
@@ -483,6 +495,123 @@ class Coastline:
         return mean, dist, R
 
 
+def _join_lines(lines):
+    """Polylines that share end points -> longer chains (an OSM water relation's member ways)."""
+    pool = [list(l) for l in lines if len(l) >= 2]
+    chains = []
+    while pool:
+        ch = pool.pop()
+        grown = True
+        while grown and ch[0] != ch[-1]:
+            grown = False
+            for i, l in enumerate(pool):
+                if l[0] == ch[-1]:
+                    ch += l[1:]
+                elif l[-1] == ch[-1]:
+                    ch += l[-2::-1]
+                elif l[-1] == ch[0]:
+                    ch = l[:-1] + ch
+                elif l[0] == ch[0]:
+                    ch = l[:0:-1] + ch
+                else:
+                    continue
+                pool.pop(i)
+                grown = True
+                break
+        chains.append(ch)
+    return chains
+
+
+def simplify(pts, tol):
+    """Douglas-Peucker on [(x, y)] -> the kept indexes, ends included."""
+    keep = {0, len(pts) - 1}
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        i, j = stack.pop()
+        best, bi = 0.0, None
+        for k in range(i + 1, j):
+            d, _ = point_seg(pts[k][0], pts[k][1], pts[i][0], pts[i][1], pts[j][0], pts[j][1])
+            if d > best:
+                best, bi = d, k
+        if bi is not None and best > tol:
+            keep.add(bi)
+            stack += [(i, bi), (bi, j)]
+    return sorted(keep)
+
+
+def shore_trace(lines, lat, lon, along=SHORE_TRACE_M, max_points=SHORE_MAX_POINTS):
+    """The shore next to the pin, for the spot map (WHE-305): `along` metres each way from the
+    nearest shore point, following the OSM line (coastline, or a lake / lagoon edge), simplified
+    to at most `max_points` [lat, lon] pairs rounded to 5 decimals. None if no shore is near."""
+    proj = LocalProj(lat, lon)
+    best = None  # (dist, chain xy, seg, t, closed)
+    for ch in _join_lines(lines):
+        pts = [proj.xy(*p) for p in ch]
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            if min(a[0], b[0]) > COAST_SEARCH or max(a[0], b[0]) < -COAST_SEARCH or \
+                    min(a[1], b[1]) > COAST_SEARCH or max(a[1], b[1]) < -COAST_SEARCH:
+                continue
+            d, t = point_seg(0.0, 0.0, a[0], a[1], b[0], b[1])
+            if best is None or d < best[0]:
+                best = (d, pts, i, t, ch[0] == ch[-1])
+    if best is None or best[0] > MAX_SHORE_DIST:
+        return None
+    _, pts, si, t, closed = best
+    n = len(pts) - 1   # segments
+    a, b = pts[si], pts[si + 1]
+    start = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+    perimeter = sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(n))
+    reach = min(along, perimeter / 2) if closed else along
+
+    def walk(direction):
+        out, here, rem = [], start, reach
+        i = si + 1 if direction == 1 else si   # next vertex index
+        for _ in range(n + 1):
+            if i > n or i < 0:
+                if not closed:
+                    break
+                i = 1 if i > n else n - 1   # wrap past the repeated first/last vertex
+            nxt = pts[i]
+            L = math.hypot(nxt[0] - here[0], nxt[1] - here[1])
+            if L >= rem:
+                f = rem / L if L else 0.0
+                out.append((here[0] + f * (nxt[0] - here[0]), here[1] + f * (nxt[1] - here[1])))
+                break
+            out.append(nxt)
+            here, rem = nxt, rem - L
+            i += direction
+        return out
+
+    line = walk(-1)[::-1] + [start] + walk(1)
+    if len(line) < 2:
+        return None
+    tol = SHORE_TOLERANCE_M
+    keep = simplify(line, tol)
+    while len(keep) > max_points:
+        tol *= 1.5
+        keep = simplify(line, tol)
+    out = []
+    for k in keep:
+        la, lo = proj.latlon(*line[k])
+        pair = [round(la, 5), round(lo, 5)]
+        if not out or pair != out[-1]:
+            out.append(pair)
+    return out if len(out) >= 2 else None
+
+
+def prefer_local(facing, local, local_r, hint):
+    """True when the straight shore right at the pin should set the facing instead of the
+    +-400 m average: the shore bends within the window (a dyke, a point) and the riders
+    launch from the straight bit (La Palme: 267 averaged, 296 at the pin, WHE-304)."""
+    if local is None or local_r < LOCAL_STRAIGHT_R:
+        return False
+    turn = angdiff(local, facing)
+    if turn < LOCAL_MIN_TURN or turn > LOCAL_MAX_TURN:
+        return False
+    return hint is None or angdiff(local, hint) <= 45
+
+
 def coastline_query(lat, lon):
     dlat = 0.05
     dlon = dlat / max(0.2, math.cos(math.radians(lat)))
@@ -547,9 +676,13 @@ def sea_orientation(lat, lon, hint):
     if res[2] < 0.7:
         res2 = coast.seaward(lat, lon, window=2 * ORIENT_WINDOW, hit=hit)
         res = res2 or res
+    loc = coast.seaward(lat, lon, window=LOCAL_WINDOW, hit=hit)
+    if loc is not None and prefer_local(res[0], loc[0], loc[2], hint):
+        res = loc
     wide = coast.seaward(lat, lon, window=1500.0, hit=hit)
     return {"facing": res[0], "dist": res[1], "R": res[2], "lat": lat, "lon": lon,
-            "snapped": snapped, "wide": wide[0] if wide else None, "src": "osm-coastline"}
+            "snapped": snapped, "wide": wide[0] if wide else None, "src": "osm-coastline",
+            "shore": shore_trace(coast.chains, lat, lon)}
 
 
 # ---------------------------------------------------------------- inland water
@@ -692,9 +825,13 @@ def water_orientation(lat, lon, hint):
         f2, R2 = mean_around(2 * ORIENT_WINDOW)
         if f2 is not None:
             facing, R = f2, R2
+    fl, Rl = mean_around(LOCAL_WINDOW)
+    if fl is not None and prefer_local(facing, fl, Rl, hint):
+        facing, R = fl, Rl
     wide, _ = mean_around(1500.0)
     return {"facing": facing, "dist": d, "R": R, "lat": lat, "lon": lon, "snapped": snapped,
-            "wide": wide, "src": "osm-water", "water": poly.name}
+            "wide": wide, "src": "osm-water", "water": poly.name,
+            "shore": shore_trace(poly.lines, lat, lon)}
 
 
 # ---------------------------------------------------------------- spots
@@ -779,6 +916,11 @@ def _read_csv(path):
         if r["bans"] is None:
             raise SystemExit("%s: bad banned value %r (format: MM-DD..MM-DD [HH:MM-HH:MM] [mon,...,sun]; ...)"
                              % (path, r.get("banned")))
+        byg = [x.strip() for x in (r.get("before_you_go") or "").split(" | ") if x.strip()]
+        if len(byg) > 3 or any(len(x) >= 70 for x in byg):
+            raise SystemExit("%s: before_you_go takes up to 3 lines of under 70 characters, separated by ' | ' in row %r"
+                             % (path, r.get("name")))
+        r["before_you_go"] = byg
         r["tide"] = r.get("tide") or ""
         if r["tide"] not in TIDE_RULES:
             raise SystemExit("%s: tide must be one of %s in row %r" % (path, "/".join(TIDE_RULES[1:]), r))
@@ -898,6 +1040,75 @@ def load_kite_objects():
             if ll[0] is not None:
                 out.append(ll)
     return out
+
+
+BEACH_RADIUS_M = 150.0   # a beach outline the pin sits on or within this distance of
+
+
+def beach_query(lat, lon):
+    return '[out:json][timeout:60];way["natural"="beach"](around:%d,%.5f,%.5f);out geom tags;' % (
+        BEACH_RADIUS_M, lat, lon)
+
+
+def beach_length_m(lat, lon):
+    """Length along the shore (metres, to the nearest 10) of the OSM natural=beach outline the
+    pin is on or within BEACH_RADIUS_M of; None when there is none. Open ways: their length.
+    Closed outlines (sand strips): half the perimeter, capped at 1.6x the longest span so a
+    fat blob isn't read as a long beach."""
+    els = overpass(beach_query(lat, lon), "beach %.4f,%.4f" % (lat, lon)).get("elements", [])
+    proj = LocalProj(lat, lon)
+    best = None
+    for el in els:
+        pts = [proj.xy(g["lat"], g["lon"]) for g in el.get("geometry", [])]
+        if len(pts) < 2:
+            continue
+        closed = len(pts) > 3 and pts[0] == pts[-1]
+        if closed and point_in_ring([(g["lat"], g["lon"]) for g in el["geometry"]], lat, lon):
+            d = 0.0
+        else:
+            d = min(point_seg(0.0, 0.0, a[0], a[1], b[0], b[1])[0] for a, b in zip(pts, pts[1:]))
+        if d > BEACH_RADIUS_M:
+            continue
+        peri = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+        if closed:
+            span = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts)
+            length = min(peri / 2, 1.6 * span)
+        else:
+            length = peri
+        if best is None or d < best[0] or (d == best[0] and length > best[1]):
+            best = (d, length)
+    if best is None or best[1] < 20:
+        return None
+    return int(round(best[1] / 10.0)) * 10
+
+
+def prefetch_beaches(spots):
+    import queue
+    import threading
+    todo = [beach_query(s["latitude"], s["longitude"]) for s in spots]
+    todo = [q for q in dict.fromkeys(todo) if _cache_get(_cache_path("overpass", q)) is None]
+    log("beaches: %d Overpass queries to fetch" % len(todo))
+    jobs = queue.Queue()
+    for q in todo:
+        jobs.put(q)
+
+    def worker(i):
+        eps = OVERPASS_ENDPOINTS[i:] + OVERPASS_ENDPOINTS[:i]
+        while True:
+            try:
+                q = jobs.get_nowait()
+            except queue.Empty:
+                return
+            try:
+                overpass(q, "beach[%d] %d left" % (i, jobs.qsize()), endpoints=eps)
+            except RuntimeError as e:
+                log("beach prefetch failed: %s" % e)
+
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(2)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
 
 
 def prefetch(rows):
@@ -1123,6 +1334,20 @@ def island_of(lat, lon, strict=False):
     return best[1:] if best else None
 
 
+_NUM = r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
+_PAIR = re.compile(r"\[\s+(%s),\s+(%s)\s+\]" % (_NUM, _NUM))
+_PAIRS = re.compile(r"\[\s+(\[%s, %s\](?:,\s+\[%s, %s\])*)\s+\]" % ((_NUM,) * 4))
+
+
+def dump_catalog(doc):
+    """The catalogue as indented JSON, but each list of [lat, lon] pairs (shore, island
+    outline) on one line: one number per line made the shores of WHE-305 10x bigger."""
+    text = json.dumps(doc, ensure_ascii=False, indent=2)
+    text = _PAIR.sub(r"[\1, \2]", text)
+    text = _PAIRS.sub(lambda m: "[" + re.sub(r",\s+", ", ", m.group(1)) + "]", text)
+    return text + "\n"
+
+
 def write_review(review, path):
     """Spots whose direction Apple Maps doesn't confirm, with map links, for a human look."""
     lines = ["# Spots to review", "",
@@ -1192,12 +1417,16 @@ def main():
         }
         if r["sector"] != 180:
             spot["waterSectorDeg"] = r["sector"]
+        if o.get("shore"):
+            spot["shore"] = o["shore"]   # the main side's shore, drawn on the spot map (WHE-305)
         if r["tide"]:
             spot["tide"] = r["tide"]
         if r["tier"] == "pro":
             spot["tier"] = "pro"
         if r["bans"]:
             spot["bans"] = r["bans"]
+        if r["before_you_go"]:
+            spot["beforeYouGo"] = r["before_you_go"]
         spot["_how"] = how
         spot["_hint"] = r["hint"]
         spot["_snapped"] = o["snapped"]
@@ -1411,6 +1640,18 @@ def main():
         for p in problems:
             print("  " + p)
 
+    prefetch_beaches(spots)
+    for s_ in spots:
+        try:
+            bl = beach_length_m(s_["latitude"], s_["longitude"])
+        except RuntimeError as e:
+            log("beach length failed for %s: %s" % (s_["id"], e))
+            bl = None
+        if bl:
+            s_["beachLengthM"] = bl
+    print("\nBeach length (OSM natural=beach within %d m): %d of %d spots" % (
+        BEACH_RADIUS_M, sum(1 for s_ in spots if "beachLengthM" in s_), len(spots)))
+
     out_spots = [{k: v for k, v in s.items() if not k.startswith("_")} for s in spots]
     doc = {
         "generatedAt": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
@@ -1423,8 +1664,7 @@ def main():
     for path in [args.out] + args.also:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(doc, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+            f.write(dump_catalog(doc))
         print("wrote %s" % path)
     return 1 if problems else 0
 

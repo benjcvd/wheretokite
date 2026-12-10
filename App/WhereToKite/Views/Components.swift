@@ -281,6 +281,10 @@ struct VerdictBanner: View {
         .accessibilityIdentifier("verdictBanner")
     }
 
+    /// A Go only says "Everything lines up", which the hero's "Go · 81" already says (WHE-283).
+    /// Softer verdicts keep it: their sentence (forecast can shift, held back, safety rule) is new.
+    static func repeatsHero(_ rec: SpotRecommendation) -> Bool { rec.kiteVerdict == .go }
+
     private var detail: String {
         rec.safetyReason.map(Vocab.safetyReason) ?? rec.goHeldBack.map(Vocab.goHeldBack) ?? Vocab.verdictMeaning(verdict)
     }
@@ -373,6 +377,40 @@ extension Level {
         case .beginner: "figure.walk"
         case .intermediate: "figure.surfing"
         case .advanced: "bolt.fill"
+        }
+    }
+}
+
+/// "gusts 26" in a white capsule with orange text: the window's gusts pass the kite's top wind
+/// by more than the level's margin (WHE-309). White behind it so it reads on every score gradient, the orange
+/// "Long shot" one included.
+struct GustTag: View {
+    let rec: SpotRecommendation
+
+    var body: some View {
+        if let gust = rec.windowGustKn {
+            Label(String(localized: "gusts \(gust)", comment: "Top card and spot page: the strongest gust in knots, over the kite's range (WHE-309)"),
+                  systemImage: "exclamationmark.triangle.fill")
+                .labelStyle(GustLabelStyle())
+                .foregroundStyle(Color(red: 0.85, green: 0.38, blue: 0.0))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .background(.white, in: Capsule())
+                .fixedSize()
+                .accessibilityLabel(rec.suggestedKite.map {
+                    String(localized: "Gusts \(gust) knots, above your \($0.size.formatted()) m kite",
+                           comment: "VoiceOver: the gusts are over the suggested kite's range (WHE-309)")
+                } ?? String(localized: "gusts \(gust)"))
+                .accessibilityIdentifier("gustsAboveKite")
+        }
+    }
+}
+
+private struct GustLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 3) {
+            configuration.icon.imageScale(.small)
+            configuration.title
         }
     }
 }

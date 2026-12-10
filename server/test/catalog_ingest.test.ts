@@ -182,6 +182,42 @@ describe("reports as GitHub issues", () => {
     log.mockRestore();
   });
 
+  it("drops a repeated report before it counts against the daily ceiling", async () => {
+    const { buildIssue, reportFingerprint } = await import("../src/github");
+    const now = Date.parse("2026-11-14T12:00:00Z");
+    const filed: { title: string; body: string; created_at: string }[] = [];
+    const gh = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method !== "POST") return new Response(JSON.stringify(filed));
+      filed.push({ ...JSON.parse(init.body as string), created_at: "2026-11-14T11:00:00Z" });
+      return new Response(JSON.stringify({ html_url: "u" }), { status: 201 });
+    });
+    const deps = makeDeps(gh as unknown as typeof fetch, () => now);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const env = { GITHUB_TOKEN: "t", REPORT_ISSUES_PER_DAY: "3" };
+    const req = (payload: object) => new Request(`${ORIGIN}/v1/report`, { method: "POST", body: JSON.stringify(payload) });
+    const spam = { kind: "Wrong position", spotId: "es-castelldefels", spotName: "Castelldefels", message: "Pin is wrong" };
+
+    for (let i = 0; i < 20; i++) expect((await handle(req(spam), env, deps)).status).toBe(204);
+    expect(filed).toHaveLength(1);                             // 20 sends, one issue
+    // Same text with other spacing, case, punctuation or app version: still a repeat.
+    await handle(req({ ...spam, message: "  pin IS wrong!! ", appVersion: "1.1 (9)" }), env, deps);
+    expect(filed).toHaveLength(1);
+    // A different report still gets through, until the ceiling.
+    await handle(req({ ...spam, message: "Beach is closed in summer" }), env, deps);
+    await handle(req({ kind: "A spot is missing", missingSpot: "Sant Martí" }), env, deps);
+    await handle(req({ kind: "A spot is missing", missingSpot: "Ebro delta" }), env, deps);
+    expect(filed).toHaveLength(3);
+    expect(log.mock.calls.map(([l]) => JSON.parse(String(l))).filter((l) => l.kind === "github_issue_skipped")
+      .map((l) => l.reason)).toEqual([...Array(20).fill("duplicate"), "daily_cap"]);
+
+    const a = buildIssue({ kind: "X", message: "Same" }, "ES");
+    const b = buildIssue({ kind: "X", message: "Other" }, "ES");
+    const c = buildIssue({ kind: "X", message: "Same", appVersion: "2.0" }, "FR");
+    expect(reportFingerprint(a.title, a.body)).toBe(reportFingerprint(c.title, c.body));   // country, version ignored
+    expect(reportFingerprint(a.title, a.body)).not.toBe(reportFingerprint(b.title, b.body));
+    log.mockRestore();
+  });
+
   it("applies the stricter report limiter only to reports", async () => {
     const deps = makeDeps(vi.fn() as unknown as typeof fetch);
     const log = vi.spyOn(console, "log").mockImplementation(() => {});

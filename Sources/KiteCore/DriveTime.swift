@@ -110,21 +110,34 @@ public struct SeaCrossing: Sendable {
     }
 }
 
-/// Europe and Africa are two mainlands with no road between them: the Strait of Gibraltar
-/// needs a boat. Without this, a rider in Tarifa would get Tangier as a 40 min drive.
+/// Mainlands with no road between them. Without this, a rider in Tarifa would get Tangier as
+/// a 40 min drive (the Strait of Gibraltar needs a boat), and a Pro rider with no drive cap in
+/// Turkey could get Egypt. Islands are handled apart (`SeaCrossing`, ferry spots).
 public enum Continent: Sendable {
-    case europe, africa
+    /// Europe and Asia (one road network through Turkey).
+    case europe
+    /// Africa north of 20° N: Morocco to Egypt, Sinai included (Suez tunnel).
+    case africa
+    /// North, Central and South America.
+    case americas
+    /// Mainland Australia.
+    case australia
 
-    /// North-west Africa (Morocco to Tunisia), drawn through the Strait between Tarifa and
-    /// Punta Cires, so Ceuta and Melilla count as Africa and Gibraltar as Europe.
+    /// North Africa, drawn through the Strait between Tarifa and Punta Cires, so Ceuta and
+    /// Melilla count as Africa and Gibraltar as Europe; then south of Pantelleria, Lampedusa,
+    /// Malta and Crete, along the Egypt–Israel border to Taba, down the Gulf of Aqaba and the
+    /// middle of the Red Sea.
     static let africaOutline: [(Double, Double)] = [
         (35.90, -6.50), (35.95, -5.60), (35.92, -5.25), (35.40, -3.00), (36.00, -1.00),
-        (37.60, 9.50), (37.20, 11.20), (20.00, 12.00), (20.00, -18.00), (27.00, -18.50),
-        (32.50, -10.50),
+        (37.60, 9.50), (37.20, 11.20), (33.00, 12.00), (33.60, 20.00), (33.30, 25.00),
+        (32.00, 32.00), (31.35, 34.22), (29.45, 34.88), (27.90, 34.45), (22.00, 37.00),
+        (20.00, 37.50), (20.00, 12.00), (20.00, -18.00), (27.00, -18.50), (32.50, -10.50),
     ]
 
     public static func of(_ p: Coordinate) -> Continent {
-        Geo.polygonContains(africaOutline, p) ? .africa : .europe
+        if p.longitude < -32 { return .americas }   // the Azores (31.3° W) stay with Europe
+        if p.longitude > 110 && p.latitude < -9 { return .australia }
+        return Geo.polygonContains(africaOutline, p) ? .africa : .europe
     }
 }
 

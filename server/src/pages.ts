@@ -72,10 +72,10 @@ your own spots and your location stay on your phone.</p>
 <tr><td>Positions of kite spots, and the rough area of your start point (about 10 km)</td>
 <td>The WhereToKite server, which asks Open-Meteo (or Open-Meteo directly from your phone when the server can't be reached)</td><td>Wind and tide forecasts</td></tr>
 <tr><td>Your start point</td><td>Apple Maps, directly from your phone</td><td>Drive times</td></tr>
-<tr><td>The spot you tap Directions for</td><td>Apple Maps or Google Maps, whichever you pick, opened from your phone</td><td>Driving directions</td></tr>
+<tr><td>The spot you tap Directions for</td><td>Apple Maps, Google Maps or Waze, whichever you pick, opened from your phone</td><td>Driving directions</td></tr>
 <tr><td>“How was it?” answers (spot, day, score, rating)</td><td>The WhereToKite server</td><td>Checking and improving the scores</td></tr>
 <tr><td>Crash and performance reports from iOS (MetricKit)</td><td>The WhereToKite server</td><td>Fixing bugs</td></tr>
-<tr><td>Reports you send (“Report an issue”): the category, your text, the spot, the app version and your country</td>
+<tr><td>Reports you send (“Report an issue”): the category, your text, the spot, the app version and your country, with a one-time proof from Apple that the report comes from the genuine app (a new key for each report, so it can't identify you or your phone)</td>
 <td>The WhereToKite server, then a <strong>public</strong> issue on GitHub</td><td>Fixing the spot catalogue or the app in the open</td></tr>
 </table>
 <p>None of this includes your name, email, precise location or any identifier of you or your
@@ -101,6 +101,7 @@ and the rough search area, usually from the server. When the server can't be rea
 phone asks Open-Meteo directly, which then also sees your IP address.</li>
 <li><strong>Apple</strong> (Maps, crash reports, and App Store purchases, under Apple's privacy policy).</li>
 <li><strong>Google</strong> (only if you pick Google Maps for directions: the Google Maps app or website opens on the spot, under Google's privacy policy).</li>
+<li><strong>Waze</strong> (only if you pick Waze for directions: the Waze app or website opens on the spot, under Waze's privacy policy).</li>
 <li><strong>GitHub</strong> (public reports; US, Data Privacy Framework).</li>
 </ul>
 

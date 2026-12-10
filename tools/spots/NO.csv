@@ -1,15 +1,16 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Norway — format: tools/spots/README.md
-# Not web-verified: well-known spots from general knowledge, pinned with OSM kite / beach features.
+# Validated 21 Nov 2026 (WHE-196), see docs/validation/se-no.md
 # Jæren (Rogaland)
-NO,Rogaland,Sola – Solastranden,sea,osm:r16642501,W,"Long sand beach by Stavanger airport; waves in westerlies, flatter in southerlies. Popular with local schools. Also: Hellestø just south (beach break, rocks at the ends).",,,,
-NO,Rogaland,Borestranda,sea,osm:n6779119177,W,"Long open Jæren beach, waves; one of the most used kite beaches in Rogaland. Also: Orrestranda just south (nature reserve rules on the dunes).",,,,
-NO,Rogaland,Brusand,sea,osm:r16560547,SW,"Long sandy beach in south Jæren; waves, best in W–S winds.",,,,
+NO,Rogaland,Sola – Solastranden,sea,osm:r16642501,W,"Long shallow sand beach by Stavanger airport, one of the five Jæren beaches where kiting is allowed; waves in westerlies. Stavanger Kiteklubb rides on Jæren. Kiting and board sports are banned 1 Nov–31 Mar in the bird-protection parts of Jærstrendene (Statsforvalteren), so winter is blocked here. Hellestø is just south.",,,,11-01..03-31
+NO,Rogaland,Borestranda,sea,osm:n6779119177,W,"Long open Jæren beach with waves, one of the five beaches where kiting is allowed. Kiting is banned 1 Nov–31 Mar in the bird-protection parts of Jærstrendene (Statsforvalteren), so winter is blocked here.",,,,11-01..03-31
+NO,Rogaland,Brusand,sea,osm:r16560547,SW,"Long sandy beach in south Jæren with waves, best in W–S winds; one of the five Jæren beaches where kiting is allowed. Kiting is banned 1 Nov–31 Mar in the bird-protection parts of Jærstrendene (Statsforvalteren), so winter is blocked here.",,,,11-01..03-31
 # Agder
-NO,Agder,Lista,sea,osm:n6779118042,SW,"Windy Lista peninsula near Vanse: shallow bays and beaches for many wind directions, waves on the exposed side. Bird reserves nearby.",,,,
+NO,Agder,Lista,sea,osm:n6779118042,SW,"Windy Lista peninsula near Vanse: several sandy beaches (Haviga, Østhasselstrand, Lomsesanden) for many wind directions; Visit Norway calls them the best in the country for windsurfing and kiting. Kiting is prohibited in the nature-reserve parts, so check the local signs. No kite school found.",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: near a kept spot — next to Sola (kept), mentioned in its notes
-NO,Rogaland,Hellestø,sea,osm:r16642494,W,"Jæren beach break, waves and chop; intermediate riders. Rocks at the ends of the beach.",,,pro,
+NO,Rogaland,Hellestø,sea,osm:r16642494,W,"Jæren beach break, waves and chop; one of the five Jæren beaches where kiting is allowed, hosts an annual kite festival. Rocks at the ends. Kiting is banned 1 Nov–31 Mar in the bird-protection parts of Jærstrendene (Statsforvalteren), so winter is blocked here.",,,pro,11-01..03-31
 # pro: near a kept spot — next to Borestranda (kept), mentioned in its notes
-NO,Rogaland,Orrestranda,sea,osm:n6779119175,W,"Long Jæren beach between the sea and Orrevatnet; waves, intermediate riders. Nature reserve rules apply on the dunes.",,,pro,
+# archived: not on the list of Jæren beaches where kiting is allowed (Sola, Hellestø, Byberg, Bore, Brusand; Fjord Norway); landscape protection area (WHE-196, 21 Nov 2026)
+NO,Rogaland,Orrestranda,sea,osm:n6779119175,W,"Long Jæren beach between the sea and Orrevatnet; waves, intermediate riders. Nature reserve rules apply on the dunes.",,,archived,

@@ -21,9 +21,10 @@ public enum CatalogGate {
         if Double(n) < Double(ref) * minSpotShare {
             out.append("\(n) spots, under \(Int(minSpotShare * 100))% of the \(ref) in the reference")
         }
-        let bans = bannedSpots(candidate), refBans = bannedSpots(reference)
-        if bans < refBans {
-            out.append("\(bans) spots with a kiting ban, fewer than the \(refBans) in the reference")
+        let lost = lostBans(candidate, reference: reference)
+        if !lost.isEmpty {
+            let shown = lost.prefix(5).joined(separator: ", ") + (lost.count > 5 ? "…" : "")
+            out.append("kiting ban lost on \(lost.count) spot(s) still in the list: \(shown)")
         }
         let missing = countries(reference).subtracting(countries(candidate)).sorted()
         if !missing.isEmpty {
@@ -36,10 +37,16 @@ public enum CatalogGate {
         problems(candidate, reference: reference).isEmpty
     }
 
-    /// Spots with at least one ban rule. Counted per spot, not per rule, so merging two
-    /// periods of the same spot into one rule isn't mistaken for a lost ban.
-    static func bannedSpots(_ c: SpotCatalog) -> Int {
-        c.spots.filter { !($0.bans ?? []).isEmpty }.count
+    /// Ids of spots that had a ban in `reference`, are still in `candidate`, and have none there.
+    /// Only spots present in both count: archiving or removing a banned spot drops it from the
+    /// list entirely (no rider is sent there), and a mass loss is caught by `minSpotShare`.
+    /// Checked per spot, not per rule, so merging two periods into one rule isn't a lost ban.
+    static func lostBans(_ candidate: SpotCatalog, reference: SpotCatalog) -> [String] {
+        let banned = Set(candidate.spots.filter { !($0.bans ?? []).isEmpty }.map(\.id))
+        let present = Set(candidate.spots.map(\.id))
+        return reference.spots
+            .filter { !($0.bans ?? []).isEmpty && present.contains($0.id) && !banned.contains($0.id) }
+            .map(\.id).sorted()
     }
 
     static func countries(_ c: SpotCatalog) -> Set<String> {

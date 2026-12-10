@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # United Kingdom — format: tools/spots/README.md
 # --- Kent / Sussex / Hampshire / Isle of Wight
 GB,East Sussex,Camber Sands,sea,osm:n420415208,SSE,"Launch only in the council kite zone at the eastern (Broomhill car park / Jury's Gap) end, third-party insurance required. Rother council says no kiting within 3 h either side of high water (groynes, boulders, sea wall): ride around low tide. Alternative: Greatstone (Littlestone), 8 km E, works in N–NE.",,not-high,,
@@ -51,8 +51,8 @@ GB,Ayrshire,Troon – South Beach,sea,osm:n12259453543,SW,"Alternative: Barassie
 GB,Tiree,Tiree – Gott Bay,sea,q:Gott Bay,SE,"Long shallow bay: beginner, freestyle and freeride; flat water in SW. Wild Diamond teaches here. Other Tiree spots: Balephetrish (N, reef-protected flat water), Crossapol (S, large easy beach).",,,,
 GB,Tiree,Tiree – The Maze,sea,q:Traigh Thodhrasdail,W,"Open to all Atlantic swell; Tiree Wave Classic venue. Other Tiree wave spots: Balevullin (NW, best waves, limited space), Balephuil (SW, down-the-line in W).",,,,
 # --- Northern Ireland
-GB,County Londonderry,Portstewart Strand,sea,osm:w305364153,NW,"3 km beach break, best W–SW with small swell; strong rips. Alternative: Benone Strand (N-facing, 10 km W).",,,,
-GB,County Down,Strangford Lough – Newtownards,lagoon,q:Newtownards Sailing Club,SW,"Kite community at Newtownards Sailing Club; good in southerlies, patchy in northerlies. Keep clear of birds (overwintering Oct–Mar, Brent geese from late Aug).",,,,
+GB,County Londonderry,Portstewart Strand,sea,osm:w305364153,NW,"3 km beach break, best W–SW with small swell; strong rips. National Trust beach, cars on the sand for a fee; only surf schools found, no kite school or kite rule. Alternative: Benone Strand (N-facing, 10 km W).",,,,
+GB,County Down,Strangford Lough – Newtownards,lagoon,q:Newtownards Sailing Club,SW,"Kite community at Newtownards Sailing Club (access from the council car park next door); good in southerlies, patchy in northerlies. Kiting is restricted in places in the bird season (Brent geese, late Aug–Mar; access talks with National Trust and NIEA, IKSA page undated): ask at the club before riding.",,,,
 GB,County Down,Tyrella,sea,q:Tyrella Beach,S,"Dundrum Bay: small kickers to medium waves, onshore beginner friendly in S.",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
@@ -152,10 +152,10 @@ GB,Tiree,Tiree – Balephuil,sea,q:Balephuil,SW,Down-the-line waves in W; wind s
 # pro: Tiree: keep two spots, others noted
 GB,Tiree,Tiree – Crossapol,sea,q:Crossapol Bay,S,Large easy beach; jumping in westerlies. Avoid the buoyed wreck.,,,pro,
 # pro: within ~10 km of a better-known kept spot (Portstewart)
-GB,County Londonderry,Benone Strand,sea,q:Benone Strand,N,,,,pro,
+GB,County Londonderry,Benone Strand,sea,q:Benone Strand,N,"Long sandy beach with Castlerock and Downhill, similar to Portstewart: W to N winds, light crowds (guides; no local school found).",,,pro,
 # pro: secondary local beach
 GB,County Down,Ballyholme (Bangor),sea,q:Ballyholme,N,Launch from the beach car park or yacht club; best in strong northerlies.,,,pro,
 # pro: secondary local beach
-GB,County Down,Cloughey,sea,q:Cloughey Beach,E,Ards Peninsula: flat water at low tide in easterlies.,,,pro,
+GB,County Down,Cloughey,sea,q:Cloughey Beach,E,"Ards Peninsula: flat water at low tide in easterlies. The Kitesurf Academy (Newtownards, IKO) teaches here, also at Ballyholme, Millisle and Wardens Bay.",,,pro,
 # pro: secondary local beach
-GB,County Down,Cranfield,sea,q:Cranfield Bay,S,"Carlingford Lough mouth: standing depth, boat traffic.",,,pro,
+GB,County Down,Cranfield,sea,q:Cranfield Bay,S,"Carlingford Lough mouth: launch from the beach by the caravan park, standing depth, boat traffic (one kite guide, no school).",,,pro,

@@ -25,7 +25,7 @@ Later, holiday spots with one beach where a ranking adds little: Dominican Repub
 
 ## What must happen first
 
-- **The app and engine stop at Europe and Morocco.** That covers the out-of-coverage message, the continent check, and the bounding box the catalogue pipeline searches (`tools/build_spots.py`, the kite-object query). It's a Product card.
+- **App and engine: done (WHE-255, catalogue pipeline WHE-265).** The out-of-coverage message lists the countries the catalogue has (Europe, then each other country), the road check knows the Americas, Australia and Egypt, and Météo-France is labelled ARPEGE 25 km outside Europe. A new country now needs only its spots and road anchors in `tools/build_spots.py`.
 - **Forecast models.** The blend leans on Météo-France (Europe only). Elsewhere, ECMWF + GFS (+ ICON), and the confidence cut-offs need re-testing against stations. It's a Forecast accuracy card.
 - **Store.** The app has to be available in each country's App Store, with pt-BR for Brazil.
 

@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       allow_drop:
-        description: "Publish even if spots, banned spots or a country disappear (a deliberate removal)"
+        description: "Publish even if many spots, a ban or a country disappear (a deliberate removal)"
         type: boolean
         default: false
 
@@ -50,7 +50,7 @@ jobs:
             echo "::error::Apple Maps check unavailable; not publishing a catalogue with unchecked directions"; exit 1
           fi
           # Same rule as the app's download check (KiteCore CatalogGate): no drop over 10% of the
-          # spots, no banned spot lost, no country gone. Phones would refuse such a list anyway.
+          # spots, no ban lost on a spot that stays (archiving is fine), no country gone. Phones would refuse such a list anyway.
           if ! swift run -q kite --check-catalog Data/spots.json --against "$RUNNER_TEMP/previous.json"; then
             if [ "${{ inputs.allow_drop }}" = "true" ]; then
               echo "::warning::Catalogue gate failed; publishing anyway (allow_drop). Phones on the current app release will refuse it and keep their bundled list until the next release."

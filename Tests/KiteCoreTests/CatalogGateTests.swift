@@ -29,7 +29,23 @@ final class CatalogGateTests: XCTestCase {
 
     func testLosingABannedSpotIsRefused() {
         let p = CatalogGate.problems(catalog(100, banned: 9), reference: catalog(100, banned: 10))
-        XCTAssertEqual(p, ["9 spots with a kiting ban, fewer than the 10 in the reference"])
+        XCTAssertEqual(p, ["kiting ban lost on 1 spot(s) still in the list: s9"])
+    }
+
+    func testArchivingABannedSpotIsFine() {
+        // s0 (banned) archived: it leaves the list, nobody is sent there, nothing is lost.
+        var cand = catalog(100, banned: 10)
+        cand.spots.removeFirst()
+        XCTAssertTrue(CatalogGate.accepts(cand, reference: catalog(100, banned: 10)))
+    }
+
+    func testBanMovedToAnotherSpotStillCountsAsLost() {
+        // Same number of banned spots, but s0 kept its place and lost its ban.
+        var cand = catalog(100, banned: 10)
+        cand.spots[0].bans = nil
+        cand.spots[50].bans = [SpotBan(from: "07-01", to: "08-31")]
+        XCTAssertEqual(CatalogGate.problems(cand, reference: catalog(100, banned: 10)),
+                       ["kiting ban lost on 1 spot(s) still in the list: s0"])
     }
 
     func testMergingBanRulesOfOneSpotIsFine() {

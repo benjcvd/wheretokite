@@ -3,14 +3,16 @@ import {
   cacheKey,
   checkAllowed,
   chunk,
+  decodeTile,
+  encodeTile,
   MAX_LOCATIONS,
   parseParams,
   reassemble,
   splitUpstream,
   upstreamBody,
 } from "../src/forecast";
-import { handle, type Deps } from "../src/index";
-import { MemoryCache } from "../src/util";
+import { EDGE_BUDGET, handle, type Deps } from "../src/index";
+import { MemoryCache, TieredCache } from "../src/util";
 
 const ORIGIN = "https://api.test";
 const APP_PARAMS =
@@ -285,22 +287,114 @@ describe("handleForecast", () => {
   });
 });
 
-describe("edge cache budget", () => {
-  it("stops calling the Cache API past the per-request budget, memory still shared", async () => {
-    const { TieredCache } = await import("../src/util");
-    let calls = 0;
-    const edge = {
-      match: async () => { calls++; return undefined; },
-      put: async () => { calls++; },
-    } as unknown as globalThis.Cache;
+/** Fake Cache API shared by "instances", counting calls. */
+function fakeEdge() {
+  const store = new Map<string, Response>();
+  const counts = { match: 0, put: 0 };
+  const edge = {
+    match: async (r: Request) => { counts.match++; return store.get(r.url)?.clone(); },
+    put: async (r: Request, res: Response) => { counts.put++; store.set(r.url, res); },
+  } as unknown as globalThis.Cache;
+  return { edge, store, counts };
+}
+
+/** `n` spots scattered over about 250 km around Barcelona, like a real search (deterministic). */
+function scattered(n: number, seed = 1): { lats: string; lons: string } {
+  let x = seed;
+  const rnd = () => ((x = (x * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+  const pts = Array.from({ length: n }, () => [(41.4 + (rnd() - 0.5) * 4.5).toFixed(4), (2.2 + (rnd() - 0.5) * 6).toFixed(4)]);
+  return { lats: pts.map((p) => p[0]).join(","), lons: pts.map((p) => p[1]).join(",") };
+}
+
+describe("shared (edge) cache", () => {
+  it("counts lookups and stores apart: lookups can't use up the stores", async () => {
+    const { edge, counts } = fakeEdge();
     const shared = new TieredCache(edge);
-    const view = shared.forRequest(3);
+    const view = shared.forRequest({ reads: 3, writes: 2 });
     for (let i = 0; i < 10; i++) await view.get(`https://x/k${i}`);
-    expect(calls).toBe(3);
-    await view.put("https://x/k0", { body: "x", fetchedAt: Date.now() }, 60);
-    expect(calls).toBe(3);                                  // over budget: memory only
-    expect((await shared.forRequest(0).get("https://x/k0"))?.body).toBe("x");   // shared memory tier
-    expect(calls).toBe(3);
+    expect(counts.match).toBe(3);
+    for (let i = 0; i < 5; i++) await view.put(`https://x/k${i}`, { body: "x", fetchedAt: Date.now() }, 60);
+    expect(counts.put).toBe(2);                                 // over budget: memory only
+    expect(shared.forRequest({ reads: 0, writes: 0 }).getLocal("https://x/k4")?.body).toBe("x"); // shared memory tier
+  });
+
+  it("tile bodies round-trip, damaged ones read as empty", () => {
+    const items = new Map([
+      ["1.0000,2.0000&timezone=auto", { body: '{"a":"é 🌊"}', fetchedAt: 5 }],
+      ["3.0000,4.0000", { body: "{}", fetchedAt: 6 }],
+    ]);
+    const body = encodeTile(items);
+    expect(decodeTile(body)).toEqual(items);
+    expect(decodeTile(body.slice(0, -1)).size).toBe(0);
+    expect(decodeTile('{"latitude":1}').size).toBe(0);              // old per-location entry
+    expect(decodeTile("[[1,2,3]]\n...").size).toBe(0);
+  });
+
+  // The bug WHE-284 fixes: 100 spots spent all 40 Cache API calls on lookups, nothing was stored.
+  it("100 spots: the first instance fills it within the subrequest limit, a second one hits it all", async () => {
+    const { edge, store, counts } = fakeEdge();
+    const { lats: la, lons: lo } = scattered(100);
+    const url = `${ORIGIN}/v1/forecast?latitude=${la}&longitude=${lo}&${APP_PARAMS}`;
+    let limiterCalls = 0;
+    const env = { FORECAST_LIMITER: { limit: async () => { limiterCalls++; return { success: true }; } } };
+    const run = async () => {
+      const up = fakeUpstream();
+      const deps = { ...makeDeps(up.fetch), cache: new TieredCache(edge).forRequest(EDGE_BUDGET) }; // a fresh instance
+      counts.match = 0; counts.put = 0; limiterCalls = 0;
+      const res = await handle(new Request(url, { headers: { "cf-connecting-ip": "1.2.3.4" } }), env, deps);
+      await Promise.all(deps.pending);
+      return { res, up, subrequests: counts.match + counts.put + up.calls.length + limiterCalls };
+    };
+
+    const a = await run();
+    expect(a.res.headers.get("x-cache-hits")).toBe("0/100");
+    expect(counts.put).toBeGreaterThan(0);
+    expect(counts.put).toBe(store.size);                        // one entry per tile
+    expect(a.subrequests).toBeLessThanOrEqual(50);              // free plan limit
+    const stored = [...store.values()].reduce((n, r) => n + (r.headers.get("x-ttl") ? 1 : 0), 0);
+    expect(stored).toBe(store.size);
+
+    const b = await run();
+    expect(b.res.headers.get("x-cache")).toBe("HIT");
+    expect(b.up.calls).toHaveLength(0);
+    expect(counts.put).toBe(0);
+    expect(b.subrequests).toBeLessThanOrEqual(EDGE_BUDGET.reads);
+    expect(await b.res.text()).toBe(await a.res.text());
+  });
+
+  it("overlapping searches add to a tile instead of replacing it", async () => {
+    const { edge } = fakeEdge();
+    const all = scattered(100, 7);
+    const lats = all.lats.split(","), lons = all.lons.split(",");
+    const search = async (from: number, to: number) => {
+      const up = fakeUpstream();
+      const deps = { ...makeDeps(up.fetch), cache: new TieredCache(edge).forRequest(EDGE_BUDGET) };
+      const url = `${ORIGIN}/v1/forecast?latitude=${lats.slice(from, to)}&longitude=${lons.slice(from, to)}&${APP_PARAMS}`;
+      const res = await handle(new Request(url), {}, deps);
+      await Promise.all(deps.pending);
+      return { hits: res.headers.get("x-cache-hits"), upstream: up.calls.reduce((n, c) => n + c.get("latitude")!.split(",").length, 0) };
+    };
+    expect(await search(0, 60)).toEqual({ hits: "0/60", upstream: 60 });
+    expect(await search(40, 100)).toEqual({ hits: "20/60", upstream: 40 });
+    expect(await search(0, 100)).toEqual({ hits: "100/100", upstream: 0 });
+  });
+
+  it("refetches a location whose copy in the tile is older than the TTL", async () => {
+    const { edge } = fakeEdge();
+    let now = NOW;
+    const url = `${ORIGIN}/v1/forecast?latitude=41.1,41.2&longitude=2,2&${APP_PARAMS}`;
+    const search = async () => {
+      const up = fakeUpstream();
+      const deps = { ...makeDeps(up.fetch, () => now), cache: new TieredCache(edge, 4000, () => now).forRequest(EDGE_BUDGET) };
+      const res = await handle(new Request(url), {}, deps);
+      await Promise.all(deps.pending);
+      return res.headers.get("x-cache");
+    };
+    expect(await search()).toBe("MISS");
+    now += 30 * 60_000;
+    expect(await search()).toBe("HIT");
+    now += 31 * 60_000;                                         // forecast TTL is 1 h
+    expect(await search()).toBe("MISS");
   });
 });
 

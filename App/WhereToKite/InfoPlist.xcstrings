@@ -22,6 +22,12 @@
             "state" : "translated",
             "value" : "WhereToKite"
           }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhereToKite"
+          }
         }
       }
     },
@@ -42,6 +48,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhereToKite"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "WhereToKite"
@@ -69,6 +81,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ta position sert à trouver les spots de kite accessibles en voiture."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua localização é usada para encontrar spots de kite que você alcança de carro."
           }
         }
       }

@@ -123,6 +123,9 @@ final class SmokeTests: XCTestCase {
         app.tabBars.buttons["Me"].tap()
         XCTAssertTrue(app.navigationBars["Me"].waitForExistence(timeout: 3))
         snapshot(app, "8-me")
+        // WHE-280: Me is a short list; the profile editor sits behind "Your profile".
+        app.buttons["meProfile"].tap()
+        XCTAssertTrue(app.navigationBars["Rider profile"].waitForExistence(timeout: 3))
         app.swipeUp()
         sleep(1)
         snapshot(app, "8b-me-weights")
@@ -203,6 +206,39 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "score-info-2")
     }
 
+    /// WHE-302: the "Before you go" box, from debug sample lines on Castelldefels (never in the
+    /// real catalogue until Spot improvement's sourced lines land).
+    @MainActor
+    func testBeforeYouGoBox() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-beforeYouGoSamples", "YES",
+                               "-searchDay", "2026-10-03", "-searchOrigin", "41.3874,2.1686"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        let spot = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Castelldefels'")).firstMatch
+        let notKiteable = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Not kiteable'")).firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !spot.exists && !notKiteable.exists && Date() < deadline { _ = spot.waitForExistence(timeout: 1) }
+        if !spot.exists && notKiteable.exists {   // a calm day folds it away
+            for _ in 0..<6 where !notKiteable.isHittable { app.swipeUp() }
+            notKiteable.tap()
+            _ = spot.waitForExistence(timeout: 3)
+        }
+        for _ in 0..<8 where !spot.isHittable { app.swipeUp() }
+        spot.tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let box = app.descendants(matching: .any)["beforeYouGo"].firstMatch
+        for _ in 0..<8 where !(box.exists && box.isHittable) { app.swipeUp() }
+        XCTAssertTrue(box.exists, "Before you go box missing")
+        XCTAssertTrue(box.label.contains("Sample: intermediate riders and up."), box.label)
+        snapshot(app, "before-you-go")
+    }
+
     /// WHE-151: a start point in the US (where App Review tests) says what the app covers
     /// instead of "allow a longer drive".
     @MainActor
@@ -217,7 +253,11 @@ final class SmokeTests: XCTestCase {
         if allow.waitForExistence(timeout: 4) { allow.tap() }
         let noSpot = app.descendants(matching: .any)["noSpot"]
         XCTAssertTrue(noSpot.waitForExistence(timeout: 30), "no empty-state card")
-        XCTAssertTrue(noSpot.label.contains("Europe and Morocco"), noSpot.label)
+        // WHE-255: the covered areas now come from the catalogue ("Europe, Australia, Morocco, …").
+        XCTAssertTrue(noSpot.label.contains("Outside the area we cover"), noSpot.label)
+        XCTAssertTrue(noSpot.label.contains("Europe") && noSpot.label.contains("Morocco"), noSpot.label)
+        // WHE-315: the US is only partly covered, so the message says where.
+        XCTAssertTrue(noSpot.label.contains("Outer Banks"), noSpot.label)
         snapshot(app, "outside-coverage")
     }
 
@@ -245,8 +285,10 @@ final class SmokeTests: XCTestCase {
         if !topSpot.exists && !row.exists { app.swipeUp(); _ = row.waitForExistence(timeout: 5) }
         (topSpot.exists ? topSpot : row).tap()
         XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
-        app.swipeUp()
+        // WHE-312: the chart is open again, above the hour table.
         let picker = app.segmentedControls["chartKitePicker"]
+        var swipes = 0
+        while !picker.isHittable && swipes < 6 { app.swipeUp(); swipes += 1 }
         XCTAssertTrue(picker.waitForExistence(timeout: 3))
         sleep(1)
         snapshot(app, "kite-chart-default")
@@ -256,6 +298,12 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(other?.isSelected ?? false)
         sleep(1)
         snapshot(app, "kite-chart-other")
+        // WHE-312: each hour carries its dot, and the legend sits under the table.
+        let legend = app.descendants(matching: .any)["hourQualityLegend"]
+        swipes = 0
+        while !legend.exists && swipes < 4 { app.swipeUp(); swipes += 1 }
+        XCTAssertTrue(app.otherElements.matching(NSPredicate(format: "identifier == 'hourRow' AND (label CONTAINS ', good,' OR label CONTAINS ', marginal,' OR label CONTAINS ', not kiteable,')")).firstMatch.exists)
+        snapshot(app, "hour-dots")
     }
 
     /// WHE-156: the spot page's map shows the wind against the beach; a tap opens it full
@@ -292,10 +340,14 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "spot-map-full")
         let slider = app.sliders["spotMapHourSlider"]
         if slider.exists {
-            let before = hour.label
-            slider.adjust(toNormalizedSliderPosition: 0)
-            slider.adjust(toNormalizedSliderPosition: 1)
-            XCTAssertNotEqual(hour.label, before, "moving the slider should change the hour")
+            // Drag end to end: adjust(toNormalizedSliderPosition:) reads the slider's value as
+            // a fraction, and ours reads "14:00", so it sometimes didn't move (WHE-233).
+            let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5))
+            let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5))
+            end.press(forDuration: 0.1, thenDragTo: start)
+            let first = hour.label
+            start.press(forDuration: 0.1, thenDragTo: end)
+            XCTAssertNotEqual(hour.label, first, "moving the slider should change the hour")
             sleep(1)
             snapshot(app, "spot-map-full-last-hour")
         }
@@ -304,6 +356,49 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "spot-map-standard")
         close.tap()
         XCTAssertTrue(hero.waitForExistence(timeout: 3))
+    }
+
+    /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
+    @MainActor
+    func testFavorites() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchDay", "2026-10-03",
+                                "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.tabBars.buttons["Favorites"].tap()
+        XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
+        snapshot(app, "favorites-empty")
+        app.tabBars.buttons["Kite"].tap()
+
+        let topSpot = app.buttons["topSpot"], row = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        (topSpot.exists ? topSpot : row).tap()
+        let star = app.buttons["favoriteButton"]
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        XCTAssertEqual(star.label, "Add to favorites")
+        star.tap()
+        XCTAssertEqual(star.label, "Remove from favorites")
+        snapshot(app, "favorites-starred")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.tabBars.buttons["Favorites"].tap()
+        let fav = app.buttons["favoriteRow"].firstMatch
+        XCTAssertTrue(fav.waitForExistence(timeout: 30), "the starred spot isn't in Favorites")
+        sleep(1)
+        snapshot(app, "favorites-list")
+        fav.tap()
+        XCTAssertTrue(star.waitForExistence(timeout: 5))
+        XCTAssertEqual(star.label, "Remove from favorites")
+        star.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
     }
 
     /// Each not-kiteable row ends with a one-word reason (WHE-219). 24 Aug 2026 had storms
@@ -361,7 +456,8 @@ final class SmokeTests: XCTestCase {
     }
 
     /// An archived day is labelled with its own date (it used to say "Today"), and the Kite
-    /// screen and spot detail hold up at an accessibility text size.
+    /// screen and spot detail hold up at an accessibility text size. The date is checked on the
+    /// spot page: the Kite tab no longer repeats the search in a sentence (WHE-274).
     @MainActor
     func testSearchedDayLabelAndLargeText() throws {
         let app = XCUIApplication()
@@ -373,19 +469,26 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "xl-onboarding")
         acceptTerms(app)
         start.tap()
-        let summary = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Afternoon 13:00'")).firstMatch
-        XCTAssertTrue(summary.waitForExistence(timeout: 60))
-        XCTAssertFalse(summary.label.hasPrefix("Today"), summary.label)
-        XCTAssertTrue(summary.label.contains("3"), summary.label)
+        let topSpot = app.buttons["topSpot"], spotRow = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !spotRow.exists && Date() < deadline { _ = spotRow.waitForExistence(timeout: 1) }
+        XCTAssertTrue(topSpot.exists || spotRow.exists, "no spots on 3 Oct")
         sleep(1)
         snapshot(app, "xl-kite")
-        let row = app.buttons["topSpot"].exists ? app.buttons["topSpot"] : app.buttons["spotRow"].firstMatch
-        if row.waitForExistence(timeout: 5) {
-            row.tap()
-            XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
-            sleep(2)
-            snapshot(app, "xl-detail")
-        }
+        app.swipeUp()
+        sleep(1)
+        snapshot(app, "xl-rows")   // the spot rows: score, name and meta line readable (WHE-273)
+        app.swipeDown()
+        let row = topSpot.exists ? topSpot : spotRow
+        if !row.isHittable { app.swipeUp() }
+        row.tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let header = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Oct'")).firstMatch
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        XCTAssertFalse(header.label.contains("Today"), header.label)
+        XCTAssertTrue(header.label.contains("3"), header.label)
+        sleep(2)
+        snapshot(app, "xl-detail")
     }
 
     /// v1 free plan (no visible Pro): terms must be accepted, four days, drives up to 3 h,
@@ -451,6 +554,48 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["missingSpotName"].exists)   // default: a missing spot
         snapshot(app, "report-issue")
         app.buttons["Cancel"].tap()
+    }
+
+    /// WHE-240: a Pro rider picks one forecast model in Me; the spot page says so under the chart.
+    @MainActor
+    func testWindModelChoice() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchDay", "2026-10-03",
+                                "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.tabBars.buttons["Me"].tap()
+        app.buttons["meProfile"].tap()
+        let gfs = app.buttons["windModel-gfs"]
+        var tries = 0
+        while !gfs.isHittable && tries < 5 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(gfs.exists, "model picker missing")
+        gfs.tap()
+        sleep(1)
+        snapshot(app, "model-picker")
+
+        app.tabBars.buttons["Kite"].tap()
+        app.buttons["driveChip"].tap()
+        let slider = app.sliders["driveSlider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 3))
+        slider.adjust(toNormalizedSliderPosition: 1)
+        app.buttons["Done"].tap()
+        let topSpot = app.buttons["topSpot"], row = app.buttons["spotRow"].firstMatch
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        if !topSpot.exists && !row.exists { app.swipeUp(); _ = row.waitForExistence(timeout: 5) }
+        (topSpot.exists ? topSpot : row).tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let caption = app.staticTexts["chartModels"]
+        tries = 0
+        while !caption.isHittable && tries < 6 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(caption.label.contains("GFS only"), caption.label)
+        snapshot(app, "model-spot-page")
     }
 
     @MainActor

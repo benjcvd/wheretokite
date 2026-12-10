@@ -56,10 +56,15 @@ How the cache works:
    coordinates rounded to 4 decimals (about 11 m). Per-location values of `timezone` and
    `elevation` are part of that location's key.
 2. Each key is looked up in an in-memory LRU, which belongs to one Worker instance and is
-   instant. On a miss it is then looked up in the Cloudflare Cache API, which is shared by
-   every instance in a data centre.
+   instant. Locations still missing are then looked up in the Cloudflare Cache API, which is
+   shared by every instance in a data centre. There the locations are grouped by 2-degree
+   square ("tile"): one entry per tile holds all its cached locations, so a 100-spot search
+   costs about 4 to 12 Cache API calls instead of 100. Every Cache API call is a subrequest
+   (50 per request on the free plan): a request may make 20 lookups and 20 stores, counted
+   apart so lookups never use up the stores.
 3. Only the missing locations go to Open-Meteo, at most 100 locations per upstream request,
-   with the requests sent in parallel. Each location's JSON is stored separately.
+   with the requests sent in parallel. Each location is kept in memory, and each tile that
+   gained a location is stored again with what it already held plus this request's locations.
 4. The response is put back together in the caller's order.
 
 Each location stays cached for **1 hour** on forecast and marine, because Open-Meteo updates
@@ -85,6 +90,28 @@ Limits and errors. Errors use Open-Meteo's shape, `{"error":true,"reason":"..."}
   not form-encoded.
 - Errors from Open-Meteo are passed through unchanged (status and body), and nothing is cached
   for them. If Open-Meteo can't be reached the Worker returns 502, and 504 after 25 s.
+
+### Scheduled scan (WHE-303)
+
+Every catalogue spot of France, Spain, Portugal, Morocco, Greece, Italy and Great Britain (512
+spots, 90 two-degree tiles) is fetched every 3 h, the whole week each time, by a cron and stored in KV (binding `SCAN`, one value per tile). The forecast
+route reads it before the caches: a search whose request matches what the app sends for today
+to +6 (Paris date) is answered from the scan, `X-Scan-Hits: n/N`. Everything else (other
+countries, user spots, other dates, the archive, waves unless `SCAN_WAVES=1`) goes on demand as
+before. A scanned answer is served for 4 h at most.
+
+- **Timing**: UTC 01, 04, …, 22, a cron every 2 minutes: minute 0 rebuilds the plan from the
+  catalogue, minutes 1–59 scan one slice of tiles each (<= 50 subrequests, about 10 ms CPU).
+  Météo-France AROME runs land about 3 h 50 after their run time (00, 03 … UTC), ECMWF 6 h 40,
+  GFS 7 h 20, so each scan has the latest AROME and every other one new ECMWF / GFS.
+- **One fetch per grid cell**: spots of a tile whose answers were identical (timezone, hourly
+  series, and for Météo-France sunrise / sunset) share one fetch. Groups are rebuilt from scratch
+  about weekly; a new spot joins a group only once its own answer matched.
+- **ECMWF + GFS request without `daily`**: the app reads sunrise / sunset from the Météo-France
+  request, so the scan drops them there (12 variables, 1.2 calls a location instead of 1.6).
+- **Cost, measured on 5 Dec 2026** ([probe](scripts/scan_probe.py), [numbers](../docs/review/whe303/README.md)):
+  about 8,700 Open-Meteo calls a day (France, Spain, Portugal and Morocco alone: about 5,600).
+- Setup and switching off: see the comments at the end of `wrangler.toml`.
 
 Upstream. When the secret `OPEN_METEO_API_KEY` is set, the Worker calls the customer endpoints
 (`customer-api.open-meteo.com`, `customer-historical-forecast-api.open-meteo.com`,
@@ -115,8 +142,19 @@ the last good copy keeps being served, so a broken push can't break the app.
   (`REPORT_LIMITER`; 60 s is the shortest window Cloudflare offers). On top of that, at most
   `REPORT_ISSUES_PER_DAY` (default 15) reports become GitHub issues per rolling 24 h, all users
   together: before filing, the Worker counts today's `report` issues, and if the ceiling is
-  reached or GitHub can't answer, the report is only logged (`github_issue_skipped`). The app
-  still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+  reached or GitHub can't answer, the report is only logged (`github_issue_skipped`). A report
+  that repeats one from the last 24 h (same kind, spot and text, ignoring case, spacing,
+  punctuation, country and app version) is dropped before counting (`reason: "duplicate"`), so
+  one phone resending the same text can't use up the day. The app still gets 204. The triage workflow has its own cap (20 runs a day, counting runs in progress).
+- **Genuine copies only** (App Attest, `src/attest.ts`, WHE-291). The app makes a fresh
+  Secure Enclave key per report, has Apple attest it with SHA-256 of the exact body as client
+  data, and sends `X-App-Attest-Key` + `X-App-Attest` (base64). The Worker checks the chain to
+  Apple's pinned App Attestation root, the nonce (binds the body), the key id, the app id
+  (`YMM4B4C582.com.benjcvd.wheretokite`), counter 0 and the environment; no storage needed.
+  A forged attestation is only logged (`reason: "attestation_<why>"`). A report with no
+  attestation (older versions, scripts) is filed only while fewer than
+  `REPORT_UNVERIFIED_PER_DAY` (default 5) such issues exist today (`reason: "unverified_cap"`);
+  their footer says "copy not verified". Set it to `"0"` once old versions are gone.
 
 ## Deploying (owner)
 

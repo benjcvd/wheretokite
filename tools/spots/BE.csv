@@ -1,4 +1,4 @@
-country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Belgium — format: tools/spots/README.md
 # Kiting on the Belgian coast is only allowed in the zone of a beach club (day membership
 # with insurance and a wristband). Sources: 35knots.com, bindy.world, club sites.

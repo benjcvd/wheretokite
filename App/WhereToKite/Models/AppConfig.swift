@@ -1,3 +1,5 @@
+import CryptoKit
+import DeviceCheck
 import Foundation
 import KiteCore
 import MetricKit
@@ -45,13 +47,17 @@ let appLog = Logger(subsystem: "com.benjcvd.wheretokite", category: "app")
 /// Fire-and-forget JSON posts to the server (anonymous payloads only).
 enum ServerClient {
     /// Returns false when there is no server or the post failed.
+    /// `attested`: prove with App Attest that the post comes from a genuine copy (reports).
     @discardableResult
-    static func post(_ path: String, _ body: [String: Any]) async -> Bool {
+    static func post(_ path: String, _ body: [String: Any], attested: Bool = false) async -> Bool {
         guard let base = AppConfig.serverURL,
               let data = try? JSONSerialization.data(withJSONObject: body) else { return false }
         var request = URLRequest(url: base.appendingPathComponent(path))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        if attested {
+            for (name, value) in await AppAttest.headers(for: data) { request.setValue(value, forHTTPHeaderField: name) }
+        }
         request.httpBody = data
         request.timeoutInterval = 15
         do {
@@ -60,6 +66,27 @@ enum ServerClient {
         } catch {
             appLog.error("post \(path, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
             return false
+        }
+    }
+}
+
+/// App Attest for reports (WHE-291): a fresh Secure Enclave key per report, attested by Apple
+/// over SHA-256 of the exact body, so the server can tell the genuine app from a script.
+/// A new key each time means nothing links two reports or identifies the phone; the server
+/// checks it without storing anything (`server/src/attest.ts`).
+enum AppAttest {
+    /// Headers for `body`, or none when the device can't attest (simulator, some Macs) or
+    /// Apple can't be reached: the server then files the report with a smaller daily share.
+    static func headers(for body: Data) async -> [String: String] {
+        let service = DCAppAttestService.shared
+        guard service.isSupported else { return [:] }
+        do {
+            let keyId = try await service.generateKey()
+            let attestation = try await service.attestKey(keyId, clientDataHash: Data(SHA256.hash(data: body)))
+            return ["X-App-Attest-Key": keyId, "X-App-Attest": attestation.base64EncodedString()]
+        } catch {
+            appLog.error("app attest failed: \(error.localizedDescription, privacy: .public)")
+            return [:]
         }
     }
 }
@@ -90,6 +117,31 @@ enum CatalogStore {
 
     /// The newest usable catalogue: downloaded if newer than the bundled one.
     static func current() -> SpotCatalog? {
+        withTestSamples(newest())
+    }
+
+    /// UI tests: -beforeYouGoSamples adds sample "Before you go" lines to two spots (WHE-302),
+    /// until the sourced ones land in the catalogue. Debug builds only; never in Data/spots.json.
+    private static func withTestSamples(_ catalog: SpotCatalog?) -> SpotCatalog? {
+        #if DEBUG
+        guard var catalog, UserDefaults.standard.bool(forKey: "beforeYouGoSamples") else { return catalog }
+        let samples = [
+            "es-castelldefels": ["Sample: busy beach in summer, launch only in the kite zone.",
+                                 "Sample: intermediate riders and up."],
+            "fr-leucate-les-coussoules-la-franqui": ["Sample: Tramontane blows offshore here.",
+                                                     "Sample: rocks at the north end.",
+                                                     "Sample: experienced riders in strong wind."],
+        ]
+        for i in catalog.spots.indices {
+            if let lines = samples[catalog.spots[i].id] { catalog.spots[i].beforeYouGo = lines }
+        }
+        return catalog
+        #else
+        return catalog
+        #endif
+    }
+
+    private static func newest() -> SpotCatalog? {
         let bundled = bundled()
         if let data = try? Data(contentsOf: cacheFile),
            let downloaded = try? JSONDecoder().decode(SpotCatalog.self, from: data),

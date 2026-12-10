@@ -312,17 +312,23 @@ final class ConfidenceTests: XCTestCase {
         XCTAssertEqual(Scorer.phi(1.96), 0.975, accuracy: 1e-3)
     }
 
-    func testFailedCheckChangesNothing() async throws {
+    /// WHE-271: a failed check must not leave a Go standing; the checked top is capped at
+    /// Worth a try and flagged, the spots below the top are untouched.
+    func testFailedCheckCapsTheTopAtWorthATry() async throws {
         let conf = FakeConfidence { _ in 6 }
         conf.fails = true
-        let withCheck = Recommender(spots: spots(20), forecast: FakeForecast { RecommenderScaleTests.varied($0) },
+        let withCheck = Recommender(spots: spots(20), forecast: FakeForecast { _ in 16 },
                                     driveTime: StraightLineDriveTime(), confidence: conf)
-        let without = Recommender(spots: spots(20), forecast: FakeForecast { RecommenderScaleTests.varied($0) },
+        let without = Recommender(spots: spots(20), forecast: FakeForecast { _ in 16 },
                                   driveTime: StraightLineDriveTime(), confidence: nil)
         let a = try await withCheck.search(request, profile: rider, today: "2026-10-01")
         let b = try await without.search(request, profile: rider, today: "2026-10-01")
-        XCTAssertEqual(a.recommendations.map(\.id), b.recommendations.map(\.id))
-        XCTAssertEqual(a.recommendations.map(\.finalScore), b.recommendations.map(\.finalScore))
+        XCTAssertTrue(b.recommendations.contains { $0.kiteVerdict == .go }, "fixture must have Go spots")
+        let flagged = a.recommendations.filter(\.chanceUnchecked)
+        XCTAssertFalse(flagged.isEmpty)
+        XCTAssertTrue(flagged.allSatisfy { $0.finalScore <= ScoringRules().uncertainWindMaxScore && $0.chance == nil })
+        XCTAssertTrue(flagged.allSatisfy { $0.kiteVerdict != .go })
+        XCTAssertTrue(a.recommendations.filter { !$0.chanceUnchecked }.allSatisfy { $0.scoreBeforeChance == nil })
         XCTAssertNil(a.confidence)
     }
 }

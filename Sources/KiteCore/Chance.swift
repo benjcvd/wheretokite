@@ -19,6 +19,15 @@ public enum KiteVerdict: String, Sendable, CaseIterable {
     }
 }
 
+extension HourScore {
+    /// This hour's score as a 0–100 grade, rounded like a spot's grade.
+    public var grade: Int { Int((min(1, max(0, score)) * 100).rounded()) }
+
+    /// The verdict this hour would get on its own, on the spot grade's thresholds (WHE-312:
+    /// the hour table's dots). Safety hours score 0, so they're always No go.
+    public func verdict(rules: ScoringRules = .init()) -> KiteVerdict { KiteVerdict(grade: grade, rules: rules) }
+}
+
 /// What the weather models say about getting enough wind.
 public enum WindOutlook: String, Sendable, CaseIterable {
     /// Above the tuned cut-off for that day ahead (a Go came true ~85 % in WHE-84's tests).
