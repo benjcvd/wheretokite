@@ -1714,8 +1714,9 @@ itself is not changed.
 - Meteocat's "ratxa màxima" averaging time isn't documented in the open data; Météo-France's FXI
   (instantaneous) is ~10 kn above its 3 s gust and must not be used.
 - ECMWF checked at day 0 only; days 4+ untested (Go is held back there anyway).
-- Side finding: on Friday the "seamless" Météo-France series is AROME 2.5 km, not 1.3 km (on
-  Thursday it is 1.3 km). 1.3 km reads ~5 kn more mean wind on Friday. Not acted on here.
+- Side finding (9 Dec): "on Friday the seamless series is AROME 2.5 km, 1.3 km reads ~5 kn
+  more". **Wrong, corrected by WHE-327:** seamless is AROME 1.3 km on Friday, and 2.5 km reads
+  *more* wind than 1.3 at L'Escala that day, not less. See the WHE-327 section below.
 
 **Reproduce:** `python3 tools/backtest/whe326.py --start 2026-09-01 --end 2026-12-08`
 (~5 min uncached, ~150 Open-Meteo calls).
@@ -1771,7 +1772,7 @@ the rider can also pick one model on the spot card.
 
 | Model | Grid | Where | Days ahead | Grid point | Mean wind | Gusts | Direction |
 |---|---|---|---|---|---|---|---|
-| Météo-France AROME | 1.3 km (2.5 km on some runs) | France, Catalonia, Balearics edge, Belgium, Channel coast (`AromeCoverage`) | 0 to ~1.5 | beach | ⅓ of the mix | ⅓ | ⅓ |
+| Météo-France AROME | 1.3 km (never 2.5 km, WHE-327) | France, Catalonia, Balearics edge, Belgium, Channel coast (`AromeCoverage`) | 0 to ~1.5 | beach | ⅓ of the mix | ⅓ | ⅓ |
 | Météo-France ARPEGE | 11 km (Europe), 25 km (world) | everywhere, and after AROME runs out | to day 3 | beach | ⅓ | ⅓ | ⅓ |
 | ECMWF IFS | 9 km | everywhere | 0 to 6 | nearest sea cell | ⅓ (½ from day 4) | ⅓ (½ from day 4) | ⅓ |
 | GFS | 13–25 km | everywhere | 0 to 6 | nearest sea cell | ⅓ (½ from day 4) | ⅓ (½ from day 4) | ⅓ |
@@ -1787,5 +1788,62 @@ every day ahead (WHE-87). For gusts, Météo-France alone won in the Gulf of Ros
 (on Windguru, likely AEMET's or another national service's run) isn't offered by Open-Meteo, so
 we can't test or use it; on Friday its gusts match AROME's, so it wouldn't change the answer.
 
-**Known gap.** On Friday Open-Meteo's Météo-France series is AROME 2.5 km, while the card says
-"AROME 1.3 km". 1.3 km reads ~5 kn more mean wind that day. Worth its own check.
+**AROME label checked (WHE-327).** The card's "AROME 1.3 km" is right: the 9 Dec note that
+Friday came from AROME 2.5 km was a mistake (section below).
+
+## WHE-327: does AROME 2.5 km stand in for 1.3 km on day 2? (10 Dec 2026)
+
+**Answer: no, never.** Open-Meteo's Météo-France "seamless" series, the one the app reads, takes
+**AROME 1.3 km for every hour from 7 h to 48 h after each run starts**, then fades into ARPEGE
+over 3 hours and is ARPEGE after that. AROME 2.5 km is never used for a future hour. The 9 Dec
+side note (WHE-326) that Friday at L'Escala came from AROME 2.5 km was wrong, and its "1.3 km reads
+~5 kn more" was backwards: on Friday 2.5 km reads 4–8 kn *more* than 1.3 km there. I think the two
+series were swapped in that quick check (a guess; the query wasn't kept). The card label
+"AROME 1.3 km" is correct and **nothing in the app changes.**
+
+**What this means for riders.** Tomorrow's wind comes from AROME 1.3 km whenever the app fetches
+(except between midnight and ~3 am). The day after tomorrow is AROME 1.3 km only for its first
+hours: a run reaches ~42–45 h past the time you look, and the label switches to ARPEGE at 40 h, so
+a few late AROME hours are labelled ARPEGE (harmless, on the safe side).
+
+**How measured.** Open-Meteo's single-runs API keeps every past run. For each 3-hourly run from
+1 to 9 Dec (72 runs) I fetched seamless, AROME 1.3 km, AROME 2.5 km and ARPEGE Europe at
+L'Escala (beach cell, as the app) and labelled each seamless hour by the model it equals
+(±0.05 kn). Checked again at Leucate and Ostend (12 runs each), and live this morning
+(00 UTC run, L'Escala): same pattern everywhere.
+
+| Hours after run start | Hours | AROME 1.3 | AROME 2.5 | ARPEGE | blend |
+|---|---|---|---|---|---|
+| 0–6 (already past when published) | 504 | 2 % | 4 % | 1 % | 94 % |
+| 7–24 | 1296 | **100 %** | 0 % | 0 % | 0 % |
+| 25–48 | 1728 | **100 %** | 0 % | 0 % | 0 % |
+| 49–51 (fade) | 216 | 52 % | 0 % | 2 % | 46 % |
+| 52–102 | 1836 | 0 % | 0 % | **100 %** | 0 % |
+
+Both AROMEs run every 3 h to 51 h; the 03/09/15/21 UTC runs have no ARPEGE, so their seamless
+simply stops at 51 h. Leucate and Ostend: 100 % AROME 1.3 for hours 7–48 too.
+
+**Which AROME reads closer to stations, anyway?** A tie. WHE-87 scored both on 32 sites, 84 days
+(Aug–Oct), beach cell, day 1: 1.3 km bias −0.3 kn, MAE 2.8, caught 69 %, false go 29 %, CSI 53.9;
+2.5 km bias 0.0, MAE 2.9, caught 74 %, false go 32 %, CSI 54.8. The gaps are inside the ±3-point
+day-bootstrap intervals. Day 0 is a tie too (CSI 59.2 vs 60.8). The level gap is spot-dependent:
+over hours 7–48 of the 72 runs, 2.5 km minus 1.3 km is +1.7 kn at L'Escala, 0.0 at Leucate,
+−0.3 at Ostend. So there is no case for asking for 2.5 km instead.
+
+**What could make this wrong.**
+- Single-runs rebuild each run cleanly; the live endpoint stitches the latest *available* run of
+  each model. If AROME 1.3 were ingested late while 2.5 was on time, live could briefly differ.
+  Not seen: today's live fetch matched 1.3 hour for hour through Friday, and both models were
+  published within 10 minutes of each other (03:00 and 03:10 UTC).
+- Nine days of runs, three places. The rule is per model, not per place, so I expect it to hold
+  across AROME's area; Open-Meteo can change its seamless recipe without notice.
+- The station tie is from autumn and the 1.3 vs 2.5 comparison was not a paired test; it's
+  only background here since the app never reads 2.5 km.
+
+**Sanity check, Friday 11 Dec at L'Escala** (runs of 9 Dec 12 and 18 UTC): seamless = 1.3 km
+up to 12:00 UTC (23.3 kn) and 18:00 UTC (18.9 kn); 2.5 km read 27.1 and 26.6 kn. The 12 UTC run
+reaches its fade at 13–15 UTC (seamless 24.3 → 21.9 kn, between 1.3 km and ARPEGE): the only
+hours on Friday that weren't pure AROME 1.3 in that run.
+
+**Reproduce:** `python3 tools/backtest/whe327.py --from 2026-12-01T00:00 --to 2026-12-09T21:00`
+(~290 calls, cached; `--lat/--lon` for another spot). Output: `tools/backtest/results/whe327.md`.
