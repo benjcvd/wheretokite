@@ -44,3 +44,14 @@ about 15 in the four countries. Matched to ours: 6 (Liepāja, Svencelė, Pärnu,
 | Lauttasaari, Larukite (Helsinki) | left out: Helsinki city shore, only a shop page (varuste.net) names it |
 
 Gap line: Windguru shows roughly as many flagged points as we have spots; the extras are mostly harbours, lake points and windsurf schools, so nothing material is missing that I could source. Kintai and Latvia's Gulf of Riga coast (Saulkrasti, Ragaciems, Carnikava) deserve a local-language pass later.
+
+## WHE-392 pass (11 Dec 2026): Finland pins, water zone, winds, missing spots
+
+Build: `spot-check` on `FI.csv`, no PROBLEMS. Apple Maps agrees on all 3 live rows. Counts unchanged: free 3, Pro 0, archived 2.
+
+- **Pins** (looked at on OpenStreetMap, 11 Dec): Yyteri, Kalajoki and Nallikari all sit 30–73 m from the shore on a long sand beach, none in the sea or a harbour.
+- **Water zone**: Yyteri is a clean 6-point line. Nallikari is fine (the bump at the north end is the harbour pier). Kalajoki is flagged by the audit (`spike 175°`): the line runs out along the river-mouth pier at the north end and wobbles at the south end around small lagoons. The beach part in the middle is right; the pier is a few hundred metres of extra line. Fixing it is pipeline code, so it goes to the Lead on a card. No picture needed: nothing is wrong at the pin.
+- **Winds**: Yyteri faces WSW (244°), Kalajoki WNW (298°), Nallikari W (264°), all open to the Bothnian Gulf; hint `W` right for all three. Sectors stay empty as before. Nallikari has open-sea wind 180° (S) listed, plausible for the bay.
+- **Windy, as a visitor (11 Dec)**: kite markers in Finland read: Hanko (2), Helsinki Vuosaari (= our archived Aurinkolahti), Haukilahti (Espoo), Pyykkiranta (Porvoo), plus unnamed ones at Turku and Lahti. None on the Bothnian coast at the zoom I used. Matched to ours: Vuosaari. Left out: Haukilahti and Pyykkiranta (no kite source found: Haukilahti search returns only winter swimming and wind stations), Turku and Lahti (names not read, no source).
+- **Hanko**: Visit Hanko, [IKO Finland spots](https://www.ikointl.com/destinations/kitesurfing-finland) and [Unplug](https://www.unplug-kitesurf.com/spots/hanko-tulliniemi-finland) all name Tulliniemi. The pin (`osm:w195271204`, Tulliniemen eteläinen uimaranta, 2.3 km beach) is fine and the direction agrees, but the build marks it `access: ferry` ("no island outline"), which would hide it from drivers. Left archived until the Lead fixes that.
+- **Gap line**: none beyond Hanko. Finland's kite scene is small; Windy shows more Helsinki-area city shores than we have, none with a local source.

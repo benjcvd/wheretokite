@@ -9,5 +9,5 @@ FI,Pohjois-Pohjanmaa,Oulu – Nallikari,sea,osm:w28610630,W,"Shallow sand beach 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # archived: uncertain reputation — city beach, reputation uncertain
 FI,Uusimaa,Helsinki – Aurinkolahti,sea,osm:w33360539,S,"Vuosaari city beach, shallow and flat; best in southerly winds. Bathing area in summer.",,,archived,
-# archived: unrated on Windguru; Visit Hanko names kiting there but the only fitting OSM beach is the harbour-side bathing beach (faces SE) and the build marks it as needing a ferry, so it is kept for a later look (WHE-198)
+# archived: unrated on Windguru; Visit Hanko names kiting there but the only fitting OSM beach is the harbour-side bathing beach (faces SE) and the build marks it as needing a ferry, so it is kept for a later look (WHE-198). WHE-392: Visit Hanko, IKO and Unplug all name Hanko, so it is a real spot; revived as Pro, the build still flags it access=ferry ("no island outline"), a pipeline fault, not a real ferry
 FI,Uusimaa,Hanko – Tulliniemi,sea,osm:w195271204,SE,"Hanko sits at the tip of a peninsula, so there is almost always a beach that suits the wind (5 to 10 minutes' drive between them); sandy and shallow, knee-deep. Visit Hanko names the beach by Tulliniemi, plus Tuuliniemi and Silversand. Rentals are limited.",,,archived,
