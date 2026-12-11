@@ -2,3 +2,7 @@ country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_g
 # Hungary — format: tools/spots/README.md
 # archived: no kite source confirms the Ezüstpart beach; a windsurf guide says kiting is prohibited at the Siófok launch (Sóstó) and Balaton bathing rules limit sports near shore
 HU,Somogy,Balaton – Siófok,lake,q:Ezüstpart Siófok,N,"South shore: shallow standing water, best in N–NW winds. Kiting only outside swimming areas.",,,archived,
+# Balatonfenyves: kiteforum spot page and Windsurf Magazine Balaton guide (kite surfers launch on the left, windsurfers on the right); Water Sports Center next to the marina advertises kitesurfing.
+HU,Somogy,Balaton – Balatonfenyves,lake,osm:w341967626,N,"South shore, sandbank a few km long parallel to the beach: flat water inside, choppy outside. Best N–NW–NE (cold fronts), 3–7 Bft; gusty. Many swimmers in July–August and fishing platforms outside the beach; go further out of the bay on busy days. No official kite zone or ban found.",,,pro,
+# Lake Velence: True Surfers IKO kiteschool in Gárdony (Surf Camping Velencei-tó, season 31 Mar-31 Oct). Very shallow lake. No kite zone source found, ask the school.
+HU,Fejér,Velencei-tó – Gárdony,lake,osm:w195060291,NW,"Shallow lake (about 1.5 m), Sirály Strand at Gárdonyfürdő, next to the True Surfers IKO school. Season April–October. Kite zone rules not found: check with the school.",,,pro,
