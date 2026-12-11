@@ -21,3 +21,7 @@ AU,Queensland,Wellington Point,sea,osm:w51252574,E,"Moreton Bay, gusty, rocks an
 AU,Queensland,Cotton Tree (Maroochy River mouth),sea,osm:w30142439,E,"Sunshine Coast: flat water in the river mouth to waves out front, big sandbar. Best NE-N with the outgoing tide. Busy with swimmers inside the mouth; stay clear of the flags. Hosts national freestyle and big air events.",,,,
 # pro: single school, Windy 5 stars
 AU,Queensland,Yeppoon (Farnborough Beach),sea,osm:w304165539,E,"Capricorn Coast: long beach north of the surf club, quiet. Best in SE or NE wind. Local IKO school (Yeppoon Kitesurfing School).",,,pro,
+# pro: Windy marker (4 stars), Hampton, flat to choppy water in the S to SSW sea breeze; school guides and a Seabreeze thread, intermediate to expert
+AU,Melbourne,Hampton Beach,sea,osm:r17834042,W,"Port Phillip east shore: S to SSW afternoon sea breeze (side-onshore), best from about 3-5 pm. Flat to choppy water, intermediate to expert. Narrow beach with rock groins and a mole, swimmers in summer: not a learning spot.",,,pro,
+# pro: Windy marker (2 stars); beach south of the Port Denison marina, SW sea breeze, listed by Kite and Wing WA and Seabreeze threads
+AU,Perth,Dongara South Beach (Port Denison),sea,osm:w387427780,W,"Dongara, about 4 h north of Perth: SW sea breeze Nov-Mar, west-facing beach with waves around 1 m. Rig on the grass; launch about 100 m south of the entrance and keep kites low. Reef south of the marina seawall.",,,pro,
