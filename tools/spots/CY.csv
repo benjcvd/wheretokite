@@ -6,3 +6,5 @@ CY,Larnaca,Pervolia (Faros),sea,q:Faros beach Pervolia,SE,"Open-coast beach at K
 # ---- Pro / archived spots
 # pro: Windguru marker "Avdimou Beach, Kiteflex Club" (21 Nov 2026) + Blue Tent school page; guides disagree on level (beginners vs experienced)
 CY,Limassol,Avdimou Bay,sea,osm:w805486431,S,"Sandy bay west of Limassol with kite schools (Blue Tent teaches at Avdimou and Lady's Mile, Kiteflex Club is based here). Guides disagree: popular with beginners per some, for experienced riders per others. Checked 21 Nov 2026.",,,pro,
+# pro: Windy kite marker "Paramali" (11 Dec 2026, WHE-377); OSM beach tagged sport=kitesurfing; guides: unplug-kitesurf.com/spots/paramali-cyprus, cyprus-faq.com kite page, kitejungle.com Curium page
+CY,Limassol,Paramali,sea,osm:w970310504,SW,"Small bay on the Limassol to Paphos coast, about 25 km west of Limassol, with parking and lifeguards in summer. Guides say it works best with south-west wind (the usual summer sea breeze), choppy water, and room for only about ten riders. Guides disagree on level: popular for learning per some, rocks on the sides so skill needed per others. Checked 11 Dec 2026.",,,pro,
