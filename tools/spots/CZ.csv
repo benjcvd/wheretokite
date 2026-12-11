@@ -1,3 +1,5 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Czechia — format: tools/spots/README.md
 CZ,Jihomoravský,Nové Mlýny (Pasohlávky),lake,osm:w1088679128,,"Upper reservoir (Mušov), Pasohlávky side: Czechia's main inland kite water per regional tourism pages, open to winds from most directions; shallow areas near shore. No kite school or official kite zone found: campsites (Merkur, Yacht Club Dyje) are the base, season about April–October.",,,,
+# archived: Lipno is Czechia's other known kite lake (Kitesport school at the Jestřábí campsite, Kiteforum spot, South Bohemia tourism page) but no source says which beach riders launch from and Windy shows no kite marker there, so the pin can't be confirmed (WHE-378, 11 Dec 2026)
+CZ,Jihočeský,Lipno (Jestřábí),lake,osm:w857786261,,Large reservoir at Černá v Pošumaví; kite lessons at the Jestřábí campsite meadow (water lessons May–September). Choppy water in the middle. Launch beach not confirmed.,,,archived,
