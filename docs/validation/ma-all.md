@@ -49,3 +49,21 @@ where I found no kite club. Windy-hovered names were used only to learn that spo
 
 ## Build check (14 Nov)
 `build_spots.py` on `ma.csv`: no PROBLEMS, 12 spots. Apple Maps direction check: 11 agree, 1 uncertain (Oualidia: OSM faces N, Apple water at NW, 43° apart; a lagoon, harmless, row kept). Counts: 9 → 12 spots (6 free, 6 Pro: Moulay Bousselham, Oualidia, Lassarga, Achakar, Agadir Bay, Taghazout are Pro), 0 archived.
+
+## Pin pass, 11 Dec 2026 (WHE-451)
+Every pin checked on Google Maps satellite in Chrome (position only; method as in WHE-318). Sources and Windy comparison above unchanged (no Windy re-check; Overpass was down, so no new element lookups).
+
+| Spot | Pin on satellite | Verdict |
+|---|---|---|
+| Dakhla – Speed Spot (PK25) | West (lagoon) shore of the sand spit by the camps | ok |
+| Dakhla – Dune Blanche | Western edge of the dune spit, water around at high tide | ok |
+| Dakhla – Oum Labouir | Just off the beach in the break, road behind | ok |
+| Dakhla – Lassarga | **In the Atlantic surf ~125 m off the ocean-facing beach**; the row says lagoon, SE. No lagoon-side OSM element, sources disagree on which La Sarga kiters mean | **archived** (worst case, rule of 2 Nov) |
+| Essaouira | In the water 35 m off the long town beach, faces W | ok |
+| Moulay Bouzerktoun | Sand strip by the rock slab, water to the west | ok |
+| Sidi Kaouki | Beach/dune edge, ocean to the west | ok |
+| Moulay Bousselham (Pro) | Village edge of the lagoon mouth (strong current, already in notes) | ok |
+| Oualidia (Pro) | West bank of the lagoon, water to the west | ok |
+| Tangier – Achakar (Pro) | Wet sand of the Cap Spartel beach | ok |
+
+Build: no PROBLEMS, 9 active spots (was 10 active + 2 archived): 6 free, 3 Pro, 3 archived.
