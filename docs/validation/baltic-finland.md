@@ -55,3 +55,10 @@ Build: `spot-check` on `FI.csv`, no PROBLEMS. Apple Maps agrees on all 3 live ro
 - **Windy, as a visitor (11 Dec)**: kite markers in Finland read: Hanko (2), Helsinki Vuosaari (= our archived Aurinkolahti), Haukilahti (Espoo), Pyykkiranta (Porvoo), plus unnamed ones at Turku and Lahti. None on the Bothnian coast at the zoom I used. Matched to ours: Vuosaari. Left out: Haukilahti and Pyykkiranta (no kite source found: Haukilahti search returns only winter swimming and wind stations), Turku and Lahti (names not read, no source).
 - **Hanko**: Visit Hanko, [IKO Finland spots](https://www.ikointl.com/destinations/kitesurfing-finland) and [Unplug](https://www.unplug-kitesurf.com/spots/hanko-tulliniemi-finland) all name Tulliniemi. The pin (`osm:w195271204`, Tulliniemen eteläinen uimaranta, 2.3 km beach) is fine and the direction agrees, but the build marks it `access: ferry` ("no island outline"), which would hide it from drivers. Left archived until the Lead fixes that.
 - **Gap line**: none beyond Hanko. Finland's kite scene is small; Windy shows more Helsinki-area city shores than we have, none with a local source.
+
+## Lithuania re-check (WHE-434, 2026-12-11)
+
+- Svencelė: pin `osm:n2034557394` is on the lagoon edge next to a narrow inlet (checked on OSM satellite); faces W (Apple Maps 266°, corrected from OSM). Water zone follows the inlet's thin strip: harmless, the open lagoon lies right behind it. Ok.
+- Kintai (Curonian Lagoon): added as Pro, pin `osm:w964081781` (Kintų kaitų klubas building, 77 m from the shore, faces W, Apple Maps agrees). Sources: [IKO Kintai spot](https://www.ikointl.com/es/destinos/kitesurfing-lithuania/spots/spot-world-europe-lithuania-kintai) and [IKO school page](https://www.ikointl.com/school/lithuania/kintai/kint%C5%B3-kait%C5%B3-klubas). Earlier "can't be pinned" was wrong: the club building is in OSM.
+- Not added: Dreverna (river entry, no local source), Cape Ventė (no school, access blocked by trees), Nida and Juodkrantė (Curonian Spit, only generic IKO or tourism lines, no school found), Melnragė and Šventoji stay archived.
+- Count: free 1, Pro 0 → 1, archived 2.
