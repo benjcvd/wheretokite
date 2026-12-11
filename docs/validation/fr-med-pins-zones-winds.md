@@ -23,4 +23,4 @@ Method: for each spot I drew the pin, the shore line the blue zone is cut from, 
 | Carteau, Piémanson, Espiguette, Beauduc, Maguelone… | Straight beach, clean zone. |
 
 ## Not redone
-Windy and Windguru comparison: done in Nov 2025 for every zone (see each zone report); no new missing-spot search on this card.
+Windy and Windguru comparison: done in Nov 2026 for every zone (see each zone report); no new missing-spot search on this card.
