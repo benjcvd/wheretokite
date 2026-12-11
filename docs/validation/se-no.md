@@ -56,3 +56,21 @@ Satellite (Google Maps in Chrome) against the built pin and blue zone, `NO.csv` 
 | Hellestø | ok (not re-viewed) | Pin 38 m from shore, faces 284°, zone follows the coast |
 
 Lista caveat: parts of the Lista beaches are nature reserves where kiting is banned (Visit Norway); a NINA 2013 report lists Bausje/Nordhasselvika as conflict spots. No official map read, so the note keeps "check local signs". Open: Byberg (Jæren) still not added, Lomsesanden pin.
+
+## Pin, water zone and missing spots, Sweden (WHE-500, 11 Dec 2026)
+
+Satellite (Google Maps in Chrome) against each built pin and shore line, `SE.csv` only. Three web searches for missing spots (no Windguru sweep this time; the 21 Nov one stands).
+
+| Spot | Verdict | What I saw |
+|---|---|---|
+| Lomma | ok | Pin on the sand by the Kite.se beach house, beach faces W (259°), zone follows the straight shore |
+| Mellbystrand | ok | Pin on the long dune beach, faces W (277°) |
+| Varberg – Apelviken | ok | Pipeline moves the pin to the SW-facing shore of the bay (236°); zone follows the bay. A tiny zigzag at the rocky north end, harmless |
+| Öland – Böda | ok | Pin on the sand south of Böda harbour, faces ENE (68°), hint E. The zone's last points wrap round the harbour breakwater (cosmetic) |
+| Gotland – Tofta | ok | Pin on the shoreline of the long Tofta bay, faces W (265°) |
+| Habo Ljung (new, Pro) | added | Narrow, shallow beach along Södra Vikkustvägen, faces SW (227°). Sources: [Visit Skåne](https://www.visitskane.com/outdoors-adventure/surfing-skane) lists "Kite surfing Habo Ljung"; Lomma kommun names it as a kite place. Pin is on a thin road-side beach, so Pro, not free |
+| Klagshamn (new, archived) | archived | Real spot: [guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/klagshamn-skane-sweden.html), Surf Club Klagshamn, and [Länsstyrelsen](https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/malmo/klagshamnsudden.html) lists kite surfing among the reserve's uses (kart annexes 3–4 not read). But the only OSM beach near the club is a small patch by the harbour facing N, and the nearby reedy shore is no launch: pin not trusted. Revive with a pin from the surf club shore |
+
+Not added: Påarp (Halmstad; [Destination Halmstad](https://www.destinationhalmstad.se/en/experience/beach-and-coast/surfing-in-halmstad) recommends it, Kitekalle school) and Olofsbo (Falkenberg, SE winds only): no OSM beach element found there (Overpass was offline for the Påarp lookup). Tylösand is named by one listing only. Open: Påarp, Olofsbo, Klagshamn pin.
+
+Counts: SE free 5 → 5, Pro 0 → 1, archived 3 → 4.
