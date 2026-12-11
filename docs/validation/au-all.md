@@ -57,3 +57,10 @@ Windy shows about 75 kite-layer markers in the areas I read (Perth to Esperance 
 ## Check result
 
 `build_spots.py` on `AU.csv`: no PROBLEMS. Apple Maps direction check: 12 agree, 1 uncertain (Cotton Tree: river mouth, harmless). All 13 built spots get `access: ferry` for lack of an Australian anchor (see above).
+
+## WHE-341 pass (2026-12-11)
+
+- Re-built all AU spots: no PROBLEMS, Apple Maps direction check agrees on 14 of 15 (Cotton Tree still uncertain: river mouth, harmless). Every pin sits on or within 30 m of the OSM shore, every water zone is a 1.6 km stretch of the real coastline; none crosses land. Winds match the school and guide notes. No bans changed (still no official source).
+- Added as Pro from the "best candidates" list: **Hampton Beach** (Windy 4 stars; [Kiteforum](https://se.kiteforum.com/kitesurf/spot/port_phillip_bay___hampton_beach) / [Unplug](https://www.unplug-kitesurf.com/spots/port-phillip-bay-hampton-beach-australia), [Seabreeze thread](https://www.seabreeze.com.au/forums/Kitesurfing/Newbies-Tips-Tricks/newbie-at-hampton-wind-direction)) and **Dongara South Beach** (Windy 2 stars; [Seabreeze](https://storm.seabreeze.com.au/forums/Kitesurfing/Western-Australia/Kiting-in-Dongara), [Unplug](https://www.unplug-kitesurf.com/spots/south-beach-australia), Kite and Wing WA list). Both pinned from OSM, Apple Maps agrees.
+- Still open: Dunsborough, Mandurah, Pinnaroo Point, Coronation Beach (Geraldton), Tasmania and north Queensland are not checked.
+- Limits: 2 searches this pass; pins not checked on satellite.
