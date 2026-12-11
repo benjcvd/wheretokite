@@ -456,3 +456,7 @@ Questions:
 - The 5 spots (La Ventana, Holbox, Isla Blanca, Progreso, El Cuyo) rebuild with no PROBLEMS; Apple Maps agrees on every beach direction. No change.
 - **Los Barriles** (East Cape, IKO school Kiteboarding Baja, ExotiKite since 1998; windy.app lists it): real kite spot, but OSM has only a town node there (no beach, no kite feature), and Overpass was down on 11 Dec so a snapped pin could not be checked. Not added; retry when Overpass is back, pin from the town node and check it lands on the east-facing shore.
 - **Sisal, Tulum, Cozumel** (kitejungle / iksurfmag guides): no OSM beach found (Tulum only a residential area). Not added (no pin). Mahahual: no kite source found.
+
+### Poland (WHE-472, 11 Dec)
+- Hel (town, Windy 4 stars) and Gdynia (Windy 5 stars): not added. No local source for Hel besides a guide pointing to the Baltic-side tip in NW–N wind; nothing found on kite rules on Gdynia beaches. Worst case assumed. Revisit with a school page or city rule.
+- Baltic coast west of Łeba (Ustka, Darłowo, Rowy markers on Windy): not examined yet.
