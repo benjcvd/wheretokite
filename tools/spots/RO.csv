@@ -7,3 +7,5 @@ RO,Constanța,Mamaia Nord,sea,osm:n9497355155,E,"North end of Mamaia resort on t
 # pro: near a kept spot — next to Vadu (kept), mentioned in its notes
 # pro: revived 21 Nov 2026 (WHE-197): Windguru marker "Kitezone Corbu", Unplug and Kiteforum spot pages, The Spot Kitesurf school covers Corbu
 RO,Constanța,Corbu,sea,q:Plaja Corbu,E,"Large sandy beach between Mamaia and Vadu with a school and rescue post per Kiteforum and Unplug; any level, ENE and E winds onshore. Checked 21 Nov 2026.",,,pro,
+# pro: added 11 Dec 2026 (WHE-475): WEGO Kite Spot / Zoom Beach in Constanța city, IKO centre (ikointl.com, kitejungle.com/kite-places/romania/zoom-beach-wego-kite-spot) and WEGO courses named in zilesinopti.ro (Jul 2026). Different launch from Mamaia Nord (12 km).
+RO,Constanța,Zoom Beach,sea,osm:w874163939,E,"WEGO Kite Spot school beach on Faleza Nord in Constanța, about 12 km south of Mamaia Nord; ENE and E winds onshore, afternoon wind, season May to November. Checked 11 Dec 2026 (IKO centre, kitejungle.com, zilesinopti.ro).",,,pro,
