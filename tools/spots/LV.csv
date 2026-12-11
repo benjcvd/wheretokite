@@ -9,5 +9,11 @@ LV,Kurzeme,Ventspils,sea,q:Ventspils pludmale,W,"Open Baltic beach south of the 
 # archived: no kite source found (only bathing-beach listings), so not rideable until a local source says otherwise (WHE-198)
 LV,Rīga,Jūrmala – Bulduri,sea,q:Bulduru pludmale,N,"Long sandy beach on the Gulf of Riga: shallow sandbars, small waves.",,,archived,
 LV,Kurzeme,Pāvilosta,sea,osm:w157860142,W,"Small west-coast town between Liepāja and Ventspils, known for surf, windsurf and kite: chop and small to medium waves, piers either side of the river mouth. Intermediate and up; best May to September.",,,pro,
-# archived: no kite source found for this beach (Blue Flag bathing beach per the city guides); kiters ride Vecāķi, Daugavgrīva and Bolderāja shores (WHE-198)
-LV,Rīga,Rīga – Vakarbuļļi,sea,osm:w120031448,NW,"Blue Flag bathing beach at Daugavgrīva. No kite page names it, so it is archived until a local source confirms kiting.",,,archived,
+# pro: Windy has no marker here, but a Latvian kite shop's spot guide (surfshop.lv, 2025) lists it as a kite spot (NNW, N, W winds, free-ride, foil and beginners; rescue service in summer, follow the active-recreation zones) and Windguru flags Daugavgrīva (WHE-428)
+LV,Rīga,Rīga – Vakarbuļļi,sea,osm:w120031448,NW,"Wide city beach at Daugavgrīva, one of the freer beaches for Riga riders. Surfshop.lv names N, NNW and W winds, with a lumpy water surface. Lifeguards in summer: keep to the marked activity zones.",,,pro,
+# pro: Windy 3 stars; local sources surfshop.lv spot guide (Pumpuri, NW to NNE winds, all levels, follow the active-recreation zone markings) and the VĒJĀ kite school (lessons run from Jūrmala when the wind is wrong at Engure) (WHE-428)
+LV,Rīga,Jūrmala – Pumpuri,sea,osm:r12639907,N,"West Jūrmala beach, the Riga riders' after-work spot. Works in NW to NNE wind, all levels. Keep to the marked activity zones in summer.",,,pro,
+# pro: Windy 2 stars; local source surfshop.lv spot guide (Lilaste, N, W and SW winds, wide wild beach, driftwood, paid car park; freeride, foil and beginner lessons) (WHE-428)
+LV,Rīga,Lilaste,sea,osm:w931203243,W,"Wide, wild beach on the Gulf of Riga, quick to reach from Riga. Works in N, W and SW wind; watch for washed-up trees on the sand. Paid car park.",,,pro,
+# pro: Windy 2 stars; local source surfshop.lv spot guide (Saulkrasti has four kite spots; Kolors / Rūķīši: twintip sessions and waves, N, W and SW winds) (WHE-428)
+LV,Rīga,Saulkrasti – Rūķīši,sea,osm:r14726540,W,"One of four kite beaches at Saulkrasti, good for twintip sessions and small waves in N, W and SW wind. Stones near the shore: check before launching.",,,pro,
