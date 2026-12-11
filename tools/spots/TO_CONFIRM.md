@@ -460,3 +460,6 @@ Questions:
 ### Poland (WHE-472, 11 Dec)
 - Hel (town, Windy 4 stars) and Gdynia (Windy 5 stars): not added. No local source for Hel besides a guide pointing to the Baltic-side tip in NW–N wind; nothing found on kite rules on Gdynia beaches. Worst case assumed. Revisit with a school page or city rule.
 - Baltic coast west of Łeba (Ustka, Darłowo, Rowy markers on Windy): not examined yet.
+
+## Switzerland (WHE-501, 2026-12-11)
+- Silvaplana and Isleten re-checked, no change. No Swiss spot added: Lake Neuchâtel (La Tène, Yvonand), Lake Geneva, Walensee and Maggiore have no school or club source naming a launch. Cantons Neuchâtel (2003 order), Fribourg and Vaud (2023 kite regulation) allow kiting under conditions: reading the Vaud PDF could reveal a legal launch. See docs/validation/ch-all.md.
