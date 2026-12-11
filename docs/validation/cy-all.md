@@ -10,7 +10,7 @@ Earlier work: Windguru pass WHE-197 (`cdd5b2f`, 21 Nov 2026), sourced notes on a
 | Pervolia (Faros) | Pin 19 m from shore on OSM "Faros Beach" (Kiti), the beach of the Kitemed and Kahuna schools (Softades beach in their wording), so Softades is the same spot, not a missing one; zone not flagged; Apple Maps agrees (faces E) | Hint SE, open-sea wind 15–25° (NNE) set by the build; SW sea breeze is side-on | ok |
 | Avdimou Bay (Pro) | Pin 45 m from shore, 1.3 km OSM beach, not flagged, Apple Maps agrees (faces S) | S; SW sea breeze side-on | ok |
 
-Counts before → after: free 2 / Pro 1 / archived 0. Pins not re-checked on satellite.
+Counts before → after: free 2 / Pro 1 / archived 0 → free 2 / Pro 2 / archived 0. Paramali: pin on the OSM beach, faces S/SW, Apple Maps agrees, zone not flagged. Pins not re-checked on satellite.
 
 ## Windy, as a visitor (11 Dec, `p:kitespots`)
 
