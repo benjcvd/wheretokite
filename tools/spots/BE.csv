@@ -29,3 +29,6 @@ BE,Oostkust,Blankenberge,sea,osm:n4282831149,NW,Beachclub Blankenberge. Club day
 # pro: cluster duplicate — 4 km from Knokke-Heist
 # archived: beach reached only through a club or school; day membership required, no open public launch (WHE-214, 16 Nov 2026)
 BE,Oostkust,Knokke – Het Zoute,sea,osm:n1237850032,NW,"Surfers Paradise, Het Zoute; advanced riders. Club day membership required.",,,archived,
+# pro: not added, see archived reason
+# archived: unrated on Windy, only spot directories (Unplug, Kitejungle, IKO listing) say people kite here; no school, club or town page found, no kite zone known (WHE-349, 11 Dec 2026)
+BE,Westkust,Koksijde Bad,sea,osm:w173184567,NW,"Spot directories list it for all levels with lifeguards; no school or town kite-zone page found. Check with the municipality or a school before riding.",,,archived,
