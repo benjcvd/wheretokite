@@ -42,3 +42,17 @@ Our spots on Windguru: not searched one by one (map shows unlabelled clusters at
 Gap line: no gap.
 
 Open points: Byberg (listed Jæren kite beach, not in the catalogue), Habo Ljung (Lomma), Falsterbo kite-ban maps 1b–1f for Skanör and Kämpinge, the Lovdata text of the Jærstrendene regulation, Lista kite school.
+
+## Pin and water-zone check (WHE-463, 11 Dec 2026)
+
+Satellite (Google Maps in Chrome) against the built pin and blue zone, `NO.csv` only.
+
+| Spot | Verdict | What I saw |
+|---|---|---|
+| Lista | **fixed** | The pin (OSM `n6779118042`) sat in the small rocky harbour cove of Lista village (Bispen, a 130 m beach by a restaurant), with a zigzag zone. Moved to the OSM kitesurfing node on Kviljosanden (`n6779118041`), a long sand beach facing SW (Apple Maps agrees); zone is now a clean 1.4 km line. Hint SW. Visit Norway names Lomsesanden as the most popular kite beach, which is not in OSM as its own element: Kviljosanden is the nearest mapped one |
+| Brusand | ok | Pin on the sand, beach faces about 183° (south of the Jæren coast bend), Apple Maps agrees |
+| Borestranda | ok | Pin on the beach, 3.5 m from shore, faces 243° |
+| Sola – Solastranden | ok | Pipeline moves the pin to the W-facing shore, zone 1.2 km along the beach |
+| Hellestø | ok (not re-viewed) | Pin 38 m from shore, faces 284°, zone follows the coast |
+
+Lista caveat: parts of the Lista beaches are nature reserves where kiting is banned (Visit Norway); a NINA 2013 report lists Bausje/Nordhasselvika as conflict spots. No official map read, so the note keeps "check local signs". Open: Byberg (Jæren) still not added, Lomsesanden pin.
