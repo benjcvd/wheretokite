@@ -451,3 +451,7 @@ Questions:
 - Not read: Leucate beach-police order A2024-008 beyond page 1 (scanned). No kite ban encoded.
 - La Palme direction (WHE-298, 3 Dec): local shore at the pin faces 296° (WNW); build gives 267° because ORIENT_WINDOW (400 m) averages the bend of the dyke. Needs a build change (card shore-direction-override for the Lead), not a CSV edit.
 - Hungary (WHE-408, 11 Dec): Balatonfenyves and Velencei-tó Gárdony added as Pro (kiteforum + Windsurf Magazine guide; IKO school True Surfers). Siófok stays archived. Open: Siófok Szabadifürdő, Balatonvilágos, Badacsony, Keszthely are Windy markers with no kite source found; not added.
+
+### Poland (WHE-472, 11 Dec)
+- Hel (town, Windy 4 stars) and Gdynia (Windy 5 stars): not added. No local source for Hel besides a guide pointing to the Baltic-side tip in NW–N wind; nothing found on kite rules on Gdynia beaches. Worst case assumed. Revisit with a school page or city rule.
+- Baltic coast west of Łeba (Ustka, Darłowo, Rowy markers on Windy): not examined yet.

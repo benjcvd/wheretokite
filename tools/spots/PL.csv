@@ -14,3 +14,5 @@ PL,Pomorskie,Puck,sea,q:Plaża Puck,NE,"Puck Bay, shallow flat water; kite schoo
 PL,Pomorskie,Kuźnica (Hel Peninsula),sea,q:Kuźnica Jastarnia,SW,"Puck Bay side: shallow flat water, kite schools.",,,pro,
 # pro: two sources (Frajda kite and windsurf school in the village; kite-and-windsurfing-guide Czarnocin page), minor lagoon spot
 PL,Zachodniopomorskie,Czarnocin (Szczecin Lagoon),lagoon,osm:w26809438,W,"Szczecin Lagoon: shallow flat water, beginner-friendly. A kite and windsurf school runs in the village; some riders launch at nearby Jarszewko instead (3 km on foot).",,,pro,
+# pro: Windy kite marker (4 stars) not in our list; two sources: Board and Kite school (IKO, since 2001) at Małe Morze campsite, Pomorskie Prestige tourism page; Puck Bay shore 4 km from Chałupy
+PL,Pomorskie,Małe Morze (Władysławowo),sea,osm:r13018471,SW,"Puck Bay side of the Hel peninsula, just east of Władysławowo: shallow flat water, a school (Board and Kite) and a large landing area at the Małe Morze campsite.",,,pro,
