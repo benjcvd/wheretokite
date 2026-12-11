@@ -451,3 +451,8 @@ Questions:
 - Not read: Leucate beach-police order A2024-008 beyond page 1 (scanned). No kite ban encoded.
 - La Palme direction (WHE-298, 3 Dec): local shore at the pin faces 296° (WNW); build gives 267° because ORIENT_WINDOW (400 m) averages the bend of the dyke. Needs a build change (card shore-direction-override for the Lead), not a CSV edit.
 - Hungary (WHE-408, 11 Dec): Balatonfenyves and Velencei-tó Gárdony added as Pro (kiteforum + Windsurf Magazine guide; IKO school True Surfers). Siófok stays archived. Open: Siófok Szabadifürdő, Balatonvilágos, Badacsony, Keszthely are Windy markers with no kite source found; not added.
+
+## Mexico check (WHE-445, 11 Dec 2026), settled, worst case
+- The 5 spots (La Ventana, Holbox, Isla Blanca, Progreso, El Cuyo) rebuild with no PROBLEMS; Apple Maps agrees on every beach direction. No change.
+- **Los Barriles** (East Cape, IKO school Kiteboarding Baja, ExotiKite since 1998; windy.app lists it): real kite spot, but OSM has only a town node there (no beach, no kite feature), and Overpass was down on 11 Dec so a snapped pin could not be checked. Not added; retry when Overpass is back, pin from the town node and check it lands on the east-facing shore.
+- **Sisal, Tulum, Cozumel** (kitejungle / iksurfmag guides): no OSM beach found (Tulum only a residential area). Not added (no pin). Mahahual: no kite source found.
