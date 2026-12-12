@@ -570,3 +570,6 @@ Questions:
 - No `AD` file created. Two searches. Andorra is landlocked, mountainous, with no kite school, club or federation found; the only "kitesurf" hits were Andora in Italy (Savona), a name mix-up. The one listing found is a generic surf-lessons page in Encamp ([CheckYeti](https://www.checkyeti.com/en/surfing/andorra/encamp/surfing-windsurfing-kitesurfing)) with no kite detail.
 - Lake Engolasters is a hydro/drinking-water reservoir with a swimming ban ([Wikipedia](https://en.wikipedia.org/wiki/Lake_Engolasters)) and appears only in hiking/snowshoe pages: no kiting found. Windy not browsed. Nearest real kiting is Spain (Empuriabrava / Roses, Costa Brava), already covered.
 - App-side note for the Lead: nothing needed while AD has no spots.
+
+## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
+- No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
