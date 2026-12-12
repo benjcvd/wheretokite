@@ -1,0 +1,18 @@
+{
+ "spots": 339,
+ "tiles": 47,
+ "start": "2026-11-20",
+ "end": "2026-11-20",
+ "jobs": {
+  "mf": {
+   "checked": 13,
+   "mismatches": []
+  },
+  "sea": {
+   "checked": 53,
+   "mismatches": []
+  }
+ },
+ "groups": {},
+ "probe_calls_spent": 678
+}

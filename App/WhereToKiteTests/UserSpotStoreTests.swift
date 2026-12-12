@@ -191,6 +191,7 @@ final class TimeZoneLabelTests: XCTestCase {
 }
 
 /// An open spot page survives a refresh that fails or drops the spot (WHE-281).
+@MainActor
 final class OpenSpotPageTests: XCTestCase {
     func rec(_ id: String, score: Int) throws -> SpotRecommendation {
         let spot = try JSONDecoder().decode(Spot.self, from: Data(#"{"id":"\#(id)","name":"X","latitude":0,"longitude":0}"#.utf8))
