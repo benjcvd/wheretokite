@@ -483,3 +483,7 @@ Questions:
 ## Bosnia and Herzegovina (WHE-354, 12 Dec 2026), settled, worst case: no spot added
 - No `BA` file created. Two searches (IKO, Windfinder, kite guides, Neum / Buško jezero / Livno / Jablanica) found no kite school, club or spot in Bosnia and Herzegovina. The only hits are in neighbouring Croatia (Neretva delta, Viganj, already covered in `HR.csv`) and Montenegro (Ulcinj).
 - Neum (the country's 20 km coast) has no kite source. Revisit if a school or club page appears.
+
+## El Salvador (WHE-385, 12 Dec 2026), settled, worst case: no spot added
+- No `SV` file created. Four searches (English and Spanish: kite schools, IKO, Costa del Sol, Los Cóbanos, El Zonte, Jiquilisco, Golfo de Fonseca, Coatepeque, Ilopango) found no kite school, club or kite spot guide in El Salvador. Hits are surf (El Tunco, El Zonte, El Sunzal) and e-foil at Coatepeque. "San Salvador kitesurfing" on iksurfmag is in the Bahamas. A surf-forecast user rating gives El Zonte 1/5 for kite.
+- Windfinder lists wind stations (El Zonte, Lago Ilopango, La Unión) but that is not kite evidence. Windy not browsed. Revisit if a school or club page appears.
