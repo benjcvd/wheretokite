@@ -641,3 +641,5 @@ Questions:
 - **Brunei (WHE-357)**: no `BN` file created. Two searches (Muara, Berakas, Seria, Merangang): no kite school, club or IKO centre in the country; only a 2010 seabreeze forum thread (poster rates Berakas/Muara in NE monsoon; another says "not a destination", ~8–10 kn) and Panaga Club windsurf section. One dated source, no second: worst case applies, not added. Nearest school: Waterfly Borneo, Kota Kinabalu (Malaysia). Revisit if a kite school or club opens in Muara/Berakas.
 
 - **Burkina Faso (WHE-359)**: no `BF` file created. Landlocked Sahel country; two searches (kite school, Bagré/Ziga/Kompienga reservoirs): no kite school, club, IKO centre or spot guide; only a Windfinder location list. French foreign ministry formally advises against travel there. Worst case applies: not added.
+
+- **Burundi (WHE-360)**: no `BI` file created. Two searches (Bujumbura, Rumonge, Lake Tanganyika): no kite school, club, IKO centre or guide; only one user-submitted kiteforum listing (Kiboko Beach) with no hazards info, plus crocodile/health warnings for the lake. One source only, so worst case applies: not added. Revisit if a school opens on the lake.
