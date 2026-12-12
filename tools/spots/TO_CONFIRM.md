@@ -586,3 +586,7 @@ Questions:
 
 ## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
 - No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
+
+## Nepal (WHE-456, 12 Dec 2026), settled, worst case: no spot added
+- No `NP` file created. Two searches found no kite school, club or spot guide in Nepal. The country is landlocked and mountainous; Phewa Lake (Pokhara) only turns up for paragliding, paddling and kayaking, with boating banned after 6 pm because of sudden storms ([Nepali Times](https://nepalitimes.com/phewa-rules)). The only kite-related result is a sceptical snowkiting thread ([Seabreeze](https://www.seabreeze.com.au/forums/Land-Kiting/Snowkiting/snowkiting-in-Nepal?page=1)), which isn't a water spot. Revisit only if a local source appears.
+- App-side note for the Lead: nothing needed while NP has no spots.
