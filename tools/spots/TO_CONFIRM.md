@@ -504,3 +504,8 @@ Questions:
 - No `LB` file created. Two searches plus three pages read found one kite school, [Lebanon by Kite](https://bam.agendaculturel.com/explore/outdoor-activities/lebanon-by-kite) (founded 2012, Tyre to Tripoli depending on wind, main season May to Sept/Oct), but it names no beach ("a small beach just before Tripoli"). No IKO centre found.
 - Colonel (south of Batroun): only a contributor-edited windsurf page (wannakitesurf: experts, reef and rocks, SW thermal May to Aug, wave spot). Not a kite source. Tyre, Tripoli Canaria, Palm Island appear only in a 2014 kite-flying (not kitesurf) article. Sur / Jiyeh guides warn of rocks and offshore wind.
 - One school with no named spot, plus windsurf and kite-flying pages: not enough for a pin on a beach. Windy not browsed. Revisit if the school names its launch beach or a second kite source appears (Colonel, Tripoli and Tyre are the candidates).
+
+## Monaco (WHE-448, 12 Dec 2026), settled, worst case: no spot added
+- No `MC` file created. Two searches found no kite school, club, IKO centre or spot guide in Monaco. Only boat-rental listings (GetMyBoat, generic text) and wakesurf; the nearest schools are in Cannes / Mandelieu, about 20 km away and already French Riviera territory.
+- Larvotto (the only real beach) is a small artificial beach, swimming area with a marine reserve in front ([arrêté ministériel 2025-515](https://leap.unep.org/en/countries/mc/national-legislation/arrete-ministeriel-ndeg-2025-515-du-24-septembre-2025-instituant)); one beach directory lists a "zone kitesurf" but it is a commercial listing, not a source. No official kite rule found. Windy not browsed.
+- 2 km of coast, no kite community: nothing worth a pin. Revisit only if a school or official kite zone appears.
