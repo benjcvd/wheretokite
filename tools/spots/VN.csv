@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tier,banned,before_you_go
+# Vietnam — format: tools/spots/README.md
+VN,Binh Thuan,Mui Ne,sea,osm:w75065375,SE,"Vietnam's kite hub: about a dozen IKO schools and clubs along the Ham Tien-Mui Ne strip. Season Nov-Apr, NE monsoon 15-25 kt, side-shore along the beach; shallow water at the shore with some chop. Beginners to advanced. Sources: ikointl.com Vietnam destination; localvietnam.com Mui Ne kite guide; iksurfmag.com Mui Ne guide.",,,,
+VN,Ninh Thuan,Ninh Chu Bay (Phan Rang),sea,osm:w477666512,E,"Quieter, steadier alternative to Mui Ne; a few schools (Phan Rang Kite Center, Phi Kite School) on the bay, shallow flat water for the first 100 m. Season about Nov-Mar for the monsoon, up to May for wind. Sources: vietnam.travel Phan Rang kitesurfing; vnexpress Phan Rang kitesurfing; vietnamtourism.com wind seasons.",,,,
