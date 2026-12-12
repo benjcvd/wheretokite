@@ -586,3 +586,8 @@ Questions:
 
 ## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
 - No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
+
+- South Korea (WHE-424, 2026-12-12): 4 searches. Real but small scene, no spot added yet. East Jeju is the hub: Stagehouse (IKO school, Korean Olympic kite team base, Jongdal-ri per Trazy) and JDM Kitesurfing (tours beaches by wind: Sinyang, Gimnyeong, Pyoseon, Hado, Jongdal, Geumneung). Spring and autumn 15-30 kt. Dadaepo (Busan) is listed on kitejungle (155 windy days, 5-9 kt average) but has no current school; the only source is a ~2011 city programme, and a permit or club may be needed.
+- Not added: sources disagree on where Stagehouse launches (IKO says east shore, Trazy says Jongdal-ri, one guide says Sinyang), JDM moves with the wind, and Overpass was down, so no OSM beach could be tied to a launch (the only beaches found near Jongdal are Udo, 1.8 km offshore, and an unnamed way 2 km north). Jeju also has sea-police rules (fines up to 500,000 KRW) we couldn't pin down. Windy not browsed.
+- Revisit: with a school page naming its beach (Stagehouse or JDM), add one Jeju east spot (Jongdal or Sinyang) with an OSM beach, check the sea-police rules, and add `KR.csv`. Dadaepo only with a current club source.
+- App-side note for the Lead: nothing needed while KR has no spots.
