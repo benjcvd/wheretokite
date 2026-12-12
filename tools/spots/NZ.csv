@@ -1,0 +1,8 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# New Zealand — format: tools/spots/README.md
+NZ,Nelson,Tahunanui Beach,sea,osm:r8504886,N,"Nelson's main kite beach (Tasman Bay): thermal NNE sea breeze in the afternoon, 15-20 kt Sep-Apr, shallow and mostly flat; best around low tide. Kitescool (IKO centre) runs lessons here.",,low,,,
+# pro: Wellington's wave spot, advanced only, airport rules
+NZ,Wellington,Lyall Bay,sea,osm:w263446248,S,"Onshore beach break for advanced riders in southerlies; crowded. Launch only at the far west end (toilet block), fly zone limited to the west side of the bay. Next to the airport: call the control tower before launching.",,,pro,,Advanced riders only | Launch only at the west end of the beach | Airport next door: ask the control tower first
+NZ,Auckland,Point Chevalier,sea,osm:w576136018,N,"Shallow flat water close to the city on the Waitemata Harbour, best in westerlies at low tide; popular with a big local crew.",,low,,,
+# pro: low-tide spot on the Hibiscus Coast north of Auckland
+NZ,Auckland,Orewa Beach,sea,osm:w85387520,E,"Long east-facing beach on the Hibiscus Coast north of Auckland, kited at low tide; westerlies are offshore here.",,low,pro,,
