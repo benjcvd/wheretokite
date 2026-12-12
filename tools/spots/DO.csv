@@ -1,0 +1,7 @@
+country,region,name,water,locate,hint,notes,sector,tier,banned,before_you_go
+# Dominican Republic — format: tools/spots/README.md
+DO,Puerto Plata,Cabarete,sea,osm:w279038472,N,"North coast bay with the main kite scene of the island: schools along the beach (ProKite, LEK, ION Club), Kite Beach at the east end. Thermal easterly wind, best roughly Jun-Aug (IKO lists Feb-Aug), 15-25 kt; chop in the bay, flatter by the reef at La Boca; shared with windsurfers. Sources: IKO Cabarete spot page and schools; iksurfmag Cabarete guide; kitejungle Cabarete Kite Beach. Windy kite marker Cabarete Bay (5 stars) seen as a visitor 12 Dec 2026.",,,
+# pro: second area, smaller scene, over 100 km from Cabarete
+DO,Monte Cristi,Playa Buen Hombre,sea,osm:n357250321,N,"Fishing village on the north-west coast; a reef shelters flat shallow water, popular with freestyle riders and beginners. Friendly Kite school on the beach. Steady trade wind most of the year. Sources: IKO Friendly Kite Buen Hombre page; surf-magazin Dominican Republic spot guide. No Windy marker at the village (Cayo Paraiso 2 stars nearby).",,pro,
+# pro: smaller scene than Cabarete, little detail in sources
+DO,Samaná,Las Terrenas – Playa Bonita,sea,osm:w198787928,N,"Samaná peninsula north coast; Kite Soul school in Las Terrenas. Wind 15-20 kt Dec-Sep, thermal and filling in from the afternoon. Exact launch to confirm with local school. Sources: IKO Kite Soul page; kite-and-windsurfing-guide north coast listing.",,pro,
