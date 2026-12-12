@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Philippines — format: tools/spots/README.md. Amihan (NE monsoon) Nov-Apr is the kite season; Habagat (SW) May-Oct blows onto the west side. Sources: surfertoday, kitejungle, IKO Philippines, iksurfmag, thekitespot.
+PH,Boracay,Bulabog Beach,sea,osm:r18623978,E,"The Philippines' best-known kite beach, on Boracay's sheltered east side: cross-onshore NE amihan wind Nov-Apr, typically 15-25 kn, shallow flat water inside a reef. Many schools and rentals; low tide is shallow.",,,,,
