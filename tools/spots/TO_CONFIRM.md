@@ -526,3 +526,6 @@ Questions:
 - No `MC` file created. Two searches found no kite school, club, IKO centre or spot guide in Monaco. Only boat-rental listings (GetMyBoat, generic text) and wakesurf; the nearest schools are in Cannes / Mandelieu, about 20 km away and already French Riviera territory.
 - Larvotto (the only real beach) is a small artificial beach, swimming area with a marine reserve in front ([arrêté ministériel 2025-515](https://leap.unep.org/en/countries/mc/national-legislation/arrete-ministeriel-ndeg-2025-515-du-24-septembre-2025-instituant)); one beach directory lists a "zone kitesurf" but it is a commercial listing, not a source. No official kite rule found. Windy not browsed.
 - 2 km of coast, no kite community: nothing worth a pin. Revisit only if a school or official kite zone appears.
+
+## North Macedonia (WHE-462, 12 Dec 2026), settled, worst case: no spot added
+- No `MK` file created. Two searches (Ohrid and Prespa kite schools; Dojran kite club, IKO centres) found no kite school, club or IKO centre in North Macedonia. Lake Ohrid results are sailing, wake, SUP and paragliding only; Dojran appears only as a generic Windfinder forecast page. The nearest kite school found is KiteEra in Durrës, Albania. Landlocked, no known kite scene. Windy not browsed. Not added.
