@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned
+# Ecuador — format: tools/spots/README.md. Season: May–December (dry season thermal wind, ~15–25 kt, afternoons). Coast faces west.
+EC,Manabí,Santa Marianita,sea,osm:w1344885173,W,"Ecuador's main kite beach near Manta: long sandy beach, thermal sea breeze building about 11:00 and fading around 16:00. Best May–December; weak and unreliable January–May. Several schools on the beach. All levels, chop and small waves.",,,,
