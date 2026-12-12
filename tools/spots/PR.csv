@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Puerto Rico (US territory) — format: tools/spots/README.md
+PR,San Juan,Isla Verde,sea,osm:w203371010,N,"Wide north-coast beach by San Juan airport, the island's main kite scene: schools Kite Puerto Rico, 15 Knots, Kite School PR. Trade winds ENE-E, side-onshore, best Dec-Apr 15-25 kt; weakest Sep-Oct. Sources: kitejungle Puerto Rico; newwavekiteboarding Puerto Rico guide; coquidelmar kitesurf guide; waveandwinds guide.",,,,,
+PR,San Juan,Punta Las Marías,sea,osm:n11562448876,N,"Point in Santurce next to Ocean Park, kite shop and lessons (Velauno); advanced riders per kitejungle, all levels per newwavekiteboarding. Trade winds ENE-E, same season as Isla Verde. Sources: kitejungle; newwavekiteboarding guide; wannakitesurf Puerto Rico.",,,,,
