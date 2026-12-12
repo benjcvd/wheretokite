@@ -1,0 +1,5 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Argentina — format: tools/spots/README.md. Season Oct-Mar (peak Dec-Jan), NE wind on the Buenos Aires coast. First pass WHE-339.
+AR,Buenos Aires coast,Villa Gesell,sea,osm:r17203698,E,"Atlantic resort town between Pinamar and Mar del Plata; Kite Gesell school. Open beach with waves and chop, wind from NE and SW is sideshore. Season Nov-Feb.",,,basic,,
+AR,Buenos Aires coast,Monte Hermoso,sea,osm:r11029013,S,"South-facing beach on the Atlantic with a kite school (Monte Hermoso Kite School); NW-W offshore wind, so stay in sight of the beach. Season Nov-Mar.",,,basic,,
+AR,Buenos Aires coast,Punta Rasa,sea,osm:r11052374,E,"Sand spit at the tip of Cabo San Antonio (Partido de La Costa): open Atlantic on one side and the flat Samborombon bay on the other. Season Nov-Mar.",,,pro,,
