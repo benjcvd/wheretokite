@@ -662,3 +662,5 @@ Questions:
 Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-windsurfing-guide) and travel guides: no kite school, club or documented spot. Only surf on Bioko (nomadsurfers.com). Windfinder has wind stats for Bata/Malabo but that shows no kiting. Worst case applies: not added. No `GQ.csv`.
 
 - **Eritrea (WHE-387)**: no `ER` file created. Two searches (Massawa, Dahlak, Assab): no kite school, club, IKO centre or spot guide; only generic forecast pages (Windfinder Massawa/Assab) and a 2005 sailing report saying little wind apart from land and sea breezes. Country also has restricted travel and no tourism kite infrastructure. Worst case applies: not added. Revisit if a school opens.
+
+- **Eswatini (WHE-389), settled: no spots added.** Landlocked; two searches (kite spots on dams, kite schools at Maguga / Hawane / Mlilwane): no kite school, club, IKO centre or spot guide, only Windfinder station lists and South African dams (Sterkfontein, Koppies). Worst case applies: not added, no `SZ` file. App-side note: nothing needed. Revisit if a school opens on a dam.
