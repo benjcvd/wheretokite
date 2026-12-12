@@ -645,3 +645,6 @@ Questions:
 - **Burundi (WHE-360)**: no `BI` file created. Two searches (Bujumbura, Rumonge, Lake Tanganyika): no kite school, club, IKO centre or guide; only one user-submitted kiteforum listing (Kiboko Beach) with no hazards info, plus crocodile/health warnings for the lake. One source only, so worst case applies: not added. Revisit if a school opens on the lake.
 
 - **Cameroon (WHE-363)**: no `CM` file created. Two searches (Kribi, Limbé, Douala): no kite school, club, IKO centre or spot guide; only generic forecast pages (Windfinder, Windy, Surf-Forecast, which calls Kribi a fickle surf spot). Worst case applies: not added. Revisit if a school opens at Kribi or Limbé.
+
+## Equatorial Guinea: no spots (settled 12 Dec 2026, WHE-386)
+Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-windsurfing-guide) and travel guides: no kite school, club or documented spot. Only surf on Bioko (nomadsurfers.com). Windfinder has wind stats for Bata/Malabo but that shows no kiting. Worst case applies: not added. No `GQ.csv`.
