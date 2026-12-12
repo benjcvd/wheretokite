@@ -99,7 +99,7 @@ FR,Normandie,Barneville-Carteret,sea,osm:w223989961,W,"Barneville beach next to 
 # pro: Windy marker, added in the Cotentin validation (WHE-116)
 FR,Normandie,Anneville-sur-Mer,sea,osm:w202965913,W,"Beach used by the mobile Pôle Kitesurf Normandie school when the wind and tide suit; wide, open and stone-free. One school source only.",,,pro,
 # pro: Windy marker, added in the Cotentin validation (WHE-116)
-FR,Normandie,Jonville (Réville),sea,osm:n13993449146,E,"Beach of Jonville listed by the Barfleur tourist guide for kitesurf, kayak and windsurf. One tourist-guide source and no school: check tide and wind locally.",,,pro,
+FR,Normandie,Jonville (Réville),sea,osm:n13993449146,S,"Beach of Jonville listed by the Barfleur tourist guide for kitesurf, kayak and windsurf. One tourist-guide source and no school: check tide and wind locally.",,,pro,
 # pro: cluster duplicate — 12 km from Lancieux; urban, summer zone restrictions
 FR,Bretagne,Saint-Malo – Le Sillon,sea,osm:w485330850,NW,"Urban beach. 1 Jul–1 Sep a launch zone is mandatory (about 300 m wide, between the Kyriad hotel and the stairs facing avenue Fuentès, marked by flags); a 300 m kite channel is set by a 2004 maritime-prefecture order, with no seasonal ban reported by the city's beach rules. Most of the beach is covered at high spring tides.",,not-high,pro,
 # pro: restricted (club / permit / summer ban) — banned daytime in summer; Lancieux kept
