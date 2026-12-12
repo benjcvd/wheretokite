@@ -499,3 +499,7 @@ Questions:
 ## Laos (WHE-427, 12 Dec 2026), settled, worst case: no spot added
 - No `LA` file created. Two searches (kite schools on the Mekong, Don Det, Vientiane, Nam Ngum lake; IKO centres, kite spots, wind season) found no kite school, club or guide in Laos. Results were all Vietnam (Mui Ne) and Thailand (Hua Hin).
 - Landlocked, weak monsoon winds. Only trace: Windfinder lists generic wind stations (Luang Prabang, Vang Vieng, Pha Tak Suea, Ban Houayxay) with no kite info. Not enough. Revisit if a school or club page appears.
+
+## Luxembourg (WHE-435, 12 Dec 2026), settled, worst case: no spot added
+- No `LU` file created. Two searches (Lac de la Haute-Sûre, Remerschen, Echternach; kite schools and clubs) found no kite school, club or spot guide in Luxembourg. Official tourism pages ([visitluxembourg.com](https://visitluxembourg.com/get-to-know-luxembourg/water-sports-on-the-reservoir-and-moselle), [transports.public.lu](https://transports.public.lu/en/transporter/transports-fluviaux/infrastructures/lac-haute-sure.html)) list windsurfing and sailing on the Haute-Sûre reservoir outside the 5 km dam zone, never kitesurfing. It is the national drinking-water reservoir, so restrictions likely.
+- Landlocked, inland, no famous spot. Windy not browsed. Revisit if a school or club page appears.
