@@ -592,3 +592,8 @@ Questions:
 - Why nothing added: no source places the school on a named beach, and the Khiran evidence is a 2007 forum post plus a lifestyle feature. Nominatim finds no beach or kite feature to pin (only the village of Al Khiran), and Overpass was unreachable this session. Unplug gives mostly-dated, one-source spots, some with gusty city-funnelled wind or dirty sand. Rule applied: unclear means not added.
 - Revisit when a local source (Salty Sports page, Khiran marina kite zone, Kuwait kite club) names a beach we can pin from OSM. Likely first candidate: Khiran lagoons (flat water, probably tide-dependent) and Salmiya.
 - App-side note for the Lead: no Kuwait coverage work needed until a spot exists. Forecast is the Gulf shamal (NW), Nov–Jun, like Qatar (QA.csv).
+
+## Mauritania (WHE-443, 12 Dec 2026), settled, worst case: no spot added
+- No `MR` file created. 2 searches. Only general travel guides ([Ze Wandering Frogs](https://www.zewanderingfrogs.com/travel/mauritania), [Routard Nouadhibou](https://www.routard.com/fr/guide/afrique/mauritanie/cote-atlantique/nouadhibou), Lonely Planet FR) name Baie de l'Étoile / Nouadhibou, Cap Blanc and Nouakchott bay as kite spots, with a 4x4 needed for remote ones and Banc d'Arguin as a multi-day trip. No kite school, club, federation or authority page found, and the sources disagree on season (Nov-Mar vs Feb-Sep). Cap Blanc is partly in Western Sahara. Not two independent sources, no OSM element tied to a launch, Windy not browsed.
+- Revisit if a Nouadhibou or Nouakchott kite camp publishes a current page naming its launch; candidate: Baie de l'Étoile (lagoon-like, flat).
+- App-side note for the Lead: nothing needed while MR has no spots.
