@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Tunisia — format: tools/spots/README.md
+TN,Djerba,Djerba – Zone Touristique (Smile Beach / Globalkite),sea,osm:w386969623,N,"Shallow north-shore lagoon of Djerba, flat up to about 15 kn with small chop above, knee to hip deep. Main wind NE (side-shore); several schools on the beach. Watch small fishing boats.",,,,,
