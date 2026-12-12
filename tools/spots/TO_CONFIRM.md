@@ -649,3 +649,5 @@ Questions:
 - **Chad (WHE-366)**: no `TD` file created. Landlocked; two searches (kite school on Lake Chad / N'Djamena, kite spot guides): no kite school, club, IKO centre or spot guide, only generic Windfinder location lists, and Lake Chad has security and travel-advisory issues. Worst case applies: not added. App-side note: nothing needed.
 
 - **Comoros (WHE-370), settled: no spots added.** Two searches found no kite school, club or IKO centre on Grande Comore, Anjouan or Mohéli; only Windfinder wind stations and dive/surf pages. No second source, so the worst case applies. Revisit if a school opens.
+
+- **Congo, both countries (WHE-371)**: no `CG` or `CD` file created. Two searches (Pointe-Noire, Brazzaville, Muanda, Kinshasa, Lake Kivu): no kite school, club, IKO centre or spot guide; only surf coverage at Pointe-Noire ([Congo Travel and Tours](https://congotravelandtours.com/surfing-lesson-rental/), [Nomad Surfers](https://nomadsurfers.com/?p=415148)) and forecast-site wind pages. Worst case applies: not added. Revisit if a school opens on the Pointe-Noire coast.
