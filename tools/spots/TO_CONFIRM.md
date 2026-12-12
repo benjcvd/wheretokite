@@ -581,3 +581,5 @@ Questions:
 - Not enough to add: those are directory listings and a 2017 news item, with no school, club or authority page that is current and no wind season found (Windfinder has no statistics for Ponto Radical). Duk Kite's status is unconfirmed. No OSM element could be tied to the actual launch (Overpass was down; Mussulo has only generic `natural=beach` ways and a bay). Windy not browsed.
 - Revisit if Duk Kite or another Luanda school has a current page naming its beach; candidates are Ilha de Luanda North Point and Mussulo Lagoon (lagoon, hint to be set from the school's launch).
 - App-side note for the Lead: nothing needed while AO has no spots.
+
+- Guyana (WHE-405, 2026-12-12): 2 searches found no kite school, club or spot guide in Guyana (muddy Atlantic coast, Shell Beach is a turtle reserve); results were all French Guiana or Cayman. No spots added.
