@@ -583,3 +583,6 @@ Questions:
 - App-side note for the Lead: nothing needed while AO has no spots.
 
 - Guyana (WHE-405, 2026-12-12): 2 searches found no kite school, club or spot guide in Guyana (muddy Atlantic coast, Shell Beach is a turtle reserve); results were all French Guiana or Cayman. No spots added.
+
+## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
+- No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
