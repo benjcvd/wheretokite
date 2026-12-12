@@ -483,3 +483,7 @@ Questions:
 ## Bosnia and Herzegovina (WHE-354, 12 Dec 2026), settled, worst case: no spot added
 - No `BA` file created. Two searches (IKO, Windfinder, kite guides, Neum / Buško jezero / Livno / Jablanica) found no kite school, club or spot in Bosnia and Herzegovina. The only hits are in neighbouring Croatia (Neretva delta, Viganj, already covered in `HR.csv`) and Montenegro (Ulcinj).
 - Neum (the country's 20 km coast) has no kite source. Revisit if a school or club page appears.
+
+## Dominica (WHE-381, 12 Dec 2026), settled, worst case: no spot added
+- No `DM` file created. Two searches (kite schools, Portsmouth / Cabrits / Anse du Mai) found no kite school, club or guide for Dominica the island. Results were all Dominican Republic (Cabarete, already in `DO.csv`).
+- Only trace: a kite-spot atlas lists one unnamed-detail spot ("Syndicate", no conditions), and Windy.app shows a Portsmouth forecast marker. Windfinder has Portsmouth / Prince Rupert Bay as a wind spot. One weak source, no school: not enough. Revisit if a school or club page appears.
