@@ -1,0 +1,5 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Oman — format: tools/spots/README.md. Draft (WHE-464). Sources: IKO centre G.E.T Kitesurf Oman, kitejungle Oman, kiteboarding-oman.com, IKSurfMag Oman guide.
+OM,Al Sharqiyah,Masirah Island,sea,osm:w365279495,W,"Oman's best-known kite destination: Khareef wind from the SW, May to September, strong (25-40 kn). Flat lagoons on the west side, waves on the east coast.",,,,
+# archived: only one source set (IKO page, unplug), the road router finds no route (so ferry flag would be wrong) and the OSM beach is a camping beach, not a confirmed kite launch. Muscat Al Hail (Kite Beach, breakwater, thermal wind) not added: no OSM beach or kite feature to pin, season and permit/club access disputed between sources.
+OM,Al Sharqiyah,Ras al Hadd Lagoon,lagoon,osm:w365101925,N,"Flat-water lagoon near Sur on the east tip of Oman, about 250 km from Muscat.",,,archived,
