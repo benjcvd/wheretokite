@@ -529,3 +529,7 @@ Questions:
 
 ## North Macedonia (WHE-462, 12 Dec 2026), settled, worst case: no spot added
 - No `MK` file created. Two searches (Ohrid and Prespa kite schools; Dojran kite club, IKO centres) found no kite school, club or IKO centre in North Macedonia. Lake Ohrid results are sailing, wake, SUP and paragliding only; Dojran appears only as a generic Windfinder forecast page. The nearest kite school found is KiteEra in Durrës, Albania. Landlocked, no known kite scene. Windy not browsed. Not added.
+
+## Palau (WHE-466, 12 Dec 2026), settled, worst case: no spot added
+- No `PW` file created. Three searches (kite schools, rentals, lessons; Koror, Babeldaob, Rock Islands) found no kite school, club, IKO centre or spot guide in Palau. Results were only generic [Windfinder](https://www.windfinder.com/locations/palau) wind stations, kayak/SUP tours (Rock Island permit required) and a windsurf rental listing; the kite hits were Porto Pollo, Sardinia.
+- Wind is seasonal (Koror windiest in Feb, about 29 km/h strongest daily, per weatherandclimate.com), but no named launch beach, no operator. Windy not browsed. Not added. Revisit if a school or a named launch beach appears.
