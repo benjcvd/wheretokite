@@ -602,3 +602,7 @@ Questions:
 - Not added: sources disagree on where Stagehouse launches (IKO says east shore, Trazy says Jongdal-ri, one guide says Sinyang), JDM moves with the wind, and Overpass was down, so no OSM beach could be tied to a launch (the only beaches found near Jongdal are Udo, 1.8 km offshore, and an unnamed way 2 km north). Jeju also has sea-police rules (fines up to 500,000 KRW) we couldn't pin down. Windy not browsed.
 - Revisit: with a school page naming its beach (Stagehouse or JDM), add one Jeju east spot (Jongdal or Sinyang) with an OSM beach, check the sea-police rules, and add `KR.csv`. Dadaepo only with a current club source.
 - App-side note for the Lead: nothing needed while KR has no spots.
+
+## Nepal (WHE-456, 12 Dec 2026), settled, worst case: no spot added
+- No `NP` file created. Two searches found no kite school, club or spot guide in Nepal. The country is landlocked and mountainous; Phewa Lake (Pokhara) only turns up for paragliding, paddling and kayaking, with boating banned after 6 pm because of sudden storms ([Nepali Times](https://nepalitimes.com/phewa-rules)). The only kite-related result is a sceptical snowkiting thread ([Seabreeze](https://www.seabreeze.com.au/forums/Land-Kiting/Snowkiting/snowkiting-in-Nepal?page=1)), which isn't a water spot. Revisit only if a local source appears.
+- App-side note for the Lead: nothing needed while NP has no spots.
