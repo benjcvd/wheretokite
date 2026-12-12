@@ -586,3 +586,8 @@ Questions:
 
 ## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
 - No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
+
+## Jamaica (WHE-417, 12 Dec 2026), settled: one Pro spot
+- Added `JM.csv` with Burwood Beach (Trelawny, `pro`). Sources: [Moon Jamaica Burwood Beach](https://moonjamaica.com/node/1195), [GearJunkie Jamaica coasts](https://gearjunkie.com/travel/explore-jamaica-untapped-coasts), [Isle Blue guide](https://isleblue.co/magazine/jamaicas-best-surfing-kitesurfing-spots/), [Brian Schurton school post, 2015](https://buddyhuggins.blogspot.com/2015/01/kitesurf-jamaica-with-master-instructor.html). Build: direction agrees (faces NNW, 330°).
+- Not added: Bounty Bay, Flamingo Beach, Plumb Point (single directory or blog mention only), Long Bay Portland (2010 World Cup venue, no current source), Negril and Treasure Beach (no kite school found). Windy not browsed. All sources are 2011-2015: operators not reconfirmed.
+- App-side note for the Lead: build output has `"region": "europe"` and `access: ferry` for this island spot; check forecast model coverage for the Caribbean and the road-access logic.
