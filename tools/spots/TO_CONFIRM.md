@@ -487,3 +487,7 @@ Questions:
 ## Dominica (WHE-381, 12 Dec 2026), settled, worst case: no spot added
 - No `DM` file created. Two searches (kite schools, Portsmouth / Cabrits / Anse du Mai) found no kite school, club or guide for Dominica the island. Results were all Dominican Republic (Cabarete, already in `DO.csv`).
 - Only trace: a kite-spot atlas lists one unnamed-detail spot ("Syndicate", no conditions), and Windy.app shows a Portsmouth forecast marker. Windfinder has Portsmouth / Prince Rupert Bay as a wind spot. One weak source, no school: not enough. Revisit if a school or club page appears.
+
+## Guatemala (WHE-402, 12 Dec 2026), settled, worst case: no spot added
+- No `GT` file created. Two searches (Monterrico, Sipacate, Lake Atitlán, Izabal, Río Dulce, Livingston, IKO) found no kite school, club or guide in Guatemala.
+- Only trace: a spot directory lists Lago Atitlán / Isla de los Gatos (intermediate, choppy, rocky shore with no beach, hard to launch and land, south wind Oct to Dec) and says the country has one school, unnamed. One weak source, no usable launch: not enough. Windfinder only has generic wind stations (Río Dulce, Livingston). Revisit if a school or club page appears.
