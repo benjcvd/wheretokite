@@ -487,3 +487,7 @@ Questions:
 ## Dominica (WHE-381, 12 Dec 2026), settled, worst case: no spot added
 - No `DM` file created. Two searches (kite schools, Portsmouth / Cabrits / Anse du Mai) found no kite school, club or guide for Dominica the island. Results were all Dominican Republic (Cabarete, already in `DO.csv`).
 - Only trace: a kite-spot atlas lists one unnamed-detail spot ("Syndicate", no conditions), and Windy.app shows a Portsmouth forecast marker. Windfinder has Portsmouth / Prince Rupert Bay as a wind spot. One weak source, no school: not enough. Revisit if a school or club page appears.
+
+## Japan (WHE-418, 12 Dec)
+- Added Yonaha Maehama (Miyako-jima, Okinawa) only: unplug-kitesurf.com spot page, M-air school at Yonaha, Veltra/Rakuten lesson listings. Beach faces SW (OSM, Apple agrees).
+- Not added: Sanitu/Sanitsuhama (high-tide only, sources conflict on location), Torii Station Beach (US base), Uruma/Katsuren (one source), mainland Chiba/Miura/Futtsu/Tsuruga/Shonan (IKO says kiters are kicked off many beaches in summer; no verified zone). Settled: not added.
