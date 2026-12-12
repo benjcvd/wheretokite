@@ -495,3 +495,7 @@ Questions:
 ## El Salvador (WHE-385, 12 Dec 2026), settled, worst case: no spot added
 - No `SV` file created. Four searches (English and Spanish: kite schools, IKO, Costa del Sol, Los Cóbanos, El Zonte, Jiquilisco, Golfo de Fonseca, Coatepeque, Ilopango) found no kite school, club or kite spot guide in El Salvador. Hits are surf (El Tunco, El Zonte, El Sunzal) and e-foil at Coatepeque. "San Salvador kitesurfing" on iksurfmag is in the Bahamas. A surf-forecast user rating gives El Zonte 1/5 for kite.
 - Windfinder lists wind stations (El Zonte, Lago Ilopango, La Unión) but that is not kite evidence. Windy not browsed. Revisit if a school or club page appears.
+
+## Laos (WHE-427, 12 Dec 2026), settled, worst case: no spot added
+- No `LA` file created. Two searches (kite schools on the Mekong, Don Det, Vientiane, Nam Ngum lake; IKO centres, kite spots, wind season) found no kite school, club or guide in Laos. Results were all Vietnam (Mui Ne) and Thailand (Hua Hin).
+- Landlocked, weak monsoon winds. Only trace: Windfinder lists generic wind stations (Luang Prabang, Vang Vieng, Pha Tak Suea, Ban Houayxay) with no kite info. Not enough. Revisit if a school or club page appears.
