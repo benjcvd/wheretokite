@@ -507,3 +507,6 @@ Questions:
 
 ## Moldova (WHE-447, 12 Dec 2026), settled, worst case: no spot added
 - No `MD` file created. Two searches (kite schools and clubs at Cuciurgan, Costești, Dubăsari lakes, Chișinău; IKO centres, spot guides) found no kite school, club or guide in Moldova. Only generic Windfinder/Windy forecast pages and Romanian Black Sea spots (Mamaia, Kazeboo). Landlocked: no sea, only reservoirs, no known kite scene. Not added.
+
+## North Macedonia (WHE-462, 12 Dec 2026), settled, worst case: no spot added
+- No `MK` file created. Two searches (Ohrid and Prespa kite schools; Dojran kite club, IKO centres) found no kite school, club or IKO centre in North Macedonia. Lake Ohrid results are sailing, wake, SUP and paragliding only; Dojran appears only as a generic Windfinder forecast page. The nearest kite school found is KiteEra in Durrës, Albania. Landlocked, no known kite scene. Windy not browsed. Not added.
