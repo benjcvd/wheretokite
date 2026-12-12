@@ -1,0 +1,7 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Chile — format: tools/spots/README.md. Season Sep/Oct-Mar, afternoon SSW wind from about 11:00 on the central coast. First pass WHE-367.
+CL,O'Higgins coast,Matanzas,sea,osm:w332079251,WNW,"Chile's best-known kite spot, 2.5 h south of Santiago: open Pacific beach with waves, strong SSW sideshore wind from about 11:00. Gusty near the shore, experienced riders. Season Oct-Mar.",,,basic,,
+# pro: second launch 6 km south of Matanzas on the same wind, club La Lobera hosts kite events; secondary to Matanzas.
+CL,O'Higgins coast,La Vega de Pupuya,sea,osm:w376008526,W,"Pacific beach south of Matanzas with kite events and local lodges; same SSW sideshore wind, gusty and turbulent near the shore. Experienced riders. Season Oct-Mar.",,,pro,,
+# pro: Pichilemu is mainly a surf town; kite use is documented by one spot directory plus one regional guide only.
+CL,O'Higgins coast,Infiernillo (Pichilemu),sea,osm:w154823750,W,"Open launch area next to Pichilemu with small to medium waves; currents and rocks, advanced riders only. Lighter wind than Matanzas.",,,pro,,

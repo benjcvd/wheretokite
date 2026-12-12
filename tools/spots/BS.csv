@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tier,banned,before_you_go
+# Bahamas — format: tools/spots/README.md
+BS,Exuma,Coco Plum Beach,sea,osm:w189099361,NNE,"Great Exuma east coast: sandbars and shallow water, works in easterly wind; season Nov-Apr. Home of Exuma Kitesurfing (lessons by appointment). Sources: Exuma Kitesurfing (unplug-kitesurf school page, TripAdvisor); matosurf Bahamas guide; BayAreaKiteboarding forum.",,,,
+# Not added: South Beach (Nassau) - Cross-Shore Bahamas IKO school, flat shallow water. Overpass down on 12 Dec, Nominatim snapped to Paradise Island (wrong beach). Retry with an osm: id of the beach at the end of Blue Hill Road (about 25.00,-77.34). Also seen: Eleuthera Surfers Beach (waves, no school), Long Island.

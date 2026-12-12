@@ -18,3 +18,7 @@ SE,Gotland,Gotland – Tofta,sea,osm:w116575228,W,"Large bay south of Visby, sha
 # pro: near a kept spot — ~10 km from Lomma (kept), mentioned in its notes
 # archived: city beach with summer bathing zones, no kite source recorded (WHE-214, 16 Nov 2026)
 SE,Skåne,Malmö – Ribersborg,sea,osm:w41173569,NW,"City beach, shallow and flat for a long way out; summer bathing zones.",,,archived,
+# pro: kite spots found in the WHE-500 check; a Pro tier because only guides and the municipality name them, no school on site
+SE,Skåne,Habo Ljung,sea,osm:w221628862,W,"Beach north of Lomma on Lommabukten, shallow and flat to choppy; listed by Visit Skåne and by Lomma kommun as a kite place (with Lomma beach). SW–NW winds. Keep clear of bathers.",,,pro,
+# archived: kiters use the water east of the blue flag by Surf Club Klagshamn, but the only OSM beach is a small sandy patch facing N beside the harbour and I could not tell it is the launch; kiting allowed in the reserve per Länsstyrelsen. Revive with a pin from the surf club shore (WHE-500, 11 Dec 2026)
+SE,Skåne,Klagshamn,sea,osm:w165831206,NW,"Shallow, almost wave-free water beside Surf Club Klagshamn on the Öresund coast south of Malmö; W–NW winds. Kiters use the east side of the blue flag, windsurfers the west. Länsstyrelsen lists kitesurfing among the uses of Klagshamnsudden nature reserve; an old no-kitesurfing sign is described as outdated by a guide.",,,archived,

@@ -1,0 +1,5 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Guadeloupe — format: tools/spots/README.md. Season: Dec–June (NE–E trade wind). South coast of Grande-Terre faces S, north coast faces N.
+GP,Grande-Terre,Saint-François (Raisins Clairs),lagoon,osm:w54699667,S,"Guadeloupe's best-known kite spot: shallow sandy lagoon protected by a reef, flat water, E-NE trades cross-shore. Several IKO schools; second launch near the fishing port.",,,,,
+GP,Grande-Terre,Sainte-Anne (Bois Jolan),lagoon,osm:n7241219176,S,"Kite beach of Bois Jolan / Anse du Belley, flat basin good for freestyle and freeride; kite school on the beach. Wave break further out for experienced riders.",,,,,
+GP,Grande-Terre,Le Moule,sea,osm:w182100494,N,"Reef break on the north-east coast, mostly waves, small take-off zone, strong current and sea urchins on the reef: confirmed riders only. A fallback when the wind is too north for the south coast.",,,pro,,

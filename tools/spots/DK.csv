@@ -30,3 +30,5 @@ DK,Vadehavet,Rømø – Sønderstrand,sea,osm:n13722097101,W,"Southern Rømø be
 DK,Sjælland,Sjællands Odde,sea,osm:w473347884,S,"Sejerø Bugt side of the Odde peninsula: shallow sandy water, chop to small waves.",,,archived,
 # pro: added WHE-184, kite spot on VisitDenmark (Kolding) and Windguru-area forecast; local tourism source
 DK,Sønderjylland,Bjert Strand,sea,osm:n12336900582,SE,"Kite spot near Kolding on the Lillebælt (VisitDenmark lists it as popular with kitesurfers). Works in SE to S wind; the water gets deep quickly, so stay alert. Parking and a summer toilet at the beach.",,,pro,
+# pro: added WHE-379, listed by Unplug and a spot guide (chop to medium waves, drive-on beach); no school or official kite text found
+DK,Nordjylland,Blokhus Strand,sea,osm:r6956526,W,"Wide white-sand North Sea beach you can drive onto, so there is plenty of room to launch. Chop to medium waves, side-shore in SW to NW wind. Busy with bathers in summer: keep clear of them.",,,pro,

@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# United Arab Emirates — format: tools/spots/README.md. Gulf coast faces NW. Season roughly Nov-Apr (winter shamal fronts, N-NW) plus summer sea breeze. Sources: Bayut, Remitly, kitejungle, visitabudhabi.ae, The National, whatson.ae, Kitesurf School Dubai (Dubai Sports Council certified), Kite Beach Center UAQ (IKO). Dubai Municipality kite-zone rules not found online: check boards on site.
+AE,Dubai,Dubai Kite Beach,sea,osm:w89658654,NW,"Umm Suqeim kite beach next to Burj Al Arab: designated kite corridor, several schools (Kitesurf School Dubai, Kite Zone Dubai). Stay inside the marked kite area, away from the swimming zone. Rather deep water, best for experienced riders.",,,,,
+AE,Umm Al Quwain,Umm Al Quwain Kite Beach,sea,osm:n8661064978,NW,"Kite Beach Center: IKO-certified school on a quiet beach near the UAQ mangroves, an hour and a half from Dubai.",,,,,

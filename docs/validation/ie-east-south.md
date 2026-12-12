@@ -40,3 +40,12 @@ Not on Windguru as kite: all our spots. Gap line: no gap measurable; Windguru gi
 Ballynamona (East Cork, E winds): [Unplug](https://www.unplug-kitesurf.com/spots/ballycotton-ireland) and [Kite and Windsurfing Guide](https://www.kite-and-windsurfing-guide.com/en/continents/countries/regions/the-south--east) only, no local school or club found. Added as `archived` (the 22 Oct note said probably Pro; not enough local source).
 
 Build: `spot-check` on `IE.csv` and `GB.csv`, no PROBLEMS. Apple Maps: IE agrees 32 / uncertain 1 (Tramore); GB agrees 87 / uncertain 1 (not in this zone).
+
+## WHE-414 pass (11 Dec 2026): Ireland pins, water zone, winds, missing spots
+
+Covers all 33 live Irish spots (IE.csv). Satellite checks done on Duncannon, Carrownisky, Lady's Island Lake and Downings (Google Maps satellite as a visitor, never for coordinates); the other pins are OSM beach elements or named beaches, none in the sea (distance to shore 4–123 m, 9 m at Burrow).
+- **Water zone**: `docs/water-zone-audit.py` flags 4 of 33. Duncannon (spike: Hook peninsula coast), Carrownisky and Mulranny (spike: rocky headland next to the beach) are real coastline bends, not wrong pins. Lady's Island Lake: spike and self-crossing are the OSM lake outline (islands and inlets); the pin is on the water, which suits a lake. Nothing changed, no before/after picture.
+- **Winds**: Apple Maps agrees on 32, Tramore uncertain (unchanged, hint S matches Apple). Downings faces SSW in the build (hint W): the beach on satellite faces SW into Sheephaven Bay, close enough, kept. Duncannon faces SSW over the Waterford estuary, as the school says (W–S winds).
+- **Missing spots**: no Windy markers in Ireland. Searched guides and IKSA's beach menu: Rossbeigh (Kerry) and Carne (Wexford, IKSA menu) added as `archived`, no local school or readable guide. Also named in guides: Ventry, Stradbally (Dingle), Portrush and Whiterocks (Northern Ireland, in the GB zone): not added, no local source.
+- Counts: live 33 → 33, archived +2.
+- Build: `IE.csv` no PROBLEMS.

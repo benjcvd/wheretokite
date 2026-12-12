@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Tanzania — format: tools/spots/README.md. Added 2026-12-12 (WHE-504). Zanzibar east coast only. Seasons: Kusi Jun–Oct (SE, strongest) and Kaskazi Dec–Mar (NE, lighter). Sources: IKO centres in Paje (Kite Centre Zanzibar, Zanzibar Kite Paradise, B4 Kitesurf), IKSurfmag Paje/Jambiani guides, kitejungle.
+TZ,Zanzibar,Paje,sea,osm:n9488815337,E,"Zanzibar's main kite beach: shallow lagoon inside the reef, around a dozen schools on the beach. Tide matters: low tide leaves very shallow water, best from mid to high tide. Kusi Jun–Oct SE 20-25 kt; Kaskazi Dec–Mar NE lighter.",,,,
+TZ,Zanzibar,Jambiani,sea,osm:w325387451,E,"Quieter, uncrowded lagoon south of Paje with a handful of schools; same seasons and tide behaviour as Paje, shallow at low tide. Kusi Jun–Oct SE is the reliable season.",,,pro,

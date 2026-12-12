@@ -42,3 +42,35 @@ Our spots on Windguru: not searched one by one (map shows unlabelled clusters at
 Gap line: no gap.
 
 Open points: Byberg (listed Jæren kite beach, not in the catalogue), Habo Ljung (Lomma), Falsterbo kite-ban maps 1b–1f for Skanör and Kämpinge, the Lovdata text of the Jærstrendene regulation, Lista kite school.
+
+## Pin and water-zone check (WHE-463, 11 Dec 2026)
+
+Satellite (Google Maps in Chrome) against the built pin and blue zone, `NO.csv` only.
+
+| Spot | Verdict | What I saw |
+|---|---|---|
+| Lista | **fixed** | The pin (OSM `n6779118042`) sat in the small rocky harbour cove of Lista village (Bispen, a 130 m beach by a restaurant), with a zigzag zone. Moved to the OSM kitesurfing node on Kviljosanden (`n6779118041`), a long sand beach facing SW (Apple Maps agrees); zone is now a clean 1.4 km line. Hint SW. Visit Norway names Lomsesanden as the most popular kite beach, which is not in OSM as its own element: Kviljosanden is the nearest mapped one |
+| Brusand | ok | Pin on the sand, beach faces about 183° (south of the Jæren coast bend), Apple Maps agrees |
+| Borestranda | ok | Pin on the beach, 3.5 m from shore, faces 243° |
+| Sola – Solastranden | ok | Pipeline moves the pin to the W-facing shore, zone 1.2 km along the beach |
+| Hellestø | ok (not re-viewed) | Pin 38 m from shore, faces 284°, zone follows the coast |
+
+Lista caveat: parts of the Lista beaches are nature reserves where kiting is banned (Visit Norway); a NINA 2013 report lists Bausje/Nordhasselvika as conflict spots. No official map read, so the note keeps "check local signs". Open: Byberg (Jæren) still not added, Lomsesanden pin.
+
+## Pin, water zone and missing spots, Sweden (WHE-500, 11 Dec 2026)
+
+Satellite (Google Maps in Chrome) against each built pin and shore line, `SE.csv` only. Three web searches for missing spots (no Windguru sweep this time; the 21 Nov one stands).
+
+| Spot | Verdict | What I saw |
+|---|---|---|
+| Lomma | ok | Pin on the sand by the Kite.se beach house, beach faces W (259°), zone follows the straight shore |
+| Mellbystrand | ok | Pin on the long dune beach, faces W (277°) |
+| Varberg – Apelviken | ok | Pipeline moves the pin to the SW-facing shore of the bay (236°); zone follows the bay. A tiny zigzag at the rocky north end, harmless |
+| Öland – Böda | ok | Pin on the sand south of Böda harbour, faces ENE (68°), hint E. The zone's last points wrap round the harbour breakwater (cosmetic) |
+| Gotland – Tofta | ok | Pin on the shoreline of the long Tofta bay, faces W (265°) |
+| Habo Ljung (new, Pro) | added | Narrow, shallow beach along Södra Vikkustvägen, faces SW (227°). Sources: [Visit Skåne](https://www.visitskane.com/outdoors-adventure/surfing-skane) lists "Kite surfing Habo Ljung"; Lomma kommun names it as a kite place. Pin is on a thin road-side beach, so Pro, not free |
+| Klagshamn (new, archived) | archived | Real spot: [guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/klagshamn-skane-sweden.html), Surf Club Klagshamn, and [Länsstyrelsen](https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/malmo/klagshamnsudden.html) lists kite surfing among the reserve's uses (kart annexes 3–4 not read). But the only OSM beach near the club is a small patch by the harbour facing N, and the nearby reedy shore is no launch: pin not trusted. Revive with a pin from the surf club shore |
+
+Not added: Påarp (Halmstad; [Destination Halmstad](https://www.destinationhalmstad.se/en/experience/beach-and-coast/surfing-in-halmstad) recommends it, Kitekalle school) and Olofsbo (Falkenberg, SE winds only): no OSM beach element found there (Overpass was offline for the Påarp lookup). Tylösand is named by one listing only. Open: Påarp, Olofsbo, Klagshamn pin.
+
+Counts: SE free 5 → 5, Pro 0 → 1, archived 3 → 4.

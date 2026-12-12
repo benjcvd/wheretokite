@@ -80,3 +80,12 @@ west coast. Several of these are worth a second look with a local source (Ben or
 
 Counts: Windy markers 25; matched 6; added 6; left out 13.
 Spots before: 4 free + 2 Pro + 0 archived. After: 3 free + 9 Pro + 0 archived.
+
+## WHE-473 pass (11 Dec 2026): Portugal pins, water zone, winds, missing spots
+
+Covers all 27 live Portuguese spots (PT.csv: 12 free, 15 Pro; 11 archived). Every pin was opened on Google Maps satellite in Chrome (position check only, never for coordinates): 26 sit on the beach or on the lagoon edge where people ride; none is in the open sea or in a harbour.
+- **Water zone**: `docs/water-zone-audit.py` flags 6 of 27 (Sagres Martinhal, Alvor, Carrapateira Amado, Lagoa de Óbidos, Aveiro Estacas, Foz do Douro). All are real shore bends: headlands and a rocky cove (Martinhal, Amado), tidal channels of the lagoons (Alvor, Óbidos, Estacas) and the Douro spit. No pin is wrong, so no before/after picture.
+- **Winds**: Apple Maps agrees on 24, corrected 1 (Fuseta), uncertain 2 (Albufeira, Murtosa; both lagoons, harmless). Hints match the school notes (Nortada spots face W, Algarve south coast S/SE).
+- **Murtosa – Ria de Aveiro (known limit, not changed)**: the build snaps the pin onto an intertidal sandbank in the ria, about 450 m from Praia do Bico where the school is. Same water, so the ride zone is right, but the pin is not on the beach. Tried the kite-pitch node and hints SW, S, SE, E, SSE: the snap only moves further away or flips the direction, so this needs a pipeline fix (card for the Lead), not a CSV edit.
+- **Missing spots**: no new Windy browse this pass; the November comparison of the three zones (20 + 19 + 25 markers, all matched, added or archived with reasons) stands, see the reports above. No further famous spot found missing.
+- Counts: live 27 → 27, archived unchanged. Build: `PT.csv` no PROBLEMS.

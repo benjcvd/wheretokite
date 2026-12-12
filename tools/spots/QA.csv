@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Qatar — format: tools/spots/README.md. Added 2026-12-12 (WHE-474). Season Nov–Jun/Jul, shamal (NW) strongest in June. Sources: IKO centre Fuwairit Kite Beach (ikointl.com), Discover Qatar kitesurf school, Visit Qatar kitesurfing pages, IKSurfmag "On the Spot: Fuwairit Kite Beach". Al Wakra / Zekreet / Al Ruwais left out: only tourism pages, no school or OSM kite feature we could pin.
+QA,Northern Qatar,Fuwairit Kite Beach,sea,osm:w133979843,NE,"Qatar's kite capital, about 1 h north of Doha on the Gulf coast, with an IKO school on site. Wide sandy beach, shallow open water, onshore-to-side shamal (NW). Season Nov–Jun/Jul; no shade or cafe on the beach.",,,,

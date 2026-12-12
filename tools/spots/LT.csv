@@ -2,6 +2,9 @@ country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_g
 # Lithuania — format: tools/spots/README.md
 LT,Klaipėda,Svencelė (Curonian Lagoon),lagoon,osm:n2034557394,W,"Kite village on the Curonian Lagoon: shallow flat water, ideal for learning; kite schools on site.",,,,
 
+# pro: Windguru flags a kite club at Kintai; IKO guide + club page (WHE-434)
+LT,Klaipėda,Kintai (Curonian Lagoon),lagoon,osm:w964081781,W,"Shallow, smooth Curonian Lagoon water with soft sand for launching; Kintų kaitų klubas (IKO school) and a campervan site are on the spot. Westerlies blow sideshore.",,,pro,
+
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: local / secondary beach — secondary Baltic beach, Melnragė kept for the open coast
 # archived: no kite source found (guides call Melnragė a surf beach) (WHE-198)

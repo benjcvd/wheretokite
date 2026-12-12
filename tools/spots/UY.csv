@@ -1,0 +1,5 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Uruguay — format: tools/spots/README.md. Season Oct-Apr. First pass WHE-519. Sources: kitejungle.com/kite-places/uruguay, lets-kite.com, breeza.io/spots/uruguay, turismorocha.gub.uy, ambiente.gub.uy/oan/snap/laguna-garzon, kitesurfuruguay.com, kiteywindsurflaura.com.
+UY,Rocha,La Paloma - La Aguada,sea,osm:r2573028,E,"Main kite beach of La Paloma with a local school (KiteSurf La Paloma) and a yacht club that hosts the Wind Festival. Bay faces east: Sudestada (SE 15-25 kn) is the strong wind, thermal NE lighter. Waves and chop.",,,basic,,
+UY,Maldonado,Laguna Garzon,lake,osm:w1571479080,N,"Shallow flat lagoon behind the ocean beach, several schools (Escuela Laura IKO, Kite Club Uruguay) next to the circular bridge. Protected area: ministry page asks riders to register beforehand.",,,basic,,
+UY,Maldonado,Punta del Este - Playa Mansa,sea,osm:r2503824,SW,"Sheltered west side of the Punta del Este peninsula, Parada 1 area is the busy kite spot (SW wind), school Kitesurf Uruguay. Press reports limits for kites on Mansa in summer: check local rules.",,,pro,,

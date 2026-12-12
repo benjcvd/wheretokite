@@ -1,0 +1,6 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Thailand — format: tools/spots/README.md. Gulf coast (Hua Hin, Pranburi): NE monsoon Nov-Mar plus thermal Mar-Jun. Andaman coast (Phuket): SW monsoon May-Oct. Sources: IKO Thailand, iksurfmag, thekitemag, kitejungle, kiteforum Hua Hin.
+TH,Prachuap Khiri Khan,Pak Nam Pran,sea,osm:r21866049,E,"Thailand's best-known kite beach, about 30 km south of Hua Hin: shallow flat water and onshore thermal wind in March-June, plus NE monsoon wind in winter. Several schools; Kite Tour Asia events.",,,,,
+TH,Prachuap Khiri Khan,Hua Hin,sea,osm:w208503425,E,"Long sandy town beach with several kite schools; wind Nov-Mar (NE monsoon, side-offshore) and thermal in spring. Gentle chop and mostly light-to-moderate wind.",,,,,
+# pro: Andaman side, seasonal (May-Oct SW monsoon), fewer sources than the Gulf spots
+TH,Phuket,Nai Yang,sea,osm:w1020477061,W,"Phuket's main summer kite beach on the Andaman side: SW monsoon wind May-October, with a school on site. Small waves, rain squalls in monsoon.",,,pro,,

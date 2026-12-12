@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Martinique — format: tools/spots/README.md. Season: Dec–June (E trade wind). Atlantic coast faces E.
+MQ,Le Vauclin,Pointe Faula,sea,osm:w482499736,E,"The French Antilles reference lagoon: reef-protected, shallow flat water with a wide kite zone, plus a wave zone by the reef. Trade wind 12-25 kt Nov–June. Several schools (Martinique Kiteschool, Airfly, UCPA, Club Nautique du Vauclin).",,,,,
+MQ,Le Marin,Anse Michel (Cap Chevalier),sea,osm:w483230281,E,"Southern lagoon beach near Cap Chevalier, flat water behind the reef, kite schools nearby. Quieter than Pointe Faula; check wind direction, the coast is more sheltered.",,,pro,,

@@ -1,8 +1,12 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Estonia — format: tools/spots/README.md
 EE,Pärnumaa,Pärnu,sea,osm:w645688276,SW,"Long shallow sandy beach on Pärnu Bay: flat to choppy, beginner-friendly in onshore SW winds.",,,,
-EE,Harjumaa,Tallinn – Pirita,sea,q:Pirita rand,W,"City beach on Tallinn Bay: choppy, best in W–NW winds. Keep clear of swimmers in summer. Also: Kakumäe bay west of Tallinn (shallow, flat to choppy).",,,,
+EE,Harjumaa,Tallinn – Pirita,sea,osm:r19680773,W,"City beach on Tallinn Bay: choppy, best in W–NW winds. Keep clear of swimmers in summer. Also: Kakumäe bay west of Tallinn (shallow, flat to choppy).",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: near a kept spot — same Tallinn area as Pirita (kept), mentioned in its notes
-EE,Harjumaa,Tallinn – Kakumäe,sea,q:Kakumäe rand,W,"Shallow bay west of Tallinn, popular with local kiters; flat to choppy.",,,pro,
+EE,Harjumaa,Tallinn – Kakumäe,sea,osm:w256663053,W,"Shallow bay west of Tallinn, popular with local kiters; flat to choppy.",,,pro,
+# pro: added in the WHE-388 pass, Saaremaa tourism board and IKO name Mändjala as the island's kite beach
+EE,Saaremaa,Saaremaa – Mändjala,sea,osm:w507951893,,"Sandy beach on the south-west coast of Saaremaa, the beach the island's tourism board and travel guides give for kitesurfing; shallow and open to the Baltic, best in autumn storms. Locals also ride Tehumardi.",,,pro,
+# pro: added in the WHE-388 pass, Unplug and IKO list Vääna-Jõesuu as a kite spot west of Tallinn
+EE,Harjumaa,Vääna-Jõesuu,sea,osm:r3989327,,"Open sandy beach about 25 km west of Tallinn at the mouth of the Vääna river; shallow, usually 5-25 knots, with waves when the wind is onshore.",,,pro,

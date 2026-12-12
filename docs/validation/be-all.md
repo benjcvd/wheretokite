@@ -27,3 +27,11 @@ Gap line: no gap. Belgium's coast is short and kiting runs through clubs; the 7 
 Open points: whether day membership or a royal-decree rule really applies to visiting kiters (ask a school), kite lessons at Inside Outside.
 
 Build: `spot-check` on `BE.csv`, no PROBLEMS. Apple Maps agrees 4, uncertain 0.
+
+## WHE-349 pass (11 Dec 2026): pins, water zone, winds, missing spots
+
+- **Pins and water zone**: all 4 pins sit 30–78 m from the shore on an OSM beach (1.9–3.5 km long), none in the sea or a harbour. Shore lines are 3–7 points, no hairpin, no self-crossing, none flagged by `docs/water-zone-audit.py` (0 of 4). Apple Maps agrees on all 4 (beach faces NNW to NW). No before/after picture needed: nothing odd. Pins not re-checked on satellite.
+- **Winds**: the coast runs SW–NE and faces NW, so `NW` is right; south-westerlies are side-on, easterlies offshore. Unplug lists Koksijde with N–NE and SW–W winds, in line with that.
+- **Windy, as a visitor (11 Dec)**: about 11 kite markers on the Belgian coast (De Panne, Koksijde, Nieuwpoort side, Middelkerke, Oostende, Bredene, De Haan, Blankenberge side, Zeebrugge, Knokke). Ratings not read marker by marker. Matched to ours: De Panne, Oostende, Zeebrugge, Knokke-Heist (+ the 7 archived club beaches). Missing: Koksijde Bad (archived, only directories say people kite there), Middelkerke and the Nieuwpoort marker (Groenendijk is already archived, club-only via KSS school; the swim zone towards Nieuwpoort-Bad is off limits per Unplug). Middelkerke: no kite source found, not added.
+- **Added**: Koksijde Bad as `archived` (no local source). Counts: free 4, Pro 0, archived 7 → 8.
+- Still open: whether the club or royal-decree rules apply to visitors (ask a school).

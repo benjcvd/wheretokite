@@ -19,3 +19,10 @@ Kommetjie (5★, wave spot, not kiteable in the south-easter per a guide), Muize
 ## Open
 - The pipeline treats every ZA spot as a ferry spot (no South African road anchor), so the app would hide them: see the card for the Lead.
 - Langebaan: SANParks zones the lagoon; which beaches allow kiting is not checked.
+
+## Pass WHE-494 (11 Dec 2026): pins, directions, missing spots
+- Build on ZA.csv (7 rows): exit 0, no PROBLEMS, Apple Maps agrees 7/7. The ferry flag is gone (ZA anchors exist now).
+- Pins: all five original pins sit on the beach or the shore line (30–83 m from the OSM coastline, none in the sea); Big Bay checked on satellite (pin at the sand edge, beach faces WSW). Langebaan (Kraalbaai) and Witsand are snapped to the right shore by the build.
+- Added as Pro: **Muizenberg** (`osm:r3065315`, faces SSE; [kitekahunas](https://www.kitekahunas.com/kitesurfing_muizenberg.html), [kiteforum](https://se.kiteforum.com/kitesurf/spot/Sunrise_beach): kiting only east of Sunrise Beach) and **Strand** (`osm:w315295045`, faces WSW; [kiteforum](https://se.kiteforum.com/kitesurf/spot/strand): kiting only between the marker flags in front of the clubhouse; [Wesgro](https://www.wesgro.co.za/travel/blog/grab-a-board-cape-town-is-surf-central)).
+- Left out: Kommetjie (guides: not kiteable in the south-easter), Dolphin Beach (same Blouberg stretch as Big Bay), Struisbaai (only kitekahunas pages, one of which gives Strand directions; the OSM beaches there are unnamed, no pin I trust), St Francis Bay / Kromme river mouth (sources ok, but no OSM element at the river-mouth launch), Sundays River (no source found). Other Windy markers unchanged from the 21 Nov list.
+- Not verified: Langebaan SANParks zones; Jeffreys Bay launch is still a best guess.
