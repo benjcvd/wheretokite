@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Barbados — format: tools/spots/README.md. Season Nov–Jul (E-NE trades 18-28 kn), best Dec–Mar. Sources: IKO centre list, iKSURF and TheKiteMag guides, Isle Blue, kitejungle (Silver Rock main launch, Long Beach upwind, Silver Sands safety beach).
+BB,Christ Church,Silver Rock,sea,osm:w28598901,S,"The island's main kite launch on the south coast, with deAction and other schools and a big rigging area. Side-shore E trades; most riding is on the reef about 800 m out. Fluky in side-off wind; waves on the reef.",,,,,
+BB,Christ Church,Long Beach,sea,osm:w26283455,ESE,"Long beach upwind of Silver Rock on the south-east coast: quieter, milder waves, the usual choice for beginners and intermediates. Downwinders back to Silver Rock.",,,,,
