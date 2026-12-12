@@ -583,3 +583,5 @@ Questions:
 - App-side note for the Lead: nothing needed while AO has no spots.
 
 - Guyana (WHE-405, 2026-12-12): 2 searches found no kite school, club or spot guide in Guyana (muddy Atlantic coast, Shell Beach is a turtle reserve); results were all French Guiana or Cayman. No spots added.
+
+- Honduras (WHE-407, 2026-12-12): one spot added, Camp Bay (Roatán), tier basic. Sources: iKSURF Roatán guide, Kite Honduras (IKO school), Camp Bay Lodge & Kitesurf Roatan, Unplug spot page. Pin = OSM beach way w1328922432, faces N (Apple Maps agrees), 690 m of beach. Not added: Paya Bay, Utila (Rocky Point, Pumpkin Hill), Water Cay (boat only), Guanaja and Amapala: one guide each, no current school page. Windy not browsed. App-side note for the Lead: Roatán needs a ferry/flight from the mainland (flagged by the build); HN may need adding to any country/region coverage list.
