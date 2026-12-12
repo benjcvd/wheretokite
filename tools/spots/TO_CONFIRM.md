@@ -537,3 +537,8 @@ Questions:
 ## San Marino (WHE-482, 12 Dec 2026), settled, worst case: no spot added
 - No `SM` file created. San Marino is landlocked (no coast, no lake or reservoir known for kiting). One search found no kite school, club, IKO centre or spot guide in the country; results were only Italian coastal spots and a generic [Windfinder](https://es.windfinder.com/locations/san_marino) page. Windy not browsed.
 - The nearest riding is the Adriatic coast around Rimini/Riccione, covered by the Italy card (WHE-416). Not added.
+
+## Papua New Guinea (WHE-468, 12 Dec 2026), settled, worst case: no spot added
+- No `PG` file created. Three searches. Kiting exists but only thinly documented: [Unplug](https://www.unplug-kitesurf.com/spots/taurama-beach-papua-new-guinea) lists Taurama Beach (Port Moresby, flat shallow, SE wind, June to Oct, no public transport) and Gelebara Kite Club; [Unplug Daugo Island](https://www.unplug-kitesurf.com/spots/daugo-island-fishermans-beach-papua-new-guinea) is a boat ride from the city. The Gelebara "club" is a camp known only from 2012-13 [Seabreeze threads](https://storm.seabreeze.com.au/forums/Kitesurfing/General/New-PNG-Kite-Camp?page=1), described as 1.5 h out of Port Moresby, so the Taurama location is unclear. Nothing confirms it still runs. Louisiade (Milne Bay) is a charter/boat-trip destination ([Paradise, 2020](https://www.pressreader.com/papua-new-guinea/paradise/20200101/281530817966039)), not a spot.
+- No current school, federation or official page: not a spot a travelling kiter would know. Windy not browsed. Revisit if an operating school or a named launch beach with a current source appears (Taurama and Hula are the candidates).
+- App-side note for the Lead: nothing needed while PG has no spots.
