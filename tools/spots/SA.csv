@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Saudi Arabia — format: tools/spots/README.md. Kiting is regulated by the Saudi Sailing Federation: ride only at recognised zones. Sources: IKSURF Jeddah guide (local instructor), Super Kite Day school (Shoaiba), House of Saud kite guide (Apr 2026). Yanbu / Umluj / Obhur left out: one source only or boat launch.
+SA,Red Sea coast,Shoaiba Lagoon,lagoon,osm:r12772980,W,"Flat sandy lagoon about 1 x 2.5 km with mangroves, 40 min south of Jeddah; beginner-friendly, no rocks or coral, NW wind cross-onshore. Super Kite Day school on site; soft sand at low tide, don't drive onto it.",,,,
