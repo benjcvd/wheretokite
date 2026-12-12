@@ -516,3 +516,7 @@ Questions:
 ## Luxembourg (WHE-435, 12 Dec 2026), settled, worst case: no spot added
 - No `LU` file created. Two searches (Lac de la Haute-Sûre, Remerschen, Echternach; kite schools and clubs) found no kite school, club or spot guide in Luxembourg. Official tourism pages ([visitluxembourg.com](https://visitluxembourg.com/get-to-know-luxembourg/water-sports-on-the-reservoir-and-moselle), [transports.public.lu](https://transports.public.lu/en/transporter/transports-fluviaux/infrastructures/lac-haute-sure.html)) list windsurfing and sailing on the Haute-Sûre reservoir outside the 5 km dam zone, never kitesurfing. It is the national drinking-water reservoir, so restrictions likely.
 - Landlocked, inland, no famous spot. Windy not browsed. Revisit if a school or club page appears.
+
+## Palau (WHE-466, 12 Dec 2026), settled, worst case: no spot added
+- No `PW` file created. Three searches (kite schools, rentals, lessons; Koror, Babeldaob, Rock Islands) found no kite school, club, IKO centre or spot guide in Palau. Results were only generic [Windfinder](https://www.windfinder.com/locations/palau) wind stations, kayak/SUP tours (Rock Island permit required) and a windsurf rental listing; the kite hits were Porto Pollo, Sardinia.
+- Wind is seasonal (Koror windiest in Feb, about 29 km/h strongest daily, per weatherandclimate.com), but no named launch beach, no operator. Windy not browsed. Not added. Revisit if a school or a named launch beach appears.
