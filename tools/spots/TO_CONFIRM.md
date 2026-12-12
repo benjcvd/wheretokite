@@ -499,3 +499,8 @@ Questions:
 ## Laos (WHE-427, 12 Dec 2026), settled, worst case: no spot added
 - No `LA` file created. Two searches (kite schools on the Mekong, Don Det, Vientiane, Nam Ngum lake; IKO centres, kite spots, wind season) found no kite school, club or guide in Laos. Results were all Vietnam (Mui Ne) and Thailand (Hua Hin).
 - Landlocked, weak monsoon winds. Only trace: Windfinder lists generic wind stations (Luang Prabang, Vang Vieng, Pha Tak Suea, Ban Houayxay) with no kite info. Not enough. Revisit if a school or club page appears.
+
+## Lebanon (WHE-429, 12 Dec 2026), settled, worst case: no spot added
+- No `LB` file created. Two searches plus three pages read found one kite school, [Lebanon by Kite](https://bam.agendaculturel.com/explore/outdoor-activities/lebanon-by-kite) (founded 2012, Tyre to Tripoli depending on wind, main season May to Sept/Oct), but it names no beach ("a small beach just before Tripoli"). No IKO centre found.
+- Colonel (south of Batroun): only a contributor-edited windsurf page (wannakitesurf: experts, reef and rocks, SW thermal May to Aug, wave spot). Not a kite source. Tyre, Tripoli Canaria, Palm Island appear only in a 2014 kite-flying (not kitesurf) article. Sur / Jiyeh guides warn of rocks and offshore wind.
+- One school with no named spot, plus windsurf and kite-flying pages: not enough for a pin on a beach. Windy not browsed. Revisit if the school names its launch beach or a second kite source appears (Colonel, Tripoli and Tyre are the candidates).
