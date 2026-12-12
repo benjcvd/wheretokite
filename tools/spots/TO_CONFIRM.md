@@ -597,3 +597,8 @@ Questions:
 - No `MR` file created. 2 searches. Only general travel guides ([Ze Wandering Frogs](https://www.zewanderingfrogs.com/travel/mauritania), [Routard Nouadhibou](https://www.routard.com/fr/guide/afrique/mauritanie/cote-atlantique/nouadhibou), Lonely Planet FR) name Baie de l'Étoile / Nouadhibou, Cap Blanc and Nouakchott bay as kite spots, with a 4x4 needed for remote ones and Banc d'Arguin as a multi-day trip. No kite school, club, federation or authority page found, and the sources disagree on season (Nov-Mar vs Feb-Sep). Cap Blanc is partly in Western Sahara. Not two independent sources, no OSM element tied to a launch, Windy not browsed.
 - Revisit if a Nouadhibou or Nouakchott kite camp publishes a current page naming its launch; candidate: Baie de l'Étoile (lagoon-like, flat).
 - App-side note for the Lead: nothing needed while MR has no spots.
+
+## Paraguay (WHE-469, 12 Dec 2026), settled, worst case: no spot added
+- No `PY` file created. 2 searches. Landlocked; only candidates are Lago Ypacaraí and the Paraguay/Paraná rivers near Asunción and Encarnación. Only generic forecast listings turned up ([Windfinder Paraguay](https://windfinder.com/locations/paraguay), [Windy.app Lago Ypacaraí](https://windy.app/ja/forecast2/spot/322648/Lago+Ypacarai+YCY+Spot/statistics)). No kite school, club, federation or guide found, so no local source. Windy not browsed.
+- Revisit if a Paraguayan kite school or club page names a launch (candidate: Lago Ypacaraí).
+- App-side note for the Lead: nothing needed while PY has no spots.
