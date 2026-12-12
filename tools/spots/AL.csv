@@ -1,0 +1,9 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Albania — format: tools/spots/README.md
+# Sources: kitejungle.com/kite-places/albania (+ KiteEra school page), thekitemag.com/travel-list/200729-2 (On The List Albania)
+# pro: only two sources, both travel-guide level, ~16 windy days/yr (kitejungle); not yet a national-reputation spot
+AL,Durrës,Lalëz Bay (Sektor Rinia),sea,osm:w1118469712,W,"Shallow sandy bay north of Durrës; schools (KiteEra, Kitesurf Albania) and rentals. Light summer wind; beginner-friendly flat water. Pin on Ammos Beach, nearest OSM beach to Sektor Rinia.",,,pro,
+# archived: Velipojë described as mainly windsurfing; only rentals, school not running (kitejungle); reputation uncertain
+AL,Shkodër,Velipojë,sea,osm:w599625297,W,"Wide sandy beach next to the Buna/Vilun lagoon, shallow water, side-shore wind. Rentals only, no active school listed.",,,archived,
+# archived: Porti Ri needs a special permit or membership of a local kite organisation (kitejungle)
+AL,Vlorë,Porti Ri (Narta - Zvernec),lagoon,osm:n728425036,W,"Narta lagoon at Zvernec; strong in west wind, flat water, about 39 windy days/yr. Permit or local club membership may be needed.",,,archived,
