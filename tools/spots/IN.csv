@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# India — format: tools/spots/README.md. Sources: IKO centre Kitesurfing Goa (Morjim), wannakitesurf Morjim page, LBB / indiasomeday Goa guides, iksurfmag + kiterr (Rameswaram). Rameswaram (Swami's Bay / Kundukal, Gulf of Mannar) is NOT added: no OSM beach element at the riding place (Nominatim and Overpass find none), see TO_CONFIRM.md.
+IN,Goa,Morjim,sea,osm:w156967124,W,"India's longest-running kite beach (school since 2006). Season about Nov-Apr with N/NW cross-onshore sea breeze from midday; Mondego Bay on the Chapora river side is flatter. Kiting near fishing and turtle-nesting beach: check with the school for local permits.",,,,,
