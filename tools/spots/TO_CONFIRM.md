@@ -479,3 +479,7 @@ Questions:
 - Added: Morjim (Goa, basic). Sources: IKO centre Kitesurfing Goa (ikointl.com/school/india/morjim), wannakitesurf Morjim page, LBB and indiasomeday Goa guides.
 - Not added: Rameswaram (Swami's Bay / Kundukal). Two sources (iksurfmag, kiterr, dtnext) agree it is India's best-known kite area, but OSM has no beach element there (Nominatim finds nothing for Kundukal; only Agni Teertham n13478821913 and w975136480 exist, unconfirmed as the riding place). Worst case: not added. Retry when an OSM element or an official/school pin exists. Permits needed via the local school.
 - Not added: Mandvi (Kutch; kite-flying only in sources), Covelong (no kite source), Dwarka/Bluebell (no second source), Arambol/Ashwem/Mandrem (within ~10 km of Morjim, no distinct conditions found). Windy not browsed.
+
+## Bosnia and Herzegovina (WHE-354, 12 Dec 2026), settled, worst case: no spot added
+- No `BA` file created. Two searches (IKO, Windfinder, kite guides, Neum / Buško jezero / Livno / Jablanica) found no kite school, club or spot in Bosnia and Herzegovina. The only hits are in neighbouring Croatia (Neretva delta, Viganj, already covered in `HR.csv`) and Montenegro (Ulcinj).
+- Neum (the country's 20 km coast) has no kite source. Revisit if a school or club page appears.
