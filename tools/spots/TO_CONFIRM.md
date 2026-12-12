@@ -660,3 +660,5 @@ Questions:
 
 ## Equatorial Guinea: no spots (settled 12 Dec 2026, WHE-386)
 Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-windsurfing-guide) and travel guides: no kite school, club or documented spot. Only surf on Bioko (nomadsurfers.com). Windfinder has wind stats for Bata/Malabo but that shows no kiting. Worst case applies: not added. No `GQ.csv`.
+
+- **Georgia (WHE-397, 12 Dec 2026)**: no spots added. Windy (browsed as visitor via search) lists Anaklia, Ureki, Kobuleti and Batumi beaches as kite spots, but no kite school, club, IKO centre or official kite zone found for any of them (only a Batumi surf station, ArgoNautic, with no kite mention; an undated magazine note says schools on the Black Sea spit are mostly Russian-run, unnamed). One source only, so per the worst-case rule: not added. Revisit if a school or second guide appears.
