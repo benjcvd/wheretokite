@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Cambodia — format: tools/spots/README.md. Two wind seasons: Dec-Mar (E-NE) and May-Sep (W-SW). Sources: Kitejungle (Cambodia / Kep Thmey), Phnom Penh Post "Riding the wind: kitesurfing takes Kampot's coast", Cambodia Kiteboarding (IKO school, since 2009), kiteforum.
+KH,Kampot,Kep Thmey (Kampot),sea,osm:w1379335539,S,"Cambodia's only established kite area: shallow flat water at the Kampot river mouth (also ridden from Kampong Bay), IKO school on site since 2009. Winds Dec-Mar (E-NE) and May-Sep (W-SW), 12 kn minimum.",,,,,
