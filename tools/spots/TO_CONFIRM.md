@@ -586,3 +586,10 @@ Questions:
 
 ## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
 - No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
+
+## Mozambique (WHE-452, 12 Dec 2026), settled, worst case: no spot added yet
+- No `MZ` file created. Three searches. Vilanculos (Bazaruto side, Inhambane) is a real kite hub: [IKO centres](https://www.ikointl.com/de/destination/kitesurfing-mozambique) (VilanCool, Vilanculos Kiteclub), [Unplug](https://www.unplug-kitesurf.com/spots/vilanculos-mozambique) (shallow, flat to chop, any level, NE/SE wind) and [Kitejungle](https://kitejungle.com/kite-places/mozambique/vilanculos-bazarouto-archipeligo) agree. Season Sep/Oct–Mar (SE "Kusi"). VilanCool is on South Beach.
+- Not added: no OSM kite or beach element could be tied to the launch. Overpass was down (the fallback returned a bay 690 km away) and Nominatim only returns hotels (Baobab Beach, `osm:w327956990`), which would be a typed-in guess. Hint would be E (open water toward the Bazaruto archipelago; tide matters on the sandbanks).
+- Others: Tofo (school Kitesurf Tofo, wind reportedly weaker, 2013 forum only), Pemba (one old forum post), Maputo/Macaneta (one school, [Cycloscope](https://cycloscope.net/kitesurfing-mozambique-maputo/)), Ponta do Ouro (not checked). Too thin.
+- Revisit: when Overpass is back, run `osm_lookup.py near -22.00 35.32 3000`, pick the `natural=beach` way at South Beach, add `MZ,Inhambane,Vilanculos,sea,osm:…,E,…` as `pro`. Needs Windy visitor check first.
+- App-side note for the Lead: nothing needed while MZ has no spots.
