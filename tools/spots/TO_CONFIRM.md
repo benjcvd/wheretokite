@@ -608,3 +608,8 @@ Questions:
 - App-side note for the Lead: nothing needed while NP has no spots.
 
 - **Nigeria (WHE-461, 12 Dec): no spots added, settled.** 3 searches. No kite school, club or federation found in Nigeria. Only trace: a Kiteforum listing for Tarkwa Bay (Lagos), no wind or operator detail, and a Lonely Planet line listing kitesurfing among Lagos beach activities. Tarkwa Bay is a surf spot (GP Surfing School, Tarkwa Bay Surf Club), in a busy port channel with tankers and pipelines. One source, no local operator: worst case applied, not added. Revisit if a kite school opens.
+
+## Paraguay (WHE-469, 12 Dec 2026), settled, worst case: no spot added
+- No `PY` file created. 2 searches. Landlocked; only candidates are Lago Ypacaraí and the Paraguay/Paraná rivers near Asunción and Encarnación. Only generic forecast listings turned up ([Windfinder Paraguay](https://windfinder.com/locations/paraguay), [Windy.app Lago Ypacaraí](https://windy.app/ja/forecast2/spot/322648/Lago+Ypacarai+YCY+Spot/statistics)). No kite school, club, federation or guide found, so no local source. Windy not browsed.
+- Revisit if a Paraguayan kite school or club page names a launch (candidate: Lago Ypacaraí).
+- App-side note for the Lead: nothing needed while PY has no spots.
