@@ -463,3 +463,9 @@ Questions:
 
 ## Switzerland (WHE-501, 2026-12-11)
 - Silvaplana and Isleten re-checked, no change. No Swiss spot added: Lake Neuchâtel (La Tène, Yvonand), Lake Geneva, Walensee and Maggiore have no school or club source naming a launch. Cantons Neuchâtel (2003 order), Fribourg and Vaud (2023 kite regulation) allow kiting under conditions: reading the Vaud PDF could reveal a legal launch. See docs/validation/ch-all.md.
+
+## Colombia (WHE-369, 12 Dec 2026), settled, worst case
+- CO.csv: Cabo de la Vela, Mayapo, La Boquilla (Cartagena), Lago Calima (Darién), all basic. Two sources each (IKO / school pages, kiteguide.com, kitetrip-planner.com, unplug-kitesurf.com, windsurfingcolombia.com). Windy kite markers seen as a visitor 12 Dec 2026 along the Caribbean coast (Barranquilla-Cartagena and Riohacha-Guajira areas); not itemised, not copied.
+- Pins: Cabo de la Vela beach faces SSW (bay), so the NE trade is offshore there; Mayapo pin is the OSM Popoya beach in the Mayapo area (no OSM beach at the village); La Boquilla pin is the sea beach (faces WNW, NE wind is side-offshore; the lagoon behind is also ridden); Lago Calima pin is the OSM hamlet La Playa on the north shore (Apple Maps check "disagrees": it does not draw the reservoir shore, OSM water polygon used).
+- Not added (worst case, one source or no OSM beach): Santa Verónica / Salinas del Rey (Atlántico, season Dec-May, a strong candidate for Pro), Punta Gallinas (4x4 camp only), Riohacha town beach, Santa Marta.
+- For the Lead (pipeline code, not mine): add `"CO"` anchors to `ANCHORS_BY_COUNTRY` in `tools/build_spots.py` (Bogotá 4.711,-74.072; Medellín 6.244,-75.581; Cali 3.452,-76.532; Barranquilla 10.964,-74.796; Cartagena 10.391,-75.479), otherwise all four spots are flagged `access: ferry` and hidden. App side: Colombia needs checking in the regions list and the forecast models outside Europe.
