@@ -643,3 +643,5 @@ Questions:
 - **Burkina Faso (WHE-359)**: no `BF` file created. Landlocked Sahel country; two searches (kite school, Bagré/Ziga/Kompienga reservoirs): no kite school, club, IKO centre or spot guide; only a Windfinder location list. French foreign ministry formally advises against travel there. Worst case applies: not added.
 
 - **Burundi (WHE-360)**: no `BI` file created. Two searches (Bujumbura, Rumonge, Lake Tanganyika): no kite school, club, IKO centre or guide; only one user-submitted kiteforum listing (Kiboko Beach) with no hazards info, plus crocodile/health warnings for the lake. One source only, so worst case applies: not added. Revisit if a school opens on the lake.
+
+- **Cameroon (WHE-363)**: no `CM` file created. Two searches (Kribi, Limbé, Douala): no kite school, club, IKO centre or spot guide; only generic forecast pages (Windfinder, Windy, Surf-Forecast, which calls Kribi a fickle surf spot). Worst case applies: not added. Revisit if a school opens at Kribi or Limbé.
