@@ -533,3 +533,7 @@ Questions:
 ## Palau (WHE-466, 12 Dec 2026), settled, worst case: no spot added
 - No `PW` file created. Three searches (kite schools, rentals, lessons; Koror, Babeldaob, Rock Islands) found no kite school, club, IKO centre or spot guide in Palau. Results were only generic [Windfinder](https://www.windfinder.com/locations/palau) wind stations, kayak/SUP tours (Rock Island permit required) and a windsurf rental listing; the kite hits were Porto Pollo, Sardinia.
 - Wind is seasonal (Koror windiest in Feb, about 29 km/h strongest daily, per weatherandclimate.com), but no named launch beach, no operator. Windy not browsed. Not added. Revisit if a school or a named launch beach appears.
+
+## San Marino (WHE-482, 12 Dec 2026), settled, worst case: no spot added
+- No `SM` file created. San Marino is landlocked (no coast, no lake or reservoir known for kiting). One search found no kite school, club, IKO centre or spot guide in the country; results were only Italian coastal spots and a generic [Windfinder](https://es.windfinder.com/locations/san_marino) page. Windy not browsed.
+- The nearest riding is the Adriatic coast around Rimini/Riccione, covered by the Italy card (WHE-416). Not added.
