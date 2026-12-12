@@ -649,3 +649,5 @@ Questions:
 - **Chad (WHE-366)**: no `TD` file created. Landlocked; two searches (kite school on Lake Chad / N'Djamena, kite spot guides): no kite school, club, IKO centre or spot guide, only generic Windfinder location lists, and Lake Chad has security and travel-advisory issues. Worst case applies: not added. App-side note: nothing needed.
 
 - **Comoros (WHE-370), settled: no spots added.** Two searches found no kite school, club or IKO centre on Grande Comore, Anjouan or Mohéli; only Windfinder wind stations and dive/surf pages. No second source, so the worst case applies. Revisit if a school opens.
+
+- **Ethiopia (WHE-390)**: no `ET` file created. Two searches (Langano, Ziway, Awassa, Bahir Dar, IKO): no kite school, club, IKO centre or spot guide; only a surf/water-sports tour package at Langano, generic forecast pages (Windfinder, Windy.app) saying Langano wind is often too light, and landlocked highland lakes with bilharzia risk. Worst case applies: not added. Revisit if a school opens on Langano.
