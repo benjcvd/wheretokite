@@ -645,3 +645,5 @@ Questions:
 - **Burundi (WHE-360)**: no `BI` file created. Two searches (Bujumbura, Rumonge, Lake Tanganyika): no kite school, club, IKO centre or guide; only one user-submitted kiteforum listing (Kiboko Beach) with no hazards info, plus crocodile/health warnings for the lake. One source only, so worst case applies: not added. Revisit if a school opens on the lake.
 
 - **Cameroon (WHE-363)**: no `CM` file created. Two searches (Kribi, Limbé, Douala): no kite school, club, IKO centre or spot guide; only generic forecast pages (Windfinder, Windy, Surf-Forecast, which calls Kribi a fickle surf spot). Worst case applies: not added. Revisit if a school opens at Kribi or Limbé.
+
+- **Eritrea (WHE-387)**: no `ER` file created. Two searches (Massawa, Dahlak, Assab): no kite school, club, IKO centre or spot guide; only generic forecast pages (Windfinder Massawa/Assab) and a 2005 sailing report saying little wind apart from land and sea breezes. Country also has restricted travel and no tourism kite infrastructure. Worst case applies: not added. Revisit if a school opens.
