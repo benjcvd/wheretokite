@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Sri Lanka — format: tools/spots/README.md. Kalpitiya peninsula, NW coast. SW monsoon May-Oct (18-30 kn) plus a lighter NE season Dec-Mar. Sources: IKO Sri Lanka, srilanka.travel, iKSurfmag Kalpitiya, Time Out Sri Lanka, Kappalady schools.
+LK,Puttalam,Kalpitiya Kappalady,lagoon,osm:w1182302731,N,"Kalpitiya's lagoon kite zone at Kappalady: shallow flat water, several schools and kite centres on site. Main season May-October (SW monsoon), lighter winds December-March.",,,,,
