@@ -586,3 +586,8 @@ Questions:
 
 ## Central African Republic (WHE-365, 12 Dec 2026), settled, worst case: no spot added
 - No `CF` file created. One search. The country is landlocked (no sea coast, no known kite lake or reservoir), with no kite school, club or federation found. Only generic Windfinder location listings turned up ([Windfinder CAR](https://windfinder.com/locations/central_african_republic)), none naming a kite spot. Security situation also rules out a travelling kiter's trip. Revisit only if a local source appears.
+
+## Mauritania (WHE-443, 12 Dec 2026), settled, worst case: no spot added
+- No `MR` file created. 2 searches. Only general travel guides ([Ze Wandering Frogs](https://www.zewanderingfrogs.com/travel/mauritania), [Routard Nouadhibou](https://www.routard.com/fr/guide/afrique/mauritanie/cote-atlantique/nouadhibou), Lonely Planet FR) name Baie de l'Étoile / Nouadhibou, Cap Blanc and Nouakchott bay as kite spots, with a 4x4 needed for remote ones and Banc d'Arguin as a multi-day trip. No kite school, club, federation or authority page found, and the sources disagree on season (Nov-Mar vs Feb-Sep). Cap Blanc is partly in Western Sahara. Not two independent sources, no OSM element tied to a launch, Windy not browsed.
+- Revisit if a Nouadhibou or Nouakchott kite camp publishes a current page naming its launch; candidate: Baie de l'Étoile (lagoon-like, flat).
+- App-side note for the Lead: nothing needed while MR has no spots.
