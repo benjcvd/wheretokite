@@ -570,3 +570,8 @@ Questions:
 - No `AD` file created. Two searches. Andorra is landlocked, mountainous, with no kite school, club or federation found; the only "kitesurf" hits were Andora in Italy (Savona), a name mix-up. The one listing found is a generic surf-lessons page in Encamp ([CheckYeti](https://www.checkyeti.com/en/surfing/andorra/encamp/surfing-windsurfing-kitesurfing)) with no kite detail.
 - Lake Engolasters is a hydro/drinking-water reservoir with a swimming ban ([Wikipedia](https://en.wikipedia.org/wiki/Lake_Engolasters)) and appears only in hiking/snowshoe pages: no kiting found. Windy not browsed. Nearest real kiting is Spain (Empuriabrava / Roses, Costa Brava), already covered.
 - App-side note for the Lead: nothing needed while AD has no spots.
+
+## Benin (WHE-351, 12 Dec 2026), settled, worst case: no spot added
+- No `BJ` file created. Two searches. No kite school, club or IKO centre found in Benin; the only traces are two user-uploaded Wikiloc kiteboarding trails (Ouidah lagoon, Tchonvi near Cotonou, [Wikiloc](https://www.wikiloc.com/trails/kiteboarding/benin)), which are not an independent local source. Wind and surf pages ([Windfinder](https://www.windfinder.com/locations/benin), [Surf-Forecast](https://www.surf-forecast.com/regions/Benin-Bight-of-Benin/breaks)) only list generic locations, and nothing describes a kite season or conditions. Gulf of Guinea coast is a heavy-surf, low-wind shore.
+- Windy not browsed. Revisit if a school opens at Grand-Popo or Ouidah.
+- App-side note for the Lead: nothing needed while BJ has no spots.
