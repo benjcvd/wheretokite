@@ -1653,3 +1653,197 @@ App minus tuned: Go came true +4…+8 pts (intervals clear of 0 except day 3), k
 of a bias rather than by design); 3) re-tune the cut-offs on the beach-cell setup (Scoring change).
 Server: the chance now makes two Open-Meteo requests per search instead of one (new cache key for
 the ECMWF sea-cell request; no Worker code change).
+
+## WHE-326: gusts too low in strong wind (L'Escala, 9 Dec 2026)
+
+**In plain words.** The app's gust is the *average* of three models' gusts. On Friday 11 Dec at
+L'Escala, Météo-France's AROME reads 38 kn, ECMWF (sea cell) 23 kn and GFS (sea cell) 26 kn:
+the average is 29, which is exactly what the app shows. ECMWF and GFS make smoother, lower gusts
+than AROME, so averaging pulls the peak down. Measured gusts on past tramuntana days agree with
+Météo-France on its own, not with the average.
+
+**Friday 11 Dec, 14:00–16:00 (forecast fetched 9 Dec 23:30, kn, mean/gust):** MF seamless
+26/38 · AROME 1.3 km 31/39 · ECMWF sea 16/23 · GFS sea 25/26 → app 22/29. Windguru's 38–39 is
+AROME, same as ours before averaging (benchmark only, not evidence of accuracy).
+
+**Measured (3 s gusts, the WMO gust models aim at; 1 Sep → 8 Dec 2026, day 0).** Stations:
+Météo-France Leucate (42 m, cliff) and Torreilles (coast), Meteocat Roses (D4) and Sant Pere
+Pescador (U2). 53 station-days with a gust of 30 kn+, on 35 dates. Full tables:
+`tools/backtest/results/whe326.md`.
+
+| Gust estimate | Strongest gust of the day, bias (95 % by date) | Days ≥ 5 kn low | 30 kn+ hours caught | Forecast 30+ but measured < 25 |
+|---|---|---|---|---|
+| App today: mean of 3 | −3.6 (−4.7 … −2.7) | 16/53 | 66 % | 13 % |
+| **Météo-France alone** | −0.2 (−1.4 … +0.9) | 7/53 | 77 % | 15 % |
+| Highest of the 3 | +1.0 (0.0 … +1.9) | 2/53 | 86 % | 39 % |
+| AROME 1.3 km alone | +0.9 (−0.2 … +1.9) | 3/53 | 84 % | 21 % |
+| ECMWF alone | −4.7 | 25/53 | 48 % | 11 % |
+
+At the rider gust limits (daytime hours): beginner 25 kn, Météo-France gust catches 86 % of the
+hours measured over the limit vs 74 % today, with the same precision (91 % of its warnings had a
+measured gust within 5 kn of the limit). Intermediate 37 kn: 65 vs 63 %, only 54 hours, too few to
+call. "Highest of the 3" catches most, but 30–47 % of its warnings are clear false alarms (mostly
+GFS's sea-cell gusts): it would score 0 on days people can ride. Day 1 (previous day's run, MF and
+GFS only: ECMWF gusts aren't archived past day 0) gives the same ranking: mean −2.7, MF −0.5.
+
+**Three concrete days (strongest gust of the day, kn: measured / app / MF).** Leucate 22 Nov
+storm 59 / 52 / 61. Leucate 12 Nov 43 / 33 / 36 (both low, MF less). Torreilles 19 Nov
+42 / 41 / 53: here MF over-warned by 11 kn while the average was right. MF is not always better,
+it is better on average and much less often far too low.
+
+**Recommendation.**
+1. Gust = Météo-France's gust while it is in the mix (days 0–3), mean of ECMWF/GFS after, as today
+   **(recommended)**. Fixes the missing peaks without adding false alarms. Mean wind unchanged.
+2. Gust = highest of the models. Safest on paper, but about one warning in three is wrong.
+3. Keep the average.
+
+**What changes for riders (option 1).** Gusts read about 3–4 kn higher on strong days, up to
+9 kn on tramuntana days like Friday. At L'Escala on Friday an intermediate rider's hours go from
+"rideable" (29 kn gusts) to "too strong for your level" (38 > 37). The gust tolerance in
+`ScoringRules` was calibrated on the averaged gust; Météo-France's gust factor is a bit higher
+(median 1.57× the mean vs 1.50× here), so a few more hours get the "gusty" penalty. Scoring
+itself is not changed.
+
+**What could make this wrong.**
+- Truth leans on Leucate (34 of 53 strong station-days), a cliff-top mast in France. Without it
+  the conclusion holds (Torreilles: mean −2.9, MF 0.0; Roses: −4.0 vs +0.1), but the stations
+  near L'Escala are sheltered (Sant Pere reads 0.41× the forecast mean) and gave 1 strong day.
+- Gusts on the water are usually smaller than over land; station gusts may overstate what a rider
+  meets offshore. It would make MF's
+  false alarms slightly worse than measured here.
+- Meteocat's "ratxa màxima" averaging time isn't documented in the open data; Météo-France's FXI
+  (instantaneous) is ~10 kn above its 3 s gust and must not be used.
+- ECMWF checked at day 0 only; days 4+ untested (Go is held back there anyway).
+- Side finding (9 Dec): "on Friday the seamless series is AROME 2.5 km, 1.3 km reads ~5 kn
+  more". **Wrong, corrected by WHE-327:** seamless is AROME 1.3 km on Friday, and 2.5 km reads
+  *more* wind than 1.3 at L'Escala that day, not less. See the WHE-327 section below.
+
+**Reproduce:** `python3 tools/backtest/whe326.py --start 2026-09-01 --end 2026-12-08`
+(~5 min uncached, ~150 Open-Meteo calls).
+
+**Decision (Ben, 9 Dec):** first "keep the one with the best results" → option 1 was built
+(e5ba321), then **withdrawn the same evening**: "don't change our logic off one example and only
+for the gusts, we need to remain consistent". The app is back to the average of the three models
+for mean wind *and* gust (cache key v6). Ben's point holds on the evidence: one region, 4 stations,
+34 of 53 strong days from one cliff-top mast (Leucate, 42 m), one autumn, while the mean-wind
+mix was chosen on 32 sites. A gust test on the same 32 sites (and winter storms) comes first.
+
+### Are ECMWF and GFS poor models? How sure are we of the three-model average? (9 Dec)
+
+- **ECMWF IFS is the best global model in the world on most scores; GFS is good but a notch
+  behind.** Both are *global*: ECMWF 9 km, GFS 13–25 km. They can't draw a tramuntana squeezed
+  between the Pyrenees and Cap de Creus, so in local strong winds they read low, and their gusts
+  are smoother. AROME (1.3–2.5 km) is built for exactly that. Measured, not guessed:
+  - Mean wind, 32 sites, 84 days (WHE-87): ECMWF −0.7…−1.2 kn, GFS +0.1…+0.5 kn on average.
+    Neither is "way poorer"; the mix partly works because their errors cancel.
+  - Gusts, 53 strong days in the Gulf of Roses (WHE-326): ECMWF −4.7 kn, GFS −2.1, Météo-France
+    −0.2 on the day's peak. In strong local wind they *are* poorer.
+- **Confidence in the average, for mean wind: fairly high on today and tomorrow, a tie beyond.**
+  Measured on 32 sites: go days caught 66 → 75 %, false gos 23 → 20 % on day 0, intervals clear of
+  zero; days 2–3 tie with the old source; it reads storms stronger, not softer. Météo-France alone
+  tied on day 0 and gave more false gos from day 1. Limits: one autumn (Aug–Oct, no winter
+  storms), mostly shore masts, and the one near-beach buoy (POEM, Roussillon) preferred AROME
+  alone. I'd put it at about 75 % that the average is the right default for mean wind; I'm less
+  sure it is the right rule for gusts.
+
+## Which models the app uses, where and when (9 Dec 2026)
+
+### How the gust is calculated (worked example, L'Escala, Friday 11 Dec, 15:00)
+
+Each model gives its own gust per hour (Open-Meteo `wind_gusts_10m`: the strongest gust the
+model expects in the past hour). We don't compute gusts ourselves; we only combine them.
+
+| | Mean wind | Gust |
+|---|---|---|
+| Météo-France (AROME, beach cell) | 26 kn | 38 kn |
+| ECMWF (sea cell) | 15 kn | 22 kn |
+| GFS (sea cell) | 25 kn | 26 kn |
+| **Before:** average of the three | (26+15+25)/3 = 22 | (38+22+26)/3 = **29** |
+| What the app shows (average kept, 9 Dec) | 22 | **29** |
+| Tested, withdrawn: gust from Météo-France | 22 | 38 |
+
+AROME is in, but only as one third of the gust: its 38 is pulled down by ECMWF's 22
+(a coarse model, smooth gusts) and GFS's 26 (GFS gusts are barely above its mean wind). From
+day 4, when Météo-France leaves the mix, the gust is the average of ECMWF and GFS.
+
+
+Source: Open-Meteo only (through our Worker). Three models are read for every spot and mixed;
+the rider can also pick one model on the spot card.
+
+| Model | Grid | Where | Days ahead | Grid point | Mean wind | Gusts | Direction |
+|---|---|---|---|---|---|---|---|
+| Météo-France AROME | 1.3 km (never 2.5 km, WHE-327) | France, Catalonia, Balearics edge, Belgium, Channel coast (`AromeCoverage`) | 0 to ~1.5 | beach | ⅓ of the mix | ⅓ | ⅓ |
+| Météo-France ARPEGE | 11 km (Europe), 25 km (world) | everywhere, and after AROME runs out | to day 3 | beach | ⅓ | ⅓ | ⅓ |
+| ECMWF IFS | 9 km | everywhere | 0 to 6 | nearest sea cell | ⅓ (½ from day 4) | ⅓ (½ from day 4) | ⅓ |
+| GFS | 13–25 km | everywhere | 0 to 6 | nearest sea cell | ⅓ (½ from day 4) | ⅓ (½ from day 4) | ⅓ |
+
+Storms: the worst weather code and highest CAPE of any model. The chance badge uses the same
+three models (WHE-239).
+
+**Why not more or "better" models.** AROME 1.3 km, the model Windguru shows, is already in.
+Tested and dropped: ICON (D2 doesn't reach L'Escala, ICON-EU read low on our beaches), Open-Meteo
+"best match" (an unnamed, place-dependent model), AROME alone (+2.7 kn high on most masts,
+WHE-78), ECMWF ensemble (WHE-81). For mean wind the three-model mix beat every single model on
+every day ahead (WHE-87). For gusts, Météo-France alone won in the Gulf of Roses (WHE-326), not yet tested elsewhere. ALADIN 2.3 km
+(on Windguru, likely AEMET's or another national service's run) isn't offered by Open-Meteo, so
+we can't test or use it; on Friday its gusts match AROME's, so it wouldn't change the answer.
+
+**AROME label checked (WHE-327).** The card's "AROME 1.3 km" is right: the 9 Dec note that
+Friday came from AROME 2.5 km was a mistake (section below).
+
+## WHE-327: does AROME 2.5 km stand in for 1.3 km on day 2? (10 Dec 2026)
+
+**Answer: no, never.** Open-Meteo's Météo-France "seamless" series, the one the app reads, takes
+**AROME 1.3 km for every hour from 7 h to 48 h after each run starts**, then fades into ARPEGE
+over 3 hours and is ARPEGE after that. AROME 2.5 km is never used for a future hour. The 9 Dec
+side note (WHE-326) that Friday at L'Escala came from AROME 2.5 km was wrong, and its "1.3 km reads
+~5 kn more" was backwards: on Friday 2.5 km reads 4–8 kn *more* than 1.3 km there. I think the two
+series were swapped in that quick check (a guess; the query wasn't kept). The card label
+"AROME 1.3 km" is correct and **nothing in the app changes.**
+
+**What this means for riders.** Tomorrow's wind comes from AROME 1.3 km whenever the app fetches
+(except between midnight and ~3 am). The day after tomorrow is AROME 1.3 km only for its first
+hours: a run reaches ~42–45 h past the time you look, and the label switches to ARPEGE at 40 h, so
+a few late AROME hours are labelled ARPEGE (harmless, on the safe side).
+
+**How measured.** Open-Meteo's single-runs API keeps every past run. For each 3-hourly run from
+1 to 9 Dec (72 runs) I fetched seamless, AROME 1.3 km, AROME 2.5 km and ARPEGE Europe at
+L'Escala (beach cell, as the app) and labelled each seamless hour by the model it equals
+(±0.05 kn). Checked again at Leucate and Ostend (12 runs each), and live this morning
+(00 UTC run, L'Escala): same pattern everywhere.
+
+| Hours after run start | Hours | AROME 1.3 | AROME 2.5 | ARPEGE | blend |
+|---|---|---|---|---|---|
+| 0–6 (already past when published) | 504 | 2 % | 4 % | 1 % | 94 % |
+| 7–24 | 1296 | **100 %** | 0 % | 0 % | 0 % |
+| 25–48 | 1728 | **100 %** | 0 % | 0 % | 0 % |
+| 49–51 (fade) | 216 | 52 % | 0 % | 2 % | 46 % |
+| 52–102 | 1836 | 0 % | 0 % | **100 %** | 0 % |
+
+Both AROMEs run every 3 h to 51 h; the 03/09/15/21 UTC runs have no ARPEGE, so their seamless
+simply stops at 51 h. Leucate and Ostend: 100 % AROME 1.3 for hours 7–48 too.
+
+**Which AROME reads closer to stations, anyway?** A tie. WHE-87 scored both on 32 sites, 84 days
+(Aug–Oct), beach cell, day 1: 1.3 km bias −0.3 kn, MAE 2.8, caught 69 %, false go 29 %, CSI 53.9;
+2.5 km bias 0.0, MAE 2.9, caught 74 %, false go 32 %, CSI 54.8. The gaps are inside the ±3-point
+day-bootstrap intervals. Day 0 is a tie too (CSI 59.2 vs 60.8). The level gap is spot-dependent:
+over hours 7–48 of the 72 runs, 2.5 km minus 1.3 km is +1.7 kn at L'Escala, 0.0 at Leucate,
+−0.3 at Ostend. So there is no case for asking for 2.5 km instead.
+
+**What could make this wrong.**
+- Single-runs rebuild each run cleanly; the live endpoint stitches the latest *available* run of
+  each model. If AROME 1.3 were ingested late while 2.5 was on time, live could briefly differ.
+  Not seen: today's live fetch matched 1.3 hour for hour through Friday, and both models were
+  published within 10 minutes of each other (03:00 and 03:10 UTC).
+- Nine days of runs, three places. The rule is per model, not per place, so I expect it to hold
+  across AROME's area; Open-Meteo can change its seamless recipe without notice.
+- The station tie is from autumn and the 1.3 vs 2.5 comparison was not a paired test; it's
+  only background here since the app never reads 2.5 km.
+
+**Sanity check, Friday 11 Dec at L'Escala** (runs of 9 Dec 12 and 18 UTC): seamless = 1.3 km
+up to 12:00 UTC (23.3 kn) and 18:00 UTC (18.9 kn); 2.5 km read 27.1 and 26.6 kn. The 12 UTC run
+reaches its fade at 13–15 UTC (seamless 24.3 → 21.9 kn, between 1.3 km and ARPEGE): the only
+hours on Friday that weren't pure AROME 1.3 in that run.
+
+**Reproduce:** `python3 tools/backtest/whe327.py --from 2026-12-01T00:00 --to 2026-12-09T21:00`
+(~290 calls, cached; `--lat/--lon` for another spot). Output: `tools/backtest/results/whe327.md`.
