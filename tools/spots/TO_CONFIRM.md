@@ -533,3 +533,7 @@ Questions:
 ## Palau (WHE-466, 12 Dec 2026), settled, worst case: no spot added
 - No `PW` file created. Three searches (kite schools, rentals, lessons; Koror, Babeldaob, Rock Islands) found no kite school, club, IKO centre or spot guide in Palau. Results were only generic [Windfinder](https://www.windfinder.com/locations/palau) wind stations, kayak/SUP tours (Rock Island permit required) and a windsurf rental listing; the kite hits were Porto Pollo, Sardinia.
 - Wind is seasonal (Koror windiest in Feb, about 29 km/h strongest daily, per weatherandclimate.com), but no named launch beach, no operator. Windy not browsed. Not added. Revisit if a school or a named launch beach appears.
+
+## Senegal (WHE-485, 12 Dec 2026), settled, worst case: no spot added
+- No `SN` file created. Three searches found only thin sources. [au-senegal.com](https://au-senegal.com/le-kitesurf,1614.html) (old page) says there is no kite school in Senegal and names La Somone as a good spot with no club. [Unplug](https://www.unplug-kitesurf.com/spots/yoff-senegal) lists Yoff (N wind, 10-15 kn, Nov-May, intermediate). Lac Rose, Ngor and Saint-Louis come only from generic travel blogs. No school, club, IKO centre or beach plan was tied to a named launch.
+- No spot has two independent sources, so none was added. Windy not browsed. Revisit if a school opens at Yoff, Somone or Saint-Louis.
