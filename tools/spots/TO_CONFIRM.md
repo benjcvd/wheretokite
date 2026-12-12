@@ -491,3 +491,7 @@ Questions:
 ## Guatemala (WHE-402, 12 Dec 2026), settled, worst case: no spot added
 - No `GT` file created. Two searches (Monterrico, Sipacate, Lake Atitlán, Izabal, Río Dulce, Livingston, IKO) found no kite school, club or guide in Guatemala.
 - Only trace: a spot directory lists Lago Atitlán / Isla de los Gatos (intermediate, choppy, rocky shore with no beach, hard to launch and land, south wind Oct to Dec) and says the country has one school, unnamed. One weak source, no usable launch: not enough. Windfinder only has generic wind stations (Río Dulce, Livingston). Revisit if a school or club page appears.
+
+## El Salvador (WHE-385, 12 Dec 2026), settled, worst case: no spot added
+- No `SV` file created. Four searches (English and Spanish: kite schools, IKO, Costa del Sol, Los Cóbanos, El Zonte, Jiquilisco, Golfo de Fonseca, Coatepeque, Ilopango) found no kite school, club or kite spot guide in El Salvador. Hits are surf (El Tunco, El Zonte, El Sunzal) and e-foil at Coatepeque. "San Salvador kitesurfing" on iksurfmag is in the Bahamas. A surf-forecast user rating gives El Zonte 1/5 for kite.
+- Windfinder lists wind stations (El Zonte, Lago Ilopango, La Unión) but that is not kite evidence. Windy not browsed. Revisit if a school or club page appears.
