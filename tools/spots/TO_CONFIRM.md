@@ -651,3 +651,6 @@ Questions:
 - **Comoros (WHE-370), settled: no spots added.** Two searches found no kite school, club or IKO centre on Grande Comore, Anjouan or Mohéli; only Windfinder wind stations and dive/surf pages. No second source, so the worst case applies. Revisit if a school opens.
 
 - **Congo, both countries (WHE-371)**: no `CG` or `CD` file created. Two searches (Pointe-Noire, Brazzaville, Muanda, Kinshasa, Lake Kivu): no kite school, club, IKO centre or spot guide; only surf coverage at Pointe-Noire ([Congo Travel and Tours](https://congotravelandtours.com/surfing-lesson-rental/), [Nomad Surfers](https://nomadsurfers.com/?p=415148)) and forecast-site wind pages. Worst case applies: not added. Revisit if a school opens on the Pointe-Noire coast.
+
+## Fiji (WHE-391, 12 Dec): no spots added
+- Settled: not added. Nananu-i-Ra ("Kite Point", fiji.travel; unplug-kitesurf, SE wind, May–Oct) is the only real kite area, but the lodge/school (Wind Sports Fiji, ex-Safari Island Lodge) has conflicting status (a post says it was closing), and OSM has no kite-zone or beach feature at Kite Point (only one beach 3 km away, w445336668). Natadola (SE, light wind, no school), Mamanuca resorts (Namotu, Mana, Qalito: guests only) and Vacala Bay, Taveuni (private resort) are not public spots. Worst-case rule applies. Revisit if an operator is confirmed open and a pin exists.
