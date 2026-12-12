@@ -507,3 +507,8 @@ Questions:
 
 ## Moldova (WHE-447, 12 Dec 2026), settled, worst case: no spot added
 - No `MD` file created. Two searches (kite schools and clubs at Cuciurgan, Costești, Dubăsari lakes, Chișinău; IKO centres, spot guides) found no kite school, club or guide in Moldova. Only generic Windfinder/Windy forecast pages and Romanian Black Sea spots (Mamaia, Kazeboo). Landlocked: no sea, only reservoirs, no known kite scene. Not added.
+
+## Micronesia (WHE-446, 13 Dec 2026), settled, worst case: no spot added
+- No `FM` file created. One search: no kite school, club or IKO centre in the Federated States of Micronesia (Pohnpei, Chuuk, Yap, Kosrae). [Pohnpei Adventure](https://www.pohnpei-adventure.com/?p=769) says hardly any kiters come because there are no beaches to launch from (kiters launch from boats). [Visit Micronesia](https://visit-micronesia.fm/?p=657) calls kiting a niche, Oct to Mar, boat access only. Windfinder has wind stations only.
+- Not enough for a pin on a beach. Windy not browsed. Revisit if a school or a named launch beach appears.
+- Guam (US territory, not part of the country) has a school and spots listed by [Unplug](https://www.unplug-kitesurf.com/spots/piti-guam) (Piti, intermediate, high tide) and kiteforum (Tumon Bay, Jeff's Pirate Cove). Not checked here: it needs its own card if Ben wants it.
