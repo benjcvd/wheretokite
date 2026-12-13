@@ -687,3 +687,6 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 ## Venezuela (WHE-522, 12 Dec)
 - Added El Yaque (Margarita) and Adícora (Paraguaná), both free. Sources: IKO Venezuela pages, iksurfmag El Yaque, wannakitesurf Adícora, OSM school features.
 - Not added: Los Roques (boat/posada-only, downwinder-style), Coche (island, boat access, no pin or school confirmed), Playa Parguito (wave/wind beach, one source). No Windy pass done (browser not used). Lead: VE needs ANCHORS_BY_COUNTRY entry (both spots flagged ferry) and app coverage.
+## Japan (WHE-418, 12 Dec)
+- Added Yonaha Maehama (Miyako-jima, Okinawa) only: unplug-kitesurf.com spot page, M-air school at Yonaha, Veltra/Rakuten lesson listings. Beach faces SW (OSM, Apple agrees).
+- Not added: Sanitu/Sanitsuhama (high-tide only, sources conflict on location), Torii Station Beach (US base), Uruma/Katsuren (one source), mainland Chiba/Miura/Futtsu/Tsuruga/Shonan (IKO says kiters are kicked off many beaches in summer; no verified zone). Settled: not added.
