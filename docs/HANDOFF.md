@@ -732,3 +732,7 @@ Gotchas from 9–11 Dec. Ben tests on his iPhone, which is paired with the Mac: 
 ## 10 Dec: AROME 1.3 vs 2.5 (WHE-327, Forecast accuracy)
 
 The 9 Dec side note that Friday at L'Escala came from AROME 2.5 km was wrong. Open-Meteo's single-runs API (it keeps every past run, `run=` parameter) shows Météo-France "seamless" is AROME 1.3 km for hours 7–48 of every run, fades to ARPEGE over 49–51 h, then ARPEGE; 2.5 km is never used (72 runs at L'Escala, plus Leucate and Ostend). The card label "AROME 1.3 km" is right; no app change. Tool `tools/backtest/whe327.py`, report section in `docs/MODEL_BACKTEST.md`. Branch atlas/t/whe-327 (2829605): tools + report only.
+
+## 13 Dec: 1.3.2 archived
+
+The five workstreams with work (all but App reviewer) merged and pushed. The catalogue CI run hit its 2 h limit again, so the Lead committed a full local build (913 spots, 79 countries, gate OK) with the 1.3.2 version bump (d766d8a, CI green). 1.3.1 has been live since 10 Dec. The 1.3.2 (1) archive is in the Organizer; Ben uploads and submits with docs/store/RELEASE_1.3.2.md. The catalogue CI time limit is the recurring gotcha: a warm osm-cache snapshot would fix it, but refreshing it is public, so it needs Ben's OK.
