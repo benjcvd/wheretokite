@@ -749,3 +749,7 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - Only one documented kite event: Myanmar Wave Rider Cup and KTA Race Open at Ngwe Saung (2015, [The Kite Mag](https://www.thekitemag.com/news/myanmar-wave-rider-cup-and-kta-race-open/)); reports note almost no local riders and a lack of wind on the early days. A [French travel blog](https://vvanat.fr/blog/spot-de-kitesurf-birmanie/) calls Myanmar kite "unexplored potential". Ngapali and Chaungtha: only surf / hotel water-sports mentions.
 - No kite school, club or IKO centre found, no spot guide with a current rider base, no second independent source for any beach. Windy not browsed. Not added: Ngwe Saung, Ngapali, Chaungtha. Revisit if a school page appears (Ngwe Saung first).
 - App-side note for the Lead: nothing to do until a Myanmar spot exists.
+## Nauru (WHE-455, 16 Dec 2026), settled, worst case: no spot added
+- Nauru is a 21 km² raised-coral island ringed by reef with no lagoon or sandy beach to launch from, a single ring road and a tiny population. Search (kitesurfing Nauru, schools, IKO, spot atlases) found no kite school, club, federation page, guide or forum report. The only hits were wind-station pages ([Windfinder Nauru](https://en.windfinder.com/locations/nauru), not used as a source) and Fiji's Nananu-i-Ra, a different country.
+- Not added: nothing. Windy not browsed (no local source to compare against). Revisit only if a school or operator page appears.
+- App-side note for the Lead: nothing to do.
