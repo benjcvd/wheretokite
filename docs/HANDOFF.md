@@ -736,3 +736,7 @@ The 9 Dec side note that Friday at L'Escala came from AROME 2.5 km was wrong. Op
 ## 13 Dec: 1.3.2 archived
 
 The five workstreams with work (all but App reviewer) merged and pushed. The catalogue CI run hit its 2 h limit again, so the Lead committed a full local build (913 spots, 79 countries, gate OK) with the 1.3.2 version bump (d766d8a, CI green). 1.3.1 has been live since 10 Dec. The 1.3.2 (1) archive is in the Organizer; Ben uploads and submits with docs/store/RELEASE_1.3.2.md. The catalogue CI time limit is the recurring gotcha: a warm osm-cache snapshot would fix it, but refreshing it is public, so it needs Ben's OK.
+
+## 16 Dec: board repaired, stalled cards restarted
+
+The board file got corrupted around 22:43–22:45: several writers saved it at once and their text interleaved. Atlas then showed an empty board. The Lead rebuilt the seven damaged cards (WHE-495, 502, 509, 518, 526, 534, 543); a copy of the broken file is in /tmp/board-broken-2333.json. Statuses that were lost were set from the evidence: the three country cards back to todo, WHE-518 to done (its work is on main). Gotcha: write the board atomically (temp file, then `os.replace`) and re-validate the JSON. Ben was asked whether to add a write guard in Atlas itself and hasn't answered. The 14 stalled `doing` cards were moved back to `ready` so Atlas restarts them; Spot improvement runs its 12 in sequence. 1.3.2 (1) still waits on Ben's upload (WHE-547). The osm-cache refresh, which would stop the catalogue CI hitting its 2 h limit, also waits on his OK.
