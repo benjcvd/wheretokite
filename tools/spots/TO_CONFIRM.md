@@ -784,3 +784,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Solomon Islands (WHE-492, 16 Dec 2026), settled, worst case: no spot added
 - Two searches. No kite school, club, IKO centre or spot guide found. Only old Seabreeze forum threads ([Kitesurf Solomon Islands](https://classic.seabreeze.com.au/forums/Kitesurfing/General/Kitesurf-Solomon-Islands), [Wind in Honiara](https://www.seabreeze.com.au/forums/Kitesurfing/General/Wind-in-Honiara-Solomon-Islands)); tourism board ([visitsolomons.com.sb](https://www.visitsolomons.com.sb/?p=5564)) promotes surf and diving only.
 - Wind is light and irregular: a kiter reported little above 12-15 kn around Gizo/Kolombangara, trades mainly June-August; Honiara described as having few windy days. Worst case applies: no spot. Windy not browsed. Revisit if a school opens.
+
+## Sudan (WHE-498, 16 Dec 2026): no spot added
+- Settled: two searches found no kite school, club or federation in Sudan (Port Sudan, Suakin, Dungonab); results were all Egypt Red Sea ([IKO Egypt](https://app.ikointl.com/destinations/kitesurfing-egypt)). The only mention is a user-submitted, empty listing for [Dungonab Bay](https://en.wannakitesurf.com/spot/Africa/Sudan/Dungonab_Bay) (4x4 access, reef/rocks). One weak source, no school, plus the ongoing conflict and travel advisories: worst case applies, no spot. Windy not browsed. Revisit if a school opens.
+- App-side note for the Lead: nothing to do until a spot exists.
