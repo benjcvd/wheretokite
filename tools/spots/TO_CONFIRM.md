@@ -741,3 +741,8 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - No kite school, club or IKO centre found on Majuro, Bikini or Kwajalein (Kwajalein is also a US military base with restricted access). Windfinder lists Majuro only as a generic forecast point.
 - Not added: Beran Island, Majuro. Windy not browsed. Revisit if a public school or club appears.
 - App-side note for the Lead: nothing to do; any future spot would be far from every road anchor.
+## Saint Lucia (WHE-479, 16 Dec 2026), settled: 2 spots added (LC.csv)
+- Anse de Sables (Vieux Fort, basic): main island spot, schools on the beach (The Reef Kite + Surf, Coconut Bay Surf Shack IKO). Sources: [kitejungle](https://kitejungle.com/kite-places/st-lucia/anse-des-sables), [isleblue](https://isleblue.co/magazine/kitesurfing-st-lucia/), [Coconut Bay](https://cbayresort.com/surf-shack/kitesurfing), [windsurf.co.uk micro guide](https://www.windsurf.co.uk/micro-guide-the-reef-vieux-fort-st-lucia). Pinned on OSM Sandy Beach r14987749; Apple Maps agrees (faces SE).
+- Cas en Bas (Gros Islet, pro): Aquaholics school on the beach, protected bay for learners ([iksurfmag](https://www.iksurfmag.com/schools/kitesurfing-st-lucia/), [kitejungle](https://kitejungle.com/kite-places/st-lucia)). OSM w673894054; Apple Maps agrees (faces E).
+- Not added: Savannes Bay (one guide only, no school), Cap Estate / Reduit (no kite source). Windy not browsed.
+- App-side note for the Lead: island, so the build flags both as "needs a ferry" (same as other Caribbean islands); check Saint Lucia gets a Caribbean road anchor / a regions entry so riders there can see them.
