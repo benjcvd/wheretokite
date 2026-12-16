@@ -730,3 +730,6 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 ## Liechtenstein (WHE-433, 16 Dec 2026), settled, worst case: no spot added
 - No `LI` file created. One search. Liechtenstein is landlocked (no sea, no lake; the Rhine on the Swiss border is a fast, cold river). No kite school, club or IKO centre found in the country; only generic [Windfinder](https://www.windfinder.com/locations/liechtenstein) location pages. Nearest riding is in Switzerland and on Lake Constance ([Kitejungle Switzerland](https://kitejungle.com/kite-places/switzerland)). Windy not browsed.
 - App-side note for the Lead: nothing needed while LI has no spots.
+
+## Pakistan (WHE-465, settled 16 Dec 2026): no spot added
+Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, club or IKO centre found. Windfinder's Pakistan kitesurfing page lists no location. Coverage is surf and paragliding only (Dawn, Tribune, Gulf News). Rule: no two independent sources, so no spot. Revisit if a school opens (Karachi coast or Gwadar).
