@@ -772,3 +772,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## São Tomé and Príncipe (WHE-483, 16 Dec 2026), settled, worst case: no spot added
 - Two searches. No kite school, club, IKO centre or spot guide found for São Tomé or Príncipe. Coverage is surf only (Santana, Voz da America, Porto Alegre; [Medium](https://medium.com/surfers-hangout/surfing-santana-sao-tomes-finest-point-break-and-the-national-championship-be7c4b4ff6e9)). [Windfinder's country page](https://en.windfinder.com/locations/sao_tome_and_principe) names no kite spot. Kite pages that come up are Cape Verde and Brazil.
 - Wind is weak equatorial (about 5 m/s in the Windy.app forecasts seen). Worst case applies: no spot. Windy not browsed. Revisit if a school opens.
+
+## Solomon Islands (WHE-492, 16 Dec 2026), settled, worst case: no spot added
+- Two searches. No kite school, club, IKO centre or spot guide found. Only old Seabreeze forum threads ([Kitesurf Solomon Islands](https://classic.seabreeze.com.au/forums/Kitesurfing/General/Kitesurf-Solomon-Islands), [Wind in Honiara](https://www.seabreeze.com.au/forums/Kitesurfing/General/Wind-in-Honiara-Solomon-Islands)); tourism board ([visitsolomons.com.sb](https://www.visitsolomons.com.sb/?p=5564)) promotes surf and diving only.
+- Wind is light and irregular: a kiter reported little above 12-15 kn around Gizo/Kolombangara, trades mainly June-August; Honiara described as having few windy days. Worst case applies: no spot. Windy not browsed. Revisit if a school opens.
