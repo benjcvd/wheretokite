@@ -780,3 +780,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Somalia (WHE-493, 16 Dec 2026): no spot added
 - Settled: two searches found no kite school, club, federation or spot guide in Somalia, Somaliland or Puntland (Mogadishu, Berbera, Bosaso). Results were only Kenya, Egypt, Tanzania ([IKO Kenya](https://www.ikointl.com/destination/kitesurfing-kenya)); Bosaso only appears on forecast pages ([Windy.app](https://windy.app/de/forecast2/spot/565192/Bosaaso/statistics)), which is not evidence of kiting. Security and access (Foreign-office travel advisories) make a spot unusable for travelling riders. Worst case applies: no spot. Windy not browsed. Revisit if a school opens (e.g. Berbera, Bosaso, Mogadishu Lido).
 - App-side note for the Lead: nothing to do until a spot exists.
+
+## Solomon Islands (WHE-492, 16 Dec 2026), settled, worst case: no spot added
+- Two searches. No kite school, club, IKO centre or spot guide found. Only old Seabreeze forum threads ([Kitesurf Solomon Islands](https://classic.seabreeze.com.au/forums/Kitesurfing/General/Kitesurf-Solomon-Islands), [Wind in Honiara](https://www.seabreeze.com.au/forums/Kitesurfing/General/Wind-in-Honiara-Solomon-Islands)); tourism board ([visitsolomons.com.sb](https://www.visitsolomons.com.sb/?p=5564)) promotes surf and diving only.
+- Wind is light and irregular: a kiter reported little above 12-15 kn around Gizo/Kolombangara, trades mainly June-August; Honiara described as having few windy days. Worst case applies: no spot. Windy not browsed. Revisit if a school opens.
