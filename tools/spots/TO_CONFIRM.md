@@ -758,3 +758,7 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 
 ## Pakistan (WHE-465, settled 16 Dec 2026): no spot added
 Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, club or IKO centre found. Windfinder's Pakistan kitesurfing page lists no location. Coverage is surf and paragliding only (Dawn, Tribune, Gulf News). Rule: no two independent sources, so no spot. Revisit if a school opens (Karachi coast or Gwadar).
+
+
+## Rwanda (WHE-477, 16 Dec 2026): no spot added
+- Settled: no kite school, club or spot guide found for Lake Kivu (Gisenyi/Rubavu, Karongi). Travel pages list kayaking, SUP and hotel windsurf hire ([The EastAfrican](https://www.theeastafrican.co.ke/tea/magazine/watersports-on-lake-kivu--1361700), [Portfolio Collection](https://portfoliocollection.com/activities/rwanda/rubavu/kayaking-on-lake-kivu-in-the-african-rift-valley/)); kite surfing appears only as a generic bullet with no site named. Wind is light on the lake (Windfinder lists Karongi and Gisenyi among Rwanda's calmest places). Worst case applies: no spot. Windy not browsed. Revisit if a school opens on the lake.
