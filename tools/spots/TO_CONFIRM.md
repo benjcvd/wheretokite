@@ -787,4 +787,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 
 ## Sudan (WHE-498, 16 Dec 2026): no spot added
 - Settled: two searches found no kite school, club or federation in Sudan (Port Sudan, Suakin, Dungonab); results were all Egypt Red Sea ([IKO Egypt](https://app.ikointl.com/destinations/kitesurfing-egypt)). The only mention is a user-submitted, empty listing for [Dungonab Bay](https://en.wannakitesurf.com/spot/Africa/Sudan/Dungonab_Bay) (4x4 access, reef/rocks). One weak source, no school, plus the ongoing conflict and travel advisories: worst case applies, no spot. Windy not browsed. Revisit if a school opens.
+
+## Suriname (WHE-499, 16 Dec 2026): no spot added
+- Settled: two searches found no kite school, club, federation or spot guide in Suriname (Paramaribo, Braamspunt, Galibi). IKO directory results cover Bonaire and Curaçao only ([IKO](https://www.ikointl.com/taxonomy/term/145)); Suriname pages are forecast listings ([Windfinder Suriname](https://en.windfinder.com/locations/suriname), [Windy.app Paramaribo](https://windy.app/forecast2/spot/396071/Paramaribo)) or surf/beach/turtle pages (Galibi Nature Reserve, [Lonely Planet](https://www.lonelyplanet.com/points-of-interest/galibi-nature-reserve/1592622)), not evidence of kiting. Muddy coast, turtle-nesting beaches. Worst case applies: no spot. Windy not browsed. Revisit if a school opens (Paramaribo, Braamspunt).
 - App-side note for the Lead: nothing to do until a spot exists.
