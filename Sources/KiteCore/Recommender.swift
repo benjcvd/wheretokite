@@ -457,14 +457,8 @@ public struct Recommender: Sendable {
             var best: SpotRecommendation?
             for c in reach {
                 guard let f = forecasts[day]?[c.spot.id]?.pinned(to: r.windModel) else { continue }
-                var hours = f.hours.filter { r.hours.contains($0.hour) }.map { scorer.score($0, sides: c.spot.allSides) }
-                hours = Self.applySafety(c.spot, to: hours, day: day)
-                hours = Self.applyStormBuffer(hours, day: f.hours, rules: rules)
-                hours = Self.applyTide(c.spot.tide, to: hours, day: f.hours, rules: rules)
-                hours = Self.applyPreferences(c.spot, to: hours, request: r, rules: rules)
-                var rec = recommend(c.spot, hours: hours, drive: c.estimate, request: r, driveIsEstimate: true,
-                                    weights: profile.scoreWeights, utcOffset: f.utcOffsetSeconds)
-                rec.stormFrom = Self.stormStart(rec, day: f.hours, searched: r.hours, rules: rules)
+                let rec = score(c.spot, forecast: f, drive: c.estimate, driveIsEstimate: true, request: r,
+                                scorer: scorer, weights: profile.scoreWeights)
                 if best.map({ Self.ranks(rec, before: $0) }) ?? true { best = rec }
             }
             guard let best, best.finalScore >= minimum else { continue }
