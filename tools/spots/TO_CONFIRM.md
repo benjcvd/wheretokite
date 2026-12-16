@@ -741,3 +741,7 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - No kite school, club or IKO centre found on Majuro, Bikini or Kwajalein (Kwajalein is also a US military base with restricted access). Windfinder lists Majuro only as a generic forecast point.
 - Not added: Beran Island, Majuro. Windy not browsed. Revisit if a public school or club appears.
 - App-side note for the Lead: nothing to do; any future spot would be far from every road anchor.
+## Mongolia (WHE-449, 16 Dec 2026), settled, worst case: no spot added
+- Two searches (Khövsgöl kite school; Gobi / Ulaanbaatar kite spots) found no kite school, club, federation or spot guide. Only kite-buggy and snowkiting expeditions ([Explorersweb](https://explorersweb.com/across-mongolia-by-kite-buggy/), [Seabreeze snowkiting Asia](https://www.seabreeze.com.au/forums/Land-Kiting/Snowkiting/Snowkiting-Asia)). Lake Khövsgöl is a cold alpine lake (water rarely above 14°C), frozen most of the year, with no beach infrastructure. The Wuhai lake hits are in Inner Mongolia, China.
+- Not added (worst case, per the 2 Nov rule): nothing worth a travelling kiter's trip. Windy not browsed. Revisit if a school page appears.
+- App-side note for the Lead: nothing to do.
