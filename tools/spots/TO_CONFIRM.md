@@ -732,3 +732,7 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - App-side note for the Lead: nothing needed while LI has no spots.
 ## Malawi (WHE-437, 16 Dec 2026): no spot added
 - Settled: only kite offer found is the Kaya Mawa resort school on Likoma Island (Elite Traveler article, undated, "first and only"); resort-only, remote, no second independent source, no club, federation or spot guide. Senga Bay, Mangochi, Cape Maclear, Nkhata Bay only appear in generic travel pieces (windsurf/watersports). Worst case applies: no spot. Windy not browsed. Revisit if an independent school opens on the lake shore.
+## Mali (WHE-440, 16 Dec 2026), settled, worst case: no spot added
+- Two searches (English and French: Bamako, Ségou, Mopti, Niger river) found no kite school, club, IKO centre or spot guide in Mali. Only Windfinder weather-station listings (Bamako, Gao, Mopti airports), which are not kite evidence. Landlocked, Sahel, official travel advice against travel to most of the country.
+- Not added (worst case, per the 2 Nov rule): nothing. Windy not browsed. Revisit if a school or club page appears.
+- App-side note for the Lead: nothing to do.
