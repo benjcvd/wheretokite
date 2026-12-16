@@ -754,3 +754,7 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - Not added: nothing. Windy not browsed (no local source to compare against). Revisit only if a school or operator page appears.
 - App-side note for the Lead: nothing to do.
 - **Niger (WHE-460, 16 Dec): no spots added, settled.** 2 searches. Landlocked, no sea; no kite school, club, federation or IKO centre found anywhere in Niger (Niamey, River Niger). Windfinder only has a generic location index. Worst case applied: not added. Revisit if a kite school opens.
+
+
+## Pakistan (WHE-465, settled 16 Dec 2026): no spot added
+Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, club or IKO centre found. Windfinder's Pakistan kitesurfing page lists no location. Coverage is surf and paragliding only (Dawn, Tribune, Gulf News). Rule: no two independent sources, so no spot. Revisit if a school opens (Karachi coast or Gwadar).
