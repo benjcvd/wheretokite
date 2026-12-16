@@ -736,3 +736,8 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - Two searches (English and French: Bamako, Ségou, Mopti, Niger river) found no kite school, club, IKO centre or spot guide in Mali. Only Windfinder weather-station listings (Bamako, Gao, Mopti airports), which are not kite evidence. Landlocked, Sahel, official travel advice against travel to most of the country.
 - Not added (worst case, per the 2 Nov rule): nothing. Windy not browsed. Revisit if a school or club page appears.
 - App-side note for the Lead: nothing to do.
+## Marshall Islands (WHE-442, 16 Dec 2026), settled, worst case: no spot added
+- Only kite destination found is Beran Island (Jaluit atoll): a single surf-and-kite resort reached by Honolulu, Majuro, a domestic flight and a boat ([The Trip Verdict guide](https://www.thetripverdict.com/surfing-kitesurfing-marshall-islands), [Cabrinha / Moona Whyte trip](https://cabrinha.com/blogs/news/moona-marshall-islands)). Season late January to March. Resort guests only, no public beach or school: not "famous to a travelling kiter".
+- No kite school, club or IKO centre found on Majuro, Bikini or Kwajalein (Kwajalein is also a US military base with restricted access). Windfinder lists Majuro only as a generic forecast point.
+- Not added: Beran Island, Majuro. Windy not browsed. Revisit if a public school or club appears.
+- App-side note for the Lead: nothing to do; any future spot would be far from every road anchor.
