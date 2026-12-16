@@ -730,3 +730,5 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 ## Liechtenstein (WHE-433, 16 Dec 2026), settled, worst case: no spot added
 - No `LI` file created. One search. Liechtenstein is landlocked (no sea, no lake; the Rhine on the Swiss border is a fast, cold river). No kite school, club or IKO centre found in the country; only generic [Windfinder](https://www.windfinder.com/locations/liechtenstein) location pages. Nearest riding is in Switzerland and on Lake Constance ([Kitejungle Switzerland](https://kitejungle.com/kite-places/switzerland)). Windy not browsed.
 - App-side note for the Lead: nothing needed while LI has no spots.
+## Malawi (WHE-437, 16 Dec 2026): no spot added
+- Settled: only kite offer found is the Kaya Mawa resort school on Likoma Island (Elite Traveler article, undated, "first and only"); resort-only, remote, no second independent source, no club, federation or spot guide. Senga Bay, Mangochi, Cape Maclear, Nkhata Bay only appear in generic travel pieces (windsurf/watersports). Worst case applies: no spot. Windy not browsed. Revisit if an independent school opens on the lake shore.
