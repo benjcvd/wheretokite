@@ -736,3 +736,6 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - Two searches (English and French: Bamako, Ségou, Mopti, Niger river) found no kite school, club, IKO centre or spot guide in Mali. Only Windfinder weather-station listings (Bamako, Gao, Mopti airports), which are not kite evidence. Landlocked, Sahel, official travel advice against travel to most of the country.
 - Not added (worst case, per the 2 Nov rule): nothing. Windy not browsed. Revisit if a school or club page appears.
 - App-side note for the Lead: nothing to do.
+
+## Rwanda (WHE-477, 16 Dec 2026): no spot added
+- Settled: no kite school, club or spot guide found for Lake Kivu (Gisenyi/Rubavu, Karongi). Travel pages list kayaking, SUP and hotel windsurf hire ([The EastAfrican](https://www.theeastafrican.co.ke/tea/magazine/watersports-on-lake-kivu--1361700), [Portfolio Collection](https://portfoliocollection.com/activities/rwanda/rubavu/kayaking-on-lake-kivu-in-the-african-rift-valley/)); kite surfing appears only as a generic bullet with no site named. Wind is light on the lake (Windfinder lists Karongi and Gisenyi among Rwanda's calmest places). Worst case applies: no spot. Windy not browsed. Revisit if a school opens on the lake.
