@@ -732,3 +732,8 @@ Searched kite schools, IKO, kite atlases (wannakitesurf, thekitemag, kite-and-wi
 - App-side note for the Lead: nothing needed while LI has no spots.
 ## Malawi (WHE-437, 16 Dec 2026): no spot added
 - Settled: only kite offer found is the Kaya Mawa resort school on Likoma Island (Elite Traveler article, undated, "first and only"); resort-only, remote, no second independent source, no club, federation or spot guide. Senga Bay, Mangochi, Cape Maclear, Nkhata Bay only appear in generic travel pieces (windsurf/watersports). Worst case applies: no spot. Windy not browsed. Revisit if an independent school opens on the lake shore.
+
+## Russia (WHE-476, 16 Dec 2026): one spot added
+- Settled: added Blagoveshchenskaya (Bugaz spit, Anapa), liman side, flat water, May-Oct. Sources: [iksurfmag Anapa guide](https://iksurfmag.com/travel-guides/asia/russia/anapa), [tonkosti.ru](https://tonkosti.ru/Бугазская_коса) (about 10 kite schools), [t-j.ru](https://t-j.ru/nauchitsia-kaitu/) (IKO instructor teaching there since 2013), [Yandex Maps TOP SPOT](https://yandex.com/maps/org/topspot/10919271026/). Pin: OSM beach w73413742 on the spit, Apple Maps agrees.
+- Not added: Yeysk / Dolzhanskaya (one passing mention each, no school page), Dzhemete, Baltic (Kaliningrad, St Petersburg) and Moscow lakes (nothing kite-specific found). Crimea is Ukraine and was left out. Windy not browsed.
+- For the Lead: Russia sits in the Black Sea zone; check the app's forecast regions cover RU. Sanctions and travel advice are not a catalogue matter.
