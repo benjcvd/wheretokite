@@ -768,3 +768,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - No source names the exact launch beach (Frigate Bay Atlantic side, Timothy Beach, Turtle Beach, South Friars all possible), and the only evidence is directories plus school sales pages, no club, federation or travel-guide spot description. A pin would be a guess among beaches facing different ways. Nevis: nothing found.
 - Not added (worst case, per the 2 Nov rule): Frigate Bay, Turtle Beach, Nevis. Windy not browsed. Revisit if a school page names its launch beach: Frigate Bay's OSM beach is `osm:w545339776` (about 17.281, -62.689), with `osm:w667342824` the bay.
 - App-side note for the Lead: nothing to do until a spot exists; island is tiny, so one anchor entry would cover it.
+
+## São Tomé and Príncipe (WHE-483, 16 Dec 2026), settled, worst case: no spot added
+- Two searches. No kite school, club, IKO centre or spot guide found for São Tomé or Príncipe. Coverage is surf only (Santana, Voz da America, Porto Alegre; [Medium](https://medium.com/surfers-hangout/surfing-santana-sao-tomes-finest-point-break-and-the-national-championship-be7c4b4ff6e9)). [Windfinder's country page](https://en.windfinder.com/locations/sao_tome_and_principe) names no kite spot. Kite pages that come up are Cape Verde and Brazil.
+- Wind is weak equatorial (about 5 m/s in the Windy.app forecasts seen). Worst case applies: no spot. Windy not browsed. Revisit if a school opens.
