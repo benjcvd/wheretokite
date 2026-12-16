@@ -780,3 +780,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Somalia (WHE-493, 16 Dec 2026): no spot added
 - Settled: two searches found no kite school, club, federation or spot guide in Somalia, Somaliland or Puntland (Mogadishu, Berbera, Bosaso). Results were only Kenya, Egypt, Tanzania ([IKO Kenya](https://www.ikointl.com/destination/kitesurfing-kenya)); Bosaso only appears on forecast pages ([Windy.app](https://windy.app/de/forecast2/spot/565192/Bosaaso/statistics)), which is not evidence of kiting. Security and access (Foreign-office travel advisories) make a spot unusable for travelling riders. Worst case applies: no spot. Windy not browsed. Revisit if a school opens (e.g. Berbera, Bosaso, Mogadishu Lido).
 - App-side note for the Lead: nothing to do until a spot exists.
+
+## Sudan (WHE-498, 16 Dec 2026): no spot added
+- Settled: two searches found no kite school, club or federation in Sudan (Port Sudan, Suakin, Dungonab); results were all Egypt Red Sea ([IKO Egypt](https://app.ikointl.com/destinations/kitesurfing-egypt)). The only mention is a user-submitted, empty listing for [Dungonab Bay](https://en.wannakitesurf.com/spot/Africa/Sudan/Dungonab_Bay) (4x4 access, reef/rocks). One weak source, no school, plus the ongoing conflict and travel advisories: worst case applies, no spot. Windy not browsed. Revisit if a school opens.
+- App-side note for the Lead: nothing to do until a spot exists.
