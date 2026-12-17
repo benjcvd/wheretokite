@@ -802,3 +802,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Timor-Leste (WHE-506, 16 Dec 2026): no spot added
 - Settled: two searches found no kite school, club or federation in Timor-Leste. Only anecdotal 2011-2012 forum threads ([Seabreeze 1](https://www.seabreeze.com.au/forums/Kitesurfing/General/East-Timor-kiteboarding?page=1), [Seabreeze 2](https://www.seabreeze.com.au/forums/Kitesurfing/General/East-Timor-Kiteboarding-2)) mention Tacitolu (west of Dili airport), Atauro and Jaco, with mixed wind reports; [Windfinder](https://www.windfinder.com/locations/timor_leste?activity=kitesurfing) lists no kitesurfing locations. One weak source, no infrastructure: worst case applies, no spot. Windy not browsed. Revisit if a school opens (Dili, Atauro, Jaco).
 - App-side note for the Lead: nothing to do until a spot exists.
+
+## Indonesia (WHE-411, 17 Dec 2026)
+- Added Sanur Beach (Bali): flat reef-sheltered water, IKO-listed Rip Curl School of Surf and Bali Kitesurfing School run kite arenas on the beach; dry season May-Sep. Sources: ikointl.com (Rip Curl School of Surf), villa-bali.com kitesurfing guide, unplug-kitesurf.com Sanur. Pin is OSM public beach n1572432793 (south Sanur), direction E agrees with Apple Maps.
+- Not added: Ekas Bay (Lombok, one IKO centre only, no second source), Lakey Peak/Sumbawa (surf, one IKO listing), Jeneponto, Bintan (single guide mentions). Settled as worst case: not listed until a second source exists.
