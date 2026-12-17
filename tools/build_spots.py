@@ -631,12 +631,62 @@ def load_coastline(lat, lon):
     return Coastline(ways)
 
 
+def seaward_offset(coast, lat, lon, hit):
+    """Signed distance (m) of the point from the coastline at `hit`: > 0 on the water side
+    (right of the way), < 0 on land. At a vertex the two segments' normals are averaged."""
+    _, ci, si, t, normal = hit
+    ch = coast.chains[ci]
+    qlat, qlon = coast.point_of(hit)
+    proj = LocalProj(qlat, qlon)
+
+    def seg_normal(i):
+        a, b = proj.xy(*ch[i]), proj.xy(*ch[i + 1])
+        return (bearing_xy(a[0], a[1], b[0], b[1]) + 90.0) % 360.0
+
+    other = si + 1 if t >= 1.0 - 1e-9 and si + 2 < len(ch) else (
+        si - 1 if t <= 1e-9 and si > 0 else None)
+    if other is not None:
+        normal = circ_mean([(normal, 1.0), (seg_normal(other), 1.0)])[0] or normal
+    x, y = proj.xy(lat, lon)
+    r = math.radians(normal)
+    return x * math.sin(r) + y * math.cos(r)
+
+
+PULL_MIN = 3.0         # a pin this far on the sea side of the coastline is pulled ashore (WHE-321)
+PULL_TO = 30.0         # ...to this far landward of the nearest coastline point
+PULL_MAX_TURN = 20.0   # ...unless the beach facing there turns more than this (jetty tip, islet)
+
+
+def pull_ashore(coast, lat, lon, hit, res, hint):
+    """A pin within SNAP_IF_FARTHER of the shore but on its water side (the OSM coastline has
+    land on the left) -> (moved_m, lat, lon, hit, res) PULL_TO landward of the nearest shore
+    point, or None when it's already ashore or the move would change the beach (WHE-321)."""
+    off = seaward_offset(coast, lat, lon, hit)
+    if off <= PULL_MIN:
+        return None
+    qlat, qlon = coast.point_of(hit)
+    for depth in (PULL_TO, PULL_TO / 2):   # narrow spits: try closer to the waterline
+        back = math.radians(hit[4] + 180)
+        nlat, nlon = LocalProj(qlat, qlon).latlon(depth * math.sin(back), depth * math.cos(back))
+        nhit = coast.nearest(nlat, nlon)
+        if nhit is None or seaward_offset(coast, nlat, nlon, nhit) > -PULL_MIN:
+            continue   # still in the water (or on the far side of a sliver of land)
+        nres = coast.seaward(nlat, nlon, hit=nhit)
+        if nres is None or angdiff(nres[0], res[0]) > PULL_MAX_TURN:
+            continue
+        if hint is not None and angdiff(nres[0], hint) > 45 >= angdiff(res[0], hint):
+            continue
+        return haversine(lat, lon, nlat, nlon), nlat, nlon, nhit, nres
+    return None
+
+
 def sea_orientation(lat, lon, hint):
     """-> dict(facing, dist, R, lat, lon, snapped, wide) or None.
 
     The located point is moved onto the shore (30 m landward of the nearest
     coastline point) when it is more than SNAP_IF_FARTHER from the shore, or
-    when the nearest shore faces away from the hint (isthmus / sandbar)."""
+    when the nearest shore faces away from the hint (isthmus / sandbar). A closer pin that
+    sits on the water side of the coastline is pulled ashore the same way (pull_ashore)."""
     coast = load_coastline(lat, lon)
     hit = coast.nearest(lat, lon)
     if hit is None:
@@ -673,6 +723,11 @@ def sea_orientation(lat, lon, hint):
             snapped = True
     if res is None:
         return None
+    pulled = 0.0
+    if not snapped:
+        back = pull_ashore(coast, lat, lon, hit, res, hint)
+        if back is not None:
+            pulled, lat, lon, hit, res = back
     if res[2] < 0.7:
         res2 = coast.seaward(lat, lon, window=2 * ORIENT_WINDOW, hit=hit)
         res = res2 or res
@@ -681,7 +736,8 @@ def sea_orientation(lat, lon, hint):
         res = loc
     wide = coast.seaward(lat, lon, window=1500.0, hit=hit)
     return {"facing": res[0], "dist": res[1], "R": res[2], "lat": lat, "lon": lon,
-            "snapped": snapped, "wide": wide[0] if wide else None, "src": "osm-coastline",
+            "snapped": snapped, "pulled": pulled, "wide": wide[0] if wide else None,
+            "src": "osm-coastline",
             "shore": shore_trace(coast.chains, lat, lon)}
 
 
@@ -1430,6 +1486,9 @@ def main():
         spot["_how"] = how
         spot["_hint"] = r["hint"]
         spot["_snapped"] = o["snapped"]
+        if o.get("pulled"):
+            warnings.append("%s: pin sat in the sea, moved %.0f m back onto the beach" % (
+                sid, o["pulled"]))
         spot["_osm_kite"] = nearby
         spot["_R"] = o["R"]
         cat = re.search(r"-> \w+/\d+ (\w+)=", how)
