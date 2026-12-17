@@ -75,9 +75,9 @@ USER_AGENT = "wheretokite-dev/0.2 (spot catalogue builder; +https://github.com/b
 OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",   # fallback: the two above were down on 17 Dec
 ]
-# (overpass.kumi.systems / overpass.private.coffee were hanging in 2026-10; add
-# them back here if the two above are down.)
+# (overpass.kumi.systems was hanging in 2026-10; add it back if all three are down.)
 NOMINATIM = "https://nominatim.openstreetmap.org"
 DEFAULT_CACHE = os.path.join(HERE, ".osm_cache")
 
