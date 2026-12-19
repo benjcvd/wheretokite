@@ -3,7 +3,18 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 9 Dec (resume here)
+## Lead, 19 Dec (resume here)
+- main is 6 commits ahead of origin and nothing is pushed: 1.3.2 handoff notes, the WHE-321 sea-pin fix, and the private.coffee Overpass fallback. Push only after Ben's OK. Before that push, build the full catalogue locally: pin moves change about 30% of positions, so the CI catalogue build would time out.
+- Overpass, 17 Dec: overpass-api.de refused connections and mail.ru returned 504, so private.coffee was added as a third endpoint (`OVERPASS_ENDPOINTS`). Workstreams were told to merge main to get it.
+- WHE-3 (domain) parked on 19 Dec, at Ben's question: still relevant but not urgent, since the scan already serves 7 countries. Unpark it at launch or when Open-Meteo calls near 10,000 a day, with WHE-12.
+- Lead cards: none open. WHE-317 (Pro offer) is waiting on Ben.
+
+## Lead, 17 Dec
+- WHE-321: the build now pulls pins that sit in the sea (within 300 m) to 30 m inland (`pull_ashore` in `tools/build_spots.py`), with guards against piers and rocks. Spain and France: 94 of 302 pins moved, with no facing or Apple-check changes. The commits are local on main and wait for Ben's OK. Before pushing, build the full catalogue locally: about 30% of pins get new positions, so the CI build would hit its 2 h limit.
+- Gotcha: when Overpass is overloaded it sometimes returns an empty answer with no error remark, and the build caches it (Valdoviño's beach lookup; deleted). A beach length that disappears after a rebuild is usually this.
+- Gotcha: never `pkill -f <pattern>` in the same shell command line that contains the pattern: it kills its own shell.
+
+## Lead, 9 Dec
 - Catalogue rebuilt locally (the CI run kept hitting its 2 h limit) and pushed: 795 spots. It drops Hungary (Siófok archived), and phones refuse a download that loses a country compared with their bundled list. So 1.3 build 1 must never ship: the build number is now 1.3 (2), CI is green, and Ben archives and submits build 2 (WHE-307).
 - WHE-303 forecast scan is live (Worker c1a7c919, SCAN KV 87afa4d7…, cron every 3 h from 01:00 UTC, 7 countries, about 8,700 Open-Meteo calls a day). Not yet seen running: check the logs for scan_slice lines, X-Scan-Hits > 0 on a Spain search and the daily call count. Lever if the quota bites: SCAN_SLOW_COUNTRIES="GB". Rollback: `npx wrangler rollback`.
 - Gotcha: Xcode's licence needs re-accepting (`sudo xcodebuild -license`, Ben only). Until then git, python3 and swift fail; prefix commands with `DEVELOPER_DIR=/Library/Developer/CommandLineTools` (swift test still fails: no XCTest there, so CI runs the tests).
@@ -732,3 +743,11 @@ Gotchas from 9–11 Dec. Ben tests on his iPhone, which is paired with the Mac: 
 ## 10 Dec: AROME 1.3 vs 2.5 (WHE-327, Forecast accuracy)
 
 The 9 Dec side note that Friday at L'Escala came from AROME 2.5 km was wrong. Open-Meteo's single-runs API (it keeps every past run, `run=` parameter) shows Météo-France "seamless" is AROME 1.3 km for hours 7–48 of every run, fades to ARPEGE over 49–51 h, then ARPEGE; 2.5 km is never used (72 runs at L'Escala, plus Leucate and Ostend). The card label "AROME 1.3 km" is right; no app change. Tool `tools/backtest/whe327.py`, report section in `docs/MODEL_BACKTEST.md`. Branch atlas/t/whe-327 (2829605): tools + report only.
+
+## 13 Dec: 1.3.2 archived
+
+The five workstreams with work (all but App reviewer) merged and pushed. The catalogue CI run hit its 2 h limit again, so the Lead committed a full local build (913 spots, 79 countries, gate OK) with the 1.3.2 version bump (d766d8a, CI green). 1.3.1 has been live since 10 Dec. The 1.3.2 (1) archive is in the Organizer; Ben uploads and submits with docs/store/RELEASE_1.3.2.md. The catalogue CI time limit is the recurring gotcha: a warm osm-cache snapshot would fix it, but refreshing it is public, so it needs Ben's OK.
+
+## 16 Dec: board repaired, stalled cards restarted
+
+The board file got corrupted around 22:43–22:45: several writers saved it at once and their text interleaved. Atlas then showed an empty board. The Lead rebuilt the seven damaged cards (WHE-495, 502, 509, 518, 526, 534, 543); a copy of the broken file is in /tmp/board-broken-2333.json. Statuses that were lost were set from the evidence: the three country cards back to todo, WHE-518 to done (its work is on main). Gotcha: write the board atomically (temp file, then `os.replace`) and re-validate the JSON. Ben was asked whether to add a write guard in Atlas itself and hasn't answered. The 14 stalled `doing` cards were moved back to `ready` so Atlas restarts them; Spot improvement runs its 12 in sequence. 1.3.2 (1) still waits on Ben's upload (WHE-547). The osm-cache refresh, which would stop the catalogue CI hitting its 2 h limit, also waits on his OK.
