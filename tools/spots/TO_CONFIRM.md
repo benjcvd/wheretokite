@@ -835,3 +835,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Uganda (WHE-514), settled: no spots added
 - Searched kite schools/clubs for Lake Victoria (Entebbe, Jinja, Ssese Islands) and Lake Albert: none found. Only Entebbe Sailing Club (sailing, self-promotional wind claim) and rafting/jet-ski operators. Regional kiting is Kisumu (Kenya).
 - No second source, no school, so per the worst-case rule nothing is added. Windy not browsed.
+
+## Vanuatu (WHE-521), settled: no spots added
+- Only Efate has any kiting: Takara Beach (shallow flat water, E/ESE/SE wind, high tide only, reef passable only at high tide, Jun-Aug) appears on unplug-kitesurf.com alone (page dated 2019, lists two schools "Kite Vanuatu" and "Vanuatu Kite Surfing" with no details).
+- Second source missing: Salt Water Players (vanuatu.travel, Pango Point) lists stand-up paddle only, no kite lessons; Wanderlog "Vanuatu Kite & Surfing" reviews are about surf lessons; no IKO centre; Seabreeze threads/2014 Classic are old and unreadable (403). Kakula Island needs a boat.
+- Worst-case rule: one dated source, tide-dependent reef access, nothing added. Windy not browsed.
