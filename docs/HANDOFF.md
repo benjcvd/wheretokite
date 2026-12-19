@@ -3,6 +3,9 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 20 Dec (WHE-551)
+- Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.
+
 ## Lead, 17 Dec
 - WHE-321: the build now pulls pins that sit in the sea (within 300 m) to 30 m inland (`pull_ashore` in `tools/build_spots.py`), with guards against piers and rocks. Spain and France: 94 of 302 pins moved, with no facing or Apple-check changes. The commits are local on main and wait for Ben's OK. Before pushing, build the full catalogue locally: about 30% of pins get new positions, so the CI build would hit its 2 h limit.
 - Gotcha: when Overpass is overloaded it sometimes returns an empty answer with no error remark, and the build caches it (Valdoviño's beach lookup; deleted). A beach length that disappears after a rebuild is usually this.
