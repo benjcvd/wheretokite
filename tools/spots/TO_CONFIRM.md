@@ -828,3 +828,6 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Two searches: no kite school, club or federation found. Only Syria's first surf school (Surf Syria, Tartus) and paragliding/diving projects on the coast (theinertia.com, surfertoday.com, syrianguides.com).
 - Windfinder lists generic Syrian locations but gives no kite operator. Windy/Chrome not browsed.
 - Worst-case rule applies: not added. Revisit if a Tartus/Latakia kite school appears.
+
+## Turkmenistan (WHE-512, 19 Dec 2026)
+- No spot added. Only Caspian site with any wind-sport record is Awaza (near Türkmenbaşy): a 2014 PWA windsurf World Cup (light, unreliable wind reported by competitors) and a one-off kite demonstration at the event. No kite school, club or guide found; Windfinder lists Awaza as a wind spot only. Visa and access are also very restrictive. Settled as worst case: not listed until a kite operator or guide appears. Sources: dawn.com/news/1119404, thepeninsulaqatar.com (19 Jul 2014), seabreeze.com.au "New Stop For 2014".
