@@ -828,3 +828,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Two searches: no kite school, club or federation found. Only Syria's first surf school (Surf Syria, Tartus) and paragliding/diving projects on the coast (theinertia.com, surfertoday.com, syrianguides.com).
 - Windfinder lists generic Syrian locations but gives no kite operator. Windy/Chrome not browsed.
 - Worst-case rule applies: not added. Revisit if a Tartus/Latakia kite school appears.
+
+## Uzbekistan (WHE-520, 19 Dec 2026): settled, worst case: no spot added
+- Three searches. Only lead: Tudakul reservoir (Navoi region, near Bukhara), where a "first kitesurfing school in Uzbekistan" was announced for 26-28 May 2023 at the Silk Road Family Resort ([uzbekistan.travel](https://uzbekistan.travel/en/o/first-kitesurfing-school-uzbekistan-opening-tudakol), [afisha.uz](https://www.afisha.uz/ru/gorod/2023/06/07/watersports)). Single launch announcement, no school page, no recent reviews, no wind data: a second source and proof it still runs are missing.
+- Aydarkul, Charvak, Aral Sea / Muynak: no kite school or club found (Windfinder lists Charvak as paragliding only). Windy/Chrome not browsed.
+- Worst-case rule applies: not added. Revisit if the Tudakul school shows a live page or a second source.
