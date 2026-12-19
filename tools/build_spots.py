@@ -985,8 +985,7 @@ def _read_csv(path):
         r["sides"] = parse_sides(r["hint"], r["water"])
         if r["sides"] is None:
             raise SystemExit("bad hint in row %r" % r)
-        if len(r["sides"]) > 1:
-            r["hint"] = r["sides"][0][0]
+        r["hint"] = r["sides"][0][0]   # 'SW:Roanoke Sound:bay' -> 'SW' (one side too, WHE-545)
         rows.append(r)
     return rows
 
@@ -1504,7 +1503,9 @@ def main():
         if o["snapped"]:
             warnings.append("%s: moved to the %s-facing shore (located point %.5f,%.5f)" % (
                 sid, r["hint"] or "nearest", lat, lon))
-        if len(r["sides"]) > 1:
+        # One side is published too when it carries a name or bay water, so a single-shore
+        # sound or bay is scored as flat water rather than open sea (WHE-545).
+        if len(r["sides"]) > 1 or r["sides"][0][1] or r["sides"][0][2] == "bay":
             sides = []
             for h, name, w in r["sides"]:
                 ow = "sea" if w == "bay" else w   # a bay is oriented from the coastline
