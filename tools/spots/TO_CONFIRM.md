@@ -840,3 +840,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Three searches. Only lead: Tudakul reservoir (Navoi region, near Bukhara), where a "first kitesurfing school in Uzbekistan" was announced for 26-28 May 2023 at the Silk Road Family Resort ([uzbekistan.travel](https://uzbekistan.travel/en/o/first-kitesurfing-school-uzbekistan-opening-tudakol), [afisha.uz](https://www.afisha.uz/ru/gorod/2023/06/07/watersports)). Single launch announcement, no school page, no recent reviews, no wind data: a second source and proof it still runs are missing.
 - Aydarkul, Charvak, Aral Sea / Muynak: no kite school or club found (Windfinder lists Charvak as paragliding only). Windy/Chrome not browsed.
 - Worst-case rule applies: not added. Revisit if the Tudakul school shows a live page or a second source.
+
+## Zimbabwe (WHE-526, 19 Dec 2026): settled, no spot added
+- Three searches (Kariba, Chivero, Mutirikwi, Harare clubs): no kite school, club or guide. Only sailing (Mazowe Sailing Club, Harare Safari Lodge regattas at Chivero), houseboats, fishing, diving, rafting and Zambezi river surfing. Windfinder has a Lake Chivero station page but no kite operator. Windy/Chrome not browsed.
+- Landlocked country, crocodile/hippo lakes: worst-case rule applies, not added. Revisit if a Kariba or Chivero kite operator appears.
