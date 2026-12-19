@@ -831,3 +831,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 
 ## Turkmenistan (WHE-512, 19 Dec 2026)
 - No spot added. Only Caspian site with any wind-sport record is Awaza (near Türkmenbaşy): a 2014 PWA windsurf World Cup (light, unreliable wind reported by competitors) and a one-off kite demonstration at the event. No kite school, club or guide found; Windfinder lists Awaza as a wind spot only. Visa and access are also very restrictive. Settled as worst case: not listed until a kite operator or guide appears. Sources: dawn.com/news/1119404, thepeninsulaqatar.com (19 Jul 2014), seabreeze.com.au "New Stop For 2014".
+
+## Uganda (WHE-514), settled: no spots added
+- Searched kite schools/clubs for Lake Victoria (Entebbe, Jinja, Ssese Islands) and Lake Albert: none found. Only Entebbe Sailing Club (sailing, self-promotional wind claim) and rafting/jet-ski operators. Regional kiting is Kisumu (Kenya).
+- No second source, no school, so per the worst-case rule nothing is added. Windy not browsed.
