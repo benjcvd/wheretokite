@@ -755,3 +755,7 @@ The board file got corrupted around 22:43–22:45: several writers saved it at o
 ## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
 
 A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
+
+## Product, 20 Dec: settings changed without an app release (WHE-145)
+
+The Worker now serves `/v1/config` from its variables: a minimum version (older copies show "Update WhereToKite" instead of the app) and a one-line banner per language. The app reads it each time it comes to the front and keeps the last answer for offline launches; anything missing or malformed blocks nothing. Plan mode was left out on purpose: there is no Pro purchase to switch on yet. Live once the Worker is deployed and a build with it ships; older builds simply ignore it, so the first build with this code is the oldest one the switch can block.
