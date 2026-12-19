@@ -840,3 +840,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Three searches. Only lead: Tudakul reservoir (Navoi region, near Bukhara), where a "first kitesurfing school in Uzbekistan" was announced for 26-28 May 2023 at the Silk Road Family Resort ([uzbekistan.travel](https://uzbekistan.travel/en/o/first-kitesurfing-school-uzbekistan-opening-tudakol), [afisha.uz](https://www.afisha.uz/ru/gorod/2023/06/07/watersports)). Single launch announcement, no school page, no recent reviews, no wind data: a second source and proof it still runs are missing.
 - Aydarkul, Charvak, Aral Sea / Muynak: no kite school or club found (Windfinder lists Charvak as paragliding only). Windy/Chrome not browsed.
 - Worst-case rule applies: not added. Revisit if the Tudakul school shows a live page or a second source.
+
+## Vanuatu (WHE-521), settled: no spots added
+- Only Efate has any kiting: Takara Beach (shallow flat water, E/ESE/SE wind, high tide only, reef passable only at high tide, Jun-Aug) appears on unplug-kitesurf.com alone (page dated 2019, lists two schools "Kite Vanuatu" and "Vanuatu Kite Surfing" with no details).
+- Second source missing: Salt Water Players (vanuatu.travel, Pango Point) lists stand-up paddle only, no kite lessons; Wanderlog "Vanuatu Kite & Surfing" reviews are about surf lessons; no IKO centre; Seabreeze threads/2014 Classic are old and unreadable (403). Kakula Island needs a boat.
+- Worst-case rule: one dated source, tide-dependent reef access, nothing added. Windy not browsed.
