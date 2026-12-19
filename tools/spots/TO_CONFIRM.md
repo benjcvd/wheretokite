@@ -819,3 +819,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Cas en Bas (Gros Islet, pro): Aquaholics school on the beach, protected bay for learners ([iksurfmag](https://www.iksurfmag.com/schools/kitesurfing-st-lucia/), [kitejungle](https://kitejungle.com/kite-places/st-lucia)). OSM w673894054; Apple Maps agrees (faces E).
 - Not added: Savannes Bay (one guide only, no school), Cap Estate / Reduit (no kite source). Windy not browsed.
 - App-side note for the Lead: island, so the build flags both as "needs a ferry" (same as other Caribbean islands); check Saint Lucia gets a Caribbean road anchor / a regions entry so riders there can see them.
+
+## Syria (WHE-502, 19 Dec 2026): settled, no spot added
+- Two searches: no kite school, club or federation found. Only Syria's first surf school (Surf Syria, Tartus) and paragliding/diving projects on the coast (theinertia.com, surfertoday.com, syrianguides.com).
+- Windfinder lists generic Syrian locations but gives no kite operator. Windy/Chrome not browsed.
+- Worst-case rule applies: not added. Revisit if a Tartus/Latakia kite school appears.
