@@ -749,3 +749,7 @@ The board file got corrupted around 22:43–22:45: several writers saved it at o
 ## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
 
 A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
+
+## Product, 19 Dec: a shore for every side (WHE-544)
+
+Each further side of a two-sided spot now carries its own `shore` and, 20 m+ from the pin, a `launch` point; the map draws that side's water from there. Ragged coasts keep up to 28 shore points. `MapWind.rayStart` judges the pin's side from both segments when the nearest shore point is a corner: El Trabucador's bay side was lighting a narrow fan from the wrong spot. 10 of 909 maps change (3 wedges become real shores). Phones see it only after the catalogue is rebuilt on main; a full local build hung on uncached Overpass island lookups, so only Spain was rebuilt here.
