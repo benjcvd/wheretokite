@@ -319,9 +319,11 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
 				es,
 				fr,
+				nl,
 				"pt-BR",
 			);
 			mainGroup = 0614C6B5583A03762E7D8E53;
