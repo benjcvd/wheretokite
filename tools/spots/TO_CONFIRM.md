@@ -823,3 +823,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Indonesia (WHE-411, 17 Dec 2026)
 - Added Sanur Beach (Bali): flat reef-sheltered water, IKO-listed Rip Curl School of Surf and Bali Kitesurfing School run kite arenas on the beach; dry season May-Sep. Sources: ikointl.com (Rip Curl School of Surf), villa-bali.com kitesurfing guide, unplug-kitesurf.com Sanur. Pin is OSM public beach n1572432793 (south Sanur), direction E agrees with Apple Maps.
 - Not added: Ekas Bay (Lombok, one IKO centre only, no second source), Lakey Peak/Sumbawa (surf, one IKO listing), Jeneponto, Bintan (single guide mentions). Settled as worst case: not listed until a second source exists.
+
+## Syria (WHE-502, 19 Dec 2026): settled, no spot added
+- Two searches: no kite school, club or federation found. Only Syria's first surf school (Surf Syria, Tartus) and paragliding/diving projects on the coast (theinertia.com, surfertoday.com, syrianguides.com).
+- Windfinder lists generic Syrian locations but gives no kite operator. Windy/Chrome not browsed.
+- Worst-case rule applies: not added. Revisit if a Tartus/Latakia kite school appears.
