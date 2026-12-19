@@ -152,13 +152,28 @@ public enum MapWind {
         return min(fallbackM, max(200, length / 2))
     }
 
-    /// The shore drawn for this side (WHE-305): the catalogue's `shore` when the side is the
-    /// spot's main one (the build traces only that one) and it isn't a small lake's disc, else nil.
+    /// The shore drawn for this side: its own `shore` (WHE-544: the other sides of a two-sided
+    /// spot), else the spot's `shore` when the side is the main one (WHE-305); nil for a small
+    /// lake's disc or a side the build didn't trace.
     public static func shore(_ spot: Spot, side: SpotSide) -> [Coordinate]? {
-        guard let pairs = spot.shore, pairs.count >= 2, (side.waterSectorDeg ?? 180) < 360,
-              let main = spot.allSides.first, main == side else { return nil }
+        guard (side.waterSectorDeg ?? 180) < 360 else { return nil }
+        let pairs: [[Double]]
+        if let own = side.shore {
+            pairs = own
+        } else if let main = spot.allSides.first, main == side, let s = spot.shore {
+            pairs = s
+        } else {
+            return nil
+        }
         let pts = pairs.compactMap { $0.count == 2 ? Coordinate(latitude: $0[0], longitude: $0[1]) : nil }
         return pts.count >= 2 ? pts : nil
+    }
+
+    /// Where this side's water is seen from (WHE-544): the side's own point when the build
+    /// published one (a sandbar's far side), else the pin.
+    public static func launch(_ spot: Spot, side: SpotSide) -> Coordinate {
+        if let p = side.launch, p.count == 2 { return Coordinate(latitude: p[0], longitude: p[1]) }
+        return Coordinate(latitude: spot.latitude, longitude: spot.longitude)
     }
 
     /// The open water within `radiusM` of the launch, bounded by the real shore (WHE-305), as
@@ -251,18 +266,29 @@ public enum MapWind {
                          insetM: Double = 15, maxSnapM: Double = 400) -> Coordinate? {
         let ky = 111_320.0, kx = 111_320.0 * cos(pin.latitude * .pi / 180)
         let pts = shore.map { (x: ($0.longitude - pin.longitude) * kx, y: ($0.latitude - pin.latitude) * ky) }
-        var best: (d: Double, x: Double, y: Double, ex: Double, ey: Double)?
+        /// Unit direction of segment `i`, nil when it has no length.
+        func dir(_ i: Int) -> (x: Double, y: Double)? {
+            guard i >= 0, i < pts.count - 1 else { return nil }
+            let ex = pts[i + 1].x - pts[i].x, ey = pts[i + 1].y - pts[i].y, len = (ex * ex + ey * ey).squareRoot()
+            return len > 1e-4 ? (ex / len, ey / len) : nil
+        }
+        var best: (d: Double, x: Double, y: Double, i: Int, u: Double)?
         for i in 0..<(pts.count - 1) {
             let a = pts[i], b = pts[i + 1]
             let ex = b.x - a.x, ey = b.y - a.y, len2 = ex * ex + ey * ey
             guard len2 > 1e-9 else { continue }
             let u = min(1, max(0, -(a.x * ex + a.y * ey) / len2))
             let x = a.x + u * ex, y = a.y + u * ey, d = (x * x + y * y).squareRoot()
-            if best == nil || d < best!.d { best = (d, x, y, ex, ey) }
+            if best == nil || d < best!.d { best = (d, x, y, i, u) }
         }
-        guard let n = best, n.d <= maxSnapM else { return nil }
-        let len = (n.ex * n.ex + n.ey * n.ey).squareRoot()
-        var nx = -n.ey / len, ny = n.ex / len                         // left of the segment
+        guard let n = best, n.d <= maxSnapM, var t = dir(n.i) else { return nil }
+        // Nearest at a corner (the tip of a ragged marsh point, El Trabucador, WHE-544): the shore
+        // runs along both segments there, so side with their mean, not whichever came first.
+        if let other = n.u >= 1 ? dir(n.i + 1) : n.u <= 0 ? dir(n.i - 1) : nil {
+            let mx = t.x + other.x, my = t.y + other.y, ml = (mx * mx + my * my).squareRoot()
+            if ml > 1e-6 { t = (mx / ml, my / ml) }
+        }
+        var nx = -t.y, ny = t.x                                       // left of the shore
         let fx = sin(seaFacingDeg * .pi / 180), fy = cos(seaFacingDeg * .pi / 180)
         let dot = nx * fx + ny * fy
         guard abs(dot) > 0.26 else { return nil }               // within ~15° of along-shore

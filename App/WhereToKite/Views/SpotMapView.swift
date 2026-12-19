@@ -61,7 +61,8 @@ struct SpotWindOverlay: MapContent {
             let radius = MapWind.glowRadius(spot, sectorDeg: side.waterSectorDeg, fallbackM: lengthM * 0.7)
             let shore = MapWind.shore(spot, side: side)
             ForEach(Self.glowBands, id: \.self) { share in
-                MapPolygon(coordinates: cl(Self.glow(at: at, side: side, shore: shore, radiusM: radius * share)))
+                MapPolygon(coordinates: cl(Self.glow(at: MapWind.launch(spot, side: side), side: side,
+                                                     shore: shore, radiusM: radius * share)))
                     .foregroundStyle(Self.waterBlue.opacity(0.24))
                     .stroke(.white.opacity(share == 1 ? 0.8 : 0), lineWidth: 1.5)
             }

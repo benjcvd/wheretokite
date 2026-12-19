@@ -120,6 +120,12 @@ public struct SpotSide: Codable, Hashable, Sendable {
     /// The spot's measured shape, for a single-sided spot (see `Spot.openSeaWindsDeg`).
     public var openSeaWindsDeg: [Int]?
     public var overLandWindsDeg: [Int]?
+    /// This side's own shore as [latitude, longitude] pairs (WHE-544), for every side but the
+    /// first (whose shore is the spot's `shore`). Drawn on the spot map only.
+    public var shore: [[Double]]?
+    /// This side's own point [latitude, longitude] when it is 20 m+ from the pin (WHE-544): a
+    /// two-sided bar's sea side looks across its own shore from there. Drawn on the map only.
+    public var launch: [Double]?
 
     /// The 5° step a wind direction falls in, as the shape lists store it.
     public static func shapeStep(_ directionDeg: Double) -> Int {
