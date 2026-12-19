@@ -1,0 +1,4 @@
+gb: "subtitle":"Best kite spot for your day"
+es: "subtitle":"Best kite spot for your day"
+fr: "subtitle":"Best kite spot for your day"
+br: "subtitle":"Best kite spot for your day"
