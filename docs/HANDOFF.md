@@ -745,3 +745,7 @@ The five workstreams with work (all but App reviewer) merged and pushed. The cat
 ## 16 Dec: board repaired, stalled cards restarted
 
 The board file got corrupted around 22:43–22:45: several writers saved it at once and their text interleaved. Atlas then showed an empty board. The Lead rebuilt the seven damaged cards (WHE-495, 502, 509, 518, 526, 534, 543); a copy of the broken file is in /tmp/board-broken-2333.json. Statuses that were lost were set from the evidence: the three country cards back to todo, WHE-518 to done (its work is on main). Gotcha: write the board atomically (temp file, then `os.replace`) and re-validate the JSON. Ben was asked whether to add a write guard in Atlas itself and hasn't answered. The 14 stalled `doing` cards were moved back to `ready` so Atlas restarts them; Spot improvement runs its 12 in sequence. 1.3.2 (1) still waits on Ben's upload (WHE-547). The osm-cache refresh, which would stop the catalogue CI hitting its 2 h limit, also waits on his OK.
+
+## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
+
+A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
