@@ -823,3 +823,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Indonesia (WHE-411, 17 Dec 2026)
 - Added Sanur Beach (Bali): flat reef-sheltered water, IKO-listed Rip Curl School of Surf and Bali Kitesurfing School run kite arenas on the beach; dry season May-Sep. Sources: ikointl.com (Rip Curl School of Surf), villa-bali.com kitesurfing guide, unplug-kitesurf.com Sanur. Pin is OSM public beach n1572432793 (south Sanur), direction E agrees with Apple Maps.
 - Not added: Ekas Bay (Lombok, one IKO centre only, no second source), Lakey Peak/Sumbawa (surf, one IKO listing), Jeneponto, Bintan (single guide mentions). Settled as worst case: not listed until a second source exists.
+
+## Uganda (WHE-514), settled: no spots added
+- Searched kite schools/clubs for Lake Victoria (Entebbe, Jinja, Ssese Islands) and Lake Albert: none found. Only Entebbe Sailing Club (sailing, self-promotional wind claim) and rafting/jet-ski operators. Regional kiting is Kisumu (Kenya).
+- No second source, no school, so per the worst-case rule nothing is added. Windy not browsed.
