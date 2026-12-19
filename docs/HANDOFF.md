@@ -755,3 +755,7 @@ The board file got corrupted around 22:43–22:45: several writers saved it at o
 ## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
 
 A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
+
+## Product, 20 Dec: VoiceOver audio graph for the wind chart (WHE-149)
+
+The spot page's wind chart now carries a chart descriptor, so VoiceOver reads a one-line summary, speaks each bar (wind, gusts, fit for the kite shown) and offers Play audio graph from the rotor. No visual change. Waiting on Ben to try it with VoiceOver on his phone.
