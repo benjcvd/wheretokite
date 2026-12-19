@@ -11343,6 +11343,144 @@
           }
         }
       }
+    },
+    "Wind (knots)" : {
+      "comment" : "VoiceOver, wind chart: vertical axis",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento (nudos)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent (nœuds)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento (nós)"
+          }
+        }
+      }
+    },
+    "Wind at %@" : {
+      "comment" : "VoiceOver, wind chart title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento en %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent à %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento em %@"
+          }
+        }
+      }
+    },
+    "Wind %lld to %lld knots from %lldh to %lldh, strongest at %lldh with gusts %lld." : {
+      "comment" : "VoiceOver, wind chart summary: average wind range over the slot, then the strongest hour and its gusts",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viento de %lld a %lld nudos de %lldh a %lldh, más fuerte a las %lldh con rachas de %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vent de %lld à %lld nœuds de %lldh à %lldh, le plus fort à %lldh avec des rafales à %lld."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vento de %lld a %lld nós das %lldh às %lldh, mais forte às %lldh com rajadas de %lld."
+          }
+        }
+      }
+    },
+    "No rideable hour." : {
+      "comment" : "VoiceOver, wind chart summary: no hour works",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna hora navegable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune heure navigable."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma hora velejável."
+          }
+        }
+      }
+    },
+    "Rideable with your %@ m: %@." : {
+      "comment" : "VoiceOver, wind chart summary: the hours that work with the kite shown on the chart",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegable con tu %@ m: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navigable avec ta %@ m : %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velejável com sua %@ m: %@."
+          }
+        }
+      }
+    },
+    "%lld knots, gusts %lld, %@" : {
+      "comment" : "VoiceOver, wind chart bar: average wind, gusts, then Rideable / Too light / Too strong / No go",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nudos, rachas %lld, %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nœuds, rafales %lld, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nós, rajadas %lld, %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

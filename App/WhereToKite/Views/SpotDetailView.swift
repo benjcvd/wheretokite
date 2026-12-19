@@ -376,10 +376,13 @@ struct SpotDetailView: View {
                     BarMark(x: .value("Hour", h.wind.hour), y: .value("Wind", h.wind.speedKn), width: 18)
                         .foregroundStyle(gustRuled ? h.meanFit(for: chartKite).color.opacity(0.35) : fit.color)
                         .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .accessibilityLabel(Text(verbatim: "\(h.wind.hour)h"))
+                        .accessibilityValue(WindChartDescriptor.barValue(h, fit: fit))
                     PointMark(x: .value("Hour", h.wind.hour), y: .value("Gust", h.wind.gustKn))
                         .symbol(.circle)
                         .symbolSize(gustRuled ? 60 : 30)
                         .foregroundStyle(gustRuled ? AnyShapeStyle(WindFit.tooStrong.color) : AnyShapeStyle(.secondary))
+                        .accessibilityHidden(true)  // the bar already says the gusts
                 }
             }
             .chartXScale(domain: (rec.hours.first?.wind.hour ?? 9) - 1 ... (rec.hours.last?.wind.hour ?? 17) + 1)
@@ -390,6 +393,10 @@ struct SpotDetailView: View {
                 }
             }
             .frame(height: 190)
+            // WHE-149: VoiceOver's rotor offers "Chart details" and "Play audio graph" (wind and
+            // gusts as rising and falling tones, hour by hour).
+            .accessibilityChartDescriptor(WindChartDescriptor(spotName: rec.spot.name, hours: rec.hours,
+                                                              kite: chartKite, yMax: yMax))
             WindFitLegend(fits: Set(rec.hours.map { $0.windFit(for: chartKite) }), noGoLabel: noGoLegend)
             if modelBandCount > 1 {
                 // WHE-242: the band says what it is where it's drawn. WHE-324: in rider words, not
@@ -1038,6 +1045,68 @@ extension HourScore {
     func meanFit(for kite: KiteRange?) -> WindFit {
         guard let kite else { return windFit }
         return wind.speedKn < kite.minKn ? .tooLight : wind.speedKn > kite.maxKn ? .tooStrong : .rideable
+    }
+}
+
+// MARK: - Audio graph (WHE-149)
+
+/// What VoiceOver reads and plays for the wind chart: the hours on x, knots on y, wind and gusts
+/// as two series, and a one-sentence summary (range, strongest hour, rideable hours).
+struct WindChartDescriptor: AXChartDescriptorRepresentable {
+    let spotName: String
+    let hours: [HourScore]
+    let kite: KiteRange?
+    let yMax: Double
+
+    func makeChartDescriptor() -> AXChartDescriptor {
+        let hourLabels = hours.map { "\($0.wind.hour)h" }
+        let x = AXCategoricalDataAxisDescriptor(
+            title: String(localized: "Hour", comment: "VoiceOver, wind chart: horizontal axis"),
+            categoryOrder: hourLabels)
+        let y = AXNumericDataAxisDescriptor(
+            title: String(localized: "Wind (knots)", comment: "VoiceOver, wind chart: vertical axis"),
+            range: 0...yMax, gridlinePositions: []) { kn in
+                String(localized: "\(Int(kn.rounded())) knots", comment: "VoiceOver, wind chart: a value on the knots axis")
+            }
+        let wind = AXDataSeriesDescriptor(
+            name: String(localized: "Wind", comment: "VoiceOver, wind chart: the average wind series"),
+            isContinuous: true,
+            dataPoints: hours.map { h in
+                AXDataPoint(x: "\(h.wind.hour)h", y: h.wind.speedKn,
+                            label: Self.barValue(h, fit: h.windFit(for: kite)))
+            })
+        let gusts = AXDataSeriesDescriptor(
+            name: String(localized: "Gusts", comment: "VoiceOver, wind chart: the gust series"),
+            isContinuous: true,
+            dataPoints: hours.map { AXDataPoint(x: "\($0.wind.hour)h", y: $0.wind.gustKn) })
+        return AXChartDescriptor(
+            title: String(localized: "Wind at \(spotName)", comment: "VoiceOver, wind chart title"),
+            summary: summary, xAxis: x, yAxis: y, additionalAxes: [], series: [wind, gusts])
+    }
+
+    /// "Wind 9 to 18 knots, strongest at 15h with gusts 24. Rideable with your 9 m: 13h to 16h."
+    var summary: String {
+        guard let first = hours.first, let last = hours.last else { return "" }
+        let speeds = hours.map(\.wind.speedKn)
+        let low = Int((speeds.min() ?? 0).rounded()), high = Int((speeds.max() ?? 0).rounded())
+        let peak = hours.max { $0.wind.speedKn < $1.wind.speedKn } ?? first
+        var parts = [String(localized: "Wind \(low) to \(high) knots from \(first.wind.hour)h to \(last.wind.hour)h, strongest at \(peak.wind.hour)h with gusts \(Int(peak.wind.gustKn.rounded())).",
+                            comment: "VoiceOver, wind chart summary: average wind range over the slot, then the strongest hour and its gusts")]
+        let rideable = hours.filter { $0.windFit(for: kite) == .rideable }.map(\.wind.hour)
+        if rideable.isEmpty {
+            parts.append(String(localized: "No rideable hour.", comment: "VoiceOver, wind chart summary: no hour works"))
+        } else if let k = kite {
+            let list = rideable.map { "\($0)h" }.formatted(.list(type: .and))
+            parts.append(String(localized: "Rideable with your \(k.size.formatted()) m: \(list).",
+                                comment: "VoiceOver, wind chart summary: the hours that work with the kite shown on the chart"))
+        }
+        return parts.joined(separator: " ")
+    }
+
+    /// One bar, spoken: "15 knots, gusts 21, rideable".
+    static func barValue(_ h: HourScore, fit: WindFit) -> String {
+        String(localized: "\(Int(h.wind.speedKn.rounded())) knots, gusts \(Int(h.wind.gustKn.rounded())), \(fit.label)",
+               comment: "VoiceOver, wind chart bar: average wind, gusts, then Rideable / Too light / Too strong / No go")
     }
 }
 
