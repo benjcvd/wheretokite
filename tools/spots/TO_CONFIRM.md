@@ -850,3 +850,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Two searches. Lake Kariba (Siavonga): water sports listed are jet-ski, houseboat, sailing, water skiing, no kiting ([zambiatourism.com](https://www.zambiatourism.com/activities/siavonga-activities/)); crocodiles, hippos and bilharzia along the shore.
 - Lake Tanganyika (northern Zambia): one travel-magazine line lists "kite surfing" among activities ([issuu](https://issuu.com/lyngrandemange/docs/issue_5_-_oct-dec_2016/s/13203558)), no school, club or named launch site. Livingstone/Zambezi is rafting only. Lake Mweru: nothing.
 - Windy/Chrome not browsed. Worst-case rule applies: not added. Revisit if a Tanganyika (Mpulungu/Nsumbu) or Kariba kite operator appears. Lake Malawi (Malawi) is the regional kite lake.
+
+## Zimbabwe (WHE-526, 19 Dec 2026): settled, no spot added
+- Three searches (Kariba, Chivero, Mutirikwi, Harare clubs): no kite school, club or guide. Only sailing (Mazowe Sailing Club, Harare Safari Lodge regattas at Chivero), houseboats, fishing, diving, rafting and Zambezi river surfing. Windfinder has a Lake Chivero station page but no kite operator. Windy/Chrome not browsed.
+- Landlocked country, crocodile/hippo lakes: worst-case rule applies, not added. Revisit if a Kariba or Chivero kite operator appears.
