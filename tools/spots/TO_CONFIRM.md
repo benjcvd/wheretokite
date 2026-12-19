@@ -308,10 +308,13 @@ Questions:
 - Mamaia Nord: pinned on a beach venue (Plaja Curacao).
 - Dodecanese pass (2026-10-27): Prasonisi, Marmari, Afiartis checked against 5 to 10 guides and
   schools each; notes rewritten. Open for you:
-  - Karpathos: one tour operator says kiting is not allowed in the three bays while the
-    windsurf centres are open (9:00–19:00), and that the real kite beach is Agrilaopotamos (a few
-    km away). Not official, so not encoded as a ban. Is that right? Should Agrilaopotamos be
-    the pin (one source only so far)?
+  - Karpathos (settled 2026-12-19, WHE-56): no official ban found (no town hall or port
+    authority notice). Sportif (windsurf holiday operator, sportif.travel Afiartis page) says
+    kiting is not allowed in the three bays during windsurf-centre hours (9:00–19:00, May to
+    mid-October) for safety. karpathosinfo.com calls Agrilaopotamos "the most known and best
+    kitesurf spot in Karpathos", with a kite club and rental behind the beach. Decision: no
+    `banned` (not official); Afiartis stays with the caveat in its notes; Agrilaopotamos added
+    as its own spot (osm:w273492959). Safe either way for riders.
   - Prasonisi: one local site says kiting is banned on the flat (lagoon) side, but the schools
     teach there. Which side is it allowed on today?
   - Marmari: the permitted kite zone moved downwind to a narrow beach with trees; our pin is on
