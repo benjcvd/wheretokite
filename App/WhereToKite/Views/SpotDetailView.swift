@@ -4,12 +4,27 @@ import SwiftUI
 import KiteCore
 
 struct SpotDetailView: View {
-    let rec: SpotRecommendation
-    let day: DayOption
+    /// The searched day's answer, as the results gave it.
+    private let searchedRec: SpotRecommendation
+    private let searchedDay: DayOption
     let profile: RiderProfile
     /// The spot's grade over the next few days (WHE-310); nil hides the strip.
-    var outlook: (@MainActor () async -> [SpotDayOutlook])? = nil
+    var outlook: (@MainActor () async -> [SpotDayOutlook])?
     @State private var days: [SpotDayOutlook] = []
+    /// A day tapped in the strip: the page shows that day instead (Ben, 19 Dec).
+    @State private var picked: SpotDayOutlook?
+
+    init(rec: SpotRecommendation, day: DayOption, profile: RiderProfile,
+         outlook: (@MainActor () async -> [SpotDayOutlook])? = nil) {
+        searchedRec = rec
+        searchedDay = day
+        self.profile = profile
+        self.outlook = outlook
+    }
+
+    /// What the page shows: the tapped day, else the searched one.
+    private var rec: SpotRecommendation { picked?.recommendation ?? searchedRec }
+    private var day: DayOption { picked.map { DayOption.with(id: $0.day) } ?? searchedDay }
     @State private var showScoreInfo = false
     @State private var showReport = false
     /// Kite whose range the wind chart shows (nil = the suggested kite).
@@ -66,7 +81,9 @@ struct SpotDetailView: View {
                     modelDoubtNote(doubt, chance: chance)
                 }
                 facts
-                if days.count > 1 { SpotDayStrip(days: days, searched: day.id) }
+                if days.count > 1 { SpotDayStrip(days: days, shown: day.id) { d in
+                    withAnimation(.snappy) { picked = d.day == searchedDay.id ? nil : d }
+                } }
                 // A Go banner only repeats the hero's "Go · 81" (WHE-283).
                 if !VerdictBanner.repeatsHero(rec) {
                     VerdictBanner(rec: rec)
@@ -99,7 +116,7 @@ struct SpotDetailView: View {
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
         .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
-        .task(id: rec.finalScore) { if let outlook { days = await outlook() } }
+        .task(id: searchedRec.finalScore) { if let outlook { days = await outlook() } }
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -1158,16 +1175,24 @@ private struct WindFitLegend: View {
 }
 
 /// The spot over the next few days, same session hours (WHE-310): one cell per day with the
-/// verdict colour, the grade and the wind in the best window. The searched day is outlined.
+/// verdict colour, the grade and the wind in the best window. The day on screen is outlined;
+/// tapping another day shows it.
 struct SpotDayStrip: View {
     let days: [SpotDayOutlook]
-    let searched: String
+    let shown: String
+    let pick: (SpotDayOutlook) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Next days, same hours").font(.subheadline.weight(.semibold))
             HStack(spacing: 6) {
-                ForEach(days) { d in cell(d) }
+                ForEach(days) { d in
+                    Button { pick(d) } label: { cell(d) }
+                        .buttonStyle(.plain)
+                        .disabled(d.recommendation == nil)
+                        .accessibilityAddTraits(d.day == shown ? .isSelected : [])
+                        .accessibilityIdentifier("dayStrip-\(d.day)")
+                }
             }
         }
         .accessibilityElement(children: .contain)
@@ -1196,10 +1221,11 @@ struct SpotDayStrip: View {
         .frame(maxWidth: .infinity)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
-            if d.day == searched {
+            if d.day == shown {
                 RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 2)
             }
         }
+        .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibility(d, label: label))
     }
