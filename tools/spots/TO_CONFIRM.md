@@ -89,6 +89,7 @@ second pass with web research is worth doing.
 
 ## Spain outside Catalonia / Portugal (ES.csv, PT.csv)
 - Mar Menor: rules after the lagoon's environmental crisis.
+- **Fuerteventura – Sotavento (WHE-496, 19 Dec)**: the pin sits on the sand bar and the blue zone is the ocean side (SE); the lagoon where schools and the World Cup ride is on the NW side. Not changed (needs a kite-zone source and a lagoon-side pin); assume worst case: kept as is. Picture: docs/review/whe-496/punta-paloma-matalascanas-sotavento.jpg.
 - Mallorca – Pollença: zone at Can Cullerassa? Settled 2026-11-03 (WHE-94): no kite-zone source for it (only a windsurf beach), pin stays on Sa Marina. Details in docs/validation/es-balears.md.
 - Embalse de La Loteta: launch (pinned at the marina, not the club's south spot).
 - Huelva summer zones. Settled 2026-11-05 (WHE-101): no source for any Huelva kite zone or summer dates (the old Casita Azul "restricted from 15 Jun" claim was unsourced and is removed); notes say keep clear of bathers, no `banned`. Details in docs/validation/es-huelva.md.
