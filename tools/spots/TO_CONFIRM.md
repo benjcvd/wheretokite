@@ -819,3 +819,7 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Cas en Bas (Gros Islet, pro): Aquaholics school on the beach, protected bay for learners ([iksurfmag](https://www.iksurfmag.com/schools/kitesurfing-st-lucia/), [kitejungle](https://kitejungle.com/kite-places/st-lucia)). OSM w673894054; Apple Maps agrees (faces E).
 - Not added: Savannes Bay (one guide only, no school), Cap Estate / Reduit (no kite source). Windy not browsed.
 - App-side note for the Lead: island, so the build flags both as "needs a ferry" (same as other Caribbean islands); check Saint Lucia gets a Caribbean road anchor / a regions entry so riders there can see them.
+
+## Indonesia (WHE-411, 17 Dec 2026)
+- Added Sanur Beach (Bali): flat reef-sheltered water, IKO-listed Rip Curl School of Surf and Bali Kitesurfing School run kite arenas on the beach; dry season May-Sep. Sources: ikointl.com (Rip Curl School of Surf), villa-bali.com kitesurfing guide, unplug-kitesurf.com Sanur. Pin is OSM public beach n1572432793 (south Sanur), direction E agrees with Apple Maps.
+- Not added: Ekas Bay (Lombok, one IKO centre only, no second source), Lakey Peak/Sumbawa (surf, one IKO listing), Jeneponto, Bintan (single guide mentions). Settled as worst case: not listed until a second source exists.
