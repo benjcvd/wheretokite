@@ -17,4 +17,4 @@ Method: every pin, blue shore line and sea-facing arrow drawn on Esri satellite 
 - **Bans**: none changed; none without an official source.
 
 ## Open (needs the pipeline, not the catalogue)
-- **Punta Trettu**: the locator snaps the cape to the edge of a small salt pond 600 m away. The pin is on the road by the lagoon (right place) but the blue zone wraps the pond and the beach direction reads NNE (23°); riders use the lagoon east of the pin. Hints E or ESE do not move it. Card for the Lead.
+- **Punta Trettu**: fixed (WHE-548): pinned on the Punta Giunchera cape (`osm:n1287960509`) with hint ESE. The zone now follows the lagoon shore (SE, 136°), Apple Maps agrees; the salt pond is no longer used.
