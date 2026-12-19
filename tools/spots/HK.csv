@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Hong Kong — format: tools/spots/README.md. Only Shui Hau Wan (south Lantau). Sources: Time Out HK and SCMP (Hong Kong Kiteboarding School, IKO-recognised instructor), Localiiz and Honeycombers water-sports guides (Kiteboarding Association of HK lessons). Lung Kwu Tan not added: one source only. WHE-537.
+HK,Lantau Island,Shui Hau Wan,sea,osm:n1194195441,SE,"Hong Kong's main kite spot, in the south of Lantau Island: wide shallow sandy flats and a lagoon-like bay at Shui Hau, with a kite school and the Kiteboarding Association of HK giving lessons. Season roughly September to March (north-east monsoon, E/SE wind). Good for beginners; check the tide, the flats dry out.",180,,,,
