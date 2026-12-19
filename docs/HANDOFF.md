@@ -749,3 +749,7 @@ The board file got corrupted around 22:43–22:45: several writers saved it at o
 ## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
 
 A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
+
+## Product, 20 Dec: German and Dutch (WHE-144)
+
+The app ships `de` and `nl` alongside es, fr and pt-BR (informal du / je, kite jargon kept in English, compass in local letters: O for east, Z for south in Dutch). Translations were made by Claude with no native review yet, so the card is in review. Store texts are in sections 3e and 3f of the App Store doc; Me → Language reads them from the bundle with no code change.
