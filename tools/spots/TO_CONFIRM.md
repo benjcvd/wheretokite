@@ -854,3 +854,5 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 ## Zimbabwe (WHE-526, 19 Dec 2026): settled, no spot added
 - Three searches (Kariba, Chivero, Mutirikwi, Harare clubs): no kite school, club or guide. Only sailing (Mazowe Sailing Club, Harare Safari Lodge regattas at Chivero), houseboats, fishing, diving, rafting and Zambezi river surfing. Windfinder has a Lake Chivero station page but no kite operator. Windy/Chrome not browsed.
 - Landlocked country, crocodile/hippo lakes: worst-case rule applies, not added. Revisit if a Kariba or Chivero kite operator appears.
+
+- WHE-509 Trinidad and Tobago: added Pigeon Point (Tobago, lagoon, Radical Sports school; kitesurfingmag, Unplug, IKO, vvanat, sportif.travel). Lambeau / Little Rockley (wave spot, no school found) and Trinidad island (Manzanilla, Mayaro: name list only) not added. Windy/Chrome step not done. Build flags ferry (island): Lead to check routing and Caribbean forecast coverage.
