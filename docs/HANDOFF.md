@@ -3,6 +3,10 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 19 Dec: WHE-310
+
+The spot page now has a day strip (the plan's days, same hours, from the forecast the search already cached). It's in review. The open question is whether tapping a day should open that day's page; for now it doesn't. The strip hides itself when the page came from an older result than the current one.
+
 ## Lead, 19 Dec (resume here)
 - main is 6 commits ahead of origin and nothing is pushed: 1.3.2 handoff notes, the WHE-321 sea-pin fix, and the private.coffee Overpass fallback. Push only after Ben's OK. Before that push, build the full catalogue locally: pin moves change about 30% of positions, so the CI catalogue build would time out.
 - Overpass, 17 Dec: overpass-api.de refused connections and mail.ru returned 504, so private.coffee was added as a third endpoint (`OVERPASS_ENDPOINTS`). Workstreams were told to merge main to get it.
