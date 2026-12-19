@@ -106,7 +106,10 @@ struct SearchView: View {
             }
             .navigationDestination(for: String.self) { id in
                 if let s = spot(id), let profile = profiles.profile {
-                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile)
+                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile,
+                                   outlook: { [model, days = plan.entitlements.forecastDays] in
+                                       await model.outlook(for: s.rec, days: days)
+                                   })
                         .zoomDestination(id, in: zoom)
                 }
             }
