@@ -840,3 +840,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Three searches. Only lead: Tudakul reservoir (Navoi region, near Bukhara), where a "first kitesurfing school in Uzbekistan" was announced for 26-28 May 2023 at the Silk Road Family Resort ([uzbekistan.travel](https://uzbekistan.travel/en/o/first-kitesurfing-school-uzbekistan-opening-tudakol), [afisha.uz](https://www.afisha.uz/ru/gorod/2023/06/07/watersports)). Single launch announcement, no school page, no recent reviews, no wind data: a second source and proof it still runs are missing.
 - Aydarkul, Charvak, Aral Sea / Muynak: no kite school or club found (Windfinder lists Charvak as paragliding only). Windy/Chrome not browsed.
 - Worst-case rule applies: not added. Revisit if the Tudakul school shows a live page or a second source.
+
+## Zambia (WHE-525, 19 Dec 2026): settled, worst case: no spot added
+- Two searches. Lake Kariba (Siavonga): water sports listed are jet-ski, houseboat, sailing, water skiing, no kiting ([zambiatourism.com](https://www.zambiatourism.com/activities/siavonga-activities/)); crocodiles, hippos and bilharzia along the shore.
+- Lake Tanganyika (northern Zambia): one travel-magazine line lists "kite surfing" among activities ([issuu](https://issuu.com/lyngrandemange/docs/issue_5_-_oct-dec_2016/s/13203558)), no school, club or named launch site. Livingstone/Zambezi is rafting only. Lake Mweru: nothing.
+- Windy/Chrome not browsed. Worst-case rule applies: not added. Revisit if a Tanganyika (Mpulungu/Nsumbu) or Kariba kite operator appears. Lake Malawi (Malawi) is the regional kite lake.
