@@ -642,4 +642,29 @@ final class SmokeTests: XCTestCase {
         while !box.isHittable && tries < 4 { app.swipeUp(); tries += 1 }
         box.tap()
     }
+
+    /// WHE-145: a banner set on the server shows above the results; a minimum version above
+    /// this one replaces the app with "Update WhereToKite".
+    @MainActor
+    func testRemoteBannerAndUpdateScreen() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchOrigin", "41.3874,2.1686",
+                               "-remoteConfigSample", "banner", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+        XCTAssertTrue(app.descendants(matching: .any)["remoteBanner"].waitForExistence(timeout: 10))
+        snapshot(app, "remote-banner")
+
+        app.terminate()
+        app.launchArguments = ["-remoteConfigSample", "update", "-AppleLanguages", "(en)"]
+        app.launch()
+        XCTAssertTrue(app.buttons["updateButton"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Update WhereToKite'")).firstMatch.exists)
+        XCTAssertFalse(app.tabBars.firstMatch.exists)
+        snapshot(app, "update-required")
+    }
 }

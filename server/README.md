@@ -23,6 +23,7 @@ or `https://api.yourdomain.com`.
 | GET, POST | `/v1/marine` | Same as `marine-api.open-meteo.com/v1/marine` |
 | GET | `/v1/catalog` | The spot catalogue (`Data/spots.json` on `main`), with ETag and 304 support |
 | POST | `/v1/diagnostics`, `/v1/feedback`, `/v1/report` | Anonymous JSON (64 KB max), written to the logs. Returns 204 |
+| GET | `/v1/config` | App settings changed without a release: minimum version, banner (WHE-145) |
 | GET | `/v1/health` | `{"ok":true}` |
 
 ### Forecast endpoints (`/v1/forecast`, `/v1/archive`, `/v1/marine`)
@@ -116,6 +117,22 @@ before. A scanned answer is served for 4 h at most.
 Upstream. When the secret `OPEN_METEO_API_KEY` is set, the Worker calls the customer endpoints
 (`customer-api.open-meteo.com`, `customer-historical-forecast-api.open-meteo.com`,
 `customer-marine-api.open-meteo.com`) with `apikey=`. Otherwise it calls the free endpoints.
+
+### `GET /v1/config`
+
+A few app settings that change without an app release, read by the app each time it comes to
+the front (cached 5 minutes). Set them as Worker variables: Cloudflare dashboard >
+wheretokite-api > Settings > Variables and Secrets (applies at once), or `[vars]` in
+`wrangler.toml` and a deploy. Unset or malformed = no block, no banner.
+
+| Variable | Effect |
+|---|---|
+| `MIN_APP_VERSION` | e.g. `1.4`: older copies show "Update WhereToKite" instead of the app. Use it when a release scored a dangerous day as good. |
+| `UPDATE_URL` | The "Update" button's link (App Store page, or TestFlight while in beta). No link = no button. |
+| `BANNER` | One line above the results, in English (also the fallback for other languages). Delete it to remove the banner. |
+| `BANNER_FR`, `BANNER_ES`, `BANNER_PT` | The same line in French, Spanish, Portuguese. |
+
+Answer: `{"minVersion":"1.4","updateURL":"https://…","banner":{"en":"…","fr":"…"}}`, or `{}`.
 
 ### `GET /v1/catalog`
 

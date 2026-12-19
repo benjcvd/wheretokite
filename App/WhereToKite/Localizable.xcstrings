@@ -11343,6 +11343,75 @@
           }
         }
       }
+    },
+    "Update WhereToKite" : {
+      "comment" : "Update required screen (WHE-145)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualiza WhereToKite"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettez à jour WhereToKite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualize o WhereToKite"
+          }
+        }
+      }
+    },
+    "This version has a problem and can't be used safely any more. Please install the latest version." : {
+      "comment" : "Update required screen (WHE-145)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versión tiene un problema y ya no se puede usar con seguridad. Instala la última versión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version a un problème et ne peut plus être utilisée en sécurité. Installez la dernière version."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versão tem um problema e não pode mais ser usada com segurança. Instale a versão mais recente."
+          }
+        }
+      }
+    },
+    "Update" : {
+      "comment" : "Update required screen (WHE-145)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
