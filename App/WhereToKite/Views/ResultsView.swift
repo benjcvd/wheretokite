@@ -70,6 +70,10 @@ struct ResultsSection: View {
                 FeedbackCard(visit: visit, answer: { feedback.answer($0) })
             }
 
+            if let since = result.stats.staleSince {
+                OfflineNotice(since: since)
+            }
+
             if result.stats.forecastMissing > 0 {
                 Label("\(result.stats.forecastMissing) spots couldn't be checked right now (forecast service busy). Pull to refresh in a minute.",
                       systemImage: "exclamationmark.icloud")

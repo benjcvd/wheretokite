@@ -5598,6 +5598,28 @@
         }
       }
     },
+    "Offline: forecast from %@. Pull to refresh when you're back online." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión: previsión de %@. Desliza hacia abajo para actualizar cuando vuelvas a tener conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hors ligne : prévisions d'%@. Tire vers le bas pour actualiser une fois reconnecté."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conexão: previsão obtida %@. Puxe para baixo para atualizar quando voltar a ficar online."
+          }
+        }
+      }
+    },
     "Offshore" : {
       "comment" : "Not-kiteable tag: the wind blows from the land",
       "localizations" : {
