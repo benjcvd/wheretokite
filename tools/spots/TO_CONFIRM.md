@@ -845,3 +845,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Only Efate has any kiting: Takara Beach (shallow flat water, E/ESE/SE wind, high tide only, reef passable only at high tide, Jun-Aug) appears on unplug-kitesurf.com alone (page dated 2019, lists two schools "Kite Vanuatu" and "Vanuatu Kite Surfing" with no details).
 - Second source missing: Salt Water Players (vanuatu.travel, Pango Point) lists stand-up paddle only, no kite lessons; Wanderlog "Vanuatu Kite & Surfing" reviews are about surf lessons; no IKO centre; Seabreeze threads/2014 Classic are old and unreadable (403). Kakula Island needs a boat.
 - Worst-case rule: one dated source, tide-dependent reef access, nothing added. Windy not browsed.
+
+## Zambia (WHE-525, 19 Dec 2026): settled, worst case: no spot added
+- Two searches. Lake Kariba (Siavonga): water sports listed are jet-ski, houseboat, sailing, water skiing, no kiting ([zambiatourism.com](https://www.zambiatourism.com/activities/siavonga-activities/)); crocodiles, hippos and bilharzia along the shore.
+- Lake Tanganyika (northern Zambia): one travel-magazine line lists "kite surfing" among activities ([issuu](https://issuu.com/lyngrandemange/docs/issue_5_-_oct-dec_2016/s/13203558)), no school, club or named launch site. Livingstone/Zambezi is rafting only. Lake Mweru: nothing.
+- Windy/Chrome not browsed. Worst-case rule applies: not added. Revisit if a Tanganyika (Mpulungu/Nsumbu) or Kariba kite operator appears. Lake Malawi (Malawi) is the regional kite lake.
