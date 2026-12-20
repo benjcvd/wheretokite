@@ -785,3 +785,6 @@ A server-set "please update" screen and banner were built (a32fd6d) and then rev
 Two-sided spots (sandbars, spits) draw a plain half disc per side: per-side OSM shores were tried and dropped after Ben saw El Trabucador on his phone (marsh zigzags vs a straight bay edge). Kept: a corner fix in `MapWind.rayStart` that gives Imperia, Los Nietos and Calonge their real shore.
 
 **Product, 20 Dec (WHE-556).** Store texts now use one spot count everywhere: "over 900 spots, most of them in Europe and Morocco" (913 total, 773 there). A KiteCore test fails if the catalogue drops below 900, so the claim cannot go stale silently. Still open with Ben: whether to keep selling "Europe and Morocco" now that the catalogue covers 79 countries.
+## Product, 19 Dec: nearby launches, study only (WHE-27)
+The old "merge under 2 km" rule would only touch 6 pairs (the build already rejects same-facing launches under 1 km). The real problem is neighbours crowding the results list (Tarifa, The Hague coast). Recommendation: group them on the list at search time, catalogue and ids untouched. Waiting on Ben's pick; see docs/review/whe27-subspots.md.
+20 Dec: Ben picked option 1. Built and installed on his phone (35e226f): launches of the same beach fold under the best result as "+N nearby"; display only, in review.
