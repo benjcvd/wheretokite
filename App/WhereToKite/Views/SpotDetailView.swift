@@ -40,9 +40,11 @@ struct SpotDetailView: View {
     }
 
     var body: some View {
+        // The strip sits at the bottom: tapping a day scrolls back up to that day's hero.
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                hero
+                hero.id("top")
                 if let storm = rec.stormLabel {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
@@ -81,9 +83,6 @@ struct SpotDetailView: View {
                     modelDoubtNote(doubt, chance: chance)
                 }
                 facts
-                if days.count > 1 { SpotDayStrip(days: days, shown: day.id) { d in
-                    withAnimation(.snappy) { picked = d.day == searchedDay.id ? nil : d }
-                } }
                 // A Go banner only repeats the hero's "Go · 81" (WHE-283).
                 if !VerdictBanner.repeatsHero(rec) {
                     VerdictBanner(rec: rec)
@@ -92,6 +91,13 @@ struct SpotDetailView: View {
                 chart
                 hourly
                 beforeYouGo
+                // Bottom of the page, above the report link (Ben, 20 Dec).
+                if days.count > 1 { SpotDayStrip(days: days, shown: day.id) { d in
+                    withAnimation(.snappy) {
+                        picked = d.day == searchedDay.id ? nil : d
+                        proxy.scrollTo("top", anchor: .top)   // the day shows from its hero
+                    }
+                } }
 
                 // Curation notes are internal; only the rider's own notes on their own spots show.
                 if rec.spot.isUserSpot {
@@ -107,6 +113,7 @@ struct SpotDetailView: View {
             }
             .padding(.horizontal)
             .padding(.bottom, 24)
+        }
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(rec.spot.name)
