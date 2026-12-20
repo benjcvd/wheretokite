@@ -231,45 +231,11 @@ final class MapWindTests: XCTestCase {
         XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: nil)!))
         spot.waterSectorDeg = nil
         spot.sides = [SpotSide(name: "sea", seaFacingDeg: 90), SpotSide(name: "lagoon", seaFacingDeg: 270)]
-        XCTAssertNotNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "sea")!))
+        // WHE-544: two-sided spots draw plain half discs on both sides.
+        XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "sea")!))
         XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "lagoon")!))
-        // WHE-544: a second side traced by the build draws its own shore, from its own point.
-        spot.sides![1].shore = [[44.9, 5.668], [44.901, 5.668]]
-        spot.sides![1].launch = [44.9005, 5.6685]
-        let lagoon = MapWind.waterSide(spot, side: "lagoon")!
-        XCTAssertEqual(MapWind.shore(spot, side: lagoon)?.first?.longitude, 5.668)
-        XCTAssertEqual(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "sea")!)?.first?.longitude, 5.671)
-        XCTAssertEqual(MapWind.launch(spot, side: lagoon).longitude, 5.6685)
-        XCTAssertEqual(MapWind.launch(spot, side: MapWind.waterSide(spot, side: "sea")!).longitude, 5.67)
         spot.sides = nil
         spot.shore = nil
         XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: nil)!))
-    }
-
-    /// El Trabucador (WHE-544): a 250 m sandbar, bay to the NW, open sea to the SE. Each side
-    /// draws its water against its own shore, the sea side from its own point on the east beach.
-    func testEachSideOfElTrabucadorHasItsOwnShore() throws {
-        var spot = Spot(id: "es-el-trabucador-ebro-delta", name: "El Trabucador",
-                        latitude: 40.60919, longitude: 0.7233, seaFacingDeg: 305.5)
-        spot.shore = [[40.61254, 0.72591], [40.6119, 0.72511], [40.61143, 0.72507], [40.6112, 0.72472], [40.61108, 0.72445], [40.61134, 0.72366], [40.61118, 0.7233], [40.61049, 0.72294], [40.61034, 0.72309], [40.61049, 0.72364], [40.6103, 0.72312], [40.60913, 0.7218], [40.60909, 0.72238], [40.60857, 0.72206], [40.60825, 0.72224], [40.60812, 0.72166], [40.60776, 0.72173], [40.60761, 0.72139], [40.60793, 0.721], [40.60793, 0.72064], [40.60754, 0.72008], [40.60728, 0.72026], [40.60687, 0.71979], [40.60659, 0.71902], [40.60633, 0.71992], [40.60575, 0.72002], [40.60581, 0.71947], [40.60562, 0.7194]]
-        var sea = SpotSide(name: "sea side", seaFacingDeg: 125.6)
-        sea.shore = [[40.60274, 0.71908], [40.60748, 0.72309], [40.61451, 0.72988]]
-        sea.launch = [40.60888, 0.72396]
-        spot.sides = [SpotSide(name: "bay side", seaFacingDeg: 305.5), sea]
-        func ring(_ name: String) throws -> [Coordinate] {
-            let side = try XCTUnwrap(MapWind.waterSide(spot, side: name))
-            let shore = try XCTUnwrap(MapWind.shore(spot, side: side))
-            return try XCTUnwrap(MapWind.waterShape(at: MapWind.launch(spot, side: side),
-                                                    seaFacingDeg: side.seaFacingDeg, shore: shore, radiusM: 700))
-        }
-        let pin = Coordinate(latitude: spot.latitude, longitude: spot.longitude)
-        let bay = try ring("bay side"), open = try ring("sea side")
-        let offBay = Geo.destination(pin, bearingDeg: 305, distanceM: 400)
-        let offSea = Geo.destination(pin, bearingDeg: 125, distanceM: 500)
-        XCTAssertTrue(inside(bay, offBay.latitude, offBay.longitude))
-        XCTAssertFalse(inside(bay, offSea.latitude, offSea.longitude))
-        XCTAssertTrue(inside(open, offSea.latitude, offSea.longitude))
-        XCTAssertFalse(inside(open, offBay.latitude, offBay.longitude))
-        XCTAssertFalse(inside(open, pin.latitude, pin.longitude))      // the bar stays clear
     }
 }

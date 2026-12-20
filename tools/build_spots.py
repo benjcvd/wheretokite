@@ -45,9 +45,8 @@ Pipeline
      nearby (corroboration), and reference orientations; the script exits 1 if
      a reference is off by more than 30 deg or a spot is unusable.
   6. Shore: the coastline or lake edge 800 m each way from the pin, simplified to at
-     most 16 points (28 on a ragged coast), in `shore` ([lat, lon] pairs): the spot map
-     draws the water against it (WHE-305). Each further side of a two-sided spot gets its
-     own `shore`, traced from its own point (`launch` when 20 m+ from the pin) (WHE-544).
+     most 16 points, in `shore` ([lat, lon] pairs): the spot map draws the water
+     against it (WHE-305).
 """
 
 import argparse
@@ -100,9 +99,6 @@ LOCAL_MAX_TURN = 45.0       # ...but not more (the side of a jetty is not the be
 MIN_WATER_EXTENT = 800.0    # ignore ponds smaller than this (bbox diagonal)
 SHORE_TRACE_M = 800.0       # shore drawn on the spot map: this far each side of the pin (WHE-305)
 SHORE_MAX_POINTS = 16       # ...simplified to at most this many points
-SHORE_RAGGED_POINTS = 28    # ...or this many on a ragged coast, rather than cut bends this big:
-SHORE_RAGGED_TOL_M = 35.0   # salt marsh at El Trabucador cut straight across its inlets (WHE-544)
-SIDE_LAUNCH_MIN_M = 20.0    # a side's own point is published when this far from the pin (WHE-544)
 SHORE_TOLERANCE_M = 15.0    # ...dropping bends smaller than this (raised until it fits)
 
 COMPASS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
@@ -592,7 +588,7 @@ def shore_trace(lines, lat, lon, along=SHORE_TRACE_M, max_points=SHORE_MAX_POINT
         return None
     tol = SHORE_TOLERANCE_M
     keep = simplify(line, tol)
-    while len(keep) > max_points and not (len(keep) <= SHORE_RAGGED_POINTS and tol <= SHORE_RAGGED_TOL_M):
+    while len(keep) > max_points:
         tol *= 1.5
         keep = simplify(line, tol)
     out = []
@@ -1523,12 +1519,6 @@ def main():
                 sides.append({"name": name, "seaFacingDeg": round(so["facing"], 1), "waterType": w})
                 if r["sector"] != 180:
                     sides[-1]["waterSectorDeg"] = r["sector"]
-                # Every other side gets its own shore, traced from its own point (WHE-544): the
-                # first side is the spot's (`shore`, the pin), so it isn't repeated.
-                if so is not o and so.get("shore"):
-                    sides[-1]["shore"] = so["shore"]
-                    if haversine(o["lat"], o["lon"], so["lat"], so["lon"]) > SIDE_LAUNCH_MIN_M:
-                        sides[-1]["launch"] = [round(so["lat"], 5), round(so["lon"], 5)]
                 spot.setdefault("_side_pts", []).append((so["lat"], so["lon"], so["facing"]))
                 warnings.append("%s: side '%s' faces %.0f° (%s, %s, %.0f m from the located point)" % (
                     sid, name, so["facing"], compass(so["facing"]), so["src"],

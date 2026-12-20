@@ -19,12 +19,9 @@ we publish, blue dot = the pin. The bar is about 250 m wide here.
 Splitting the row in two spots was rejected: it changes the id (favourites) and merges two kinds of advice.
 
 ## After the fix (WHE-544)
-Picture: [after-whe-544.png](2026-12-trabucador/after-whe-544.png). Dark blue = bay water, light blue = sea water.
-- Build: each further side gets its own `shore` and, when 20 m+ from the pin, its own `launch` point. The sea side
-  now lights the open sea from the east beach.
-- Ragged coasts keep up to 28 points while bends stay under ~35 m (else 16 as before): the bay shore follows the marsh.
-- Map: at a corner of the shore (the tip of a marsh point), the pin's side is judged from both segments. Before, the
-  bay side thought the pin was in the water and lit a narrow fan from the wrong point.
-- Side effect, whole catalogue: 10 of 909 maps change, see [other-spots-whe-544.png](2026-12-trabucador/other-spots-whe-544.png).
-  Imperia, Mar Menor (Los Nietos) and Calonge drop the plain wedge for their real shore; the rest barely move.
-- In Spain, 11 of 117 shores gain points (Palamós La Fosca 16 → 25, Costa Teguise 13 → 22).
+First try: a traced shore for each side ([after-whe-544.png](2026-12-trabucador/after-whe-544.png)). Ben found it still
+wrong on the phone: OSM follows the salt-marsh zigzags, while the satellite shows a straight bay edge along the bar.
+Final: two-sided spots (11, sandbars and spits) draw a plain half disc on each side, no traced shore:
+[app-half-disc-whe-544.png](2026-12-trabucador/app-half-disc-whe-544.png).
+Kept: the corner fix in the map's ray start, which gives Imperia, Mar Menor (Los Nietos) and Calonge their real shore
+instead of the plain wedge ([other-spots-whe-544.png](2026-12-trabucador/other-spots-whe-544.png); Trabucador's row there is obsolete).
