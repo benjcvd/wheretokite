@@ -3,8 +3,8 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Product, 20 Dec: WHE-142 waves and temperatures (study, review)
-- Study in docs/WAVES_TEMPS_STUDY.md: one row on the spot page only (air, water, waves or swell over the best window), fetched for that single spot when the page opens, so search cost stays the same. Not scored. Needs the Worker allowlist extended and deployed before the app ships it. Waiting on Ben's 4 answers in section 5.
+## Product, 20 Dec: WHE-142 waves tile (review)
+- Ben: nothing that costs extra Open-Meteo calls. So only a Waves tile on the spot page (`SpotRecommendation.waveSummary`, `SeaState.swift`), shown when the search already has wave height (sea spot + flat/wavy choice). Air/water temperature and swell would each need a call per page view: left out. Study kept in docs/WAVES_TEMPS_STUDY.md.
 ## Lead, 20 Dec (resume here)
 - Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
 - The plan's key gate is the Open-Meteo paid plan (WHE-12) plus the domain (WHE-3), both before the March push. A busy weekend on the free quota would break searches.

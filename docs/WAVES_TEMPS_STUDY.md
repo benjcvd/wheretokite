@@ -1,6 +1,8 @@
 # Waves, swell, water and air temperature: how to add them cleanly (WHE-142)
 
-Study only, nothing built yet. Goal: give riders the "what will it feel like" numbers
+**Outcome (20 Dec, Ben): build only what costs no extra API call.** Shipped: a Waves tile on the spot page (height range over the best window + flat / choppy / wavy, on the flat / wavy lines of `ScoringRules`), shown only when the search already downloaded wave height, i.e. a sea spot searched with a flat or wavy water choice. Not in the hourly table. Air, water temperature and swell stay out (each needs extra calls). The rest of this file is the original study.
+
+Original study: Goal: give riders the "what will it feel like" numbers
 without cluttering a results list and spot page that are built around one question:
 *is there wind I can ride?*
 

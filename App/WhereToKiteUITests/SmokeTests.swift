@@ -206,6 +206,46 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "score-info-2")
     }
 
+    /// WHE-142: with a flat / wavy choice the search already has wave height, and the spot
+    /// page shows it as a Waves tile under the window and drive.
+    @MainActor
+    func testWavesTile() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchOrigin", "41.3874,2.1686"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.buttons["conditionsChip"].tap()
+        let water = app.segmentedControls["waterPicker"]
+        if !water.isHittable { app.swipeUp() }
+        XCTAssertTrue(water.waitForExistence(timeout: 3))
+        water.buttons["Wavy"].tap()
+        app.buttons["Done"].tap()
+
+        // Castelldefels: a sea spot, so the search fetched its waves.
+        let spot = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Castelldefels'")).firstMatch
+        let notKiteable = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Not kiteable'")).firstMatch
+        let deadline = Date().addingTimeInterval(90)
+        while !spot.exists && !notKiteable.exists && Date() < deadline { _ = spot.waitForExistence(timeout: 1) }
+        if !spot.exists && notKiteable.exists {   // a calm day folds it away
+            for _ in 0..<6 where !notKiteable.isHittable { app.swipeUp() }
+            notKiteable.tap()
+            _ = spot.waitForExistence(timeout: 3)
+        }
+        for _ in 0..<8 where !spot.isHittable { app.swipeUp() }
+        spot.tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let tile = app.descendants(matching: .any)["wavesFact"].firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 3), "Waves tile missing")
+        XCTAssertTrue(tile.label.contains(" m · "), tile.label)
+        sleep(1)
+        snapshot(app, "waves-tile")
+    }
+
     /// WHE-302: the "Before you go" box, from debug sample lines on Castelldefels (never in the
     /// real catalogue until Spot improvement's sourced lines land).
     @MainActor

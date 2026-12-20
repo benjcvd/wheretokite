@@ -226,7 +226,30 @@ struct SpotDetailView: View {
                         .gridCellColumns(2)
                 }
             }
+            // WHE-142: only when the search already downloaded wave height (flat / wavy
+            // choice, sea spots), so it costs no forecast call. Not in the hourly table.
+            if let waves = rec.waveSummary() {
+                GridRow {
+                    Fact(title: String(localized: "Waves", comment: "Spot page tile: forecast wave height over the best window"),
+                         value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal)
+                        .gridCellColumns(2)
+                        .accessibilityIdentifier("wavesFact")
+                }
+            }
         }
+    }
+
+    /// "0.4–0.8 m · choppy", or "0.6 m · choppy" when the height doesn't change.
+    static func wavesLabel(_ w: WaveSummary) -> String {
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
+        let lo = w.minM.formatted(style), hi = w.maxM.formatted(style)
+        let height = lo == hi ? hi : "\(lo)–\(hi)"
+        let state = switch w.state {
+        case .flat: String(localized: "flat", comment: "Sea state after the wave height on the spot page")
+        case .chop: String(localized: "choppy", comment: "Sea state after the wave height on the spot page")
+        case .waves: String(localized: "wavy", comment: "Sea state after the wave height on the spot page")
+        }
+        return String(localized: "\(height) m · \(state)", comment: "Waves tile: height range, then flat / choppy / wavy")
     }
 
     // MARK: Before you go (WHE-302)
