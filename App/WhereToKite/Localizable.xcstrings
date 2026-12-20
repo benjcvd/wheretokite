@@ -11458,6 +11458,52 @@
           }
         }
       }
+    },
+    "Waves %@ m" : {
+      "comment" : "VoiceOver: wave height of one hour",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olas %@ m"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vagues %@ m"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ondas %@ m"
+          }
+        }
+      }
+    },
+    "Under each hour: waves (m)" : {
+      "comment" : "Wind chart legend: the teal number under each hour is the wave height (WHE-142)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo cada hora: olas (m)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous chaque heure : vagues (m)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sob cada hora: ondas (m)"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
