@@ -783,3 +783,5 @@ A server-set "please update" screen and banner were built (a32fd6d) and then rev
 ## Product, 19 Dec: a shore for every side (WHE-544)
 
 Two-sided spots (sandbars, spits) draw a plain half disc per side: per-side OSM shores were tried and dropped after Ben saw El Trabucador on his phone (marsh zigzags vs a straight bay edge). Kept: a corner fix in `MapWind.rayStart` that gives Imperia, Los Nietos and Calonge their real shore.
+
+**Product, 20 Dec (WHE-556).** Store texts now use one spot count everywhere: "over 900 spots, most of them in Europe and Morocco" (913 total, 773 there). A KiteCore test fails if the catalogue drops below 900, so the claim cannot go stale silently. Still open with Ben: whether to keep selling "Europe and Morocco" now that the catalogue covers 79 countries.

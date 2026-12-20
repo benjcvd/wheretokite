@@ -75,7 +75,7 @@ Enter your weight, your level and the kites in your quiver once. Each hour is sc
 • Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
 
 THE SPOTS
-More than 600 famous kitesurf spots across Europe and Morocco, from Tarifa to Sylt and from Leucate to Dakhla. Each beach's direction is measured from map data and checked, so onshore, side-shore and offshore are told apart. Spots that only work at a certain tide get the tide forecast. Seasonal bans and summer bathing zones are taken into account.
+Over 900 famous kitesurf spots, most of them in Europe and Morocco, from Tarifa to Sylt and from Leucate to Dakhla. Each beach's direction is measured from map data and checked, so onshore, side-shore and offshore are told apart. Spots that only work at a certain tide get the tide forecast. Seasonal bans and summer bathing zones are taken into account.
 
 SAFETY FIRST
 Thunderstorms, darkness and banned hours score zero. A confidence rating tells you how far the weather models agree for your day.
@@ -144,7 +144,7 @@ Indicas una vez tu peso, tu nivel y tus cometas. Cada hora se puntúa según:
 • la dirección del viento respecto a la orientación de la playa. El viento offshore puntúa cero.
 
 SPOTS
-Más de 600 spots de kitesurf conocidos en Europa y Marruecos. La orientación de cada playa se calcula a partir de los datos cartográficos de OpenStreetMap y se comprueba. En los spots que dependen de la marea se tiene en cuenta la previsión de mareas, así como las prohibiciones de temporada y las zonas de baño de verano.
+Más de 900 spots de kitesurf conocidos, la mayoría en Europa y Marruecos. La orientación de cada playa se calcula a partir de los datos cartográficos de OpenStreetMap y se comprueba. En los spots que dependen de la marea se tiene en cuenta la previsión de mareas, así como las prohibiciones de temporada y las zonas de baño de verano.
 
 SEGURIDAD
 Las horas con riesgo de tormenta, las horas nocturnas y los periodos de prohibición puntúan cero. Un índice de fiabilidad indica en qué medida coinciden los modelos meteorológicos para el día elegido.
@@ -198,7 +198,7 @@ Vous renseignez une fois votre poids, votre niveau et vos ailes. Chaque heure es
 • la direction du vent par rapport à l'orientation de la plage. Un vent offshore donne une note nulle.
 
 SPOTS
-Plus de 600 spots de kitesurf connus en Europe et au Maroc. L'orientation de chaque plage est calculée à partir des données cartographiques d'OpenStreetMap, puis vérifiée. Pour les spots qui dépendent de la marée, la prévision de marée est prise en compte, ainsi que les interdictions saisonnières et les zones de baignade estivales.
+Plus de 900 spots de kitesurf connus, pour la plupart en Europe et au Maroc. L'orientation de chaque plage est calculée à partir des données cartographiques d'OpenStreetMap, puis vérifiée. Pour les spots qui dépendent de la marée, la prévision de marée est prise en compte, ainsi que les interdictions saisonnières et les zones de baignade estivales.
 
 SÉCURITÉ
 Les heures avec risque d'orage, les heures de nuit et les périodes d'interdiction reçoivent une note nulle. Un indice de confiance indique dans quelle mesure les modèles météo concordent pour le jour choisi.
@@ -257,7 +257,7 @@ Você informa uma vez seu peso, seu nível e seus kites. Cada hora recebe uma no
 • a direção do vento em relação à orientação da praia. Vento offshore (terral) recebe nota zero.
 
 SPOTS
-Spots de kitesurf conhecidos no Brasil, na Europa e no Marrocos. A orientação de cada praia é calculada a partir dos dados de mapa do OpenStreetMap e conferida. Nos spots que dependem da maré, a previsão de maré entra na conta, assim como as proibições sazonais e as áreas de banho.
+Mais de 900 spots de kitesurf conhecidos, a maioria na Europa e no Marrocos, além do Brasil. A orientação de cada praia é calculada a partir dos dados de mapa do OpenStreetMap e conferida. Nos spots que dependem da maré, a previsão de maré entra na conta, assim como as proibições sazonais e as áreas de banho.
 
 SEGURANÇA
 Horas com risco de tempestade, horas noturnas e períodos de proibição recebem nota zero. Um índice de confiança mostra o quanto os modelos meteorológicos concordam para o dia escolhido.
@@ -312,7 +312,7 @@ Du gibst einmal dein Gewicht, dein Level und deine Kites an. Jede Stunde wird be
 • der Windrichtung im Verhältnis zur Ausrichtung des Strandes. Side-onshore ist am besten, ablandiger Wind (offshore) bekommt null Punkte.
 
 DIE SPOTS
-Über 600 bekannte Kitespots in Europa und Marokko, von Tarifa bis Sylt und von Leucate bis Dakhla. Die Ausrichtung jedes Strandes wird aus OpenStreetMap-Kartendaten berechnet und geprüft. An Spots, die nur bei bestimmtem Wasserstand funktionieren, fließt die Gezeitenvorhersage ein, ebenso saisonale Verbote und Badezonen im Sommer.
+Über 900 bekannte Kitespots, die meisten in Europa und Marokko, von Tarifa bis Sylt und von Leucate bis Dakhla. Die Ausrichtung jedes Strandes wird aus OpenStreetMap-Kartendaten berechnet und geprüft. An Spots, die nur bei bestimmtem Wasserstand funktionieren, fließt die Gezeitenvorhersage ein, ebenso saisonale Verbote und Badezonen im Sommer.
 
 SICHERHEIT ZUERST
 Gewitter, Dunkelheit und Sperrzeiten bekommen null Punkte. Eine Verlässlichkeitsangabe zeigt, wie sehr sich die Wettermodelle für deinen Tag einig sind.
@@ -366,7 +366,7 @@ Je vult één keer je gewicht, je niveau en je kites in. Elk uur krijgt een scor
 • de windrichting ten opzichte van de ligging van het strand. Side-onshore is het best, aflandige wind (offshore) scoort nul.
 
 DE SPOTS
-Meer dan 600 bekende kitespots in Europa en Marokko, van Tarifa tot Sylt en van Leucate tot Dakhla. De ligging van elk strand wordt berekend uit kaartgegevens van OpenStreetMap en gecontroleerd. Spots die alleen bij een bepaald getij werken, krijgen de getijdenverwachting mee, net als seizoensverboden en zwemzones in de zomer.
+Meer dan 900 bekende kitespots, de meeste in Europa en Marokko, van Tarifa tot Sylt en van Leucate tot Dakhla. De ligging van elk strand wordt berekend uit kaartgegevens van OpenStreetMap en gecontroleerd. Spots die alleen bij een bepaald getij werken, krijgen de getijdenverwachting mee, net als seizoensverboden en zwemzones in de zomer.
 
 VEILIGHEID VOOROP
 Onweer, duisternis en verboden uren scoren nul. Een betrouwbaarheidsindicatie laat zien hoe goed de weermodellen het eens zijn voor jouw dag.
