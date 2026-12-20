@@ -780,3 +780,6 @@ With no network the app no longer shows a bare error: the forecast cache serves 
 ## Product, 20 Dec: remote settings dropped (WHE-145)
 
 A server-set "please update" screen and banner were built (a32fd6d) and then reverted: Ben doesn't want a blocking update screen (bad experience), and a banner alone wasn't worth it. If ever needed again, cherry-pick a32fd6d.
+## Product, 19 Dec: a shore for every side (WHE-544)
+
+Two-sided spots (sandbars, spits) draw a plain half disc per side: per-side OSM shores were tried and dropped after Ben saw El Trabucador on his phone (marsh zigzags vs a straight bay edge). Kept: a corner fix in `MapWind.rayStart` that gives Imperia, Los Nietos and Calonge their real shore.
