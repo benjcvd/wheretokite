@@ -84,8 +84,8 @@ final class CatalogGateTests: XCTestCase {
     }
 
     /// The store texts promise "over 900 spots, most of them in Europe and Morocco" (WHE-556).
-    /// If this fails, the catalogue shrank: update the count in docs/APP_STORE_CONNECT.md and
-    /// docs/review/2026-12-marketing.md (every language) before the next release.
+    /// If this fails, the catalogue shrank: update the count in docs/APP_STORE_CONNECT.md (every language,
+    /// then `python3 tools/check_store_texts.py`) before the next release.
     func testStoreTextSpotCountStaysTrue() throws {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
