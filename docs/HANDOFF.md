@@ -3,6 +3,11 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 19 Dec: WHE-310
+
+The spot page now has a day strip (the plan's days, same hours, from the forecast the search already cached). It's in review. The open question is whether tapping a day should open that day's page; for now it doesn't. The strip hides itself when the page came from an older result than the current one.
+
+## Lead, 19 Dec (resume here)
 ## Lead, 20 Dec (resume here)
 - Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
 - The plan's key gate is the Open-Meteo paid plan (WHE-12) plus the domain (WHE-3), both before the March push. A busy weekend on the free quota would break searches.

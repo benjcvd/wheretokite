@@ -4,9 +4,27 @@ import SwiftUI
 import KiteCore
 
 struct SpotDetailView: View {
-    let rec: SpotRecommendation
-    let day: DayOption
+    /// The searched day's answer, as the results gave it.
+    private let searchedRec: SpotRecommendation
+    private let searchedDay: DayOption
     let profile: RiderProfile
+    /// The spot's grade over the next few days (WHE-310); nil hides the strip.
+    var outlook: (@MainActor () async -> [SpotDayOutlook])?
+    @State private var days: [SpotDayOutlook] = []
+    /// A day tapped in the strip: the page shows that day instead (Ben, 19 Dec).
+    @State private var picked: SpotDayOutlook?
+
+    init(rec: SpotRecommendation, day: DayOption, profile: RiderProfile,
+         outlook: (@MainActor () async -> [SpotDayOutlook])? = nil) {
+        searchedRec = rec
+        searchedDay = day
+        self.profile = profile
+        self.outlook = outlook
+    }
+
+    /// What the page shows: the tapped day, else the searched one.
+    private var rec: SpotRecommendation { picked?.recommendation ?? searchedRec }
+    private var day: DayOption { picked.map { DayOption.with(id: $0.day) } ?? searchedDay }
     @State private var showScoreInfo = false
     @State private var showReport = false
     /// Kite whose range the wind chart shows (nil = the suggested kite).
@@ -22,9 +40,11 @@ struct SpotDetailView: View {
     }
 
     var body: some View {
+        // The strip sits at the bottom: tapping a day scrolls back up to that day's hero.
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                hero
+                hero.id("top")
                 if let storm = rec.stormLabel {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
@@ -71,6 +91,13 @@ struct SpotDetailView: View {
                 chart
                 hourly
                 beforeYouGo
+                // Bottom of the page, above the report link (Ben, 20 Dec).
+                if days.count > 1 { SpotDayStrip(days: days, shown: day.id) { d in
+                    withAnimation(.snappy) {
+                        picked = d.day == searchedDay.id ? nil : d
+                        proxy.scrollTo("top", anchor: .top)   // the day shows from its hero
+                    }
+                } }
 
                 // Curation notes are internal; only the rider's own notes on their own spots show.
                 if rec.spot.isUserSpot {
@@ -87,6 +114,7 @@ struct SpotDetailView: View {
             .padding(.horizontal)
             .padding(.bottom, 24)
         }
+        }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(rec.spot.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -95,6 +123,7 @@ struct SpotDetailView: View {
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
         .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
+        .task(id: searchedRec.finalScore) { if let outlook { days = await outlook() } }
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -1218,5 +1247,75 @@ private struct WindFitLegend: View {
                 Text(f == .noGo ? noGoLabel : f.label)
             }
         }
+    }
+}
+
+/// The spot over the next few days, same session hours (WHE-310): one cell per day with the
+/// verdict colour, the grade and the wind in the best window. The day on screen is outlined;
+/// tapping another day shows it.
+struct SpotDayStrip: View {
+    let days: [SpotDayOutlook]
+    let shown: String
+    let pick: (SpotDayOutlook) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Next days, same hours").font(.subheadline.weight(.semibold))
+            HStack(spacing: 6) {
+                ForEach(days) { d in
+                    Button { pick(d) } label: { cell(d) }
+                        .buttonStyle(.plain)
+                        .disabled(d.recommendation == nil)
+                        .accessibilityAddTraits(d.day == shown ? .isSelected : [])
+                        .accessibilityIdentifier("dayStrip-\(d.day)")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("dayStrip")
+    }
+
+    private func cell(_ d: SpotDayOutlook) -> some View {
+        let label = DayOption.with(id: d.day).shortLabel
+        let color = d.recommendation.map { $0.kiteVerdict.color } ?? .secondary
+        return VStack(spacing: 4) {
+            Text(label).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            if let r = d.recommendation {
+                Text("\(r.finalScore)")
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 28)
+                    .background(color, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                Text(r.windRange ?? r.peakWindLabel)
+                    .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+            } else {
+                Text(verbatim: "–").font(.headline).frame(maxWidth: .infinity, minHeight: 28)
+                Text("No forecast").font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+            }
+        }
+        .padding(6)
+        .frame(maxWidth: .infinity)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay {
+            if d.day == shown {
+                RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 2)
+            }
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibility(d, label: label))
+    }
+
+    private func accessibility(_ d: SpotDayOutlook, label: String) -> String {
+        guard let r = d.recommendation else { return "\(label): " + String(localized: "No forecast") }
+        return "\(label): \(Vocab.verdict(r)), \(r.finalScore), \(r.windRange ?? r.peakWindLabel)"
+    }
+}
+
+extension SpotRecommendation {
+    /// "9 kn": the strongest mean wind in the session, for a day with no ridable window.
+    var peakWindLabel: String {
+        guard let kn = hours.map(\.wind.speedKn).max() else { return "–" }
+        return "\(Int(kn.rounded())) kn"
     }
 }

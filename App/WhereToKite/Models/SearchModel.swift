@@ -235,6 +235,30 @@ final class SearchModel {
         #endif
     }
 
+    /// The scoring profile `result` was graded with: the spot page's day strip grades the same way.
+    private var resultProfile: RiderProfile?
+
+    /// The days of a spot page's strip (WHE-310): the plan's forecast days from today, or from
+    /// the searched day when it isn't among them (a past day pinned for tests).
+    static func stripDays(searched: String, count: Int, today: String = DayOption.today.id) -> [String] {
+        let start = searched < today ? DayOption.with(id: searched).date : Calendar.current.startOfDay(for: Date())
+        return (0..<max(1, count)).compactMap {
+            Calendar.current.date(byAdding: .day, value: $0, to: start).map(DayOption.formatter.string(from:))
+        }
+    }
+
+    /// `rec`'s grade on each strip day, from the forecast the search already cached (WHE-310).
+    /// Empty when `rec` isn't from the current result (an older copy kept on screen).
+    func outlook(for rec: SpotRecommendation, days count: Int) async -> [SpotDayOutlook] {
+        guard let result, let profile = resultProfile,
+              let current = result.recommendations.first(where: { $0.spot.id == rec.spot.id }) else { return [] }
+        let req = result.request
+        let days = Self.stripDays(searched: req.day, count: count)
+        guard days.contains(req.day) else { return [] }
+        return await recommender.outlook(for: current, request: req, days: days, profile: profile,
+                                         today: DayOption.today.id)
+    }
+
     /// When nothing is good on the searched day: the next day (within `lookaheadDays`) that is.
     private(set) var nextWindow: (day: String, recommendation: SpotRecommendation)?
 
@@ -307,6 +331,7 @@ final class SearchModel {
             try Task.checkCancellation()
             guard isLatest else { return }
             self.result = result
+            self.resultProfile = profile
             self.resultStart = start
             self.nextWindow = next
             finishedAt = Date()
