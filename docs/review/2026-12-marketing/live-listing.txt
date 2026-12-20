@@ -1,0 +1,168 @@
+===== store gb (fetched 2026-12-10 from itunes.apple.com/lookup?id=6826693245)
+name: Where To Kite | version 1.3 | ratings 0
+
+Where should you kite today? WhereToKite answers in one search.
+
+Set your start point, how long you're willing to drive, the day and your session (morning, afternoon, evening or your own hours). WhereToKite checks the forecast at every well-known kite spot in reach and gives you a ranked list, with the best two-hour window at each spot. Up to three hours' drive and two days ahead.
+
+MATCHED TO YOU AND YOUR KITES
+Enter your weight, your level and the kites in your quiver once. Each hour is scored on what matters on the water:
+• Wind strength: does it fit one of your kites, for a chill or an intense session?
+• Steady wind: gusts compared with the mean wind.
+• Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
+
+THE SPOTS
+More than 600 famous kitesurf spots. Each beach's direction is measured from map data and checked, so onshore, side-shore and offshore are told apart. Spots that only work at a certain tide get the tide forecast. Seasonal bans and summer bathing zones are taken into account.
+
+SAFETY FIRST
+Thunderstorms, darkness and banned hours score zero. A confidence rating tells you how far the weather models agree for your day.
+
+ALSO
+• Real drive times from Apple Maps.
+• An hourly wind and gust chart for every spot, and directions in one tap.
+• Add your own secret spot: it gets ranked like the others.
+
+NO ACCOUNT, NO TRACKING
+Your profile and your own spots stay on your phone. No ads.
+
+Scores are estimates from weather forecasts, not safety advice. Always check the conditions and local rules on site, and ride at your own risk.
+
+Weather data by Open-Meteo.com. Spots © OpenStreetMap contributors.
+
+WHAT S NEW:
+Your spots, your way.
+• Favourites: star a spot and see all your favourites in their own tab.
+• Before you go: a short box on the spot page with level, hazards and winds to avoid (Catalonia and Leucate first, more coming).
+• The spot map shows the wind directions the spot works in, and the water follows the real shore.
+• Gusts in the headline, in orange when they're too strong for your kite.
+• "Wind vs your kite" is back above the hour list, and each hour gets a dot: green good, orange marginal, red no go.
+• Coves and spits are taken into account: some cross winds become rideable, some become dangerous.
+• Directions with Waze.
+• Safer when a check fails: if the weather models can't be compared, no spot shows a full Go.
+
+===== store es (fetched 2026-12-10 from itunes.apple.com/lookup?id=6826693245)
+name: Where To Kite | version 1.3 | ratings 0
+
+¿Dónde navego hoy? WhereToKite te lo dice en una sola búsqueda.
+
+Elige tu punto de salida, cuánto estás dispuesto a conducir, el día y tu sesión (temprano, tarde, atardecer o tus propias horas). WhereToKite consulta la previsión en cada spot de kite conocido a tu alcance y te da una lista ordenada, con la mejor ventana de dos horas en cada spot. Hasta tres horas de trayecto y cuatro días vista.
+
+ADAPTADO A TI Y A TUS COMETAS
+Indica una vez tu peso, tu nivel y las cometas que tienes. Cada hora se puntúa según lo que importa en el agua:
+• Fuerza del viento: ¿encaja con alguna de tus cometas, para una sesión tranquila o intensa?
+• Viento estable: las rachas comparadas con el viento medio.
+• Dirección: el viento frente a la orientación de cada playa. El side-onshore es lo mejor; el offshore puntúa cero.
+
+LOS SPOTS
+Más de 600 spots de kitesurf famosos. La orientación de cada playa se mide a partir de datos de mapas y se comprueba, para distinguir onshore, side-shore y offshore. Los spots que solo funcionan con cierta marea tienen la previsión de mareas. Se tienen en cuenta las prohibiciones de temporada y las zonas de baño de verano.
+
+LA SEGURIDAD PRIMERO
+Las tormentas, la noche y las horas prohibidas puntúan cero. Un indicador de fiabilidad te dice cuánto coinciden los modelos meteorológicos para tu día.
+
+ADEMÁS
+• Tiempos de trayecto reales de Apple Maps.
+• Un gráfico de viento y rachas hora a hora para cada spot, y cómo llegar en un toque.
+• Añade tu spot secreto: se clasifica igual que los demás.
+
+SIN CUENTA, SIN RASTREO
+Tu perfil y tus spots se quedan en tu teléfono. Sin anuncios.
+
+Las puntuaciones son estimaciones a partir de previsiones meteorológicas, no consejos de seguridad. Comprueba siempre las condiciones y las normas locales en el spot, y navega bajo tu propia responsabilidad.
+
+Datos meteorológicos de Open-Meteo.com. Spots © colaboradores de OpenStreetMap.
+
+WHAT S NEW:
+Tus spots, a tu manera.
+• Favoritos: marca un spot con una estrella y ve todos tus favoritos en su pestaña.
+• Antes de ir: un recuadro en la página del spot con el nivel, los peligros y los vientos a evitar (primero Cataluña y Leucate, pronto más).
+• El mapa del spot muestra las direcciones de viento que funcionan, y el agua sigue la costa real.
+• Las rachas en el titular, en naranja cuando son demasiado fuertes para tu cometa.
+• «Viento frente a tu cometa» vuelve encima de las horas, y cada hora tiene un punto: verde bien, naranja justo, rojo no.
+• Calas y puntas cuentan: algunos vientos cruzados se vuelven navegables, otros peligrosos.
+• Ruta con Waze.
+• Más seguro si falla una comprobación: si no se pueden comparar los modelos, ningún spot muestra un Go completo.
+
+===== store fr (fetched 2026-12-10 from itunes.apple.com/lookup?id=6826693245)
+name: Where To Kite | version 1.3 | ratings 0
+
+On ride où aujourd'hui ? WhereToKite te répond en une seule recherche.
+
+Choisis ton point de départ, le temps de route que tu acceptes, le jour et ta session (matin, après-midi, soir ou tes propres heures). WhereToKite consulte la prévision sur chaque spot de kite connu à ta portée et te donne un classement, avec le meilleur créneau de deux heures sur chaque spot. Jusqu'à trois heures de route et quatre jours à l'avance.
+
+ADAPTÉ À TOI ET À TES AILES
+Indique une fois ton poids, ton niveau et les ailes de ton quiver. Chaque heure est notée sur ce qui compte sur l'eau :
+• Force du vent : convient-elle à une de tes ailes, pour une session tranquille ou engagée ?
+• Vent régulier : les rafales comparées au vent moyen.
+• Direction : le vent face à l'orientation de chaque plage. Le side-on est idéal, l'offshore vaut zéro.
+
+LES SPOTS
+Plus de 600 spots de kitesurf. L'orientation de chaque plage est mesurée à partir de données cartographiques et vérifiée, pour distinguer onshore, side-shore et offshore. Les spots qui ne marchent qu'à une certaine marée ont la prévision des marées. Les interdictions saisonnières et les zones de baignade d'été sont prises en compte.
+
+LA SÉCURITÉ D'ABORD
+Les orages, la nuit et les heures interdites valent zéro. Un indice de confiance te dit à quel point les modèles météo s'accordent pour ton jour.
+
+AUSSI
+• De vrais temps de trajet avec Apple Plans.
+• Un graphique du vent et des rafales heure par heure pour chaque spot, et l'itinéraire en un geste.
+• Ajoute ton spot secret : il est classé comme les autres.
+
+PAS DE COMPTE, PAS DE PISTAGE
+Ton profil et tes spots restent sur ton téléphone. Pas de pub.
+
+Les notes sont des estimations à partir de prévisions météo, pas des conseils de sécurité. Vérifie toujours les conditions et les règles locales sur place, et navigue à tes risques.
+
+Données météo Open-Meteo.com. Spots © contributeurs OpenStreetMap.
+
+WHAT S NEW:
+Tes spots, à ta façon.
+• Favoris : mets une étoile sur un spot et retrouve tous tes favoris dans leur onglet.
+• Avant d'y aller : un encadré sur la page du spot avec le niveau, les dangers et les vents à éviter (Catalogne et Leucate d'abord, la suite arrive).
+• La carte du spot montre les directions de vent qui marchent, et l'eau suit le vrai rivage.
+• Les rafales dans le titre, en orange quand elles sont trop fortes pour ton aile.
+• « Le vent face à ton aile » revient au-dessus des heures, et chaque heure a sa pastille : vert bon, orange limite, rouge non.
+• Criques et pointes prises en compte : certains vents de travers deviennent navigables, d'autres dangereux.
+• Itinéraire avec Waze..
+• Plus sûr quand une vérification échoue : si les modèles météo ne peuvent pas être comparés, aucun spot n'affiche un Go complet.
+
+===== store pt (fetched 2026-12-10 from itunes.apple.com/lookup?id=6826693245)
+name: Where To Kite | version 1.3 | ratings 0
+
+Where should you kite today? WhereToKite answers in one search.
+
+Set your start point, how long you're willing to drive, the day and your session (morning, afternoon, evening or your own hours). WhereToKite checks the forecast at every well-known kite spot in reach and gives you a ranked list, with the best two-hour window at each spot. Up to three hours' drive and two days ahead.
+
+MATCHED TO YOU AND YOUR KITES
+Enter your weight, your level and the kites in your quiver once. Each hour is scored on what matters on the water:
+• Wind strength: does it fit one of your kites, for a chill or an intense session?
+• Steady wind: gusts compared with the mean wind.
+• Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
+
+THE SPOTS
+More than 600 famous kitesurf spots. Each beach's direction is measured from map data and checked, so onshore, side-shore and offshore are told apart. Spots that only work at a certain tide get the tide forecast. Seasonal bans and summer bathing zones are taken into account.
+
+SAFETY FIRST
+Thunderstorms, darkness and banned hours score zero. A confidence rating tells you how far the weather models agree for your day.
+
+ALSO
+• Real drive times from Apple Maps.
+• An hourly wind and gust chart for every spot, and directions in one tap.
+• Add your own secret spot: it gets ranked like the others.
+
+NO ACCOUNT, NO TRACKING
+Your profile and your own spots stay on your phone. No ads.
+
+Scores are estimates from weather forecasts, not safety advice. Always check the conditions and local rules on site, and ride at your own risk.
+
+Weather data by Open-Meteo.com. Spots © OpenStreetMap contributors.
+
+WHAT S NEW:
+Seus spots, do seu jeito.
+• Favoritos: marque um spot com estrela e veja todos os seus favoritos na própria aba.
+• Antes de ir: um quadro na página do spot com nível, perigos e ventos a evitar (primeiro Catalunha e Leucate, mais em breve).
+• O mapa do spot mostra as direções de vento que funcionam, e a água segue a costa real.
+• Rajadas no destaque, em laranja quando fortes demais para o seu kite.
+• "O vento e o seu kite" volta acima das horas, e cada hora ganha um ponto: verde bom, laranja no limite, vermelho não.
+• Enseadas e pontais contam: alguns ventos cruzados ficam velejáveis, outros perigosos.
+• Rotas com Waze.
+• Mais seguro quando uma verificação falha: se os modelos não puderem ser comparados, nenhum spot mostra Go completo.
+

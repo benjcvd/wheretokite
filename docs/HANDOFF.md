@@ -5,6 +5,15 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 
 ## Product, 20 Dec: WHE-142 waves and temperatures (study, review)
 - Study in docs/WAVES_TEMPS_STUDY.md: one row on the spot page only (air, water, waves or swell over the best window), fetched for that single spot when the page opens, so search cost stays the same. Not scored. Needs the Worker allowlist extended and deployed before the app ships it. Waiting on Ben's 4 answers in section 5.
+## Lead, 20 Dec (resume here)
+- Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
+- The plan's key gate is the Open-Meteo paid plan (WHE-12) plus the domain (WHE-3), both before the March push. A busy weekend on the free quota would break searches.
+
+## Lead, 19 Dec
+- main is 6 commits ahead of origin and nothing is pushed: 1.3.2 handoff notes, the WHE-321 sea-pin fix, and the private.coffee Overpass fallback. Push only after Ben's OK. Before that push, build the full catalogue locally: pin moves change about 30% of positions, so the CI catalogue build would time out.
+- Overpass, 17 Dec: overpass-api.de refused connections and mail.ru returned 504, so private.coffee was added as a third endpoint (`OVERPASS_ENDPOINTS`). Workstreams were told to merge main to get it.
+- WHE-3 (domain) parked on 19 Dec, at Ben's question: still relevant but not urgent, since the scan already serves 7 countries. Unpark it at launch or when Open-Meteo calls near 10,000 a day, with WHE-12.
+- Lead cards: none open. WHE-317 (Pro offer) is waiting on Ben.
 
 ## Lead, 17 Dec
 - WHE-321: the build now pulls pins that sit in the sea (within 300 m) to 30 m inland (`pull_ashore` in `tools/build_spots.py`), with guards against piers and rocks. Spain and France: 94 of 302 pins moved, with no facing or Apple-check changes. The commits are local on main and wait for Ben's OK. Before pushing, build the full catalogue locally: about 30% of pins get new positions, so the CI build would hit its 2 h limit.
