@@ -30,13 +30,14 @@ struct Entitlements: Equatable {
     /// Free since 16 Nov 2026 (Ben: every active spot is free); kept as a switch, and the
     /// tier stays in the data, in case a later plan wants it back.
     var proSpots: Bool = true
-    /// "Next good window": when the searched day is poor, the next day in the week that works.
+    /// "Next good window": when the searched day is poor, the next day that works, within
+    /// `forecastDays`. Free since 20 Dec 2026 (Ben, WHE-311): free looks 4 days ahead, Pro 7.
     var nextWindow: Bool = false
     /// Grade on one forecast model instead of the tested mix (WHE-240).
     var pickModel: Bool = false
 
     static let free = Entitlements(maxDriveMinutes: 180, forecastDays: 4, maxUserSpots: 1, maxResults: 5,
-                                   scoreWeights: false, advancedSpotSettings: true)
+                                   scoreWeights: false, advancedSpotSettings: true, nextWindow: true)
     static let pro = Entitlements(maxDriveMinutes: nil, forecastDays: 7, maxUserSpots: nil, maxResults: nil,
                                   scoreWeights: true, advancedSpotSettings: true, nextWindow: true, pickModel: true)
 }
@@ -136,7 +137,6 @@ struct ProSheet: View {
     private let features: [(String, String, String)] = [
         ("bell.badge.fill", String(localized: "It's on alerts"), String(localized: "A notification when your spots light up for your kites (coming with Pro).")),
         ("calendar", String(localized: "7-day planning"), String(localized: "The whole week, not just the next four days.")),
-        ("calendar.badge.clock", String(localized: "Next good window"), String(localized: "When today is flat, the next day this week that works, and where.")),
         ("car.fill", String(localized: "Drives up to 10 h"), String(localized: "Weekend trips, not just the local spots (3\u{00A0}h free).")),
         ("list.number", String(localized: "Every spot"), String(localized: "The full ranking and map (top 5 free).")),
         ("mappin.and.ellipse", String(localized: "Unlimited own spots"), String(localized: "Add all your secret spots (1 free).")),

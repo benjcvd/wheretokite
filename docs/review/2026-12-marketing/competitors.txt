@@ -1,0 +1,22 @@
+Windy.com: Weather & Radar               | sub=['Share routes, layers and alerts with your team'] | 13754 ratings 4.8 | Free | shots 10 | langs 14 | v 2026-12-08
+    A UNIQUE WEATHER FORECAST VISUALISATION While most weather forecasting apps rely solely on free global models, Windy has gone a step further by investing heavil
+WindguruSpot                             | sub=['Weather, surf, tides & radar'] | 6 ratings 2 | Free | shots 2 | langs 1 | v 2016-05-31
+    Application shows the actual data from the windguru station located on Sicily on the kiters lagoon. The data are minimum, maximum and average wind speed in last
+Windfinder: Wind & Weather map           | sub=['Tides, waves & storm forecast'] | 6733 ratings 4.8 | Free | shots 10 | langs 7 | v 2026-11-26
+    Detailed wind and weather forecasts for your location.  See wind, waves, tides and weather reports and current wind measurements for your own weather prediction
+GoSalty – Kite, Wind & Spots             | sub=['Kite events & competitions'] | 0 ratings 0 | Free | shots 7 | langs 1 | v 2026-07-15
+    GoSalty is the kitesurf playbook that tells you when to go, where to launch and which kite to rig – in one clear daily view, powered by an AI spot agent.  Stop 
+FALA: Kite Spots & Wind                  | sub=['Forecast, widgets, best months'] | 0 ratings 0 | Free | shots 10 | langs 2 | v 2026-12-09
+    Find where to kite, when it blows, and which of your kites to pump up.  FALA is a travel guide for kitesurfers: a map of kite spots around the world, live wind 
+Windfinder Pro: Wind & Weather           | sub=['Tides, waves & storm forecast'] | 3131 ratings 4.8 | £12.99 | shots 10 | langs 7 | v 2026-11-26
+    Detailed wind and weather forecasts and weather information for your location.  See wind, waves, tides and weather reports and current wind measurements for you
+DUOTONE Wing Academy                     | sub=['Improve your kite skills!'] | 118 ratings 4.8 | Free | shots 8 | langs 1 | v 2026-10-12
+    The DUOTONE Academy App  A unique all-in-one tool to improve your Wing Foil skills in no time!  The Duotone Academy App is designed for aspiring Wing Foilers wa
+WindHub: marine weather & map            | sub=['Weather'] | 71 ratings 4.3 | Free | shots 7 | langs 9 | v 2026-12-01
+    Welcome on board to the WindHub app! Built for mariners by mariners, it displays necessary weather and marine info in a neat and simple way. The detailed map wi
+Pipa Combate Kite Simulator 3D           | sub=['Motel Shop Manager Game mobile'] | 7 ratings 4.7 | Free | shots 4 | langs 1 | v 2023-12-11
+    Take a high-flying kite journey with "Kite Game," an exhilarating and graphically stunning gaming experience that will transport you to a magical realm filled w
+Pipa Combate Kite Simulator 3D           | sub=['Motel Shop Manager Game mobile'] | 7 ratings 4.7 | Free | shots 4 | langs 1 | v 2023-12-11
+    Take a high-flying kite journey with "Kite Game," an exhilarating and graphically stunning gaming experience that will transport you to a magical realm filled w
+Spot-Go: Kite Wind & Lessons             | sub=['View & Share Trip Itineraries'] | 0 ratings 0 | Free | shots 5 | langs 1 | v 2026-12-03
+    Is it GO right now? Spot answers with live wind and fresh videos from the beach, then books your lesson.  Live on Bulabog Beach in Boracay, Philippines, and in 
