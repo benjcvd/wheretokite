@@ -752,4 +752,4 @@ A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hint
 
 ## Product, 19 Dec: a shore for every side (WHE-544)
 
-Each further side of a two-sided spot now carries its own `shore` and, 20 m+ from the pin, a `launch` point; the map draws that side's water from there. Ragged coasts keep up to 28 shore points. `MapWind.rayStart` judges the pin's side from both segments when the nearest shore point is a corner: El Trabucador's bay side was lighting a narrow fan from the wrong spot. 10 of 909 maps change (3 wedges become real shores). Phones see it only after the catalogue is rebuilt on main; a full local build hung on uncached Overpass island lookups, so only Spain was rebuilt here.
+Two-sided spots (sandbars, spits) draw a plain half disc per side: per-side OSM shores were tried and dropped after Ben saw El Trabucador on his phone (marsh zigzags vs a straight bay edge). Kept: a corner fix in `MapWind.rayStart` that gives Imperia, Los Nietos and Calonge their real shore.
