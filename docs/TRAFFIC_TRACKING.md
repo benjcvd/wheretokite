@@ -4,6 +4,35 @@ Proposal only: nothing is built or deployed yet. Goal: every Monday, one page te
 many people saw the app, installed it, came back and searched, so you can judge each marketing
 push. Rules kept: no third-party SDK, no account, no identifier of a rider or a phone.
 
+## 0. Your pick: Apple's analytics + campaign links (how to use it)
+
+You chose option 1 on 21 Dec. Nothing to build; this is where to look.
+
+**Where**: [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → Apps → WhereToKite →
+**Analytics** tab (also in the App Store Connect iPhone app, under Trends). Set the date range at
+the top right to "Last 7 days" and compare with the previous period.
+
+**Monday routine (5 minutes)**, write down 5 numbers each week:
+
+| What | Where in Analytics | Tells you |
+|---|---|---|
+| Impressions (unique) | Overview | How many saw the icon in the store |
+| Product page views (unique) | Overview | How many opened the page |
+| Conversion rate | Overview | Is the page convincing (screenshots, texts) |
+| First-time downloads, by source and by campaign | Acquisition (Sources, Campaigns) | Which channel brings riders |
+| Active devices, sessions, retention day 7 | Usage / Retention | Do they come back (sample only) |
+
+**Campaign links**: in Analytics → Acquisition → Campaigns, use **Generate campaign link**, type a
+name per channel (e.g. `ig-dec`, `forum-kiteforum`, `flyer-castelldefels`) and use that link
+instead of the plain App Store link. It looks like
+`https://apps.apple.com/app/apple-store/id<app id>?pt=<your provider token>&ct=ig-dec&mt=8`.
+Downloads from it appear under that campaign name the next day or two. For a flyer, make a QR
+code from the link.
+
+**Limits**: figures arrive 1 to 2 days late, counts under 5 are hidden, and usage/retention
+only cover riders who share analytics with developers. If you later want real weekly riders
+and searches, option 2 below is still open.
+
 ## 1. What you get today for free, with no work
 
 **App Store Connect → Analytics** (Apple's data, already collected, nothing to declare):
