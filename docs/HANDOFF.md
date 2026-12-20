@@ -3,6 +3,12 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Lead, 19 Dec (resume here)
+- main is 6 commits ahead of origin and nothing is pushed: 1.3.2 handoff notes, the WHE-321 sea-pin fix, and the private.coffee Overpass fallback. Push only after Ben's OK. Before that push, build the full catalogue locally: pin moves change about 30% of positions, so the CI catalogue build would time out.
+- Overpass, 17 Dec: overpass-api.de refused connections and mail.ru returned 504, so private.coffee was added as a third endpoint (`OVERPASS_ENDPOINTS`). Workstreams were told to merge main to get it.
+- WHE-3 (domain) parked on 19 Dec, at Ben's question: still relevant but not urgent, since the scan already serves 7 countries. Unpark it at launch or when Open-Meteo calls near 10,000 a day, with WHE-12.
+- Lead cards: none open. WHE-317 (Pro offer) is waiting on Ben.
+
 ## Lead, 17 Dec
 - WHE-321: the build now pulls pins that sit in the sea (within 300 m) to 30 m inland (`pull_ashore` in `tools/build_spots.py`), with guards against piers and rocks. Spain and France: 94 of 302 pins moved, with no facing or Apple-check changes. The commits are local on main and wait for Ben's OK. Before pushing, build the full catalogue locally: about 30% of pins get new positions, so the CI build would hit its 2 h limit.
 - Gotcha: when Overpass is overloaded it sometimes returns an empty answer with no error remark, and the build caches it (Valdoviño's beach lookup; deleted). A beach length that disappears after a rebuild is usually this.
@@ -753,3 +759,6 @@ A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hint
 ## Product, 20 Dec: German and Dutch (WHE-144)
 
 The app ships `de` and `nl` alongside es, fr and pt-BR (informal du / je, kite jargon kept in English, compass in local letters: O for east, Z for south in Dutch). Translations were made by Claude with no native review yet, so the card is in review. Store texts are in sections 3e and 3f of the App Store doc; Me → Language reads them from the bundle with no code change.
+## Product, 20 Dec: VoiceOver audio graph for the wind chart (WHE-149)
+
+The spot page's wind chart now carries a chart descriptor, so VoiceOver reads a one-line summary, speaks each bar (wind, gusts, fit for the kite shown) and offers Play audio graph from the rotor. No visual change. Waiting on Ben to try it with VoiceOver on his phone.
