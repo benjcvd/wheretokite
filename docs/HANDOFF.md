@@ -3,6 +3,10 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 20 Dec: WHE-557 free Go alerts (review)
+- Built entirely on the phone: iOS background refresh reruns the rider's last search for today (before the session) and tomorrow and posts a local notification for the best Go, once a day. Chosen over server push because it needs no APNs key, no account, no scoring port to TypeScript, sends nothing new off the phone, and its forecasts come from the scan cache (no extra Open-Meteo calls). Cost: iOS decides when it runs, and a force-quit app gets no checks. Ben must OK that trade-off.
+- Gotcha: the app now has an Info.plist (background keys). Its version keys point at $(MARKETING_VERSION): without that, xcodegen writes 1.0 and it wins.
+
 ## Product, 20 Dec (WHE-551)
 - Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.
 ## Product, 19 Dec: WHE-310
