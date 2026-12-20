@@ -1,7 +1,6 @@
 // WhereToKite API (Cloudflare Worker). See ../README.md.
 
 import { DEFAULT_CATALOG_URL, handleCatalog } from "./catalog";
-import { type ConfigEnv, handleConfig } from "./config";
 import { runScheduled, SCAN_MAX_AGE_S, SCAN_READS_PER_REQUEST, ScanReader, type ScanStore } from "./scan";
 import { type Endpoint, handleForecast } from "./forecast";
 import { handleIngest, type IngestKind } from "./ingest";
@@ -10,7 +9,7 @@ import { buildIssue, fileQuotaAlert, fileReportIssue } from "./github";
 import { type PageEnv, privacyPage, supportPage } from "./pages";
 import { ApiError, apiError, type Cache, json, TieredCache } from "./util";
 
-export interface Env extends PageEnv, ConfigEnv {
+export interface Env extends PageEnv {
   /** Paid Open-Meteo key (secret). Unset = free endpoints. */
   OPEN_METEO_API_KEY?: string;
   /** Override the spot catalogue source. */
@@ -147,10 +146,6 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     if (path === "/v1/catalog") {
       if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");
       return await handleCatalog(request, { ...deps, catalogUrl: env.CATALOG_URL });
-    }
-    if (path === "/v1/config") {
-      if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");
-      return handleConfig(env);
     }
     if (path === "/privacy") return privacyPage(env);
     if (path === "/support" || path === "/") return supportPage(env);

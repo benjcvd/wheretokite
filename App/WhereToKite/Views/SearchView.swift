@@ -5,7 +5,6 @@ import KiteCore
 /// The search runs on its own with the remembered options and re-runs whenever a choice changes.
 struct SearchView: View {
     @Environment(ProfileStore.self) private var profiles
-    @Environment(RemoteConfigStore.self) private var remote
     @Environment(UserSpotStore.self) private var userSpots
     @Environment(PlanStore.self) private var plan
     @State private var options = SearchOptions.load()
@@ -59,14 +58,6 @@ struct SearchView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     controls
-                    if let banner = remote.banner {
-                        Label(banner, systemImage: "info.circle.fill")
-                            .font(.subheadline)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(12)
-                            .background(.orange.opacity(0.15), in: .rect(cornerRadius: 12))
-                            .accessibilityIdentifier("remoteBanner")
-                    }
                     if let profile = profiles.profile {
                         ResultsSection(model: model, options: options, profile: profile, zoom: zoom,
                                        open: { id in
