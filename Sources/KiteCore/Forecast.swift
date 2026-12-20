@@ -654,7 +654,8 @@ public struct CachedForecastProvider: ForecastProvider {
     public var prefetchDays = 7
     /// When the fetch fails (no network, server down), entries up to this old stand in for the
     /// missing spots, marked `staleSince` so the app can say "forecast from 3 h ago" (WHE-147).
-    public var offlineMaxAge: TimeInterval = 24 * 3600
+    /// 3 h: older than that the forecast isn't reliable and the search fails instead (Ben).
+    public var offlineMaxAge: TimeInterval = 3 * 3600
 
     public init(upstream: ForecastProvider, directory: URL = CachedForecastProvider.defaultDirectory,
                 ttl: TimeInterval = 2 * 3600) {

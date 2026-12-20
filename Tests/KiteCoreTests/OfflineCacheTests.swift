@@ -129,4 +129,10 @@ final class OfflineCacheTests: XCTestCase {
         XCTAssertEqual(offline.recommendations.count, 1)
         XCTAssertEqual(offline.stats.forecastMissing, 0)
     }
+
+    /// Ben: past 3 h offline the forecast isn't reliable, the search fails.
+    func testOldCopiesServeForThreeHoursAtMost() {
+        let c = CachedForecastProvider(upstream: Upstream(), directory: tempDir())
+        XCTAssertEqual(c.offlineMaxAge, 3 * 3600)
+    }
 }
