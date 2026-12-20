@@ -652,6 +652,10 @@ public struct CachedForecastProvider: ForecastProvider {
     public var ttl: TimeInterval
     /// Days fetched together on a miss for today or a later day (the day itself included).
     public var prefetchDays = 7
+    /// When the fetch fails (no network, server down), entries up to this old stand in for the
+    /// missing spots, marked `staleSince` so the app can say "forecast from 3 h ago" (WHE-147).
+    /// 3 h: older than that the forecast isn't reliable and the search fails instead (Ben).
+    public var offlineMaxAge: TimeInterval = 3 * 3600
 
     public init(upstream: ForecastProvider, directory: URL = CachedForecastProvider.defaultDirectory,
                 ttl: TimeInterval = 2 * 3600) {
@@ -687,12 +691,31 @@ public struct CachedForecastProvider: ForecastProvider {
         return cached(file(for: spot, day: day, waves: true))
     }
 
-    private func cached(_ file: URL) -> DayForecast? {
+    private func cached(_ file: URL, maxAge: TimeInterval? = nil) -> DayForecast? {
         guard let data = try? Data(contentsOf: file),
               let entry = try? JSONDecoder().decode(Entry.self, from: data),
-              (0..<ttl).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
+              (0..<(maxAge ?? ttl)).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
               entry.forecast.hours.allSatisfy(\.isPlausible) else { return nil }
-        return entry.forecast
+        var forecast = entry.forecast
+        forecast.staleSince = maxAge == nil ? nil : entry.fetchedAt
+        return forecast
+    }
+
+    /// The newest copy up to `offlineMaxAge` old, marked with when it was fetched.
+    private func stale(_ spot: Spot, day: String, waves: Bool) -> DayForecast? {
+        let files = waves ? [file(for: spot, day: day, waves: true)]
+            : [file(for: spot, day: day, waves: false), file(for: spot, day: day, waves: true)]
+        return files.compactMap { cached($0, maxAge: offlineMaxAge) }
+            .max { ($0.staleSince ?? .distantPast) < ($1.staleSince ?? .distantPast) }
+    }
+
+    /// Failures an old copy can stand in for: no network, a timeout, the server or Open-Meteo
+    /// down. Not a cancelled search, nor a bad day.
+    static func canServeStale(_ error: Error) -> Bool {
+        if error is CancellationError { return false }
+        if let e = error as? URLError { return e.code != .cancelled }
+        if case ForecastError.badResponse = error { return true }
+        return false
     }
 
     /// The days to fetch together with `day`: today and the `prefetchDays - 1` after it for any
@@ -732,7 +755,15 @@ public struct CachedForecastProvider: ForecastProvider {
         guard !missing.isEmpty else { return result }
 
         let fetchDays = Array(Set(window(for: firstDay)).union(days)).sorted()
-        let fresh = try await upstream.forecasts(for: missing, days: fetchDays, waves: waves)
+        let fresh: [String: [String: DayForecast]]
+        do {
+            fresh = try await upstream.forecasts(for: missing, days: fetchDays, waves: waves)
+        } catch where Self.canServeStale(error) {
+            // Offline: old copies for the spots that have one; the rest stay missing. Nothing
+            // at all to show, and the failure stands.
+            guard fillStale(&result, spots: missing, days: days, waves: waves) else { throw error }
+            return result
+        }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         let now = Date()
@@ -745,6 +776,24 @@ public struct CachedForecastProvider: ForecastProvider {
                 }
             }
         }
+        // Some batches failed (service busy): their spots fall back to old copies too.
+        fillStale(&result, spots: missing, days: days, waves: waves)
         return result
+    }
+
+    /// Puts an old copy wherever `result` has no forecast for a spot and day. True if any.
+    @discardableResult
+    private func fillStale(_ result: inout [String: [String: DayForecast]], spots: [Spot], days: [String],
+                           waves: Bool) -> Bool {
+        var served = false
+        for spot in spots {
+            for day in days where result[day]?[spot.id] == nil {
+                if let f = stale(spot, day: day, waves: waves) {
+                    result[day, default: [:]][spot.id] = f
+                    served = true
+                }
+            }
+        }
+        return served
     }
 }

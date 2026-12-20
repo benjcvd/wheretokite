@@ -65,6 +65,8 @@ struct FavoritesView: View {
                 guard phase == .active else { return }
                 if DayOption.isPast(options.day) {
                     options.day = DayOption.today.id
+                } else if model.result?.stats.staleSince != nil {
+                    refresh += 1   // shown offline: try for a fresh forecast (WHE-147)
                 } else if let at = model.finishedAt, Date().timeIntervalSince(at) > 3600 {
                     refresh += 1
                 }
@@ -81,7 +83,10 @@ struct FavoritesView: View {
             }
             .navigationDestination(for: String.self) { id in
                 if let s = spot(id), let profile = profiles.profile {
-                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile)
+                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile,
+                                   outlook: { [model, days = plan.entitlements.forecastDays] in
+                                       await model.outlook(for: s.rec, days: days)
+                                   })
                         .zoomDestination(id, in: zoom)
                 }
             }
@@ -131,6 +136,9 @@ struct FavoritesView: View {
                     Label(error, systemImage: ResultsSection.errorSymbol(model.errorIsLocation))
                         .font(.footnote)
                         .foregroundStyle(.orange)
+                }
+                if let since = result.stats.staleSince {
+                    OfflineNotice(since: since)
                 }
                 ForEach(recs) { rec in
                     Button { open(rec.id) } label: { SpotCard(rec: rec) }

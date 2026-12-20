@@ -570,6 +570,9 @@ public struct DayForecast: Codable, Equatable, Sendable {
     /// The Open-Meteo models requested for these hours (`modelReadings`' keys can only be these),
     /// with the cell each was read on ("ecmwf_ifs" -> "sea"). nil for a single model and in old caches.
     public var modelCells: [String: String]?
+    /// When this copy was fetched. Set only when an old cached copy stands in for a fetch that
+    /// failed (offline on the beach, server down): the app says how old it is (WHE-147).
+    public var staleSince: Date?
 
     public init(day: String, hours: [HourlyWind], utcOffsetSeconds: Int? = nil) {
         self.day = day

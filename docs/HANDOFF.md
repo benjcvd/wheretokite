@@ -5,6 +5,22 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 
 ## Product, 20 Dec (WHE-551)
 - Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.
+## Product, 19 Dec: WHE-310
+
+The spot page now has a day strip (the plan's days, same hours, from the forecast the search already cached). It's in review. The open question is whether tapping a day should open that day's page; for now it doesn't. The strip hides itself when the page came from an older result than the current one.
+
+## Lead, 19 Dec (resume here)
+## Product, 20 Dec: WHE-142 waves tile (review)
+- Ben: nothing that costs extra Open-Meteo calls. So only a Waves tile on the spot page (`SpotRecommendation.waveSummary`, `SeaState.swift`), shown when the search already has wave height (sea spot + flat/wavy choice). Air/water temperature and swell would each need a call per page view: left out. Study kept in docs/WAVES_TEMPS_STUDY.md.
+## Lead, 20 Dec (resume here)
+- Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
+- The plan's key gate is the Open-Meteo paid plan (WHE-12) plus the domain (WHE-3), both before the March push. A busy weekend on the free quota would break searches.
+
+## Lead, 19 Dec
+- main is 6 commits ahead of origin and nothing is pushed: 1.3.2 handoff notes, the WHE-321 sea-pin fix, and the private.coffee Overpass fallback. Push only after Ben's OK. Before that push, build the full catalogue locally: pin moves change about 30% of positions, so the CI catalogue build would time out.
+- Overpass, 17 Dec: overpass-api.de refused connections and mail.ru returned 504, so private.coffee was added as a third endpoint (`OVERPASS_ENDPOINTS`). Workstreams were told to merge main to get it.
+- WHE-3 (domain) parked on 19 Dec, at Ben's question: still relevant but not urgent, since the scan already serves 7 countries. Unpark it at launch or when Open-Meteo calls near 10,000 a day, with WHE-12.
+- Lead cards: none open. WHE-317 (Pro offer) is waiting on Ben.
 
 ## Lead, 17 Dec
 - WHE-321: the build now pulls pins that sit in the sea (within 300 m) to 30 m inland (`pull_ashore` in `tools/build_spots.py`), with guards against piers and rocks. Spain and France: 94 of 302 pins moved, with no facing or Apple-check changes. The commits are local on main and wait for Ben's OK. Before pushing, build the full catalogue locally: about 30% of pins get new positions, so the CI build would hit its 2 h limit.
@@ -752,3 +768,15 @@ The board file got corrupted around 22:43–22:45: several writers saved it at o
 ## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
 
 A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
+
+## Product, 20 Dec: German and Dutch (WHE-144)
+
+The app ships `de` and `nl` alongside es, fr and pt-BR (informal du / je, kite jargon kept in English, compass in local letters: O for east, Z for south in Dutch). Translations were made by Claude with no native review yet, so the card is in review. Store texts are in sections 3e and 3f of the App Store doc; Me → Language reads them from the bundle with no code change.
+## Product, 20 Dec: VoiceOver audio graph for the wind chart (WHE-149)
+
+The spot page's wind chart now carries a chart descriptor, so VoiceOver reads a one-line summary, speaks each bar (wind, gusts, fit for the kite shown) and offers Play audio graph from the rotor. No visual change. Waiting on Ben to try it with VoiceOver on his phone.
+## Product: offline result (2026-12-20, WHE-147)
+With no network the app no longer shows a bare error: the forecast cache serves its last copy of each spot (up to 3 h old; older and the search fails, per Ben), the search still runs on the phone, and an orange "Offline: forecast from 3 h ago" line sits above the results and favourites. Tricky part: the model check reuses the cached forecast, so a Go can still show on old data; Ben is asked on the card whether to cap it. Safety rules are untouched.
+## Product, 20 Dec: remote settings dropped (WHE-145)
+
+A server-set "please update" screen and banner were built (a32fd6d) and then reverted: Ben doesn't want a blocking update screen (bad experience), and a banner alone wasn't worth it. If ever needed again, cherry-pick a32fd6d.

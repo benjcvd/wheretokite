@@ -89,6 +89,8 @@ struct SearchView: View {
                 if DayOption.isPast(options.day) {
                     // Left open past midnight: the selected day is gone from the strip.
                     options.day = DayOption.today.id
+                } else if model.result?.stats.staleSince != nil {
+                    refresh += 1   // shown offline: try for a fresh forecast (WHE-147)
                 } else if let at = model.finishedAt, Date().timeIntervalSince(at) > 3600 {
                     refresh += 1   // an hour-old answer: forecasts may have moved
                 }
@@ -106,7 +108,10 @@ struct SearchView: View {
             }
             .navigationDestination(for: String.self) { id in
                 if let s = spot(id), let profile = profiles.profile {
-                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile)
+                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile,
+                                   outlook: { [model, days = plan.entitlements.forecastDays] in
+                                       await model.outlook(for: s.rec, days: days)
+                                   })
                         .zoomDestination(id, in: zoom)
                 }
             }

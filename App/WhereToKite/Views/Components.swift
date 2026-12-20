@@ -414,3 +414,22 @@ private struct GustLabelStyle: LabelStyle {
         }
     }
 }
+
+/// The search ran on old cached forecasts because the network failed (offline on the beach):
+/// says how old they are, so an old forecast is never read as a fresh one (WHE-147).
+struct OfflineNotice: View {
+    let since: Date
+
+    var body: some View {
+        // Re-read every minute so "3 h ago" doesn't freeze while the screen stays open.
+        TimelineView(.everyMinute) { context in
+            let ago = since.formatted(.relative(presentation: .named, unitsStyle: .abbreviated))
+            Label("Offline: forecast from \(ago). Pull to refresh when you're back online.",
+                  systemImage: "wifi.slash")
+                .font(.footnote)
+                .foregroundStyle(.orange)
+                .id(context.date)
+        }
+        .accessibilityIdentifier("offlineNotice")
+    }
+}

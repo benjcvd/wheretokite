@@ -282,6 +282,115 @@ Dados meteorológicos: Open-Meteo.com. Spots: © colaboradores do OpenStreetMap.
 kitesurf,kite,vento,previsão,praia,maré,rajadas,nós,tempo,flat,lagoa,velejar,kiteboard
 ```
 
+## 3e. Store listing in German
+
+Same steps as [Spanish](#3b-store-listing-in-spanish), with **German** as the language. The
+app itself is in German from this version on. One German page covers Germany, Austria and
+Switzerland.
+
+| Field | Value |
+|---|---|
+| Subtitle (30 max) | `Kitespots passend zum Wind` |
+
+**Promotional text**:
+
+```
+Die Kitespots in deiner Reichweite, sortiert nach der Windvorhersage für den Tag und die Uhrzeit, die du wählst. Europa und Marokko.
+```
+
+**Description**:
+
+```
+WhereToKite zeigt dir, an welchen Kitespots die Bedingungen an einem bestimmten Tag und zu einer bestimmten Uhrzeit am besten sind.
+
+Du gibst deinen Startpunkt, die maximale Fahrzeit, den Tag und deine Session an (morgens, nachmittags, abends oder eigene Uhrzeiten). Die App prüft die Vorhersage an jedem bekannten Kitespot in Reichweite und sortiert sie, mit dem besten Zwei-Stunden-Fenster für jeden Spot. Bis zu drei Stunden Fahrt und vier Tage im Voraus.
+
+PASSEND ZU DIR UND DEINEN KITES
+Du gibst einmal dein Gewicht, dein Level und deine Kites an. Jede Stunde wird bewertet nach:
+• der Windstärke, verglichen mit dem Einsatzbereich deiner Kites;
+• der Gleichmäßigkeit des Windes (Böen im Vergleich zum Mittelwind);
+• der Windrichtung im Verhältnis zur Ausrichtung des Strandes. Side-onshore ist am besten, ablandiger Wind (offshore) bekommt null Punkte.
+
+DIE SPOTS
+Über 600 bekannte Kitespots in Europa und Marokko, von Tarifa bis Sylt und von Leucate bis Dakhla. Die Ausrichtung jedes Strandes wird aus OpenStreetMap-Kartendaten berechnet und geprüft. An Spots, die nur bei bestimmtem Wasserstand funktionieren, fließt die Gezeitenvorhersage ein, ebenso saisonale Verbote und Badezonen im Sommer.
+
+SICHERHEIT ZUERST
+Gewitter, Dunkelheit und Sperrzeiten bekommen null Punkte. Eine Verlässlichkeitsangabe zeigt, wie sehr sich die Wettermodelle für deinen Tag einig sind.
+
+AUSSERDEM
+• Echte Fahrzeiten mit Apple Karten.
+• Stündliches Wind- und Böendiagramm für jeden Spot, Route mit einem Tipp.
+• Füge deinen eigenen Spot hinzu: Er wird wie die anderen bewertet.
+• Stimmt etwas an einem Spot nicht? Melde es in der App; Korrekturen kommen ohne App-Update bei allen an.
+
+KEIN KONTO, KEIN TRACKING
+Dein Profil und deine eigenen Spots bleiben auf deinem iPhone. Keine Werbung.
+
+Die Bewertungen sind Schätzungen auf Basis von Wettervorhersagen und keine Sicherheitsberatung. Prüfe vor Ort immer die Bedingungen und die örtlichen Regeln. Kiten auf eigene Gefahr.
+
+Wetterdaten: Open-Meteo.com. Spots: © OpenStreetMap-Mitwirkende.
+```
+
+**Keywords**:
+
+```
+kitesurfen,kite,wind,vorhersage,strand,gezeiten,böen,knoten,wetter,flachwasser,kiteboarding,spot
+```
+
+## 3f. Store listing in Dutch
+
+Same steps as [Spanish](#3b-store-listing-in-spanish), with **Dutch** as the language. The app
+itself is in Dutch from this version on. One Dutch page covers the Netherlands and Flanders.
+
+| Field | Value |
+|---|---|
+| Subtitle (30 max) | `Kitespots op basis van wind` |
+
+**Promotional text**:
+
+```
+De kitespots binnen je bereik, gerangschikt op de windverwachting voor de dag en het tijdvak dat jij kiest. Europa en Marokko.
+```
+
+**Description**:
+
+```
+WhereToKite laat zien op welke kitespots de omstandigheden het best zijn op een bepaalde dag en een bepaald tijdstip.
+
+Je geeft je vertrekpunt, je maximale reistijd, de dag en je sessie op (ochtend, middag, avond of eigen tijden). De app bekijkt de verwachting op elke bekende kitespot binnen bereik en zet ze op volgorde, met het beste tijdvak van twee uur per spot. Tot drie uur rijden en vier dagen vooruit.
+
+AFGESTEMD OP JOU EN JE KITES
+Je vult één keer je gewicht, je niveau en je kites in. Elk uur krijgt een score op basis van:
+• de windkracht, vergeleken met het bereik van je kites;
+• hoe constant de wind is (vlagen tegenover de gemiddelde wind);
+• de windrichting ten opzichte van de ligging van het strand. Side-onshore is het best, aflandige wind (offshore) scoort nul.
+
+DE SPOTS
+Meer dan 600 bekende kitespots in Europa en Marokko, van Tarifa tot Sylt en van Leucate tot Dakhla. De ligging van elk strand wordt berekend uit kaartgegevens van OpenStreetMap en gecontroleerd. Spots die alleen bij een bepaald getij werken, krijgen de getijdenverwachting mee, net als seizoensverboden en zwemzones in de zomer.
+
+VEILIGHEID VOOROP
+Onweer, duisternis en verboden uren scoren nul. Een betrouwbaarheidsindicatie laat zien hoe goed de weermodellen het eens zijn voor jouw dag.
+
+VERDER
+• Echte reistijden via Apple Kaarten.
+• Een wind- en vlagengrafiek per uur voor elke spot, en de route met één tik.
+• Voeg je eigen geheime spot toe: die wordt net zo gerangschikt als de rest.
+• Klopt er iets niet aan een spot? Meld het in de app; correcties bereiken iedereen zonder update.
+
+GEEN ACCOUNT, GEEN TRACKING
+Je profiel en je eigen spots blijven op je telefoon. Geen advertenties.
+
+Scores zijn schattingen op basis van weersverwachtingen, geen veiligheidsadvies. Controleer ter plekke altijd de omstandigheden en de lokale regels. Kiten is op eigen risico.
+
+Weergegevens: Open-Meteo.com. Spots: © OpenStreetMap-bijdragers.
+```
+
+**Keywords**:
+
+```
+kitesurfen,kite,wind,voorspelling,strand,getij,vlagen,knopen,weer,vlak water,kiteboarden,spot
+```
+
 ## 4. Screenshots
 
 - iPhone only (the app is iPhone-only): **6.9" display, 1320 × 2868 px** (iPhone 16 Pro Max /
