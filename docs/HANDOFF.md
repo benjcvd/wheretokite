@@ -762,3 +762,4 @@ A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hint
 
 ## Product, 19 Dec: nearby launches, study only (WHE-27)
 The old "merge under 2 km" rule would only touch 6 pairs (the build already rejects same-facing launches under 1 km). The real problem is neighbours crowding the results list (Tarifa, The Hague coast). Recommendation: group them on the list at search time, catalogue and ids untouched. Waiting on Ben's pick; see docs/review/whe27-subspots.md.
+20 Dec: Ben picked option 1. Built and installed on his phone (35e226f): launches of the same beach fold under the best result as "+N nearby"; display only, in review.
