@@ -255,7 +255,30 @@ struct SpotDetailView: View {
                         .gridCellColumns(2)
                 }
             }
+            // WHE-142: only when the search already downloaded wave height (flat / wavy
+            // choice, sea spots), so it costs no forecast call. Not in the hourly table.
+            if let waves = rec.waveSummary() {
+                GridRow {
+                    Fact(title: String(localized: "Waves", comment: "Spot page tile: forecast wave height over the best window"),
+                         value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal)
+                        .gridCellColumns(2)
+                        .accessibilityIdentifier("wavesFact")
+                }
+            }
         }
+    }
+
+    /// "0.4–0.8 m · choppy", or "0.6 m · choppy" when the height doesn't change.
+    static func wavesLabel(_ w: WaveSummary) -> String {
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
+        let lo = w.minM.formatted(style), hi = w.maxM.formatted(style)
+        let height = lo == hi ? hi : "\(lo)–\(hi)"
+        let state = switch w.state {
+        case .flat: String(localized: "flat", comment: "Sea state after the wave height on the spot page")
+        case .chop: String(localized: "choppy", comment: "Sea state after the wave height on the spot page")
+        case .waves: String(localized: "wavy", comment: "Sea state after the wave height on the spot page")
+        }
+        return String(localized: "\(height) m · \(state)", comment: "Waves tile: height range, then flat / choppy / wavy")
     }
 
     // MARK: Before you go (WHE-302)
@@ -418,10 +441,20 @@ struct SpotDetailView: View {
             .chartYScale(domain: 0...yMax)
             .chartXAxis {
                 AxisMarks(values: rec.hours.map(\.wind.hour)) { value in
-                    AxisValueLabel { if let h = value.as(Int.self) { Text(verbatim: "\(h)h") } }
+                    AxisValueLabel {
+                        if let h = value.as(Int.self) {
+                            VStack(spacing: 1) {
+                                Text(verbatim: "\(h)h")
+                                if showsWaves {
+                                    Text(verbatim: waveHeight(at: h).map { $0.formatted(.number.precision(.fractionLength(1))) } ?? "–")
+                                        .foregroundStyle(.teal)
+                                }
+                            }
+                        }
+                    }
                 }
             }
-            .frame(height: 190)
+            .frame(height: showsWaves ? 204 : 190)
             // WHE-149: VoiceOver's rotor offers "Chart details" and "Play audio graph" (wind and
             // gusts as rising and falling tones, hour by hour).
             .accessibilityChartDescriptor(WindChartDescriptor(spotName: rec.spot.name, hours: rec.hours,
@@ -447,6 +480,11 @@ struct SpotDetailView: View {
                     Text("Bars: wind (kn) · Dots: gusts", comment: "Wind chart legend when the bars are one model, not an average (WHE-240)")
                 } else {
                     Text("Bars: average wind (kn) · Dots: gusts")
+                }
+                if showsWaves {
+                    Text("Under each hour: waves (m)", comment: "Wind chart legend: the teal number under each hour is the wave height (WHE-142)")
+                        .foregroundStyle(.teal)
+                        .accessibilityIdentifier("wavesLegend")
                 }
                 // Which models the mix averages lives in the ⓘ sheet (WHE-276); the Pro model
                 // choice (WHE-240) sits under the hour table, which stays open.
@@ -535,6 +573,15 @@ struct SpotDetailView: View {
     }
 
     /// Room for the arrow, plus the badge when any hour has one, so the words line up.
+    /// WHE-142: wave height under each hour of the chart, only when the forecast already has it
+    /// (sea spot searched with a flat / wavy choice); it costs no forecast call. Not a table
+    /// column: a sixth column squeezes the direction word out on small iPhones.
+    private var showsWaves: Bool { rec.hours.contains { $0.wind.waveHeightM != nil } }
+
+    private func waveHeight(at hour: Int) -> Double? {
+        rec.hours.first { $0.wind.hour == hour }?.wind.waveHeightM
+    }
+
     private var directionSlot: CGFloat {
         arrowSlot + (rec.hours.contains(where: modelsSplit) ? badgeSlot : 0)
     }
@@ -717,6 +764,10 @@ struct SpotDetailView: View {
                      String(localized: "wind \(speed) knots, gusts \(gust)",
                             comment: "VoiceOver, one hour of wind: average then gusts in knots"),
                      hourDirection(h)]
+        if let w = h.wind.waveHeightM {
+            parts.append(String(localized: "Waves \(w.formatted(.number.precision(.fractionLength(1)))) m",
+                                comment: "VoiceOver: wave height of one hour"))
+        }
         if h.windFit == .rideable, let k = h.kite {
             parts.append(String(localized: "\(k.size.formatted()) m kite"))
         } else if h.windFit != .rideable {
