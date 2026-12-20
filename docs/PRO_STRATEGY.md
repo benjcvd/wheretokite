@@ -91,3 +91,9 @@ alerts and a widget, that's a real bundle. Today it isn't.
 2. Spring: sign 2–3 **partner schools** on spots you know (Barcelona, Leucate) as a test.
 3. Summer: look at the numbers (WHE-551). If 3% support the app, build Pro around planning and
    trips, and keep the supporters' perks.
+
+## 9. Where it stands (21 Dec)
+
+Parked by you, and kept as an open discussion. Focus now: free app and traffic. The idea you liked for
+a future Pro is **one-week trip planning**: rank a region a week out, with the odds that each spot
+works on each day. No supporter screen, ads or limits for now.
