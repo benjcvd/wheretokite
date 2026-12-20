@@ -186,6 +186,9 @@ Lengths checked by script (name and subtitle ≤ 30, keywords ≤ 100, promo ≤
 word from the name or subtitle (Apple combines them). Name, subtitle and keywords change only with
 a submitted version: paste them with 1.3.1. Promotional text can change anytime.
 
+Spot count (WHE-556): every text says "over 900" (913 in the 20 Dec catalogue, 773 of them in Europe
+and Morocco). Keep one rounded figure, rounded down, in every language and on every page.
+
 ### English (U.K.)
 
 | Field | Text |
@@ -194,9 +197,9 @@ a submitted version: paste them with 1.3.1. Promotional text can change anytime.
 | Subtitle (30) | `Kitesurf forecast for your day` |
 | Keywords (100) | `kitesurfing,kiteboarding,gusts,tide,beach,knots,weather,lagoon,flat,tarifa,leucate,dakhla,best,today` |
 
-Promotional text (164):
+Promotional text (146):
 ```
-Tell it where you start, how far you will drive and when you ride. Where To Kite checks the wind at 750+ kite spots in Europe and Morocco and tells you where to go.
+Tell it where you start, how far you will drive and when you ride. Where To Kite checks the wind at over 900 kite spots and tells you where to go.
 ```
 
 Description:
@@ -211,8 +214,8 @@ Enter your weight, level and kites once. Every hour is scored on what matters on
 • Steadiness: gusts against the mean wind.
 • Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
 
-750+ SPOTS IN EUROPE AND MOROCCO
-From Tarifa to Sylt, Leucate to Dakhla. Each beach's direction is measured from map data and checked. Tide-dependent spots get the tide forecast. Seasonal bans and summer bathing zones are built in.
+900+ KITE SPOTS
+Most of them in Europe and Morocco, from Tarifa to Sylt, Leucate to Dakhla. Each beach's direction is measured from map data and checked. Tide-dependent spots get the tide forecast. Seasonal bans and summer bathing zones are built in.
 
 SAFETY FIRST
 Thunderstorms, darkness and banned hours score zero. A confidence rating shows how far the weather models agree for your day.
@@ -240,9 +243,9 @@ Weather data by Open-Meteo.com. Spots © OpenStreetMap contributors.
 | Subtitle (30) | `Previsión kitesurf para tu día` |
 | Keywords (94) | `kite,kiteboard,rachas,marea,playa,nudos,meteo,cometa,tramontana,levante,tarifa,hoy,mejor,dónde` |
 
-Promotional text (158):
+Promotional text (144):
 ```
-Dinos desde dónde sales, cuánto quieres conducir y cuándo navegas. Where To Kite mira el viento en más de 750 spots de Europa y Marruecos y te dice adónde ir.
+Dinos desde dónde sales, cuánto quieres conducir y cuándo navegas. Where To Kite mira el viento en más de 900 spots de kite y te dice adónde ir.
 ```
 
 Description:
@@ -257,8 +260,8 @@ Indica una vez tu peso, tu nivel y tus cometas. Cada hora se puntúa según lo q
 • Regularidad: las rachas frente al viento medio.
 • Dirección: el viento frente a la orientación de cada playa. El side-onshore es lo mejor; el offshore puntúa cero.
 
-MÁS DE 750 SPOTS EN EUROPA Y MARRUECOS
-De Tarifa a Sylt, de Leucate a Dajla. La orientación de cada playa se mide con datos de mapas y se comprueba. Los spots que dependen de la marea tienen la previsión de mareas. Se tienen en cuenta las prohibiciones de temporada y las zonas de baño de verano.
+MÁS DE 900 SPOTS
+La mayoría en Europa y Marruecos, de Tarifa a Sylt, de Leucate a Dajla. La orientación de cada playa se mide con datos de mapas y se comprueba. Los spots que dependen de la marea tienen la previsión de mareas. Se tienen en cuenta las prohibiciones de temporada y las zonas de baño de verano.
 
 LA SEGURIDAD PRIMERO
 Las tormentas, la noche y las horas prohibidas puntúan cero. Un indicador de fiabilidad te dice cuánto coinciden los modelos meteorológicos para tu día.
@@ -286,9 +289,9 @@ Datos meteorológicos de Open-Meteo.com. Spots © colaboradores de OpenStreetMap
 | Subtitle (30) | `Météo kitesurf pour ta session` |
 | Keywords (91) | `kite,kiteboard,prévision,rafales,marée,plage,nœuds,aile,tramontane,mistral,leucate,où,kiter` |
 
-Promotional text (159):
+Promotional text (145):
 ```
-Dis d'où tu pars, combien de route tu acceptes et quand tu rides. Where To Kite regarde le vent sur plus de 750 spots en Europe et au Maroc et te dit où aller.
+Dis d'où tu pars, combien de route tu acceptes et quand tu rides. Where To Kite regarde le vent sur plus de 900 spots de kite et te dit où aller.
 ```
 
 Description:
@@ -303,8 +306,8 @@ Indique une fois ton poids, ton niveau et ton quiver. Chaque heure est notée su
 • Régularité : les rafales comparées au vent moyen.
 • Direction : le vent face à l'orientation de chaque plage. Le side-on est idéal, l'offshore vaut zéro.
 
-PLUS DE 750 SPOTS EN EUROPE ET AU MAROC
-De Tarifa à Sylt, de Leucate à Dakhla. L'orientation de chaque plage est mesurée à partir de données cartographiques, puis vérifiée. Les spots à marée ont la prévision des marées. Les interdictions saisonnières et les zones de baignade d'été sont prises en compte.
+PLUS DE 900 SPOTS
+Pour la plupart en Europe et au Maroc, de Tarifa à Sylt, de Leucate à Dakhla. L'orientation de chaque plage est mesurée à partir de données cartographiques, puis vérifiée. Les spots à marée ont la prévision des marées. Les interdictions saisonnières et les zones de baignade d'été sont prises en compte.
 
 LA SÉCURITÉ D'ABORD
 Les orages, la nuit et les heures interdites valent zéro. Un indice de confiance te dit à quel point les modèles météo s'accordent pour ton jour.
@@ -338,9 +341,9 @@ but have a Portuguese rider read it before pasting (I'm not a native speaker).
 Note: "hoje" is in the subtitle, so drop it from the keywords if you keep that subtitle (frees 5
 characters; add `amanhã`).
 
-Promotional text (159):
+Promotional text (143):
 ```
-Diz de onde partes, quanto queres conduzir e quando vais para a água. O Where To Kite vê o vento em mais de 750 spots na Europa e em Marrocos e diz-te onde ir.
+Diz de onde partes, quanto queres conduzir e quando vais para a água. O Where To Kite vê o vento em mais de 900 spots de kite e diz-te onde ir.
 ```
 
 Description:
@@ -355,8 +358,8 @@ Indica uma vez o teu peso, o teu nível e os teus kites. Cada hora é avaliada p
 • Regularidade: as rajadas comparadas com o vento médio.
 • Direção: o vento face à orientação de cada praia. Side-onshore é o ideal; offshore vale zero.
 
-MAIS DE 750 SPOTS NA EUROPA E EM MARROCOS
-Do Guincho a Tarifa, de Leucate a Dakhla. A orientação de cada praia é medida a partir de dados de mapas e verificada. Os spots que dependem da maré têm a previsão de marés. As proibições sazonais e as zonas balneares de verão são tidas em conta.
+MAIS DE 900 SPOTS
+A maioria na Europa e em Marrocos, do Guincho a Tarifa, de Leucate a Dakhla. A orientação de cada praia é medida a partir de dados de mapas e verificada. Os spots que dependem da maré têm a previsão de marés. As proibições sazonais e as zonas balneares de verão são tidas em conta.
 
 SEGURANÇA PRIMEIRO
 Trovoada, noite e horas proibidas valem zero. Um índice de confiança mostra até que ponto os modelos meteorológicos concordam para o teu dia.

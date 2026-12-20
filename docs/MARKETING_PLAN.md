@@ -77,7 +77,7 @@ None of these needs you to post anything. They make sure the riders we bring in 
 
 | Gate | Status | Card |
 |---|---|---|
-| Store texts fixed: localised subtitles, new name and keywords, correct facts (4 days, 750+ spots, Europe and Morocco) | Texts ready in the audit, to paste with the next version | WHE-330 |
+| Store texts fixed: localised subtitles, new name and keywords, correct facts (4 days, over 900 spots, mostly Europe and Morocco) | Texts ready in the audit, to paste with the next version | WHE-330 |
 | Three new captioned screenshots per language, on a clean Go day | Not started | to create, Product |
 | Rating prompt after a good session (only after a Go) | Waiting on your yes | WHE-148 |
 | Weekly traffic numbers | Proposal in progress | WHE-551 |
