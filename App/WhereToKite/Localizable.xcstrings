@@ -11343,6 +11343,51 @@
           }
         }
       }
+    },
+    "+%lld nearby: %@%@" : {
+      "comment" : "Other launches of the same beach under a result, e.g. \"+2 nearby: Gwithian 6 · Godrevy 5\"",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld cerca: %2$@%3$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld à côté : %2$@%3$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld perto: %2$@%3$@"
+          }
+        }
+      }
+    },
+    "Other launches on the same beach" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otras zonas de salida en la misma playa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres mises à l’eau sur la même plage"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros pontos de saída na mesma praia"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -24,7 +24,7 @@ Biggest groups at 5 km: The Hague coast (Hoek van Holland → Scheveningen, 6), 
 
 ## Options
 
-1. **Group neighbours on the results list (recommended).** The best launch keeps its row; the others in the group show under it as "+2 nearby: Valdevaqueros 7, Punta Paloma 6", tap to expand. Computed in the engine at search time, no catalogue change, ids untouched. Group = same water, under 3 km, facing within 30°. The map keeps every pin. A capped list counts a group as one row.
+1. **Group neighbours on the results list (recommended).** The best launch keeps its row; the others in the group show under it as "+1 nearby: Gwithian 6", tap to expand. Built (WHE-27). Tarifa stays 4 rows: its launches are 4-5 km apart. Computed in the engine at search time, no catalogue change, ids untouched. Group = same water, under 3 km, facing within 30°. The map keeps every pin. A capped list counts a group as one row.
 2. Merge in the catalogue (the old card idea): sub-spots in the CSV, one row in the app. Most work, renames ids, and hides choices riders make.
 3. Leave it; Spot improvement archives the few truly redundant rows (e.g. one of the two Larmor-Plage launches).
 
