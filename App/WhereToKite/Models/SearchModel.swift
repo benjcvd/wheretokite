@@ -188,16 +188,48 @@ final class SearchModel {
         let loaded = CatalogStore.current()
         catalog = loaded?.spots ?? []
         catalogDate = loaded?.generatedAt
+        recommender = Self.makeRecommender(catalog: catalog, islands: loaded?.islands ?? [])
+    }
+
+    /// The app's recommender: forecasts through the Worker with the phone cache, Apple Maps ETAs.
+    /// Shared with the background Go check (WHE-557).
+    static func makeRecommender(catalog: [Spot], islands: [Island]) -> Recommender {
         // MapKitDriveTime caches ETAs in memory, so changing day, session or style
         // doesn't ask Apple Maps for every route again.
         let failover = AppConfig.forecastFailover
-        recommender = Recommender(
+        var r = Recommender(
             spots: catalog,
             forecast: CachedForecastProvider(upstream: OpenMeteoProvider(failover: failover),
                                              directory: Self.forecastCacheDirectory),
             driveTime: MapKitDriveTime(),
             confidence: ConfidenceEstimator(failover: failover))
-        recommender.islands = loaded?.islands ?? []
+        r.islands = islands
+        return r
+    }
+
+    /// The engine request for the rider's options (shared with the background Go check).
+    static func request(_ options: SearchOptions, origin: Coordinate, day: String, windModel: WindModel) -> SearchRequest {
+        var req = SearchRequest(
+            origin: origin, maxDriveMinutes: options.maxDriveMinutes, day: day,
+            slot: options.slot, intensity: nil, distanceMatters: options.distanceMatters)
+        req.water = options.water ?? .either
+        req.weather = options.weather ?? .any
+        req.customHours = options.customHours
+        req.windModel = windModel
+        return req
+    }
+
+    /// Where the last search from the rider's location started: the background Go check uses
+    /// it (it can't ask for the location). Stays on the phone.
+    static var lastOrigin: Coordinate? {
+        get {
+            let a = UserDefaults.standard.array(forKey: "lastSearchOrigin") as? [Double]
+            guard let a, a.count == 2 else { return nil }
+            return Coordinate(latitude: a[0], longitude: a[1])
+        }
+        set {
+            UserDefaults.standard.set(newValue.map { [$0.latitude, $0.longitude] }, forKey: "lastSearchOrigin")
+        }
     }
 
     /// Tests: a recommender with stub providers instead of the network.
@@ -300,15 +332,7 @@ final class SearchModel {
             }
             guard isLatest else { return }
             progress = String(localized: "Checking the wind at nearby spots…")
-            let request = SearchRequest(
-                origin: origin, maxDriveMinutes: options.maxDriveMinutes,
-                day: Self.testDay ?? options.day,
-                slot: options.slot, intensity: nil, distanceMatters: options.distanceMatters)
-            var req = request
-            req.water = options.water ?? .either
-            req.weather = options.weather ?? .any
-            req.customHours = options.customHours
-            req.windModel = windModel
+            var req = Self.request(options, origin: origin, day: Self.testDay ?? options.day, windModel: windModel)
             if favorites != nil {
                 req.anyDistance = true
                 req.distanceMatters = false
@@ -330,6 +354,7 @@ final class SearchModel {
             }
             try Task.checkCancellation()
             guard isLatest else { return }
+            if favorites == nil, start.coordinate == nil { Self.lastOrigin = origin }
             self.result = result
             self.resultProfile = profile
             self.resultStart = start

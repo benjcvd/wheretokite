@@ -35,6 +35,7 @@ final class ProfileStore {
             UserDefaults.standard.removeObject(forKey: "searchOptions")
             UserDefaults.standard.removeObject(forKey: Self.disclaimerKey)
             UserDefaults.standard.removeObject(forKey: Self.windModelKey)
+            for key in ["goAlertsEnabled", "goAlertLedger", "lastSearchOrigin"] { UserDefaults.standard.removeObject(forKey: key) }
         }
         #endif
         disclaimerAccepted = UserDefaults.standard.bool(forKey: Self.disclaimerKey)

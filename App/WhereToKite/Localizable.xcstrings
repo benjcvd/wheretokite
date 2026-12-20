@@ -8629,6 +8629,18 @@
             "state" : "translated",
             "value" : "Sem conexão: previsão obtida %@. Puxe para baixo para atualizar quando voltar a ficar online."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: Vorhersage von %@. Zum Aktualisieren nach unten ziehen, sobald du wieder online bist."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: verwachting van %@. Trek omlaag om te vernieuwen zodra je weer online bent."
+          }
         }
       }
     },
@@ -17482,6 +17494,18 @@
             "state" : "translated",
             "value" : "Vento (nós)"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind (Knoten)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind (knopen)"
+          }
         }
       }
     },
@@ -17504,6 +17528,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vento em %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind in %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind in %@"
           }
         }
       }
@@ -17528,6 +17564,18 @@
             "state" : "translated",
             "value" : "Vento de %lld a %lld nós das %lldh às %lldh, mais forte às %lldh com rajadas de %lld."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind %lld bis %lld Knoten von %lld bis %lld Uhr, am stärksten um %lld Uhr mit Böen %lld."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind %lld tot %lld knopen van %lld tot %lld uur, het sterkst om %lld uur met vlagen %lld."
+          }
         }
       }
     },
@@ -17550,6 +17598,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma hora velejável."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine fahrbare Stunde."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen vaarbaar uur."
           }
         }
       }
@@ -17574,6 +17634,18 @@
             "state" : "translated",
             "value" : "Velejável com sua %@ m: %@."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fahrbar mit deinem %@ m: %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaarbaar met je %@ m: %@."
+          }
         }
       }
     },
@@ -17597,6 +17669,18 @@
             "state" : "translated",
             "value" : "%lld nós, rajadas %lld, %@"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Knoten, Böen %lld, %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld knopen, vlagen %lld, %@"
+          }
         }
       }
     },
@@ -17619,6 +17703,18 @@
             "state" : "translated",
             "value" : "Próximos dias, mesmo horário"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Tage, gleiche Zeiten"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komende dagen, zelfde uren"
+          }
         }
       }
     },
@@ -17640,6 +17736,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem previsão"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Vorhersage"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen verwachting"
           }
         }
       }
@@ -17664,6 +17772,18 @@
             "state" : "translated",
             "value" : "Ondas"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wellen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golven"
+          }
         }
       }
     },
@@ -17686,6 +17806,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "lisa"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "flach"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vlak"
           }
         }
       }
@@ -17710,6 +17842,18 @@
             "state" : "translated",
             "value" : "picada"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kabbelig"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "woelig"
+          }
         }
       }
     },
@@ -17733,6 +17877,18 @@
             "state" : "translated",
             "value" : "com ondas"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wellig"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "golvend"
+          }
         }
       }
     },
@@ -17752,6 +17908,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ m · %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ m · %2$@"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ m · %2$@"
@@ -17779,6 +17947,18 @@
             "state" : "translated",
             "value" : "Ondas %@ m"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wellen %@ m"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golven %@ m"
+          }
         }
       }
     },
@@ -17801,6 +17981,298 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sob cada hora: ondas (m)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter jeder Stunde: Wellen (m)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onder elk uur: golven (m)"
+          }
+        }
+      }
+    },
+    "Go today at %@" : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go heute in %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go hoy en %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go aujourd’hui à %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go vandaag in %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go hoje em %@"
+          }
+        }
+      }
+    },
+    "Go tomorrow at %@" : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go morgen in %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go mañana en %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go demain à %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go morgen in %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go amanhã em %@"
+          }
+        }
+      }
+    },
+    "%@ kn from %lld:00 to %lld:00 on your %@ m, %@ away." : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn von %2$lld:00 bis %3$lld:00 mit deinem %4$@ m, %5$@ entfernt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn de %2$lld:00 a %3$lld:00 con tu %4$@ m, a %5$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nd de %2$lld:00 à %3$lld:00 avec ta %4$@ m, à %5$@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn van %2$lld:00 tot %3$lld:00 met je %4$@ m, %5$@ rijden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nós das %2$lld:00 às %3$lld:00 com sua %4$@ m, a %5$@."
+          }
+        }
+      }
+    },
+    "%@ kn from %lld:00 to %lld:00, %@ away." : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn von %2$lld:00 bis %3$lld:00, %4$@ entfernt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn de %2$lld:00 a %3$lld:00, a %4$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nd de %2$lld:00 à %3$lld:00, à %4$@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kn van %2$lld:00 tot %3$lld:00, %4$@ rijden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nós das %2$lld:00 às %3$lld:00, a %4$@."
+          }
+        }
+      }
+    },
+    "Go alerts" : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go-Alarme"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisos de Go"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertes Go"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go-meldingen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas de Go"
+          }
+        }
+      }
+    },
+    "Tell me when a spot turns Go" : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sag mir, wenn ein Spot auf Go springt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avísame cuando un spot pase a Go"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préviens-moi quand un spot passe en Go"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laat het me weten als een spot op Go springt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Me avise quando um spot virar Go"
+          }
+        }
+      }
+    },
+    "Notifications are off for WhereToKite. Turn them on in Settings." : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind für WhereToKite aus. Schalte sie in den Einstellungen ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones de WhereToKite están desactivadas. Actívalas en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications de WhereToKite sont coupées. Active-les dans Réglages."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen voor WhereToKite staan uit. Zet ze aan in Instellingen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações do WhereToKite estão desativadas. Ative-as em Ajustes."
+          }
+        }
+      }
+    },
+    "Your phone checks the spots within your drive for today, before your session, and for tomorrow, and tells you when one turns Go for your kites. At most one alert a day. It uses your last search and runs on your phone: nothing about you leaves it. iOS picks when the check runs, so an alert can come late." : {
+      "comment" : "Go alerts (WHE-557)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein iPhone prüft die Spots in deiner Fahrzeit für heute, vor deiner Session, und für morgen und sagt dir, wenn einer für deine Kites auf Go springt. Höchstens ein Alarm pro Tag. Es nutzt deine letzte Suche und läuft auf deinem iPhone: Nichts über dich verlässt es. iOS entscheidet, wann die Prüfung läuft, ein Alarm kann also später kommen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu iPhone revisa los spots a tu alcance para hoy, antes de tu sesión, y para mañana, y te avisa cuando uno pasa a Go para tus cometas. Como mucho un aviso al día. Usa tu última búsqueda y se hace en tu iPhone: nada sobre ti sale de él. iOS decide cuándo se hace la revisión, así que un aviso puede llegar tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton iPhone vérifie les spots à ta portée pour aujourd’hui, avant ta session, et pour demain, et te prévient quand l’un passe en Go pour tes ailes. Une alerte par jour au plus. Il utilise ta dernière recherche et tourne sur ton iPhone : rien sur toi n’en sort. iOS choisit quand la vérification a lieu, une alerte peut donc arriver en retard."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je iPhone checkt de spots binnen je rijtijd voor vandaag, vóór je sessie, en voor morgen, en laat het je weten als er een op Go springt voor je kites. Hooguit één melding per dag. Hij gebruikt je laatste zoekopdracht en draait op je iPhone: niets over jou verlaat hem. iOS bepaalt wanneer de check draait, dus een melding kan later komen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu iPhone verifica os spots ao seu alcance para hoje, antes da sua sessão, e para amanhã, e avisa quando um vira Go para as suas pipas. No máximo um alerta por dia. Usa sua última busca e roda no seu iPhone: nada sobre você sai dele. O iOS decide quando a verificação roda, então um alerta pode chegar atrasado."
           }
         }
       }

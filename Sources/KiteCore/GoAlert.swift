@@ -39,6 +39,19 @@ public enum GoAlert {
         /// The rider's kite the window is best for (the one picked most often), nil if none.
         public var kiteSize: Double?
         public var driveMinutes: Int
+
+        public init(spotId: String, spotName: String, day: String, windowStart: Int, windowEnd: Int,
+                    minKn: Int, maxKn: Int, kiteSize: Double?, driveMinutes: Int) {
+            self.spotId = spotId
+            self.spotName = spotName
+            self.day = day
+            self.windowStart = windowStart
+            self.windowEnd = windowEnd
+            self.minKn = minKn
+            self.maxKn = maxKn
+            self.kiteSize = kiteSize
+            self.driveMinutes = driveMinutes
+        }
     }
 
     public static func summary(_ rec: SpotRecommendation, day: String) -> Summary? {
