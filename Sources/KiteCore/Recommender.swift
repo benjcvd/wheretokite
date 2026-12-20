@@ -121,6 +121,9 @@ public struct SearchStats: Sendable {
     /// Spots whose forecast couldn't be fetched (service busy / over quota): they are missing
     /// from the ranking, which the app says.
     public var forecastMissing = 0
+    /// Set when the fetch failed and old cached forecasts were used instead: when the oldest
+    /// of them was fetched. The app says "Offline: forecast from 3 h ago" (WHE-147).
+    public var staleSince: Date?
 }
 
 public struct SearchResult: Sendable {
@@ -298,6 +301,7 @@ public struct Recommender: Sendable {
         let forecasts = (try await forecast.forecasts(for: reach.map(\.spot), days: [request.day],
                                                       waves: request.water != .either)[request.day] ?? [:])
             .mapValues { $0.pinned(to: request.windModel) }
+        stats.staleSince = forecasts.values.compactMap(\.staleSince).min()
         let scorer = Scorer(profile: profile, intensity: request.intensity, rules: rules)
 
         // Step 3: score everything with provisional drive times.

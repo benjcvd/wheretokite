@@ -762,3 +762,5 @@ The app ships `de` and `nl` alongside es, fr and pt-BR (informal du / je, kite j
 ## Product, 20 Dec: VoiceOver audio graph for the wind chart (WHE-149)
 
 The spot page's wind chart now carries a chart descriptor, so VoiceOver reads a one-line summary, speaks each bar (wind, gusts, fit for the kite shown) and offers Play audio graph from the rotor. No visual change. Waiting on Ben to try it with VoiceOver on his phone.
+## Product: offline result (2026-12-20, WHE-147)
+With no network the app no longer shows a bare error: the forecast cache serves its last copy of each spot (up to 3 h old; older and the search fails, per Ben), the search still runs on the phone, and an orange "Offline: forecast from 3 h ago" line sits above the results and favourites. Tricky part: the model check reuses the cached forecast, so a Go can still show on old data; Ben is asked on the card whether to cap it. Safety rules are untouched.
