@@ -3,6 +3,13 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 21 Dec: WHE-561 store screenshots (review)
+
+New 1.4 set in `docs/store/6.9/<en|es|fr|pt>/`, six captioned screens from a clean Go day
+(Riumar, Wed 23 Dec, from Barcelona). Reshoot with the `store-screenshots` skill: the test is
+language-proof and `tools/store_captions.py` holds captions and order. Found and fixed a score
+ring that showed 100 as "1…". "Before you go" lines are English in every language.
+
 ## Product, 20 Dec (WHE-551)
 - Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.
 ## Product, 19 Dec: WHE-310
