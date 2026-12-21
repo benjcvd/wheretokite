@@ -806,3 +806,4 @@ The old "merge under 2 km" rule would only touch 6 pairs (the build already reje
 20 Dec: Ben picked option 1. Built and installed on his phone (35e226f): launches of the same beach fold under the best result as "+N nearby"; display only, in review.
 
 **Product, 21 Dec (WHE-562).** `/support` and `/privacy` now carry Apple's App Store badge (inlined SVG, so the pages still make no third-party request), the Smart App Banner and a meta description; the README opens with the store link. Links use the id-only URL so the coming rename doesn't break them. Waiting on Ben's OK to deploy the Worker.
+**WHE-563 (21 Dec)**: the spot page keeps 4 tiles; Weather adds "Air 16°" (Météo-France, free in its request, today + 3 days), Waves adds "Water 15°" (same marine request as the waves). The Worker must be deployed before this app build reaches anyone: the live allowlist refuses `temperature_2m` and the search would fail.

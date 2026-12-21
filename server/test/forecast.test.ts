@@ -416,6 +416,9 @@ describe("allow-list (only what the app and CLI send)", () => {
     expect(check(SWIFT_CONFIDENCE)).not.toThrow();
     expect(check(MARINE_PARAMS, "marine")).not.toThrow();
     expect(check(MARINE_PARAMS.replace("sea_level_height_msl", "wave_height"), "marine")).not.toThrow();
+    // WHE-563: air temperature with Météo-France, water temperature with the waves.
+    expect(check(`${SWIFT_FORECAST.replace("precipitation", "precipitation,temperature_2m")}&models=meteofrance_seamless&cell_selection=land`)).not.toThrow();
+    expect(check(MARINE_PARAMS.replace("sea_level_height_msl", "wave_height,sea_surface_temperature"), "marine")).not.toThrow();
     // CLI --day on a past day goes to the archive.
     expect(check(SWIFT_FORECAST.replace(/2026-10-19|2026-10-25/g, "2025-08-14"), "archive")).not.toThrow();
   });
@@ -423,7 +426,7 @@ describe("allow-list (only what the app and CLI send)", () => {
   it("refuses other variables, parameters and models (the audit's probe)", () => {
     expect(check(`${SWIFT_FORECAST}&forecast_days=16`)).toThrow(/'forecast_days' is not supported/);
     expect(check(`${SWIFT_FORECAST}&past_days=92`)).toThrow(/not supported/);
-    expect(check(SWIFT_FORECAST.replace("cape", "temperature_2m"))).toThrow(/'temperature_2m'/);
+    expect(check(SWIFT_FORECAST.replace("cape", "relative_humidity_2m"))).toThrow(/'relative_humidity_2m'/);
     expect(check(`${SWIFT_FORECAST}&hourly=soil_moisture_0_to_1cm`)).toThrow(/soil_moisture/);
     expect(check(`${SWIFT_FORECAST}&models=ukmo_seamless`)).toThrow(/'ukmo_seamless'/);
     expect(check(SWIFT_FORECAST.replace("unit=kn", "unit=ms"))).toThrow(/'ms'/);
@@ -461,9 +464,9 @@ describe("allow-list (only what the app and CLI send)", () => {
 
   it("refuses before anything goes upstream", async () => {
     const up = fakeUpstream();
-    const res = await handle(new Request(`${ORIGIN}/v1/forecast?latitude=1&longitude=2&${APP_PARAMS}&hourly=temperature_2m`), {}, makeDeps(up.fetch));
+    const res = await handle(new Request(`${ORIGIN}/v1/forecast?latitude=1&longitude=2&${APP_PARAMS}&hourly=relative_humidity_2m`), {}, makeDeps(up.fetch));
     expect(res.status).toBe(400);
-    expect(await res.json()).toMatchObject({ error: true, reason: expect.stringMatching(/temperature_2m/) });
+    expect(await res.json()).toMatchObject({ error: true, reason: expect.stringMatching(/relative_humidity_2m/) });
     expect(up.calls).toHaveLength(0);
   });
 });

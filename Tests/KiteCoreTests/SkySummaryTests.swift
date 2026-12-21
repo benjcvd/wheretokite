@@ -40,6 +40,31 @@ final class SkySummaryTests: XCTestCase {
         XCTAssertEqual(s?.rainMm ?? 0, 0.3, accuracy: 1e-9)
     }
 
+    func testAirTemperatureIsTheWindowMean() {
+        var a = hour(12, code: 0), b = hour(13, code: 0), c = hour(16, code: 0)
+        a.wind.airTempC = 16; b.wind.airTempC = 18; c.wind.airTempC = 30
+        XCTAssertEqual(rec([a, b, c], window: (12, 14)).skySummary()?.airTempC, 17)
+        XCTAssertNil(rec([hour(12, code: 0)], window: (12, 14)).skySummary()?.airTempC)
+    }
+
+    /// WHE-563: only the first model group asks for it, so it costs no extra Open-Meteo call,
+    /// and the blend reads it whichever model carries it.
+    func testAirTemperatureOnlyInTheFirstGroup() {
+        let p = OpenMeteoProvider()
+        let first = p.formBody([], from: "2026-12-21", to: "2026-12-21", models: "meteofrance_seamless", cell: "land", airTemp: true)
+        let other = p.formBody([], from: "2026-12-21", to: "2026-12-21", models: "ecmwf_ifs,gfs_seamless", cell: "sea")
+        XCTAssertTrue(first.contains("precipitation,temperature_2m"))
+        XCTAssertFalse(other.contains("temperature"))
+        let series: [String: [Double?]] = [
+            "wind_speed_10m_meteofrance_seamless": [nil], "wind_direction_10m_meteofrance_seamless": [nil],
+            "wind_speed_10m_ecmwf_ifs": [15], "wind_direction_10m_ecmwf_ifs": [200],
+            "temperature_2m_meteofrance_seamless": [14.5],
+        ]
+        let w = Blend.hour(series, index: 0, models: ["meteofrance_seamless", "ecmwf_ifs"], localTime: "2026-12-21T14:00",
+                           skip: ["meteofrance_seamless"])
+        XCTAssertEqual(w?.airTempC, 14.5)
+    }
+
     func testNoCodesHidesTheTile() {
         XCTAssertNil(rec([hour(12, code: nil), hour(13, code: nil)], window: (12, 14)).skySummary())
     }
