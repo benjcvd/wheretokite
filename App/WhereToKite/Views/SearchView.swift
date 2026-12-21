@@ -14,6 +14,8 @@ struct SearchView: View {
     /// clears `model.result`; the open page keeps this copy instead of going blank (WHE-281).
     @State private var shown: [String: ShownSpot] = [:]
     @State private var sheet: Sheet?
+    /// The pull-down spot search (WHE-555); results come back when it's empty.
+    @State private var query = ""
     /// Bumped to re-run the search with unchanged options (back in the foreground later on).
     @State private var refresh = 0
     @Environment(\.scenePhase) private var scenePhase
@@ -57,15 +59,18 @@ struct SearchView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    controls
-                    if let profile = profiles.profile {
-                        ResultsSection(model: model, options: options, profile: profile, zoom: zoom,
-                                       open: { id in
-                                           if let s = spot(id) { shown[id] = s }
-                                           path.append(id)
-                                       },
-                                       retry: { Task { await run() } },
-                                       goToDay: { day in withAnimation(.snappy) { options.day = day } })
+                    if !query.isEmpty {
+                        SpotSearchList(matches: model.findSpots(query, userSpots: userSpots.spots,
+                                                                proSpots: plan.entitlements.proSpots),
+                                       open: open)
+                    } else {
+                        controls
+                        if let profile = profiles.profile {
+                            ResultsSection(model: model, options: options, profile: profile, zoom: zoom,
+                                           open: open,
+                                           retry: { Task { await run() } },
+                                           goToDay: { day in withAnimation(.snappy) { options.day = day } })
+                        }
                     }
                 }
                 .padding(.horizontal)
@@ -74,6 +79,9 @@ struct SearchView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Where to kite?")
             .navigationBarTitleDisplayMode(shortScreen ? .inline : .automatic)
+            // Pull the list down to find a spot by name (WHE-555).
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),
+                        prompt: Text("Find a spot"))
             .toolbar {
                 if model.progress != nil && model.result != nil {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -113,6 +121,9 @@ struct SearchView: View {
                                        await model.outlook(for: s.rec, days: days)
                                    })
                         .zoomDestination(id, in: zoom)
+                } else {
+                    // Found by name outside the results (beyond the drive): scored on its own.
+                    LookedUpSpotPage(spotID: id, options: options)
                 }
             }
             .onChange(of: model.generation) {
@@ -146,6 +157,11 @@ struct SearchView: View {
     /// Under this height (points) the screen counts as small: iPhone SE is 667, the smallest
     /// current iPhones about 812.
     nonisolated static let shortScreenHeight: CGFloat = 700
+
+    private func open(_ id: String) {
+        if let s = spot(id) { shown[id] = s }
+        path.append(id)
+    }
 
     private func run() async {
         guard let profile = profiles.profile else { return }

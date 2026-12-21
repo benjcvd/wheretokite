@@ -270,6 +270,14 @@ final class SearchModel {
         return ids.compactMap { pool[$0] }
     }
 
+    /// Spots whose name, region or country matches `query`, from the whole catalogue plus the
+    /// rider's own spots, wherever they are (WHE-555).
+    func findSpots(_ query: String, userSpots: [Spot], proSpots: Bool = true) -> [Spot] {
+        let available = proSpots ? catalog : catalog.filter { $0.tier != "pro" }
+        return SpotSearch.matches(query, in: UserSpotStore.merged(catalog: available, user: userSpots),
+                                  countryName: { Locale.current.localizedString(forRegionCode: $0) })
+    }
+
     /// `lookaheadDays` 0 = no next-window search (a Pro feature). `favorites` set: only those
     /// spots, scored wherever they are (no drive limit, no distance penalty, no look-ahead).
     func run(_ options: SearchOptions, profile: RiderProfile, windModel: WindModel = .mix, userSpots: [Spot],
