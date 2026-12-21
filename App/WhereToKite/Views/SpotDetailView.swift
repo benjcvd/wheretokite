@@ -248,13 +248,7 @@ struct SpotDetailView: View {
                      icon: "clock.fill", tint: .blue)
                 Fact(title: String(localized: "Drive"), value: rec.driveLabel, icon: "car.fill", tint: .indigo)
             }
-            if let tide = rec.tideSummary {
-                GridRow {
-                    Fact(title: String(localized: "Tide · rides \(Self.tideRuleLabel(rec.spot.tide))"), value: Vocab.tide(tide),
-                         icon: "water.waves.and.arrow.up", tint: .blue)
-                        .gridCellColumns(2)
-                }
-            }
+            // WHE-554: no Tide tile; the hour-by-hour table already shows the tide (Ben).
             // WHE-142: waves only when the search already downloaded wave height (flat / wavy
             // choice, sea spots). WHE-554: the sky from the codes every search has. Neither costs
             // a forecast call; side by side when both exist. Not in the hourly table.
