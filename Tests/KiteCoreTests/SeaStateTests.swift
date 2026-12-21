@@ -29,6 +29,12 @@ final class SeaStateTests: XCTestCase {
         XCTAssertEqual(r.waveSummary(), WaveSummary(minM: 0.4, maxM: 0.8, state: .chop))
     }
 
+    func testWaterTemperatureIsTheWindowMean() {
+        var r = rec([12: 0.4, 13: 0.4, 15: 0.4], window: (12, 14))
+        for (i, t) in [15.0, 16.0, 25.0].enumerated() { r.hours[i].wind.waterTempC = t }
+        XCTAssertEqual(r.waveSummary()?.waterTempC, 15.5)
+    }
+
     func testNoWaveDataHidesTheTile() {
         XCTAssertNil(rec([12: nil, 13: nil], window: (12, 14)).waveSummary())
     }

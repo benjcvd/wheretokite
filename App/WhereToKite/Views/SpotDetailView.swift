@@ -255,6 +255,7 @@ struct SpotDetailView: View {
                         .gridCellColumns(2)
                 }
             }
+            // Four tiles in the end (Ben, WHE-563): window, drive, weather (+ air), waves (+ water).
             // WHE-142: waves only when the search already downloaded wave height (flat / wavy
             // choice, sea spots). WHE-554: the sky from the codes every search has. Neither costs
             // a forecast call; side by side when both exist. Not in the hourly table.
@@ -263,19 +264,27 @@ struct SpotDetailView: View {
                 GridRow {
                     if let sky {
                         Fact(title: String(localized: "Weather"), value: Self.skyLabel(sky),
-                             icon: Self.skyIcon(sky.sky), tint: sky.sky <= .someCloud ? .orange : .gray)
+                             icon: Self.skyIcon(sky.sky), tint: sky.sky <= .someCloud ? .orange : .gray,
+                             detail: sky.airTempC.map { String(localized: "Air \(Self.temperatureLabel($0))", comment: "Weather tile on the spot page, second line: the air temperature over the best window (\"Air 16°\")") })
                             .gridCellColumns(waves == nil ? 2 : 1)
                             .accessibilityIdentifier("weatherFact")
                     }
                     if let waves {
                         Fact(title: String(localized: "Waves", comment: "Spot page tile: forecast wave height over the best window"),
-                             value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal)
+                             value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal,
+                             detail: waves.waterTempC.map { String(localized: "Water \(Self.temperatureLabel($0))", comment: "Waves tile on the spot page, second line: the sea temperature over the best window (\"Water 15°\")") })
                             .gridCellColumns(sky == nil ? 2 : 1)
                             .accessibilityIdentifier("wavesFact")
                     }
                 }
             }
         }
+    }
+
+    /// "16°", in °F where the phone asks for it (WHE-563).
+    static func temperatureLabel(_ celsius: Double) -> String {
+        Measurement(value: celsius, unit: UnitTemperature.celsius)
+            .formatted(.measurement(width: .narrow, usage: .weather, numberFormatStyle: .number.precision(.fractionLength(0))))
     }
 
     /// "Sunny", or "Showers · 1.2 mm" when rain is forecast over the window (WHE-554).
@@ -825,6 +834,8 @@ private struct Fact: View {
     let icon: String
     let tint: Color
     var lines = 1
+    /// A second line under the value (the air or water temperature, WHE-563).
+    var detail: String? = nil
 
     var body: some View {
         HStack(spacing: 10) {
@@ -837,6 +848,9 @@ private struct Fact: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.caption).foregroundStyle(.secondary)
                 Text(value).font(.subheadline.weight(.semibold)).lineLimit(lines).minimumScaleFactor(0.8)
+                if let detail {
+                    Text(detail).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                }
             }
             Spacer(minLength: 0)
         }

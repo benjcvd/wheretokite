@@ -13,6 +13,8 @@ public struct WaveSummary: Sendable, Equatable {
     public var maxM: Double
     /// Read off the highest.
     public var state: SeaState
+    /// Mean sea surface temperature over the window (°C, WHE-563), from the same request.
+    public var waterTempC: Double? = nil
 }
 
 extension ScoringRules {
@@ -34,6 +36,7 @@ extension SpotRecommendation {
         let slice = range.map { r in hours.filter { $0.wind.hour >= r.start && $0.wind.hour < r.end } } ?? hours
         let heights = slice.compactMap(\.wind.waveHeightM)
         guard let lo = heights.min(), let hi = heights.max() else { return nil }
-        return WaveSummary(minM: lo, maxM: hi, state: rules.seaState(waveHeightM: hi))
+        return WaveSummary(minM: lo, maxM: hi, state: rules.seaState(waveHeightM: hi),
+                           waterTempC: mean(slice.compactMap(\.wind.waterTempC)))
     }
 }

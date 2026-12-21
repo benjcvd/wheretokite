@@ -8612,6 +8612,12 @@
     },
     "Offline: forecast from %@. Pull to refresh when you're back online." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: Vorhersage von %@. Zum Aktualisieren nach unten ziehen, sobald du wieder online bist."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8622,6 +8628,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hors ligne : prévisions d'%@. Tire vers le bas pour actualiser une fois reconnecté."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: verwachting van %@. Trek omlaag om te verversen zodra je weer online bent."
           }
         },
         "pt-BR" : {
@@ -17465,6 +17477,12 @@
     "Wind (knots)" : {
       "comment" : "VoiceOver, wind chart: vertical axis",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind (Knoten)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17475,6 +17493,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vent (nœuds)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind (knopen)"
           }
         },
         "pt-BR" : {
@@ -17488,6 +17512,12 @@
     "Wind at %@" : {
       "comment" : "VoiceOver, wind chart title",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind in %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17498,6 +17528,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vent à %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind bij %@"
           }
         },
         "pt-BR" : {
@@ -17511,6 +17547,12 @@
     "Wind %lld to %lld knots from %lldh to %lldh, strongest at %lldh with gusts %lld." : {
       "comment" : "VoiceOver, wind chart summary: average wind range over the slot, then the strongest hour and its gusts",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind %lld bis %lld Knoten von %lld bis %lld Uhr, am stärksten um %lld Uhr mit Böen von %lld."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17521,6 +17563,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vent de %lld à %lld nœuds de %lldh à %lldh, le plus fort à %lldh avec des rafales à %lld."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind %lld tot %lld knopen van %lld tot %lld uur, het sterkst om %lld uur met vlagen van %lld."
           }
         },
         "pt-BR" : {
@@ -17534,6 +17582,12 @@
     "No rideable hour." : {
       "comment" : "VoiceOver, wind chart summary: no hour works",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine fahrbare Stunde."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17544,6 +17598,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune heure navigable."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen vaarbaar uur."
           }
         },
         "pt-BR" : {
@@ -17557,6 +17617,12 @@
     "Rideable with your %@ m: %@." : {
       "comment" : "VoiceOver, wind chart summary: the hours that work with the kite shown on the chart",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fahrbar mit deinem %@-m-Kite: %@."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17567,6 +17633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Navigable avec ta %@ m : %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaarbaar met je %@ m: %@."
           }
         },
         "pt-BR" : {
@@ -17580,6 +17652,12 @@
     "%lld knots, gusts %lld, %@" : {
       "comment" : "VoiceOver, wind chart bar: average wind, gusts, then Rideable / Too light / Too strong / No go",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Knoten, Böen %lld, %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17592,6 +17670,12 @@
             "value" : "%lld nœuds, rafales %lld, %@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld knopen, vlagen %lld, %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17602,6 +17686,12 @@
     },
     "Next days, same hours" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Tage, gleiche Uhrzeit"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17614,6 +17704,12 @@
             "value" : "Próximos días, mismas horas"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende dagen, zelfde uren"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17624,6 +17720,12 @@
     },
     "No forecast" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Vorhersage"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17634,6 +17736,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin previsión"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen verwachting"
           }
         },
         "pt-BR" : {
@@ -17647,6 +17755,12 @@
     "Waves" : {
       "comment" : "Spot page tile: forecast wave height over the best window",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wellen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17657,6 +17771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vagues"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golven"
           }
         },
         "pt-BR" : {
@@ -17670,6 +17790,12 @@
     "flat" : {
       "comment" : "Sea state after the wave height on the spot page",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "flach"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17680,6 +17806,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "plat"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vlak"
           }
         },
         "pt-BR" : {
@@ -17693,6 +17825,12 @@
     "choppy" : {
       "comment" : "Sea state after the wave height on the spot page",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kabbelig"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17703,6 +17841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "clapot"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kabbelig"
           }
         },
         "pt-BR" : {
@@ -17716,6 +17860,12 @@
     "wavy" : {
       "comment" : "Sea state after the wave height on the spot page",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wellig"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17726,6 +17876,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "vagues"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "golvend"
           }
         },
         "pt-BR" : {
@@ -17739,6 +17895,12 @@
     "%@ m · %@" : {
       "comment" : "Waves tile: height range, then flat / choppy / wavy",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ m · %2$@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17746,6 +17908,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ m · %2$@"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ m · %2$@"
@@ -18112,6 +18280,12 @@
     "+%lld nearby: %@%@" : {
       "comment" : "Other launches of the same beach under a result, e.g. \"+2 nearby: Gwithian 6 · Godrevy 5\"",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld in der Nähe: %2$@%3$@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18124,6 +18298,12 @@
             "value" : "+%1$lld à côté : %2$@%3$@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld in de buurt: %2$@%3$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18134,6 +18314,12 @@
     },
     "Other launches on the same beach" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Startplätze am selben Strand"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18146,10 +18332,86 @@
             "value" : "Autres mises à l’eau sur la même plage"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere startplekken op hetzelfde strand"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outros pontos de saída na mesma praia"
+          }
+        }
+      }
+    },
+    "Air %@" : {
+      "comment" : "Weather tile on the spot page, second line: the air temperature over the best window (\"Air 16°\")",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luft %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aire %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Air %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lucht %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ar %@"
+          }
+        }
+      }
+    },
+    "Water %@" : {
+      "comment" : "Waves tile on the spot page, second line: the sea temperature over the best window (\"Water 15°\")",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wasser %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eau %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Água %@"
           }
         }
       }

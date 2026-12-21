@@ -110,7 +110,7 @@ function appRequest(endpoint: "forecast" | "marine", params: string, spots: { la
   return new Request(`${ORIGIN}/v1/${endpoint}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: q.toString() });
 }
 const HOURLY = "wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cape,precipitation";
-const APP_MF = `hourly=${HOURLY}&daily=sunrise,sunset&wind_speed_unit=kn&models=meteofrance_seamless&cell_selection=land`;
+const APP_MF = `hourly=${HOURLY},temperature_2m&daily=sunrise,sunset&wind_speed_unit=kn&models=meteofrance_seamless&cell_selection=land`;
 const APP_SEA = `hourly=${HOURLY}&daily=sunrise,sunset&wind_speed_unit=kn&models=ecmwf_ifs,gfs_seamless&cell_selection=sea`;
 
 function deps(fetchImpl: Deps["fetch"], now: number, scan?: ScanReader): Deps {
@@ -353,7 +353,7 @@ describe("reading the scan", () => {
     expect(hit(await handle(appRequest("forecast", APP_MF, [a], "2026-12-06"), {}, deps(up.fetch, T0, reader)))).toBe("0/1");
     expect(hit(await handle(appRequest("forecast", APP_MF, [{ lat: 41.31, lon: 2.1 }], start), {}, deps(up.fetch, T0, reader)))).toBe("0/1");
     expect(hit(await handle(appRequest("forecast", APP_MF.replace("land", "sea"), [a], start), {}, deps(up.fetch, T0, reader)))).toBe("0/1");
-    expect(hit(await handle(appRequest("marine", "hourly=wave_height", [a], start), {}, deps(up.fetch, T0, reader)))).toBe("0/1");
+    expect(hit(await handle(appRequest("marine", "hourly=wave_height,sea_surface_temperature", [a], start), {}, deps(up.fetch, T0, reader)))).toBe("0/1");
   });
 
   it("reads KV once per tile, then from memory", async () => {

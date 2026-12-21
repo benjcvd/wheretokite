@@ -62,6 +62,8 @@ export interface ScanStore {
 }
 
 const HOURLY = "wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cape,precipitation";
+/** The app asks Météo-France alone for the air temperature (WHE-563): still under 10 variables. */
+const HOURLY_MF = `${HOURLY},temperature_2m`;
 
 export interface PlanSpot {
   lat: number;
@@ -88,7 +90,7 @@ export const JOBS: Job[] = [
   {
     id: "mf",
     endpoint: "forecast",
-    params: [["hourly", HOURLY], ["daily", "sunrise,sunset"], ["wind_speed_unit", "kn"], ["models", "meteofrance_seamless"], ["cell_selection", "land"]],
+    params: [["hourly", HOURLY_MF], ["daily", "sunrise,sunset"], ["wind_speed_unit", "kn"], ["models", "meteofrance_seamless"], ["cell_selection", "land"]],
     dailyMatters: true,
     wants: () => true,
   },
@@ -102,7 +104,7 @@ export const JOBS: Job[] = [
   },
   { id: "tides", endpoint: "marine", params: [["hourly", "sea_level_height_msl"]], dailyMatters: false, wants: (s) => s.tide },
   // Wave height only matters to riders who pick flat or wavy (WHE-286): on demand unless SCAN_WAVES.
-  { id: "waves", endpoint: "marine", params: [["hourly", "wave_height"]], dailyMatters: false, wants: (s) => s.sea },
+  { id: "waves", endpoint: "marine", params: [["hourly", "wave_height,sea_surface_temperature"]], dailyMatters: false, wants: (s) => s.sea },
 ];
 
 export function scanJobs(waves: boolean): Job[] {

@@ -30,6 +30,13 @@ public struct SkySummary: Sendable, Equatable {
     public var sky: Sky
     /// Rain over the window (mm, summed over its hours); 0 when dry or unknown.
     public var rainMm: Double
+    /// Mean air temperature over the window (°C, WHE-563); nil past Météo-France's ~4 days.
+    public var airTempC: Double? = nil
+}
+
+/// Mean of the values, nil when there are none.
+func mean(_ values: [Double]) -> Double? {
+    values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
 }
 
 extension SpotRecommendation {
@@ -47,6 +54,6 @@ extension SpotRecommendation {
         }
         guard let sky = skies.max() else { return nil }
         let rain = slice.compactMap(\.wind.precipitationMm).reduce(0, +)
-        return SkySummary(sky: sky, rainMm: rain)
+        return SkySummary(sky: sky, rainMm: rain, airTempC: mean(slice.compactMap(\.wind.airTempC)))
     }
 }
