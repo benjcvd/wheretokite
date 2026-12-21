@@ -443,6 +443,39 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
     }
 
+    /// Pull the Kite tab down, type a spot's name, open it (WHE-555). Tarifa is far beyond a
+    /// 1 h drive from Barcelona, so its page is scored on its own.
+    @MainActor
+    func testSpotSearch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        let row = app.buttons["spotRow"].firstMatch, topSpot = app.buttons["topSpot"]
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        snapshot(app, "search-hidden")
+        let field = app.searchFields["Find a spot"]
+        if !field.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "no search field after pulling down")
+        snapshot(app, "search-pulled")
+        field.tap()
+        field.typeText("tarifa")
+        let found = app.buttons["spotSearchRow"].firstMatch
+        XCTAssertTrue(found.waitForExistence(timeout: 5), "no spot found for 'tarifa'")
+        snapshot(app, "search-typed")
+        found.tap()
+        let star = app.buttons["favoriteButton"]
+        XCTAssertTrue(star.waitForExistence(timeout: 60), "the found spot's page didn't open")
+        sleep(1)
+        snapshot(app, "search-spot-page")
+    }
+
     /// Each not-kiteable row ends with a one-word reason (WHE-219). 24 Aug 2026 had storms
     /// near Barcelona in the afternoon, so the list holds safety reasons too.
     @MainActor

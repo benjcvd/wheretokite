@@ -3,6 +3,9 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 21 Dec: WHE-555 spot search (review)
+- Pull-down "Find a spot" on Kite and Favorites searches the whole catalogue; a spot outside the results opens scored on its own (favourite-style run, no drive limit). Hidden until pulled, as Ben wanted it discreet. Also filled 15 missing de/nl strings that had turned LocalizationTests red.
+
 ## Product, 20 Dec (WHE-551)
 - Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.
 ## Product, 19 Dec: WHE-310
