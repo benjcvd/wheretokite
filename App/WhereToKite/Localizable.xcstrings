@@ -17933,7 +17933,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wellen %@ m"
+            "value" : "Sonnig"
           }
         },
         "es" : {
@@ -17951,7 +17951,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Golven %@ m"
+            "value" : "Zonnig"
           }
         },
         "pt-BR" : {
@@ -18280,6 +18280,12 @@
     "+%lld nearby: %@%@" : {
       "comment" : "Other launches of the same beach under a result, e.g. \"+2 nearby: Gwithian 6 · Godrevy 5\"",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld in der Nähe: %2$@%3$@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18292,6 +18298,12 @@
             "value" : "+%1$lld à côté : %2$@%3$@"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld in de buurt: %2$@%3$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18302,6 +18314,12 @@
     },
     "Other launches on the same beach" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Startplätze am selben Strand"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18312,6 +18330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres mises à l’eau sur la même plage"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere startplekken op hetzelfde strand"
           }
         },
         "pt-BR" : {
@@ -18327,7 +18351,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unter jeder Stunde: Wellen (m)"
+            "value" : "Spot suchen"
           }
         },
         "es" : {
@@ -18345,7 +18369,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onder elk uur: golven (m)"
+            "value" : "Spot zoeken"
           }
         },
         "pt-BR" : {
