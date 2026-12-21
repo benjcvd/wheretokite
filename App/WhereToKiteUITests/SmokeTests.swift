@@ -401,6 +401,36 @@ final class SmokeTests: XCTestCase {
     }
 
     /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
+    /// WHE-557: Me → Go alerts switch asks for notifications, stays on, and the check runs.
+    @MainActor
+    func testGoAlertsSwitch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allowLocation = springboard.buttons["Allow While Using App"]
+        if allowLocation.waitForExistence(timeout: 4) { allowLocation.tap() }
+
+        app.tabBars.buttons["Me"].tap()
+        let toggle = app.switches["goAlertsToggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.value as? String, "0", "alerts start off")
+        toggle.switches.firstMatch.tap()
+        let allow = springboard.buttons["Allow"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+        let on = NSPredicate(format: "value == '1'")
+        expectation(for: on, evaluatedWith: toggle)
+        waitForExpectations(timeout: 5)
+        snapshot(app, "go-alerts-on")
+
+        app.buttons["debugGoCheck"].tap()
+        let done = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Sent:' OR label == 'No Go today or tomorrow'")).firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 90), "the Go check never finished")
+        snapshot(app, "go-alerts-checked")
+    }
+
     @MainActor
     func testFavorites() throws {
         let app = XCUIApplication()
