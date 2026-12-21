@@ -6,6 +6,10 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 ## Lead, 21 Dec (resume here)
 - I deployed the Worker from atlas/t/whe-563 with Ben's OK (version 4fdc72f6). It allows `temperature_2m` and `sea_surface_temperature`, and the scan's mf and waves jobs now carry them. A 100-spot live check returned 200, with 0/100 scan hits until the next cron slice. The live server now runs WHE-563's code, which isn't on main yet, so merge that branch before any other Worker deploy or the next deploy will undo it. Rollback: `npx wrangler rollback`.
 - WHE-562 (App Store badge on /support and /privacy) is still not deployed.
+- Direction from Ben (21 Dec): focus on the free app and on traffic. Pro (WHE-317) is parked as an open discussion. The idea he liked is one-week trip planning with the odds of each spot working. He rejected ads and search limits, and dropped the in-app rating prompt (he'll ask his contacts for reviews himself).
+- Open with Ben: WHE-552, the marketing plan (four choices in `docs/MARKETING_PLAN.md#1-decide`). I recommended keeping the "Europe and Morocco" positioning for WHE-556's question.
+- Where I stopped: Product is installing an integration build on Ben's phone (product branch plus finished ticket branches 554, 555, 557, 560, 561, 562 and 563). Spot improvement has WHE-564 (Penthièvre and Gâvres two-sided spots: Gâvres's locator is the village tip, not the Grande Plage). Next: merge the reviewed ticket branches into main (merge-workstream skill), then 1.4 submission once Ben pastes the WHE-560 texts.
+- main has several local commits that aren't pushed. Push only after Ben's OK, and build the full catalogue locally first (see 19 Dec).
 
 ## Lead, 20 Dec
 - Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
