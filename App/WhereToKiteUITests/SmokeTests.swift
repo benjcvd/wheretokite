@@ -242,6 +242,8 @@ final class SmokeTests: XCTestCase {
         let tile = app.descendants(matching: .any)["wavesFact"].firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 3), "Waves tile missing")
         XCTAssertTrue(tile.label.contains(" m · "), tile.label)
+        // WHE-554: the sky beside it, from the codes every search already has.
+        XCTAssertTrue(app.descendants(matching: .any)["weatherFact"].firstMatch.exists, "Weather tile missing")
         sleep(1)
         snapshot(app, "waves-tile")
     }

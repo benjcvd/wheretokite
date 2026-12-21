@@ -255,16 +255,58 @@ struct SpotDetailView: View {
                         .gridCellColumns(2)
                 }
             }
-            // WHE-142: only when the search already downloaded wave height (flat / wavy
-            // choice, sea spots), so it costs no forecast call. Not in the hourly table.
-            if let waves = rec.waveSummary() {
+            // WHE-142: waves only when the search already downloaded wave height (flat / wavy
+            // choice, sea spots). WHE-554: the sky from the codes every search has. Neither costs
+            // a forecast call; side by side when both exist. Not in the hourly table.
+            let waves = rec.waveSummary(), sky = rec.skySummary()
+            if waves != nil || sky != nil {
                 GridRow {
-                    Fact(title: String(localized: "Waves", comment: "Spot page tile: forecast wave height over the best window"),
-                         value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal)
-                        .gridCellColumns(2)
-                        .accessibilityIdentifier("wavesFact")
+                    if let sky {
+                        Fact(title: String(localized: "Weather"), value: Self.skyLabel(sky),
+                             icon: Self.skyIcon(sky.sky), tint: sky.sky <= .someCloud ? .orange : .gray)
+                            .gridCellColumns(waves == nil ? 2 : 1)
+                            .accessibilityIdentifier("weatherFact")
+                    }
+                    if let waves {
+                        Fact(title: String(localized: "Waves", comment: "Spot page tile: forecast wave height over the best window"),
+                             value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal)
+                            .gridCellColumns(sky == nil ? 2 : 1)
+                            .accessibilityIdentifier("wavesFact")
+                    }
                 }
             }
+        }
+    }
+
+    /// "Sunny", or "Showers · 1.2 mm" when rain is forecast over the window (WHE-554).
+    static func skyLabel(_ s: SkySummary) -> String {
+        let word = switch s.sky {
+        case .sunny: String(localized: "Sunny", comment: "Weather tile on the spot page: the sky over the best window")
+        case .someCloud: String(localized: "Some cloud", comment: "Weather tile on the spot page: the sky over the best window")
+        case .overcast: String(localized: "Overcast", comment: "Weather tile on the spot page: the sky over the best window")
+        case .fog: String(localized: "Fog", comment: "Weather tile on the spot page: the sky over the best window")
+        case .drizzle: String(localized: "Drizzle", comment: "Weather tile on the spot page: the sky over the best window")
+        case .rain: String(localized: "Rain", comment: "Weather tile on the spot page: the sky over the best window")
+        case .showers: String(localized: "Showers", comment: "Weather tile on the spot page: the sky over the best window")
+        case .snow: String(localized: "Snow", comment: "Weather tile on the spot page: the sky over the best window")
+        case .storm: String(localized: "Thunderstorm", comment: "Weather tile on the spot page: the sky over the best window")
+        }
+        guard s.rainMm >= 0.1 else { return word }
+        let mm = s.rainMm.formatted(.number.precision(.fractionLength(1)))
+        return String(localized: "\(word) · \(mm) mm", comment: "Weather tile: the sky, then the rain over the best window in mm")
+    }
+
+    static func skyIcon(_ s: Sky) -> String {
+        switch s {
+        case .sunny: "sun.max.fill"
+        case .someCloud: "cloud.sun.fill"
+        case .overcast: "cloud.fill"
+        case .fog: "cloud.fog.fill"
+        case .drizzle: "cloud.drizzle.fill"
+        case .rain: "cloud.rain.fill"
+        case .showers: "cloud.heavyrain.fill"
+        case .snow: "cloud.snow.fill"
+        case .storm: "cloud.bolt.rain.fill"
         }
     }
 
