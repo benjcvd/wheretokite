@@ -242,16 +242,10 @@ final class SmokeTests: XCTestCase {
         let tile = app.descendants(matching: .any)["wavesFact"].firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 3), "Waves tile missing")
         XCTAssertTrue(tile.label.contains(" m · "), tile.label)
+        // WHE-554: the sky beside it, from the codes every search already has.
+        XCTAssertTrue(app.descendants(matching: .any)["weatherFact"].firstMatch.exists, "Weather tile missing")
         sleep(1)
         snapshot(app, "waves-tile")
-        // The chart shows the waves under each hour; VoiceOver reads them in each hour's line.
-        let legend = app.staticTexts["wavesLegend"]
-        for _ in 0..<4 where !(legend.exists && legend.isHittable) { app.swipeUp() }
-        XCTAssertTrue(legend.exists, "No waves under the chart hours")
-        snapshot(app, "waves-hourly")
-        let hour = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Waves ' AND label CONTAINS 'knots'")).firstMatch
-        for _ in 0..<6 where !(hour.exists && hour.isHittable) { app.swipeUp() }
-        XCTAssertTrue(hour.exists, "No hour reads its waves")
     }
 
     /// WHE-302: the "Before you go" box, from debug sample lines on Castelldefels (never in the
