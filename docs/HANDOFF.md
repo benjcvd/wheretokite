@@ -3,7 +3,11 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 20 Dec (resume here)
+## Lead, 21 Dec (resume here)
+- I deployed the Worker from atlas/t/whe-563 with Ben's OK (version 4fdc72f6). It allows `temperature_2m` and `sea_surface_temperature`, and the scan's mf and waves jobs now carry them. A 100-spot live check returned 200, with 0/100 scan hits until the next cron slice. The live server now runs WHE-563's code, which isn't on main yet, so merge that branch before any other Worker deploy or the next deploy will undo it. Rollback: `npx wrangler rollback`.
+- WHE-562 (App Store badge on /support and /privacy) is still not deployed.
+
+## Lead, 20 Dec
 - Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
 - The plan's key gate is the Open-Meteo paid plan (WHE-12) plus the domain (WHE-3), both before the March push. A busy weekend on the free quota would break searches.
 
