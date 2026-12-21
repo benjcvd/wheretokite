@@ -788,3 +788,5 @@ Two-sided spots (sandbars, spits) draw a plain half disc per side: per-side OSM 
 ## Product, 19 Dec: nearby launches, study only (WHE-27)
 The old "merge under 2 km" rule would only touch 6 pairs (the build already rejects same-facing launches under 1 km). The real problem is neighbours crowding the results list (Tarifa, The Hague coast). Recommendation: group them on the list at search time, catalogue and ids untouched. Waiting on Ben's pick; see docs/review/whe27-subspots.md.
 20 Dec: Ben picked option 1. Built and installed on his phone (35e226f): launches of the same beach fold under the best result as "+N nearby"; display only, in review.
+
+**WHE-563 (21 Dec)**: the spot page keeps 4 tiles; Weather adds "Air 16°" (Météo-France, free in its request, today + 3 days), Waves adds "Water 15°" (same marine request as the waves). The Worker must be deployed before this app build reaches anyone: the live allowlist refuses `temperature_2m` and the search would fail.
