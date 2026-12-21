@@ -393,16 +393,19 @@ kitesurfen,kite,wind,voorspelling,strand,getij,vlagen,knopen,weer,vlak water,kit
 
 ## 4. Screenshots
 
-- iPhone only (the app is iPhone-only): **6.9" display, 1320 × 2868 px** (iPhone 16 Pro Max /
-  17 Pro Max simulator). Apple scales them down for smaller iPhones. 3 to 10 images.
-- Suggested set, from a real search (Tarifa or Leucate, a windy day):
-  1. Results list: ranked spots with scores and drive times.
-  2. Spot detail: map and the hourly wind / gust chart.
-  3. "Why this score": the three marks (strength, steady wind, direction).
-  4. Search: start point, drive time, day, session.
-  5. Profile: weight, level, quiver with each kite's wind range.
-- Claude can generate them from the simulator (card `tf-store-text`), with an optional
-  one-line caption on top of each.
+- iPhone only: **6.9" display, 1320 × 2868 px**; Apple scales them down for smaller iPhones.
+  A 6.3" copy (1206 × 2622) sits next to each set in case App Store Connect asks for it.
+- One captioned set per store language (WHE-561, shot on a clean Go day from Barcelona, free plan):
+  `docs/store/6.9/en/`, `es/`, `fr/`, `pt/` (the Portugal page; the app screens are in its
+  Brazilian Portuguese). Drag them in **file order** under each language:
+  1. Results: the best spot for the day, ranked ("Where to kite, ranked in seconds").
+  2. Spot page: map, score and the wind against your kite ("Matched to your kites").
+  3. Wind hour by hour, Before you go, next days ("The wind you'll get, hour by hour").
+  4. Favorites ("Your favourite spots at a glance").
+  5. Rider profile: weight, kites, level ("Set your weight, level and kites").
+  6. "How is this scored?" ("Every score explained").
+- Search results show the first three. Captions and order live in `tools/store_captions.py`;
+  how to reshoot: the `store-screenshots` skill.
 
 ## 5. App Privacy
 
