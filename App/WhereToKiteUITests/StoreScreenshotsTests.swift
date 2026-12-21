@@ -85,6 +85,95 @@ final class StoreScreenshotsTests: XCTestCase {
         snapshot(app.screenshot(), "08-add-spot-details")
     }
 
+    /// WHE-561: the 1.4 store set, in any language, without English labels (identifiers and
+    /// positions only). Free plan, Barcelona, 3 h drive, afternoon, day SHOTS_DAY (0…3) of the
+    /// strip, a few starred spots for the Favorites tab. SHOTS_LANG=en|es|fr|pt-BR. STORE_SET=1.
+    /// tools/store_captions.py then adds the captions.
+    @MainActor
+    func testStoreSet() throws {
+        let env = ProcessInfo.processInfo.environment
+        try XCTSkipUnless(env["STORE_SET"] == "1", "on demand")
+        let lang = env["SHOTS_LANG"] ?? "en"
+        func plist(_ json: String) -> String { "<" + json.utf8.map { String(format: "%02x", $0) }.joined() + ">" }
+        let favorites = ["es-riumar-ebro-delta", "es-sant-marti-d-empuries", "es-l-escala-platja-dels-riells",
+                         "es-castelldefels"]
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-resetProfile",   // drops saved state; the arguments below win over it
+            "-AppleLanguages", "(\(lang))", "-AppleLocale", lang.replacingOccurrences(of: "-", with: "_"),
+            "-disclaimerAccepted", "YES",
+            "-riderProfile", plist(#"{"weightKg":75,"kites":[9,12],"level":"intermediate"}"#),
+            "-searchOptions", plist(#"{"start":{"name":"Barcelona","coordinate":{"latitude":41.3874,"longitude":2.1686}},"maxDriveMinutes":180,"day":"2000-01-01","slot":"afternoon","distanceMatters":false}"#),
+            "-searchOrigin", "41.3874,2.1686",
+            "-favoriteSpots", "(" + favorites.joined(separator: ",") + ")",
+        ]   // no -unlockPro
+        app.launch()
+        let topSpot = app.buttons["topSpot"]
+        func waitForResults() {
+            let row = app.buttons["spotRow"].firstMatch
+            let deadline = Date().addingTimeInterval(90)
+            while !topSpot.exists && !row.exists && Date() < deadline { _ = topSpot.waitForExistence(timeout: 1) }
+        }
+        waitForResults()
+        let day = env["SHOTS_DAY"] ?? "0"
+        if day != "0" {
+            XCTAssertTrue(app.buttons["day\(day)"].waitForExistence(timeout: 5))
+            let before = topSpot.exists ? topSpot.label : ""
+            app.buttons["day\(day)"].tap()
+            sleep(2)
+            waitForResults()
+            // The old day's card stays, faded, until the new forecast lands: wait for a new
+            // label that holds still for a few seconds.
+            var last = "", stableSince = Date()
+            let deadline = Date().addingTimeInterval(90)
+            while Date() < deadline {
+                let now = topSpot.exists ? topSpot.label : ""
+                if now != last { last = now; stableSince = Date() }
+                if !now.isEmpty && now != before && Date().timeIntervalSince(stableSince) > 4 { break }
+                sleep(1)
+            }
+        }
+        XCTAssertTrue(topSpot.exists, "no Go spot to show")
+        sleep(3)  // let the cross-fade finish
+        snapshot(app.screenshot(), "01-results")
+
+        topSpot.tap()
+        XCTAssertTrue(app.buttons["directions"].waitForExistence(timeout: 5))
+        sleep(4)  // map tiles
+        snapshot(app.screenshot(), "02-spot")
+
+        app.buttons["scoreInfo"].tap()
+        sleep(2)
+        snapshot(app.screenshot(), "05-score")
+        dismissSheet(app)
+        sleep(2)
+
+        app.swipeUp()
+        sleep(2)
+        snapshot(app.screenshot(), "03-hours")
+        app.navigationBars.buttons.firstMatch.tap()   // back to the list
+        sleep(1)
+
+        app.buttons["riderChip"].tap()
+        sleep(2)
+        snapshot(app.screenshot(), "06-profile")
+        dismissSheet(app)
+        sleep(1)
+
+        app.buttons["driveChip"].tap()
+        XCTAssertTrue(app.sliders["driveSlider"].waitForExistence(timeout: 3))
+        sleep(1)
+        snapshot(app.screenshot(), "07-search")
+        dismissSheet(app)
+        sleep(1)
+
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        if day != "0", app.buttons["day\(day)"].waitForExistence(timeout: 5) { app.buttons["day\(day)"].tap() }
+        _ = app.descendants(matching: .any)["favoriteRow"].firstMatch.waitForExistence(timeout: 60)
+        sleep(3)
+        snapshot(app.screenshot(), "08-favorites")
+    }
+
     /// WHE-74: the storm alert on a stormy past day (24 Aug 2026 from Barcelona: Saint-Cyprien
     /// 13–15 h, storm from 16 h). Needs the network (archived forecast), so it only runs on demand:
     /// TEST_RUNNER_STORM_SHOTS=1 xcodebuild test … -only-testing:WhereToKiteUITests/StoreScreenshotsTests/testStormAlert
@@ -245,6 +334,13 @@ final class StoreScreenshotsTests: XCTestCase {
             sleep(1)
             snapshot(app.screenshot(), "\(name)-open")
         }
+    }
+
+    /// Closes the open sheet by dragging it down: no localized "Done" label to look for.
+    @MainActor
+    private func dismissSheet(_ app: XCUIApplication) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08))
+            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
     }
 
     @MainActor

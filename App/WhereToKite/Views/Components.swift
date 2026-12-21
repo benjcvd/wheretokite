@@ -92,6 +92,8 @@ struct ScoreRing: View {
                 Text("\(score)")
                     .font(.system(.title2, design: .rounded, weight: .bold))
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)   // 100 showed as "1…" (WHE-561)
                     .contentTransition(.numericText(value: Double(score)))
             }
             .padding(.horizontal, lineWidth + 2)
