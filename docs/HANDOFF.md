@@ -8,6 +8,10 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 ## Product, 20 Dec: WHE-557 free Go alerts (review)
 - Built entirely on the phone: iOS background refresh reruns the rider's last search for today (before the session) and tomorrow and posts a local notification for the best Go, once a day. Chosen over server push because it needs no APNs key, no account, no scoring port to TypeScript, sends nothing new off the phone, and its forecasts come from the scan cache (no extra Open-Meteo calls). Cost: iOS decides when it runs, and a force-quit app gets no checks. Ben must OK that trade-off.
 - Gotcha: the app now has an Info.plist (background keys). Its version keys point at $(MARKETING_VERSION): without that, xcodegen writes 1.0 and it wins.
+## Product, 21 Dec: WHE-560 store page for 1.4 (review)
+- Version is 1.4 (1). The store texts for every language now live in one place, [Version 1.4: paste this](docs/APP_STORE_CONNECT.md#version-14-paste-this); the WHE-330 audit points there. `python3 tools/check_store_texts.py` checks lengths, keyword repeats, "900", Europe and Morocco, Pro mentions and stray non-Latin letters (it caught a Cyrillic "е" on the first run). Run it after any edit.
+- What's New lists only what's merged since 1.3.2 (waves, 4-day strip, next good day, offline, German/Dutch, chart VoiceOver). Beach groups (WHE-27) aren't merged: their lines wait at the end of the section. Temperatures were never built.
+- The 16 newest app strings had no German or Dutch; added here so the "now in German and Dutch" line is true. New strings since WHE-144 must get de/nl too.
 
 ## Product, 20 Dec (WHE-551)
 - Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.

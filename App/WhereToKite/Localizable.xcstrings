@@ -8615,13 +8615,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline: Vorhersage von %@. Zum Aktualisieren nach unten ziehen, sobald du wieder online bist."
+            "value" : "Offline: Vorhersage %@ geladen. Zum Aktualisieren nach unten ziehen, sobald du wieder online bist."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline: voorspelling van %@. Trek omlaag om te verversen zodra je weer online bent."
+            "value" : "Offline: verwachting %@ opgehaald. Trek omlaag om te vernieuwen zodra je weer online bent."
           }
         },
         "es" : {
@@ -8640,18 +8640,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem conexão: previsão obtida %@. Puxe para baixo para atualizar quando voltar a ficar online."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offline: Vorhersage von %@. Zum Aktualisieren nach unten ziehen, sobald du wieder online bist."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offline: verwachting van %@. Trek omlaag om te vernieuwen zodra je weer online bent."
           }
         }
       }
@@ -17518,18 +17506,6 @@
             "state" : "translated",
             "value" : "Vento (nós)"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wind (Knoten)"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wind (knopen)"
-          }
         }
       }
     },
@@ -17539,13 +17515,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wind um %@"
+            "value" : "Wind in %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wind om %@"
+            "value" : "Wind in %@"
           }
         },
         "es" : {
@@ -17564,18 +17540,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vento em %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wind in %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wind in %@"
           }
         }
       }
@@ -17612,18 +17576,6 @@
             "state" : "translated",
             "value" : "Vento de %lld a %lld nós das %lldh às %lldh, mais forte às %lldh com rajadas de %lld."
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wind %lld bis %lld Knoten von %lld bis %lld Uhr, am stärksten um %lld Uhr mit Böen %lld."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wind %lld tot %lld knopen van %lld tot %lld uur, het sterkst om %lld uur met vlagen %lld."
-          }
         }
       }
     },
@@ -17633,13 +17585,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine fahrbare Stunde."
+            "value" : "Keine kitebare Stunde."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen vaarbaar uur."
+            "value" : "Geen kitebaar uur."
           }
         },
         "es" : {
@@ -17659,18 +17611,6 @@
             "state" : "translated",
             "value" : "Nenhuma hora velejável."
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine fahrbare Stunde."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geen vaarbaar uur."
-          }
         }
       }
     },
@@ -17680,7 +17620,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fahrbar mit deinem %@-m-Kite: %@."
+            "value" : "Kitebar mit deinem %@-m-Kite: %@."
           }
         },
         "es" : {
@@ -17698,25 +17638,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te varen met je %@ m: %@."
+            "value" : "Kitebaar met je %@ m-kite: %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Velejável com sua %@ m: %@."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fahrbar mit deinem %@ m: %@."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vaarbaar met je %@ m: %@."
           }
         }
       }
@@ -17753,18 +17681,6 @@
             "state" : "translated",
             "value" : "%lld nós, rajadas %lld, %@"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Knoten, Böen %lld, %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld knopen, vlagen %lld, %@"
-          }
         }
       }
     },
@@ -17799,18 +17715,6 @@
             "state" : "translated",
             "value" : "Próximos dias, mesmo horário"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nächste Tage, gleiche Zeiten"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Komende dagen, zelfde uren"
-          }
         }
       }
     },
@@ -17825,7 +17729,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen voorspelling"
+            "value" : "Geen verwachting"
           }
         },
         "fr" : {
@@ -17844,18 +17748,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem previsão"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Vorhersage"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geen verwachting"
           }
         }
       }
@@ -17892,18 +17784,6 @@
             "state" : "translated",
             "value" : "Ondas"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wellen"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Golven"
-          }
         }
       }
     },
@@ -17939,18 +17819,6 @@
             "state" : "translated",
             "value" : "lisa"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "flach"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "vlak"
-          }
         }
       }
     },
@@ -17966,7 +17834,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "onrustig"
+            "value" : "kabbelig"
           }
         },
         "es" : {
@@ -17985,18 +17853,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "picada"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "kabbelig"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "woelig"
           }
         }
       }
@@ -18033,18 +17889,6 @@
             "state" : "translated",
             "value" : "com ondas"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "wellig"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "golvend"
-          }
         }
       }
     },
@@ -18080,18 +17924,6 @@
             "state" : "translated",
             "value" : "%1$@ m · %2$@"
           }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ m · %2$@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ m · %2$@"
-          }
         }
       }
     },
@@ -18101,7 +17933,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonnig"
+            "value" : "Wellen %@ m"
           }
         },
         "es" : {
@@ -18119,25 +17951,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zonnig"
+            "value" : "Golven %@ m"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ensolarado"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wellen %@ m"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Golven %@ m"
           }
         }
       }
@@ -18507,7 +18327,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spot suchen"
+            "value" : "Unter jeder Stunde: Wellen (m)"
           }
         },
         "es" : {
@@ -18525,25 +18345,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spot zoeken"
+            "value" : "Onder elk uur: golven (m)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar um spot"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unter jeder Stunde: Wellen (m)"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Onder elk uur: golven (m)"
           }
         }
       }
