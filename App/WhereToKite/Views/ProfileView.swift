@@ -98,6 +98,7 @@ struct MeView: View {
     @Environment(ProfileStore.self) private var profiles
     @Environment(PlanStore.self) private var plan
     @State private var showReport = false
+    @State private var debugAlertResult: String?
 
     var body: some View {
         NavigationStack {
@@ -124,6 +125,7 @@ struct MeView: View {
                 } footer: {
                     Text("Changes are saved automatically and used for your next search.")
                 }
+                GoAlertsSection()
                 Section {
                     LanguageRow()
                     NavigationLink {
@@ -143,6 +145,17 @@ struct MeView: View {
                            isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
                         .font(.footnote)
                         .accessibilityIdentifier("debugUnlockPro")
+                    Button {
+                        Task { debugAlertResult = await GoAlerts.check(force: true).map(\.spotName).joined(separator: ", ") }
+                    } label: {
+                        Text(verbatim: "Run the Go check now (development builds only)")
+                    }
+                    .font(.footnote)
+                    .accessibilityIdentifier("debugGoCheck")
+                    if let debugAlertResult {
+                        Text(verbatim: debugAlertResult.isEmpty ? "No Go today or tomorrow" : "Sent: \(debugAlertResult)")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
                 #endif
             }
@@ -698,3 +711,47 @@ struct CheckboxToggleStyle: ToggleStyle {
     }
 }
 
+
+/// Me → Go alerts (WHE-557): one switch. Turning it on asks for notification permission.
+struct GoAlertsSection: View {
+    @Environment(\.openURL) private var openURL
+    @State private var isOn = GoAlerts.isEnabled
+    @State private var denied = false
+
+    var body: some View {
+        Section {
+            Toggle(isOn: Binding(get: { isOn }, set: { turn($0) })) {
+                Label("Tell me when a spot turns Go", systemImage: "bell.badge")
+            }
+            .accessibilityIdentifier("goAlertsToggle")
+            if denied {
+                Button("Notifications are off for WhereToKite. Turn them on in Settings.") {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                }
+                .font(.footnote)
+            }
+        } header: {
+            Text("Go alerts")
+        } footer: {
+            Text("Your phone checks the spots within your drive for today, before your session, and for tomorrow, and tells you when one turns Go for your kites. At most one alert a day. It uses your last search and runs on your phone: nothing about you leaves it. iOS picks when the check runs, so an alert can come late.")
+        }
+        .task {
+            if isOn, await GoAlerts.notificationsDenied { denied = true }
+        }
+    }
+
+    private func turn(_ on: Bool) {
+        isOn = on
+        guard on else {
+            GoAlerts.isEnabled = false
+            denied = false
+            return
+        }
+        Task {
+            let allowed = await GoAlerts.requestPermission()
+            denied = !allowed
+            isOn = allowed
+            GoAlerts.isEnabled = allowed
+        }
+    }
+}

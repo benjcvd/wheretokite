@@ -84,3 +84,36 @@ final class VerdictBannerTests: XCTestCase {
         XCTAssertFalse(VerdictBanner.repeatsHero(try rec(score: 0)))
     }
 }
+
+/// VoiceOver's audio graph of the wind chart (WHE-149).
+final class WindChartDescriptorTests: XCTestCase {
+    private func hours(_ winds: [(Int, Double, Double)]) -> [HourScore] {
+        let scorer = Scorer(profile: RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate), intensity: nil)
+        return winds.map { w in
+            scorer.score(HourlyWind(localTime: "2026-08-24T\(w.0):00", speedKn: w.1, gustKn: w.2, directionDeg: 90),
+                         relativeAngle: 30)
+        }
+    }
+
+    func testSummaryGivesRangePeakAndRideableHours() throws {
+        let hs = hours([(13, 9, 12), (14, 16, 21), (15, 18.4, 24), (16, 14, 18)])
+        let kite = try XCTUnwrap(Scorer(profile: RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate), intensity: nil)
+            .kiteRanges.first { $0.size == 12 })
+        let d = WindChartDescriptor(spotName: "X", hours: hs, kite: kite, yMax: 30)
+        XCTAssertTrue(d.summary.hasPrefix("Wind 9 to 18 knots from 13h to 16h, strongest at 15h with gusts 24."), d.summary)
+        let rideable = hs.filter { $0.windFit(for: kite) == .rideable }
+        XCTAssertFalse(rideable.isEmpty)
+        XCTAssertTrue(d.summary.contains("Rideable with your 12 m:"), d.summary)
+    }
+
+    func testTwoSeriesOnePointPerHour() {
+        let hs = hours([(13, 9, 12), (14, 16, 21)])
+        let chart = WindChartDescriptor(spotName: "X", hours: hs, kite: nil, yMax: 25).makeChartDescriptor()
+        XCTAssertEqual(chart.series.map(\.dataPoints.count), [2, 2])
+        XCTAssertEqual(chart.series.map(\.name), ["Wind", "Gusts"])
+    }
+
+    func testEmptySlotHasNoSummary() {
+        XCTAssertEqual(WindChartDescriptor(spotName: "X", hours: [], kite: nil, yMax: 25).summary, "")
+    }
+}

@@ -231,6 +231,10 @@ public struct OpenMeteoProvider: ForecastProvider {
     }
 
     static let hourlyVariables = "wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cape,precipitation"
+    /// Asked of the first model group only (Météo-France on land in the default blend), where
+    /// it stays under Open-Meteo's 10 variables per call and so costs nothing (WHE-563). The
+    /// ECMWF + GFS group would weigh 1.4 calls instead of 1.2.
+    static let airTempVariable = "temperature_2m"
 
     struct Response: Decodable {
         /// "time", and one series per variable ("wind_speed_10m") or, with several models,
@@ -327,12 +331,13 @@ public struct OpenMeteoProvider: ForecastProvider {
         // doesn't know `wave_height` yet can't cost the tides.
         let waveSpots = fetchWaves ? batch.filter(Self.wantsWaves) : []
         async let waveFetch = waveSpots.isEmpty ? [:]
-            : ((try? await fetchWaveHeights(waveSpots, from: from, to: to)) ?? [:])
+            : ((try? await fetchWaves(waveSpots, from: from, to: to)) ?? [:])
         let (tides, waves) = await (tideFetch, waveFetch)
         return zip(batch, responses).map { spot, response in
             let h = response.hourly
             let levels = tides[spot.id] ?? [:]
-            let waveHeights = waves[spot.id] ?? [:]
+            let waveHeights = waves[spot.id]?[Self.waveVariable] ?? [:]
+            let waterTemps = waves[spot.id]?[Self.waterTempVariable] ?? [:]
             let offset = response.utc_offset_seconds.flatMap { abs($0) <= 14 * 3600 ? $0 : nil }
             // Sunrise / sunset per day ("yyyy-MM-ddTHH:mm" local) -> minutes of the day.
             var light: [String: (Int, Int)] = [:]
@@ -357,6 +362,7 @@ public struct OpenMeteoProvider: ForecastProvider {
                 }
                 w.seaLevelM = levels[time]
                 w.waveHeightM = waveHeights[time]
+                w.waterTempC = waterTemps[time]
                 let date = String(time.prefix(10))
                 if let (rise, set) = light[date] {
                     // Rideable light: the middle of the hour between sunrise and sunset.
@@ -424,13 +430,19 @@ public struct OpenMeteoProvider: ForecastProvider {
     /// Hourly sea level incl. tide (Open-Meteo Marine, ~8 km grid: good for the timing of high
     /// and low water, approximate for heights) -> spot id -> local time -> metres.
     func fetchSeaLevels(_ spots: [Spot], from: String, to: String) async throws -> [String: [String: Double]] {
-        try await fetchMarine(spots, variable: "sea_level_height_msl", range: -30...30, from: from, to: to)
+        try await fetchMarine(spots, variables: [("sea_level_height_msl", -30...30)], from: from, to: to)
+            .mapValues { $0["sea_level_height_msl"] ?? [:] }
     }
 
-    /// Hourly significant wave height (Open-Meteo Marine, same grid) -> spot id -> local time
-    /// -> metres. Coarse near the coast: tells a wavy day from a flat one, not the shorebreak.
-    func fetchWaveHeights(_ spots: [Spot], from: String, to: String) async throws -> [String: [String: Double]] {
-        try await fetchMarine(spots, variable: "wave_height", range: 0...30, from: from, to: to)
+    static let waveVariable = "wave_height"
+    static let waterTempVariable = "sea_surface_temperature"
+
+    /// Hourly significant wave height (m) and sea surface temperature (°C, WHE-563), same
+    /// grid, one request (two variables cost no more than one) -> spot id -> variable -> local
+    /// time -> value. Coarse near the coast: tells a wavy day from a flat one, not the shorebreak.
+    func fetchWaves(_ spots: [Spot], from: String, to: String) async throws -> [String: [String: [String: Double]]] {
+        try await fetchMarine(spots, variables: [(Self.waveVariable, 0...30), (Self.waterTempVariable, -5...40)],
+                              from: from, to: to)
     }
 
     /// Spots whose wave height is worth asking for: the sea (and user spots of unknown water).
@@ -438,13 +450,13 @@ public struct OpenMeteoProvider: ForecastProvider {
         spot.waterType != "lake" && spot.waterType != "lagoon"
     }
 
-    private func fetchMarine(_ spots: [Spot], variable: String, range: ClosedRange<Double>,
-                             from: String, to: String) async throws -> [String: [String: Double]] {
+    private func fetchMarine(_ spots: [Spot], variables: [(String, ClosedRange<Double>)],
+                             from: String, to: String) async throws -> [String: [String: [String: Double]]] {
         var c = URLComponents(url: server.marine, resolvingAgainstBaseURL: false)!
         c.queryItems = [
             .init(name: "latitude", value: spots.map { String(format: "%.4f", $0.latitude) }.joined(separator: ",")),
             .init(name: "longitude", value: spots.map { String(format: "%.4f", $0.longitude) }.joined(separator: ",")),
-            .init(name: "hourly", value: variable),
+            .init(name: "hourly", value: variables.map(\.0).joined(separator: ",")),
             .init(name: "timezone", value: "auto"),
             .init(name: "start_date", value: from),
             .init(name: "end_date", value: to),
@@ -458,24 +470,29 @@ public struct OpenMeteoProvider: ForecastProvider {
         let decoded = spots.count == 1
             ? [try JSONDecoder().decode(MarineResponse.self, from: data)]
             : try JSONDecoder().decode([MarineResponse].self, from: data)
-        var out: [String: [String: Double]] = [:]
+        var out: [String: [String: [String: Double]]] = [:]
         for (spot, r) in zip(spots, decoded) {
-            var levels: [String: Double] = [:]
-            for (t, v) in zip(r.hourly.time, r.hourly.series[variable] ?? []) {
-                if let v, range.contains(v) { levels[t] = v }
+            var perVariable: [String: [String: Double]] = [:]
+            for (variable, range) in variables {
+                var values: [String: Double] = [:]
+                for (t, v) in zip(r.hourly.time, r.hourly.series[variable] ?? []) {
+                    if let v, range.contains(v) { values[t] = v }
+                }
+                perVariable[variable] = values
             }
-            out[spot.id] = levels
+            out[spot.id] = perVariable
         }
         return out
     }
 
     /// Form-encoded request body (same parameters as the GET query string).
-    func formBody(_ spots: [Spot], from: String, to: String, models: String, cell: String) -> String {
+    /// `airTemp`: also ask for the air temperature (the first group only, WHE-563).
+    func formBody(_ spots: [Spot], from: String, to: String, models: String, cell: String, airTemp: Bool = false) -> String {
         var c = URLComponents()
         c.queryItems = [
             .init(name: "latitude", value: spots.map { String(format: "%.4f", $0.latitude) }.joined(separator: ",")),
             .init(name: "longitude", value: spots.map { String(format: "%.4f", $0.longitude) }.joined(separator: ",")),
-            .init(name: "hourly", value: Self.hourlyVariables),
+            .init(name: "hourly", value: Self.hourlyVariables + (airTemp ? "," + Self.airTempVariable : "")),
             .init(name: "daily", value: "sunrise,sunset"),
             .init(name: "wind_speed_unit", value: "kn"),
             .init(name: "timezone", value: "auto"),
@@ -504,12 +521,12 @@ public struct OpenMeteoProvider: ForecastProvider {
     private func fetch(_ spots: [Spot], from: String, to: String) async throws -> [Response] {
         let groups = requestGroups()
         guard groups.count > 1 else {
-            return try await fetch(spots, from: from, to: to, models: model, cell: groups.first?.cell ?? cellSelection)
+            return try await fetch(spots, from: from, to: to, models: model, cell: groups.first?.cell ?? cellSelection, airTemp: true)
         }
         let parts = try await withThrowingTaskGroup(of: (Int, [Response]).self) { group in
             for (i, g) in groups.enumerated() {
                 group.addTask {
-                    (i, try await fetch(spots, from: from, to: to, models: g.models.joined(separator: ","), cell: g.cell))
+                    (i, try await fetch(spots, from: from, to: to, models: g.models.joined(separator: ","), cell: g.cell, airTemp: i == 0))
                 }
             }
             var out = [[Response]](repeating: [], count: groups.count)
@@ -544,12 +561,12 @@ public struct OpenMeteoProvider: ForecastProvider {
         return merged
     }
 
-    private func fetch(_ spots: [Spot], from: String, to: String, models: String, cell: String) async throws -> [Response] {
+    private func fetch(_ spots: [Spot], from: String, to: String, models: String, cell: String, airTemp: Bool) async throws -> [Response] {
         var request = URLRequest(url: server.endpoint(for: from))
         request.httpMethod = "POST"
         request.timeoutInterval = requestTimeout
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        request.httpBody = Data(formBody(spots, from: from, to: to, models: models, cell: cell).utf8)
+        request.httpBody = Data(formBody(spots, from: from, to: to, models: models, cell: cell, airTemp: airTemp).utf8)
         let (data, response) = try await session.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
             throw ForecastError.badResponse(String(data: data, encoding: .utf8) ?? "HTTP error")
@@ -624,6 +641,9 @@ enum Blend {
         w.capeJkg = values("cape").filter { (0...10000).contains($0) }.max()
         let rain = values("precipitation").filter { (0...500).contains($0) }
         w.precipitationMm = rain.isEmpty ? nil : rain.reduce(0, +) / Double(rain.count)
+        // Only one group carries it (WHE-563); read it whatever the day's skipped models.
+        let airKeys = models.count > 1 ? models.map { "temperature_2m_" + $0 } : ["temperature_2m"]
+        w.airTempC = airKeys.lazy.compactMap { series[$0]?[safe: i] ?? nil }.first { (-60...60).contains($0) }
         return w
     }
 }
@@ -652,6 +672,10 @@ public struct CachedForecastProvider: ForecastProvider {
     public var ttl: TimeInterval
     /// Days fetched together on a miss for today or a later day (the day itself included).
     public var prefetchDays = 7
+    /// When the fetch fails (no network, server down), entries up to this old stand in for the
+    /// missing spots, marked `staleSince` so the app can say "forecast from 3 h ago" (WHE-147).
+    /// 3 h: older than that the forecast isn't reliable and the search fails instead (Ben).
+    public var offlineMaxAge: TimeInterval = 3 * 3600
 
     public init(upstream: ForecastProvider, directory: URL = CachedForecastProvider.defaultDirectory,
                 ttl: TimeInterval = 2 * 3600) {
@@ -687,12 +711,31 @@ public struct CachedForecastProvider: ForecastProvider {
         return cached(file(for: spot, day: day, waves: true))
     }
 
-    private func cached(_ file: URL) -> DayForecast? {
+    private func cached(_ file: URL, maxAge: TimeInterval? = nil) -> DayForecast? {
         guard let data = try? Data(contentsOf: file),
               let entry = try? JSONDecoder().decode(Entry.self, from: data),
-              (0..<ttl).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
+              (0..<(maxAge ?? ttl)).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
               entry.forecast.hours.allSatisfy(\.isPlausible) else { return nil }
-        return entry.forecast
+        var forecast = entry.forecast
+        forecast.staleSince = maxAge == nil ? nil : entry.fetchedAt
+        return forecast
+    }
+
+    /// The newest copy up to `offlineMaxAge` old, marked with when it was fetched.
+    private func stale(_ spot: Spot, day: String, waves: Bool) -> DayForecast? {
+        let files = waves ? [file(for: spot, day: day, waves: true)]
+            : [file(for: spot, day: day, waves: false), file(for: spot, day: day, waves: true)]
+        return files.compactMap { cached($0, maxAge: offlineMaxAge) }
+            .max { ($0.staleSince ?? .distantPast) < ($1.staleSince ?? .distantPast) }
+    }
+
+    /// Failures an old copy can stand in for: no network, a timeout, the server or Open-Meteo
+    /// down. Not a cancelled search, nor a bad day.
+    static func canServeStale(_ error: Error) -> Bool {
+        if error is CancellationError { return false }
+        if let e = error as? URLError { return e.code != .cancelled }
+        if case ForecastError.badResponse = error { return true }
+        return false
     }
 
     /// The days to fetch together with `day`: today and the `prefetchDays - 1` after it for any
@@ -732,7 +775,15 @@ public struct CachedForecastProvider: ForecastProvider {
         guard !missing.isEmpty else { return result }
 
         let fetchDays = Array(Set(window(for: firstDay)).union(days)).sorted()
-        let fresh = try await upstream.forecasts(for: missing, days: fetchDays, waves: waves)
+        let fresh: [String: [String: DayForecast]]
+        do {
+            fresh = try await upstream.forecasts(for: missing, days: fetchDays, waves: waves)
+        } catch where Self.canServeStale(error) {
+            // Offline: old copies for the spots that have one; the rest stay missing. Nothing
+            // at all to show, and the failure stands.
+            guard fillStale(&result, spots: missing, days: days, waves: waves) else { throw error }
+            return result
+        }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         let now = Date()
@@ -745,6 +796,24 @@ public struct CachedForecastProvider: ForecastProvider {
                 }
             }
         }
+        // Some batches failed (service busy): their spots fall back to old copies too.
+        fillStale(&result, spots: missing, days: days, waves: waves)
         return result
+    }
+
+    /// Puts an old copy wherever `result` has no forecast for a spot and day. True if any.
+    @discardableResult
+    private func fillStale(_ result: inout [String: [String: DayForecast]], spots: [Spot], days: [String],
+                           waves: Bool) -> Bool {
+        var served = false
+        for spot in spots {
+            for day in days where result[day]?[spot.id] == nil {
+                if let f = stale(spot, day: day, waves: waves) {
+                    result[day, default: [:]][spot.id] = f
+                    served = true
+                }
+            }
+        }
+        return served
     }
 }
