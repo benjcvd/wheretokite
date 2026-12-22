@@ -43,7 +43,7 @@ to each What's New.
 1. **App Information** → language menu (top right) → for each language below: **Name** and
    **Subtitle** → **Save**. Portuguese (Portugal) is new: **Add language** → **Portuguese
    (Portugal)** first. German and Dutch too, if they aren't listed yet.
-2. **iOS App** → **+** → version `1.4` → build **1.4 (1)**.
+2. **iOS App** → **+** → version `1.4` → build **1.4 (2)** (1.4 (1) is a dead TestFlight build: never pick it).
 3. On the 1.4 page, same language menu, for each language: promotional text, description,
    keywords, What's New → **Save**. Support URL and copyright carry over; a new language needs the
    Support URL again (`https://wheretokite-api.wheretokite-api.workers.dev/support`) and, on **App
