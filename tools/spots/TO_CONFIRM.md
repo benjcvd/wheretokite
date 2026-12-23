@@ -89,7 +89,8 @@ second pass with web research is worth doing.
 
 ## Spain outside Catalonia / Portugal (ES.csv, PT.csv)
 - Mar Menor: rules after the lagoon's environmental crisis.
-- **Fuerteventura – Sotavento (WHE-496, 19 Dec)**: the pin sits on the sand bar and the blue zone is the ocean side (SE); the lagoon where schools and the World Cup ride is on the NW side. Not changed (needs a kite-zone source and a lagoon-side pin); assume worst case: kept as is. Picture: docs/review/whe-496/punta-paloma-matalascanas-sotavento.jpg.
+- **Fuerteventura – Sotavento (WHE-578, 23 Dec, settled by Ben)**: confirmed on OSM ("Laguna de Sotavento" NW of the bar) and by two sources (kite-and-windsurfing-guide.com: small lagoon fills at high tide, kite teaching area; sportif.travel Risco del Paso guide: sheltered shallow lagoon only at certain times, sandbank divides lagoon and open sea). Row is now two-sided: ocean side (SE, 131°) and lagoon side (NW, 310°). No tide rule: `tide` is per spot, so it would zero the ocean side at low tide; the dry-lagoon case is covered by a "Before you go" line only. Open: per-side tide rule needs code (card for the Lead). Picture: docs/review/whe-578/sotavento-lagoon.jpg.
+- **Dakhla PK25 (WHE-578, 23 Dec)**: left unchanged. The row is on the spit tip; the camps' lagoon is on its west side (W, 266°) and the sources (kite-and-windsurfing-guide.com: lagoon, cross-offshore, Speed Spot offshore at low tide; a second guide calls the lagoon wind side-shore from NE) name no other launch shore. The east side is a small inlet with no source naming it as a launch. Speed Spot warning kept. Picture: docs/review/whe-578/dakhla-pk25.jpg.
 - Mallorca – Pollença: zone at Can Cullerassa? Settled 2026-11-03 (WHE-94): no kite-zone source for it (only a windsurf beach), pin stays on Sa Marina. Details in docs/validation/es-balears.md.
 - Embalse de La Loteta: launch (pinned at the marina, not the club's south spot).
 - Huelva summer zones. Settled 2026-11-05 (WHE-101): no source for any Huelva kite zone or summer dates (the old Casita Azul "restricted from 15 Jun" claim was unsourced and is removed); notes say keep clear of bathers, no `banned`. Details in docs/validation/es-huelva.md.
@@ -861,3 +862,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Landlocked country, crocodile/hippo lakes: worst-case rule applies, not added. Revisit if a Kariba or Chivero kite operator appears.
 
 - WHE-509 Trinidad and Tobago: added Pigeon Point (Tobago, lagoon, Radical Sports school; kitesurfingmag, Unplug, IKO, vvanat, sportif.travel). Lambeau / Little Rockley (wave spot, no school found) and Trinidad island (Manzanilla, Mayaro: name list only) not added. Windy/Chrome step not done. Build flags ferry (island): Lead to check routing and Caribbean forecast coverage.
+
+## Switzerland (WHE-576, 2026-12-23, settled without Ben)
+- Yvonand revived (free, ban 15 Jun–15 Aug) and Portalban added (Pro): sources in docs/validation/ch-all.md. Yvonand's tier is your call (free vs Pro).
+- Lake Geneva (Vaud and Geneva), La Tène, Cudrefin, Estavayer, Maggiore stay out: commune corridors unpublished, Promenthoux is a bird reserve, Geneva tolerates only. Worst case applied.
+- Open: Romanshorn (Thurgau decision 2020, appealed, 2026 status unknown) and Walensee need a second look.

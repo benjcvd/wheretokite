@@ -40,7 +40,7 @@ class of error: card for the Lead.
 | Tarifa – Punta Paloma | Pin 65 m up in the dune pines, above the beach; shore line has rock spikes to the west | ok (launch is the dune track), cosmetic |
 | Matalascañas | Pin on the promenade edge 82 m from the water; OSM shore cuts across an exposed sand bar at low tide | ok, tidal beach |
 | Ayamonte – Isla Canela, Punta Entinas, Gandía, El Perellonet, La Patacona | Pin 60–97 m inland on very wide beaches | ok, riders launch from the dry sand |
-| Fuerteventura – Sotavento | Pin on the sand bar; zone is the ocean side (SE). The lagoon the World Cup uses is on the other (NW) side of the bar | **question**: zone may not match the lagoon, see TO_CONFIRM |
+| Fuerteventura – Sotavento | Pin on the sand bar; zone is the ocean side (SE). The lagoon the World Cup uses is on the other (NW) side of the bar | **fixed (WHE-578)**: now two sides, ocean SE and lagoon NW; see TO_CONFIRM |
 | Costa Teguise, Palmones, Almerimar, El Zapillo, Punta Prima | Small spike in the zone from a groyne or breakwater | cosmetic |
 | Oyambre, Liencres, Dénia – Les Deveses | Pin at the water's edge / in the foam at low tide | ok, tidal or surf zone |
 | Pollença – Sa Marina | Pin on the coastal road verge, bay to the east | ok |
