@@ -539,6 +539,28 @@ def simplify(pts, tol):
     return sorted(keep)
 
 
+def cut_spikes(line, keep=None, back_m=25.0, min_out_m=40.0):
+    """Drop piers and groynes from a shore line [(x, y)] in metres: an out-and-back where the
+    line returns to within `back_m` of an earlier vertex after wandering at least `min_out_m`
+    away from it. The vertex nearest the pin (`keep`) is never cut away."""
+    out = list(line)
+    i = 0
+    while i < len(out) - 2:
+        cut = None
+        for j in range(len(out) - 1, i + 1, -1):
+            if math.hypot(out[j][0] - out[i][0], out[j][1] - out[i][1]) > back_m:
+                continue
+            far = max(math.hypot(q[0] - out[i][0], q[1] - out[i][1]) for q in out[i + 1:j])
+            if far >= min_out_m and not (keep is not None and keep in out[i + 1:j]):
+                cut = j
+                break
+        if cut is not None:
+            out[i + 1:cut + 1] = [out[cut]] if out[cut] != out[i] else []
+            continue
+        i += 1
+    return out if len(out) >= 2 else line
+
+
 def shore_trace(lines, lat, lon, along=SHORE_TRACE_M, max_points=SHORE_MAX_POINTS):
     """The shore next to the pin, for the spot map (WHE-305): `along` metres each way from the
     nearest shore point, following the OSM line (coastline, or a lake / lagoon edge), simplified
@@ -586,6 +608,7 @@ def shore_trace(lines, lat, lon, along=SHORE_TRACE_M, max_points=SHORE_MAX_POINT
     line = walk(-1)[::-1] + [start] + walk(1)
     if len(line) < 2:
         return None
+    line = cut_spikes(line, keep=start)
     tol = SHORE_TOLERANCE_M
     keep = simplify(line, tol)
     while len(keep) > max_points:
@@ -985,8 +1008,7 @@ def _read_csv(path):
         r["sides"] = parse_sides(r["hint"], r["water"])
         if r["sides"] is None:
             raise SystemExit("bad hint in row %r" % r)
-        if len(r["sides"]) > 1:
-            r["hint"] = r["sides"][0][0]
+        r["hint"] = r["sides"][0][0]   # 'SW:Roanoke Sound:bay' -> 'SW'
         rows.append(r)
     return rows
 
@@ -1504,7 +1526,8 @@ def main():
         if o["snapped"]:
             warnings.append("%s: moved to the %s-facing shore (located point %.5f,%.5f)" % (
                 sid, r["hint"] or "nearest", lat, lon))
-        if len(r["sides"]) > 1:
+        if len(r["sides"]) > 1 or r["sides"][0][1] or r["sides"][0][2] != r["water"]:
+            # several shores, or one labelled / bay shore: publish the sides
             sides = []
             for h, name, w in r["sides"]:
                 ow = "sea" if w == "bay" else w   # a bay is oriented from the coastline
@@ -1570,6 +1593,15 @@ def main():
     islands = {}
     for s_ in spots:
         ferry = ferry_needed(s_["latitude"], s_["longitude"], country=s_["country"])
+        if ferry:
+            # The nearest city can sit across a gulf (Tallinn for Hanko): a ferry only counts
+            # if the next two nearest cities need one as well.
+            others = sorted(anchors_for(s_["country"]), key=lambda c: haversine(
+                c[0], c[1], s_["latitude"], s_["longitude"]))[1:3]
+            for a_ in others:
+                if ferry_needed(s_["latitude"], s_["longitude"], start=a_) is False:
+                    ferry = False
+                    break
         if ferry is None:
             # Routing hiccup (point snapped onto a dyke, server error…): retry from the second
             # nearest city. Still nothing: only far from every mainland city (Dakhla) is

@@ -182,199 +182,13 @@ rejects it).
 
 ## 5. Ready-to-paste store texts
 
-Lengths checked by script (name and subtitle ≤ 30, keywords ≤ 100, promo ≤ 170). Keywords repeat no
-word from the name or subtitle (Apple combines them). Name, subtitle and keywords change only with
-a submitted version: paste them with 1.3.1. Promotional text can change anytime.
-
-### English (U.K.)
-
-| Field | Text |
-|---|---|
-| Name (27) | `Where To Kite: Wind & Spots` |
-| Subtitle (30) | `Kitesurf forecast for your day` |
-| Keywords (100) | `kitesurfing,kiteboarding,gusts,tide,beach,knots,weather,lagoon,flat,tarifa,leucate,dakhla,best,today` |
-
-Promotional text (164):
-```
-Tell it where you start, how far you will drive and when you ride. Where To Kite checks the wind at 750+ kite spots in Europe and Morocco and tells you where to go.
-```
-
-Description:
-```
-Where should you kite today? Where To Kite answers in one search.
-
-Set your start point, how far you'll drive, the day and your session. Where To Kite checks the wind forecast at every well-known kite spot in reach and ranks them, with the best two-hour window, the wind and gusts you'll get, and the kite to rig. Up to three hours' drive and four days ahead.
-
-THE WIND, MATCHED TO YOUR KITES
-Enter your weight, level and kites once. Every hour is scored on what matters on the water:
-• Strength: does it fit one of your kites?
-• Steadiness: gusts against the mean wind.
-• Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
-
-750+ SPOTS IN EUROPE AND MOROCCO
-From Tarifa to Sylt, Leucate to Dakhla. Each beach's direction is measured from map data and checked. Tide-dependent spots get the tide forecast. Seasonal bans and summer bathing zones are built in.
-
-SAFETY FIRST
-Thunderstorms, darkness and banned hours score zero. A confidence rating shows how far the weather models agree for your day.
-
-ALSO
-• Real drive times and directions (Apple Maps, Google Maps, Waze).
-• Hour-by-hour wind and gust chart for every spot.
-• Favourites in their own tab.
-• Add your own secret spot: it's ranked like the others.
-• Spot wrong? Report it from the app; fixes reach everyone without an update.
-
-NO ACCOUNT, NO TRACKING, NO ADS
-Your profile and spots stay on your phone.
-
-Scores are estimates from weather forecasts, not safety advice. Always check conditions and local rules on site, and ride at your own risk.
-
-Weather data by Open-Meteo.com. Spots © OpenStreetMap contributors.
-```
-
-### Spanish (Spain)
-
-| Field | Text |
-|---|---|
-| Name (29) | `Where To Kite: viento y spots` |
-| Subtitle (30) | `Previsión kitesurf para tu día` |
-| Keywords (94) | `kite,kiteboard,rachas,marea,playa,nudos,meteo,cometa,tramontana,levante,tarifa,hoy,mejor,dónde` |
-
-Promotional text (158):
-```
-Dinos desde dónde sales, cuánto quieres conducir y cuándo navegas. Where To Kite mira el viento en más de 750 spots de Europa y Marruecos y te dice adónde ir.
-```
-
-Description:
-```
-¿Dónde hago kite hoy? Where To Kite te lo dice en una sola búsqueda.
-
-Elige tu punto de salida, cuánto quieres conducir, el día y tu sesión. Where To Kite consulta la previsión de viento en cada spot de kite conocido a tu alcance y los ordena, con la mejor ventana de dos horas, el viento y las rachas que tendrás y la cometa que montar. Hasta tres horas de trayecto y cuatro días vista.
-
-EL VIENTO, SEGÚN TUS COMETAS
-Indica una vez tu peso, tu nivel y tus cometas. Cada hora se puntúa según lo que importa en el agua:
-• Fuerza: ¿encaja con alguna de tus cometas?
-• Regularidad: las rachas frente al viento medio.
-• Dirección: el viento frente a la orientación de cada playa. El side-onshore es lo mejor; el offshore puntúa cero.
-
-MÁS DE 750 SPOTS EN EUROPA Y MARRUECOS
-De Tarifa a Sylt, de Leucate a Dajla. La orientación de cada playa se mide con datos de mapas y se comprueba. Los spots que dependen de la marea tienen la previsión de mareas. Se tienen en cuenta las prohibiciones de temporada y las zonas de baño de verano.
-
-LA SEGURIDAD PRIMERO
-Las tormentas, la noche y las horas prohibidas puntúan cero. Un indicador de fiabilidad te dice cuánto coinciden los modelos meteorológicos para tu día.
-
-ADEMÁS
-• Tiempos de trayecto reales y cómo llegar (Apple Maps, Google Maps, Waze).
-• Gráfico de viento y rachas hora a hora para cada spot.
-• Tus favoritos en su propia pestaña.
-• Añade tu spot secreto: se clasifica como los demás.
-• ¿Un spot está mal? Avísalo desde la app; la corrección llega a todos sin actualizar.
-
-SIN CUENTA, SIN RASTREO, SIN ANUNCIOS
-Tu perfil y tus spots se quedan en tu teléfono.
-
-Las puntuaciones son estimaciones a partir de previsiones meteorológicas, no consejos de seguridad. Comprueba siempre las condiciones y las normas locales en el spot, y navega bajo tu propia responsabilidad.
-
-Datos meteorológicos de Open-Meteo.com. Spots © colaboradores de OpenStreetMap.
-```
-
-### French (France)
-
-| Field | Text |
-|---|---|
-| Name (29) | `Where To Kite : vent et spots` |
-| Subtitle (30) | `Météo kitesurf pour ta session` |
-| Keywords (91) | `kite,kiteboard,prévision,rafales,marée,plage,nœuds,aile,tramontane,mistral,leucate,où,kiter` |
-
-Promotional text (159):
-```
-Dis d'où tu pars, combien de route tu acceptes et quand tu rides. Where To Kite regarde le vent sur plus de 750 spots en Europe et au Maroc et te dit où aller.
-```
-
-Description:
-```
-On ride où aujourd'hui ? Where To Kite te répond en une seule recherche.
-
-Choisis ton point de départ, le temps de route que tu acceptes, le jour et ta session. Where To Kite consulte la prévision de vent sur chaque spot de kite connu à ta portée et les classe, avec le meilleur créneau de deux heures, le vent et les rafales que tu auras et l'aile à gonfler. Jusqu'à trois heures de route et quatre jours à l'avance.
-
-LE VENT, SELON TES AILES
-Indique une fois ton poids, ton niveau et ton quiver. Chaque heure est notée sur ce qui compte sur l'eau :
-• Force : convient-elle à une de tes ailes ?
-• Régularité : les rafales comparées au vent moyen.
-• Direction : le vent face à l'orientation de chaque plage. Le side-on est idéal, l'offshore vaut zéro.
-
-PLUS DE 750 SPOTS EN EUROPE ET AU MAROC
-De Tarifa à Sylt, de Leucate à Dakhla. L'orientation de chaque plage est mesurée à partir de données cartographiques, puis vérifiée. Les spots à marée ont la prévision des marées. Les interdictions saisonnières et les zones de baignade d'été sont prises en compte.
-
-LA SÉCURITÉ D'ABORD
-Les orages, la nuit et les heures interdites valent zéro. Un indice de confiance te dit à quel point les modèles météo s'accordent pour ton jour.
-
-AUSSI
-• De vrais temps de trajet et l'itinéraire (Apple Plans, Google Maps, Waze).
-• Le vent et les rafales heure par heure sur chaque spot.
-• Tes favoris dans leur propre onglet.
-• Ajoute ton spot secret : il est classé comme les autres.
-• Un spot est faux ? Signale-le depuis l'app ; la correction arrive chez tout le monde sans mise à jour.
-
-PAS DE COMPTE, PAS DE PISTAGE, PAS DE PUB
-Ton profil et tes spots restent sur ton téléphone.
-
-Les notes sont des estimations à partir de prévisions météo, pas des conseils de sécurité. Vérifie toujours les conditions et les règles locales sur place, et navigue à tes risques.
-
-Données météo Open-Meteo.com. Spots © contributeurs OpenStreetMap.
-```
-
-### Portuguese (Portugal)
-
-European Portuguese ("tu"), while the app itself speaks Brazilian Portuguese: fine for a store page,
-but have a Portuguese rider read it before pasting (I'm not a native speaker).
-
-| Field | Text |
-|---|---|
-| Name (28) | `Where To Kite: vento e spots` |
-| Subtitle (30) | `Previsão de kitesurf para hoje` |
-| Keywords (96) | `kite,kiteboard,rajadas,maré,praia,nós,tempo,meteo,nortada,lagoa,guincho,peniche,melhor,hoje,onde` |
-
-Note: "hoje" is in the subtitle, so drop it from the keywords if you keep that subtitle (frees 5
-characters; add `amanhã`).
-
-Promotional text (159):
-```
-Diz de onde partes, quanto queres conduzir e quando vais para a água. O Where To Kite vê o vento em mais de 750 spots na Europa e em Marrocos e diz-te onde ir.
-```
-
-Description:
-```
-Onde vais fazer kite hoje? O Where To Kite responde numa só pesquisa.
-
-Escolhe o ponto de partida, quanto tempo queres conduzir, o dia e a sessão. O Where To Kite consulta a previsão do vento em cada spot de kite conhecido ao teu alcance e ordena-os, com a melhor janela de duas horas, o vento e as rajadas que vais ter e o kite a montar. Até três horas de viagem e quatro dias de previsão.
-
-O VENTO, À MEDIDA DOS TEUS KITES
-Indica uma vez o teu peso, o teu nível e os teus kites. Cada hora é avaliada pelo que conta na água:
-• Força: serve para algum dos teus kites?
-• Regularidade: as rajadas comparadas com o vento médio.
-• Direção: o vento face à orientação de cada praia. Side-onshore é o ideal; offshore vale zero.
-
-MAIS DE 750 SPOTS NA EUROPA E EM MARROCOS
-Do Guincho a Tarifa, de Leucate a Dakhla. A orientação de cada praia é medida a partir de dados de mapas e verificada. Os spots que dependem da maré têm a previsão de marés. As proibições sazonais e as zonas balneares de verão são tidas em conta.
-
-SEGURANÇA PRIMEIRO
-Trovoada, noite e horas proibidas valem zero. Um índice de confiança mostra até que ponto os modelos meteorológicos concordam para o teu dia.
-
-E AINDA
-• Tempos de viagem reais e caminho até lá (Apple Maps, Google Maps, Waze).
-• Vento e rajadas hora a hora em cada spot.
-• Os teus favoritos num separador próprio.
-• Adiciona o teu spot secreto: entra no ranking como os outros.
-• Um spot está errado? Avisa pela app; a correção chega a todos sem atualizar.
-
-SEM CONTA, SEM RASTREIO, SEM PUBLICIDADE
-O teu perfil e os teus spots ficam no teu telemóvel.
-
-As notas são estimativas a partir de previsões meteorológicas, não conselhos de segurança. Confirma sempre as condições e as regras locais no spot e pratica por tua conta e risco.
-
-Dados meteorológicos: Open-Meteo.com. Spots © colaboradores do OpenStreetMap.
-```
+**Moved (WHE-560).** The texts that were here are now in
+[Version 1.4: paste this](../APP_STORE_CONNECT.md#version-14-paste-this), the one source of truth
+for the store page: name, subtitle, keywords, promotional text, description and What's New in
+English, Spanish, French, Portuguese (Portugal), Portuguese (Brazil), German and Dutch, checked by
+`python3 tools/check_store_texts.py`. They keep this audit's name and subtitles, "over 900 spots,
+most of them in Europe and Morocco" (WHE-556), "¿Dónde hago kite hoy?" in Spanish, and drop
+"kite" from the keywords (the name already has it).
 
 ### Screenshot captions (first three images)
 
@@ -401,7 +215,7 @@ Dados meteorológicos: Open-Meteo.com. Spots © colaboradores do OpenStreetMap.
 
 | What | Time / cost |
 |---|---|
-| Paste the name, subtitles, keywords and texts above in App Store Connect while preparing 1.3.1 (add Portuguese (Portugal) as a language) | ~30 min, free |
+| Paste the name, subtitles, keywords and texts from [Version 1.4: paste this](../APP_STORE_CONNECT.md#version-14-paste-this) in App Store Connect while preparing 1.4 (add Portuguese (Portugal) as a language) | ~30 min, free |
 | Say yes or no to a rating prompt in the app (Product card) | 1 min |
 | Say yes to new captioned screenshots per language (Release / Product, `store-screenshots` skill) | 1 min, then ~20 min review |
 | Unpark the Open-Meteo plan (WHE-12) before any public post | decision; ~€29/month for their standard plan, check their pricing page |

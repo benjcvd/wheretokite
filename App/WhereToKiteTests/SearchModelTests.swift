@@ -137,4 +137,27 @@ final class SearchModelTests: XCTestCase {
         await model.run(options, profile: rider, userSpots: [], lookaheadDays: 0)
         XCTAssertEqual(model.resultStart?.name, "Elsewhere")
     }
+
+    /// WHE-310: the spot page's strip covers the plan's days from today, with the searched day in it,
+    /// and a day whose forecast fails shows as a gap instead of hiding the strip.
+    func testSpotStripCoversThePlanDays() async {
+        let spot = Spot.userSpot(id: "s", name: "S", latitude: 45, longitude: 0.2, seaFacingDeg: 165)
+        let days = DayOption.next(4).map(\.id)
+        XCTAssertEqual(SearchModel.stripDays(searched: days[2], count: 4), days)
+        let recommender = Recommender(spots: [spot], forecast: FlakyForecast(goodDay: days[1]),
+                                      driveTime: StraightLineDriveTime(), confidence: nil)
+        let model = SearchModel(recommender: recommender, catalog: [spot])
+        let rider = RiderProfile(weightKg: 75, kites: [9, 12], level: .intermediate)
+        var options = SearchOptions()
+        options.start = StartPoint(name: "Here", coordinate: Coordinate(latitude: 45, longitude: 0))
+        options.slot = .fullDay
+        options.day = days[1]
+        await model.run(options, profile: rider, userSpots: [], lookaheadDays: 0)
+        guard let rec = model.result?.recommendations.first else { return XCTFail("no result") }
+
+        let strip = await model.outlook(for: rec, days: 4)
+        XCTAssertEqual(strip.map(\.day), days)
+        XCTAssertEqual(strip[1].recommendation?.finalScore, rec.finalScore, "the searched day keeps its own grade")
+        XCTAssertNil(strip[2].recommendation, "a failed forecast is a gap, not a zero")
+    }
 }

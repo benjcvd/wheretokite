@@ -14,6 +14,7 @@ final class PlanTests: XCTestCase {
         XCTAssertEqual(Entitlements.free.maxResults, 5)
         XCTAssertEqual(Entitlements.free.maxDriveMinutes, 180)
         XCTAssertEqual(Entitlements.free.forecastDays, 4)
+        XCTAssertTrue(Entitlements.free.nextWindow, "WHE-311: free riders see the next good day")
     }
 
     /// WHE-272: with Pro hidden (v1) free riders see every kiteable spot; the top-5 cap

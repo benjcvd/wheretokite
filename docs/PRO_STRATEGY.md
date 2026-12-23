@@ -65,3 +65,35 @@ so the privacy answers don't change.
 1. The reverse trial (14 days of Pro for everyone)? (recommended)
 2. Price: €14.99/year + €2.49/month (recommended), with or without the trip pass and lifetime?
 3. Run the 10-rider check before any code? (recommended)
+
+## 8. Other ways to make money (20 Dec, after your answer)
+
+You said alerts alone don't justify a subscription and the Pro list feels thin. I agree: today's
+Pro is a bundle of small extras. Here are the other models, with honest numbers for 2,000 active riders.
+
+| Model | Rough income at 2,000 active riders | Verdict |
+|---|---|---|
+| **Ads** (banner or full-screen ads) | €10–40 a month: a niche audience that opens the app 2–3 times a week earns almost nothing | **No.** It breaks "no tracking, no ads", the one promise competitors can't make. Under GDPR, ad networks also need a consent banner and a privacy answer change |
+| **Limits on the free plan** (searches a day, favourites) | Pushes some people to pay, but the rest stop coming back | **No on searches.** A rider blocked on a windy morning leaves a 1-star rating. A limit on favourites (3 free) is acceptable but weak |
+| **Pay what you want / supporter** (the ScreenZen model): everything free, a "Support Where To Kite" screen with €2.99 / €6.99 / €14.99 one-off, or €9.99/year, and a small badge or app icon as thanks | 1–3% of riders pay, so €100–300 a month. Enough to cover the server and the forecast plan | **Yes, first (recommended).** Fits the honest, rider-built story, needs no paywall design, and passes App Review easily (in-app purchases, nothing locked) |
+| **Pro subscription** (the bundle above) | 2–5% at €14.99, so €600–1,500 a year | **Later**, once we know which features riders use, and when there's a real headline feature (see below) |
+| **Partners on the spot page**: "Lessons and rentals here" from the local school, paid per listing or by referral | €20–50 a month per school, a few dozen schools possible on famous spots | **Yes, after launch.** Useful to travellers, never ranks the spots, and clearly marked as a partner |
+| **Gear affiliate** (kite size advice → link to a shop) | Small, and makes the kite advice look sold | **No** |
+
+**What Pro would need to be worth a subscription:** one feature riders can't get elsewhere. The best
+candidates are **"next good day" planning a week ahead for your favourite spots** (the decision card
+WHE-311 sits on the free side of this) and **trip mode** (rank a region from anywhere, 7 days out). With
+alerts and a widget, that's a real bundle. Today it isn't.
+
+**Recommended path:**
+1. Now: keep everything free, and add a **supporter screen** (one-off tips plus an optional yearly
+   supporter) with the next releases. It costs about a day of work and teaches us who pays.
+2. Spring: sign 2–3 **partner schools** on spots you know (Barcelona, Leucate) as a test.
+3. Summer: look at the numbers (WHE-551). If 3% support the app, build Pro around planning and
+   trips, and keep the supporters' perks.
+
+## 9. Where it stands (21 Dec)
+
+Parked by you, and kept as an open discussion. Focus now: free app and traffic. The idea you liked for
+a future Pro is **one-week trip planning**: rank a region a week out, with the odds that each spot
+works on each day. No supporter screen, ads or limits for now.
