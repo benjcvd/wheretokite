@@ -15,7 +15,7 @@ final class ReviewUXTests: XCTestCase {
         let lang = env["REVIEW_LANG"] ?? "en"
         var args = ["-resetProfile", "-resetUserSpots", "-searchOrigin", env["REVIEW_ORIGIN"] ?? "41.3874,2.1686",
                     "-AppleLanguages", "(\(lang))",
-                    "-AppleLocale", lang == "en" ? "en_GB" : (lang == "es" ? "es_ES" : "fr_FR")]
+                    "-AppleLocale", ["en": "en_GB", "es": "es_ES", "fr": "fr_FR", "de": "de_DE", "nl": "nl_NL", "pt-BR": "pt_BR"][lang] ?? "en_GB"]
         if let d = env["REVIEW_DAY"], !d.isEmpty { args += ["-searchDay", d] }
         if let t = env["REVIEW_TEXT"], !t.isEmpty { args += ["-UIPreferredContentSizeCategoryName", t] }
         if env["REVIEW_OFFLINE"] == "1" { args += ["-unreachableServer", "YES"] }

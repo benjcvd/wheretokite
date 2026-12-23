@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Bahrain — format: tools/spots/README.md. Season Oct-May (winter shamal, NW) plus afternoon summer thermals. Sources: unplug-kitesurf.com (Amwaj Island spot page), Gulf Weekly (mobile kite school at Amwaj), Red Bull Kite The Waj event at Amwaj (cairoscene.com, newsofbahrain.com). Nurana / Alba Beach (kitejungle.com, Bahrain This Month) not added: no OSM beach element, school-based, access unclear; revisit with a local source.
+BH,Amwaj Islands,Amwaj Kite Beach,sea,osm:w824627752,N,"Shallow flat water with chop and small waves, best in N-NW-W wind. Dredged sand with shells and rocks: protect kites on the beach. Intermediate level.",,,,,

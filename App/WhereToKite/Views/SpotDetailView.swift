@@ -4,9 +4,27 @@ import SwiftUI
 import KiteCore
 
 struct SpotDetailView: View {
-    let rec: SpotRecommendation
-    let day: DayOption
+    /// The searched day's answer, as the results gave it.
+    private let searchedRec: SpotRecommendation
+    private let searchedDay: DayOption
     let profile: RiderProfile
+    /// The spot's grade over the next few days (WHE-310); nil hides the strip.
+    var outlook: (@MainActor () async -> [SpotDayOutlook])?
+    @State private var days: [SpotDayOutlook] = []
+    /// A day tapped in the strip: the page shows that day instead (Ben, 19 Dec).
+    @State private var picked: SpotDayOutlook?
+
+    init(rec: SpotRecommendation, day: DayOption, profile: RiderProfile,
+         outlook: (@MainActor () async -> [SpotDayOutlook])? = nil) {
+        searchedRec = rec
+        searchedDay = day
+        self.profile = profile
+        self.outlook = outlook
+    }
+
+    /// What the page shows: the tapped day, else the searched one.
+    private var rec: SpotRecommendation { picked?.recommendation ?? searchedRec }
+    private var day: DayOption { picked.map { DayOption.with(id: $0.day) } ?? searchedDay }
     @State private var showScoreInfo = false
     @State private var showReport = false
     /// Kite whose range the wind chart shows (nil = the suggested kite).
@@ -22,9 +40,11 @@ struct SpotDetailView: View {
     }
 
     var body: some View {
+        // The strip sits at the bottom: tapping a day scrolls back up to that day's hero.
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                hero
+                hero.id("top")
                 if let storm = rec.stormLabel {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
@@ -71,6 +91,13 @@ struct SpotDetailView: View {
                 chart
                 hourly
                 beforeYouGo
+                // Bottom of the page, above the report link (Ben, 20 Dec).
+                if days.count > 1 { SpotDayStrip(days: days, shown: day.id) { d in
+                    withAnimation(.snappy) {
+                        picked = d.day == searchedDay.id ? nil : d
+                        proxy.scrollTo("top", anchor: .top)   // the day shows from its hero
+                    }
+                } }
 
                 // Curation notes are internal; only the rider's own notes on their own spots show.
                 if rec.spot.isUserSpot {
@@ -87,6 +114,7 @@ struct SpotDetailView: View {
             .padding(.horizontal)
             .padding(.bottom, 24)
         }
+        }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(rec.spot.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -95,6 +123,7 @@ struct SpotDetailView: View {
         .sheet(isPresented: $showReport) { ReportIssueSheet(spot: rec.spot) }
         .fullScreenCover(isPresented: $showMap) { SpotMapScreen(rec: rec, profile: profile) }
         .onAppear { feedback.viewed(rec, day: day.id) }
+        .task(id: searchedRec.finalScore) { if let outlook { days = await outlook() } }
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -219,14 +248,82 @@ struct SpotDetailView: View {
                      icon: "clock.fill", tint: .blue)
                 Fact(title: String(localized: "Drive"), value: rec.driveLabel, icon: "car.fill", tint: .indigo)
             }
-            if let tide = rec.tideSummary {
+            // WHE-554: no Tide tile; the hour-by-hour table already shows the tide (Ben).
+            // Four tiles in the end (Ben, WHE-563): window, drive, weather (+ air), waves (+ water).
+            // WHE-142: waves only when the search already downloaded wave height (flat / wavy
+            // choice, sea spots). WHE-554: the sky from the codes every search has. Neither costs
+            // a forecast call; side by side when both exist. Not in the hourly table.
+            let waves = rec.waveSummary(), sky = rec.skySummary()
+            if waves != nil || sky != nil {
                 GridRow {
-                    Fact(title: String(localized: "Tide · rides \(Self.tideRuleLabel(rec.spot.tide))"), value: Vocab.tide(tide),
-                         icon: "water.waves.and.arrow.up", tint: .blue)
-                        .gridCellColumns(2)
+                    if let sky {
+                        Fact(title: String(localized: "Weather"), value: Self.skyLabel(sky),
+                             icon: Self.skyIcon(sky.sky), tint: sky.sky <= .someCloud ? .orange : .gray,
+                             detail: sky.airTempC.map { String(localized: "Air \(Self.temperatureLabel($0))", comment: "Weather tile on the spot page, second line: the air temperature over the best window (\"Air 16°\")") })
+                            .gridCellColumns(waves == nil ? 2 : 1)
+                            .accessibilityIdentifier("weatherFact")
+                    }
+                    if let waves {
+                        Fact(title: String(localized: "Waves", comment: "Spot page tile: forecast wave height over the best window"),
+                             value: Self.wavesLabel(waves), icon: "water.waves", tint: .teal,
+                             detail: waves.waterTempC.map { String(localized: "Water \(Self.temperatureLabel($0))", comment: "Waves tile on the spot page, second line: the sea temperature over the best window (\"Water 15°\")") })
+                            .gridCellColumns(sky == nil ? 2 : 1)
+                            .accessibilityIdentifier("wavesFact")
+                    }
                 }
             }
         }
+    }
+
+    /// "16°", in °F where the phone asks for it (WHE-563).
+    static func temperatureLabel(_ celsius: Double) -> String {
+        Measurement(value: celsius, unit: UnitTemperature.celsius)
+            .formatted(.measurement(width: .narrow, usage: .weather, numberFormatStyle: .number.precision(.fractionLength(0))))
+    }
+
+    /// "Sunny", or "Showers · 1.2 mm" when rain is forecast over the window (WHE-554).
+    static func skyLabel(_ s: SkySummary) -> String {
+        let word = switch s.sky {
+        case .sunny: String(localized: "Sunny", comment: "Weather tile on the spot page: the sky over the best window")
+        case .someCloud: String(localized: "Some cloud", comment: "Weather tile on the spot page: the sky over the best window")
+        case .overcast: String(localized: "Overcast", comment: "Weather tile on the spot page: the sky over the best window")
+        case .fog: String(localized: "Fog", comment: "Weather tile on the spot page: the sky over the best window")
+        case .drizzle: String(localized: "Drizzle", comment: "Weather tile on the spot page: the sky over the best window")
+        case .rain: String(localized: "Rain", comment: "Weather tile on the spot page: the sky over the best window")
+        case .showers: String(localized: "Showers", comment: "Weather tile on the spot page: the sky over the best window")
+        case .snow: String(localized: "Snow", comment: "Weather tile on the spot page: the sky over the best window")
+        case .storm: String(localized: "Thunderstorm", comment: "Weather tile on the spot page: the sky over the best window")
+        }
+        guard s.rainMm >= 0.1 else { return word }
+        let mm = s.rainMm.formatted(.number.precision(.fractionLength(1)))
+        return String(localized: "\(word) · \(mm) mm", comment: "Weather tile: the sky, then the rain over the best window in mm")
+    }
+
+    static func skyIcon(_ s: Sky) -> String {
+        switch s {
+        case .sunny: "sun.max.fill"
+        case .someCloud: "cloud.sun.fill"
+        case .overcast: "cloud.fill"
+        case .fog: "cloud.fog.fill"
+        case .drizzle: "cloud.drizzle.fill"
+        case .rain: "cloud.rain.fill"
+        case .showers: "cloud.heavyrain.fill"
+        case .snow: "cloud.snow.fill"
+        case .storm: "cloud.bolt.rain.fill"
+        }
+    }
+
+    /// "0.4–0.8 m · choppy", or "0.6 m · choppy" when the height doesn't change.
+    static func wavesLabel(_ w: WaveSummary) -> String {
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
+        let lo = w.minM.formatted(style), hi = w.maxM.formatted(style)
+        let height = lo == hi ? hi : "\(lo)–\(hi)"
+        let state = switch w.state {
+        case .flat: String(localized: "flat", comment: "Sea state after the wave height on the spot page")
+        case .chop: String(localized: "choppy", comment: "Sea state after the wave height on the spot page")
+        case .waves: String(localized: "wavy", comment: "Sea state after the wave height on the spot page")
+        }
+        return String(localized: "\(height) m · \(state)", comment: "Waves tile: height range, then flat / choppy / wavy")
     }
 
     // MARK: Before you go (WHE-302)
@@ -376,10 +473,13 @@ struct SpotDetailView: View {
                     BarMark(x: .value("Hour", h.wind.hour), y: .value("Wind", h.wind.speedKn), width: 18)
                         .foregroundStyle(gustRuled ? h.meanFit(for: chartKite).color.opacity(0.35) : fit.color)
                         .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .accessibilityLabel(Text(verbatim: "\(h.wind.hour)h"))
+                        .accessibilityValue(WindChartDescriptor.barValue(h, fit: fit))
                     PointMark(x: .value("Hour", h.wind.hour), y: .value("Gust", h.wind.gustKn))
                         .symbol(.circle)
                         .symbolSize(gustRuled ? 60 : 30)
                         .foregroundStyle(gustRuled ? AnyShapeStyle(WindFit.tooStrong.color) : AnyShapeStyle(.secondary))
+                        .accessibilityHidden(true)  // the bar already says the gusts
                 }
             }
             .chartXScale(domain: (rec.hours.first?.wind.hour ?? 9) - 1 ... (rec.hours.last?.wind.hour ?? 17) + 1)
@@ -390,6 +490,10 @@ struct SpotDetailView: View {
                 }
             }
             .frame(height: 190)
+            // WHE-149: VoiceOver's rotor offers "Chart details" and "Play audio graph" (wind and
+            // gusts as rising and falling tones, hour by hour).
+            .accessibilityChartDescriptor(WindChartDescriptor(spotName: rec.spot.name, hours: rec.hours,
+                                                              kite: chartKite, yMax: yMax))
             WindFitLegend(fits: Set(rec.hours.map { $0.windFit(for: chartKite) }), noGoLabel: noGoLegend)
             if modelBandCount > 1 {
                 // WHE-242: the band says what it is where it's drawn. WHE-324: in rider words, not
@@ -724,6 +828,8 @@ private struct Fact: View {
     let icon: String
     let tint: Color
     var lines = 1
+    /// A second line under the value (the air or water temperature, WHE-563).
+    var detail: String? = nil
 
     var body: some View {
         HStack(spacing: 10) {
@@ -736,6 +842,9 @@ private struct Fact: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.caption).foregroundStyle(.secondary)
                 Text(value).font(.subheadline.weight(.semibold)).lineLimit(lines).minimumScaleFactor(0.8)
+                if let detail {
+                    Text(detail).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                }
             }
             Spacer(minLength: 0)
         }
@@ -1041,6 +1150,68 @@ extension HourScore {
     }
 }
 
+// MARK: - Audio graph (WHE-149)
+
+/// What VoiceOver reads and plays for the wind chart: the hours on x, knots on y, wind and gusts
+/// as two series, and a one-sentence summary (range, strongest hour, rideable hours).
+struct WindChartDescriptor: AXChartDescriptorRepresentable {
+    let spotName: String
+    let hours: [HourScore]
+    let kite: KiteRange?
+    let yMax: Double
+
+    func makeChartDescriptor() -> AXChartDescriptor {
+        let hourLabels = hours.map { "\($0.wind.hour)h" }
+        let x = AXCategoricalDataAxisDescriptor(
+            title: String(localized: "Hour", comment: "VoiceOver, wind chart: horizontal axis"),
+            categoryOrder: hourLabels)
+        let y = AXNumericDataAxisDescriptor(
+            title: String(localized: "Wind (knots)", comment: "VoiceOver, wind chart: vertical axis"),
+            range: 0...yMax, gridlinePositions: []) { kn in
+                String(localized: "\(Int(kn.rounded())) knots", comment: "VoiceOver, wind chart: a value on the knots axis")
+            }
+        let wind = AXDataSeriesDescriptor(
+            name: String(localized: "Wind", comment: "VoiceOver, wind chart: the average wind series"),
+            isContinuous: true,
+            dataPoints: hours.map { h in
+                AXDataPoint(x: "\(h.wind.hour)h", y: h.wind.speedKn,
+                            label: Self.barValue(h, fit: h.windFit(for: kite)))
+            })
+        let gusts = AXDataSeriesDescriptor(
+            name: String(localized: "Gusts", comment: "VoiceOver, wind chart: the gust series"),
+            isContinuous: true,
+            dataPoints: hours.map { AXDataPoint(x: "\($0.wind.hour)h", y: $0.wind.gustKn) })
+        return AXChartDescriptor(
+            title: String(localized: "Wind at \(spotName)", comment: "VoiceOver, wind chart title"),
+            summary: summary, xAxis: x, yAxis: y, additionalAxes: [], series: [wind, gusts])
+    }
+
+    /// "Wind 9 to 18 knots, strongest at 15h with gusts 24. Rideable with your 9 m: 13h to 16h."
+    var summary: String {
+        guard let first = hours.first, let last = hours.last else { return "" }
+        let speeds = hours.map(\.wind.speedKn)
+        let low = Int((speeds.min() ?? 0).rounded()), high = Int((speeds.max() ?? 0).rounded())
+        let peak = hours.max { $0.wind.speedKn < $1.wind.speedKn } ?? first
+        var parts = [String(localized: "Wind \(low) to \(high) knots from \(first.wind.hour)h to \(last.wind.hour)h, strongest at \(peak.wind.hour)h with gusts \(Int(peak.wind.gustKn.rounded())).",
+                            comment: "VoiceOver, wind chart summary: average wind range over the slot, then the strongest hour and its gusts")]
+        let rideable = hours.filter { $0.windFit(for: kite) == .rideable }.map(\.wind.hour)
+        if rideable.isEmpty {
+            parts.append(String(localized: "No rideable hour.", comment: "VoiceOver, wind chart summary: no hour works"))
+        } else if let k = kite {
+            let list = rideable.map { "\($0)h" }.formatted(.list(type: .and))
+            parts.append(String(localized: "Rideable with your \(k.size.formatted()) m: \(list).",
+                                comment: "VoiceOver, wind chart summary: the hours that work with the kite shown on the chart"))
+        }
+        return parts.joined(separator: " ")
+    }
+
+    /// One bar, spoken: "15 knots, gusts 21, rideable".
+    static func barValue(_ h: HourScore, fit: WindFit) -> String {
+        String(localized: "\(Int(h.wind.speedKn.rounded())) knots, gusts \(Int(h.wind.gustKn.rounded())), \(fit.label)",
+               comment: "VoiceOver, wind chart bar: average wind, gusts, then Rideable / Too light / Too strong / No go")
+    }
+}
+
 // MARK: - Hour quality (WHE-312)
 
 /// The hour table's dot: the hour's own score read on the spot grade's thresholds
@@ -1149,5 +1320,75 @@ private struct WindFitLegend: View {
                 Text(f == .noGo ? noGoLabel : f.label)
             }
         }
+    }
+}
+
+/// The spot over the next few days, same session hours (WHE-310): one cell per day with the
+/// verdict colour, the grade and the wind in the best window. The day on screen is outlined;
+/// tapping another day shows it.
+struct SpotDayStrip: View {
+    let days: [SpotDayOutlook]
+    let shown: String
+    let pick: (SpotDayOutlook) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Next days, same hours").font(.subheadline.weight(.semibold))
+            HStack(spacing: 6) {
+                ForEach(days) { d in
+                    Button { pick(d) } label: { cell(d) }
+                        .buttonStyle(.plain)
+                        .disabled(d.recommendation == nil)
+                        .accessibilityAddTraits(d.day == shown ? .isSelected : [])
+                        .accessibilityIdentifier("dayStrip-\(d.day)")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("dayStrip")
+    }
+
+    private func cell(_ d: SpotDayOutlook) -> some View {
+        let label = DayOption.with(id: d.day).shortLabel
+        let color = d.recommendation.map { $0.kiteVerdict.color } ?? .secondary
+        return VStack(spacing: 4) {
+            Text(label).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            if let r = d.recommendation {
+                Text("\(r.finalScore)")
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 28)
+                    .background(color, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                Text(r.windRange ?? r.peakWindLabel)
+                    .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+            } else {
+                Text(verbatim: "–").font(.headline).frame(maxWidth: .infinity, minHeight: 28)
+                Text("No forecast").font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+            }
+        }
+        .padding(6)
+        .frame(maxWidth: .infinity)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay {
+            if d.day == shown {
+                RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 2)
+            }
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibility(d, label: label))
+    }
+
+    private func accessibility(_ d: SpotDayOutlook, label: String) -> String {
+        guard let r = d.recommendation else { return "\(label): " + String(localized: "No forecast") }
+        return "\(label): \(Vocab.verdict(r)), \(r.finalScore), \(r.windRange ?? r.peakWindLabel)"
+    }
+}
+
+extension SpotRecommendation {
+    /// "9 kn": the strongest mean wind in the session, for a day with no ridable window.
+    var peakWindLabel: String {
+        guard let kn = hours.map(\.wind.speedKn).max() else { return "–" }
+        return "\(Int(kn.rounded())) kn"
     }
 }

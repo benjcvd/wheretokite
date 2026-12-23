@@ -3,7 +3,45 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Lead, 21 Dec (resume here)
+- I deployed the Worker from atlas/t/whe-563 with Ben's OK (version 4fdc72f6). It allows `temperature_2m` and `sea_surface_temperature`, and the scan's mf and waves jobs now carry them. A 100-spot live check returned 200, with 0/100 scan hits until the next cron slice. The live server now runs WHE-563's code, which isn't on main yet, so merge that branch before any other Worker deploy or the next deploy will undo it. Rollback: `npx wrangler rollback`.
+- WHE-562 (App Store badge on /support and /privacy) is still not deployed.
+- Direction from Ben (21 Dec): focus on the free app and on traffic. Pro (WHE-317) is parked as an open discussion. The idea he liked is one-week trip planning with the odds of each spot working. He rejected ads and search limits, and dropped the in-app rating prompt (he'll ask his contacts for reviews himself).
+- Open with Ben: WHE-552, the marketing plan (four choices in `docs/MARKETING_PLAN.md#1-decide`). I recommended keeping the "Europe and Morocco" positioning for WHE-556's question.
+- Where I stopped: Product is installing an integration build on Ben's phone (product branch plus finished ticket branches 554, 555, 557, 560, 561, 562 and 563). Spot improvement has WHE-564 (Penthièvre and Gâvres two-sided spots: Gâvres's locator is the village tip, not the Grande Plage). Next: merge the reviewed ticket branches into main (merge-workstream skill), then 1.4 submission once Ben pastes the WHE-560 texts.
+- main has several local commits that aren't pushed. Push only after Ben's OK, and build the full catalogue locally first (see 19 Dec).
+
+## Lead, 20 Dec
+## Product, 21 Dec: WHE-555 spot search (review)
+- Pull-down "Find a spot" on Kite and Favorites searches the whole catalogue; a spot outside the results opens scored on its own (favourite-style run, no drive limit). Hidden until pulled, as Ben wanted it discreet. Also filled 15 missing de/nl strings that had turned LocalizationTests red.
+## Product, 20 Dec: WHE-557 free Go alerts (review)
+- Built entirely on the phone: iOS background refresh reruns the rider's last search for today (before the session) and tomorrow and posts a local notification for the best Go, once a day. Chosen over server push because it needs no APNs key, no account, no scoring port to TypeScript, sends nothing new off the phone, and its forecasts come from the scan cache (no extra Open-Meteo calls). Cost: iOS decides when it runs, and a force-quit app gets no checks. Ben must OK that trade-off.
+- Gotcha: the app now has an Info.plist (background keys). Its version keys point at $(MARKETING_VERSION): without that, xcodegen writes 1.0 and it wins.
+## Product, 21 Dec: WHE-560 store page for 1.4 (review)
+- Version is 1.4 (1). The store texts for every language now live in one place, [Version 1.4: paste this](docs/APP_STORE_CONNECT.md#version-14-paste-this); the WHE-330 audit points there. `python3 tools/check_store_texts.py` checks lengths, keyword repeats, "900", Europe and Morocco, Pro mentions and stray non-Latin letters (it caught a Cyrillic "е" on the first run). Run it after any edit.
+- What's New lists only what's merged since 1.3.2 (waves, 4-day strip, next good day, offline, German/Dutch, chart VoiceOver). Beach groups (WHE-27) aren't merged: their lines wait at the end of the section. Temperatures were never built.
+- The 16 newest app strings had no German or Dutch; added here so the "now in German and Dutch" line is true. New strings since WHE-144 must get de/nl too.
+## Product, 21 Dec: WHE-561 store screenshots (review)
+
+New 1.4 set in `docs/store/6.9/<en|es|fr|pt>/`, six captioned screens from a clean Go day
+(Riumar, Wed 23 Dec, from Barcelona). Reshoot with the `store-screenshots` skill: the test is
+language-proof and `tools/store_captions.py` holds captions and order. Found and fixed a score
+ring that showed 100 as "1…". "Before you go" lines are English in every language.
+
+## Product, 20 Dec (WHE-551)
+- Traffic measurement proposal in `docs/TRAFFIC_TRACKING.md`, waiting on Ben's pick. Key point: server-only counting misses searches answered from the phone's forecast cache, and riders can't be counted without an ID unless the phone flags its first search of the day / week. The repo is public, so the weekly numbers can't go in a GitHub issue.
+## Product, 19 Dec: WHE-310
+
+The spot page now has a day strip (the plan's days, same hours, from the forecast the search already cached). It's in review. The open question is whether tapping a day should open that day's page; for now it doesn't. The strip hides itself when the page came from an older result than the current one.
+
 ## Lead, 19 Dec (resume here)
+## Product, 20 Dec: WHE-142 waves tile (review)
+- Ben: nothing that costs extra Open-Meteo calls. So only a Waves tile on the spot page (`SpotRecommendation.waveSummary`, `SeaState.swift`), shown when the search already has wave height (sea spot + flat/wavy choice). Air/water temperature and swell would each need a call per page view: left out. Study kept in docs/WAVES_TEMPS_STUDY.md.
+## Lead, 20 Dec (resume here)
+- Marketing has started. WHE-552 has a plan draft in `docs/MARKETING_PLAN.md`, and the WHE-330 audit report was copied onto main so its links work. WHE-551 (traffic numbers, without any outside tracking tool) is with Product. WHE-553 (MySpots / KiteSpots comparison) is with the App reviewer, and the plan's positioning gets revised once it lands.
+- The plan's key gate is the Open-Meteo paid plan (WHE-12) plus the domain (WHE-3), both before the March push. A busy weekend on the free quota would break searches.
+
+## Lead, 19 Dec
 - main is 6 commits ahead of origin and nothing is pushed: 1.3.2 handoff notes, the WHE-321 sea-pin fix, and the private.coffee Overpass fallback. Push only after Ben's OK. Before that push, build the full catalogue locally: pin moves change about 30% of positions, so the CI catalogue build would time out.
 - Overpass, 17 Dec: overpass-api.de refused connections and mail.ru returned 504, so private.coffee was added as a third endpoint (`OVERPASS_ENDPOINTS`). Workstreams were told to merge main to get it.
 - WHE-3 (domain) parked on 19 Dec, at Ben's question: still relevant but not urgent, since the scan already serves 7 countries. Unpark it at launch or when Open-Meteo calls near 10,000 a day, with WHE-12.
@@ -751,3 +789,33 @@ The five workstreams with work (all but App reviewer) merged and pushed. The cat
 ## 16 Dec: board repaired, stalled cards restarted
 
 The board file got corrupted around 22:43–22:45: several writers saved it at once and their text interleaved. Atlas then showed an empty board. The Lead rebuilt the seven damaged cards (WHE-495, 502, 509, 518, 526, 534, 543); a copy of the broken file is in /tmp/board-broken-2333.json. Statuses that were lost were set from the evidence: the three country cards back to todo, WHE-518 to done (its work is on main). Gotcha: write the board atomically (temp file, then `os.replace`) and re-validate the JSON. Ben was asked whether to add a write guard in Atlas itself and hasn't answered. The 14 stalled `doing` cards were moved back to `ready` so Atlas restarts them; Spot improvement runs its 12 in sequence. 1.3.2 (1) still waits on Ben's upload (WHE-547). The osm-cache refresh, which would stop the catalogue CI hitting its 2 h limit, also waits on his OK.
+
+## Product, 19 Dec: one-side labels in the catalogue build (WHE-545)
+
+A hint like `SW:Roanoke Sound:bay` used to crash the build (only multi-side hints were reduced to a direction). Now any labelled or bay single shore is published as one `sides` entry, which the engine already scores as flat water. Jockey's Ridge can switch to it once merged.
+
+## Product, 20 Dec: German and Dutch (WHE-144)
+
+The app ships `de` and `nl` alongside es, fr and pt-BR (informal du / je, kite jargon kept in English, compass in local letters: O for east, Z for south in Dutch). Translations were made by Claude with no native review yet, so the card is in review. Store texts are in sections 3e and 3f of the App Store doc; Me → Language reads them from the bundle with no code change.
+## Product, 20 Dec: VoiceOver audio graph for the wind chart (WHE-149)
+
+The spot page's wind chart now carries a chart descriptor, so VoiceOver reads a one-line summary, speaks each bar (wind, gusts, fit for the kite shown) and offers Play audio graph from the rotor. No visual change. Waiting on Ben to try it with VoiceOver on his phone.
+## Product: offline result (2026-12-20, WHE-147)
+With no network the app no longer shows a bare error: the forecast cache serves its last copy of each spot (up to 3 h old; older and the search fails, per Ben), the search still runs on the phone, and an orange "Offline: forecast from 3 h ago" line sits above the results and favourites. Tricky part: the model check reuses the cached forecast, so a Go can still show on old data; Ben is asked on the card whether to cap it. Safety rules are untouched.
+## Product, 20 Dec: remote settings dropped (WHE-145)
+
+A server-set "please update" screen and banner were built (a32fd6d) and then reverted: Ben doesn't want a blocking update screen (bad experience), and a banner alone wasn't worth it. If ever needed again, cherry-pick a32fd6d.
+## Product, 19 Dec: a shore for every side (WHE-544)
+
+Two-sided spots (sandbars, spits) draw a plain half disc per side: per-side OSM shores were tried and dropped after Ben saw El Trabucador on his phone (marsh zigzags vs a straight bay edge). Kept: a corner fix in `MapWind.rayStart` that gives Imperia, Los Nietos and Calonge their real shore.
+
+**Product, 20 Dec (WHE-556).** Store texts now use one spot count everywhere: "over 900 spots, most of them in Europe and Morocco" (913 total, 773 there). A KiteCore test fails if the catalogue drops below 900, so the claim cannot go stale silently. Still open with Ben: whether to keep selling "Europe and Morocco" now that the catalogue covers 79 countries.
+## Product, 19 Dec: nearby launches, study only (WHE-27)
+The old "merge under 2 km" rule would only touch 6 pairs (the build already rejects same-facing launches under 1 km). The real problem is neighbours crowding the results list (Tarifa, The Hague coast). Recommendation: group them on the list at search time, catalogue and ids untouched. Waiting on Ben's pick; see docs/review/whe27-subspots.md.
+20 Dec: Ben picked option 1. Built and installed on his phone (35e226f): launches of the same beach fold under the best result as "+N nearby"; display only, in review.
+
+**Product, 21 Dec (WHE-562).** `/support` and `/privacy` now carry Apple's App Store badge (inlined SVG, so the pages still make no third-party request), the Smart App Banner and a meta description; the README opens with the store link. Links use the id-only URL so the coming rename doesn't break them. Waiting on Ben's OK to deploy the Worker.
+**WHE-563 (21 Dec)**: the spot page keeps 4 tiles; Weather adds "Air 16°" (Météo-France, free in its request, today + 3 days), Waves adds "Water 15°" (same marine request as the waves). The Worker must be deployed before this app build reaches anyone: the live allowlist refuses `temperature_2m` and the search would fail.
+
+**23 Dec, Lead.** 1.4 is merged (Product + WHE-564 spots), pushed, and archived as **1.4 (2)**. The build number went up because a dead 1.4 (1) already sits in TestFlight. The Worker is deployed with the App Store button (WHE-562). The GitHub catalogue build timed out twice on slow Overpass mirrors (cancelled at 15 min, then again at 2 h), so the 942-spot list was built on the Mac and committed (79d54da). If it keeps timing out, the workflow needs a warm cache (an `osm-cache` refresh is public: ask Ben). Ben uploads from Organizer and pastes texts and screenshots: WHE-565.
+Not done yet: the Product and Spot improvement worktrees haven't been synced with main since the 1.4 merge (`git -C <worktree> merge --ff-only main` or a normal merge), and WHE-560/561/564 are still in review until Ben has submitted the release and checked Gâvres. A phone install of a combined build: temporary detached worktree, merge the branches in, run `tools/build_spots.py` (symlink `tools/.osm_cache` from the main folder so the cache is reused), set `generatedAt` to a future date so the bundled list beats the server's copy, build Release for `id=00008150-00016D4002E8C01C`, `xcrun devicectl device install app`, then remove the worktree.

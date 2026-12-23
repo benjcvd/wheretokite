@@ -25,11 +25,11 @@ MARINE = "https://marine-api.open-meteo.com/v1/marine"
 
 # name -> (endpoint kind, params, which spots, compare daily too, Open-Meteo weight per location)
 JOBS = {
-    "mf": ("forecast", {"hourly": HOURLY, "daily": "sunrise,sunset", "wind_speed_unit": "kn",
+    "mf": ("forecast", {"hourly": HOURLY + ",temperature_2m", "daily": "sunrise,sunset", "wind_speed_unit": "kn",
                         "models": "meteofrance_seamless", "cell_selection": "land"}, lambda s: True, True, 1.0),
     "sea": ("forecast", {"hourly": HOURLY, "daily": "sunrise,sunset", "wind_speed_unit": "kn",
                          "models": "ecmwf_ifs,gfs_seamless", "cell_selection": "sea"}, lambda s: True, False, 1.2),
-    "waves": ("marine", {"hourly": "wave_height"}, lambda s: s.get("waterType") not in ("lake", "lagoon"), False, 1.0),
+    "waves": ("marine", {"hourly": "wave_height,sea_surface_temperature"}, lambda s: s.get("waterType") not in ("lake", "lagoon"), False, 1.0),
     "tides": ("marine", {"hourly": "sea_level_height_msl"}, lambda s: bool(s.get("tide")), False, 1.0),
 }
 

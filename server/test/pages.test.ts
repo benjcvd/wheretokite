@@ -17,4 +17,13 @@ describe("pages", () => {
     expect(html).toContain("github.com/benjcvd/wheretokite/issues");
     expect(html).not.toContain("mailto:");
   });
+  it("both pages link to the App Store with a badge and a Smart App Banner", async () => {
+    for (const res of [privacyPage({}), supportPage({})]) {
+      const html = await res.text();
+      expect(html).toContain('<meta name="apple-itunes-app" content="app-id=6826693245">');
+      expect(html).toContain('href="https://apps.apple.com/app/id6826693245"');
+      expect(html).toContain('aria-label="Download on the App Store"');
+      expect(html).not.toMatch(/<script|<img /);   // badge inlined: no third-party request
+    }
+  });
 });

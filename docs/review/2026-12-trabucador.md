@@ -17,3 +17,11 @@ we publish, blue dot = the pin. The bar is about 250 m wide here.
 2. App/KiteCore: `MapWind.shore(_:side:)` uses the side's shore, and the ray start uses the side's point.
 3. Optional: raise the point cap (or a tighter tolerance) on ragged coasts.
 Splitting the row in two spots was rejected: it changes the id (favourites) and merges two kinds of advice.
+
+## After the fix (WHE-544)
+First try: a traced shore for each side ([after-whe-544.png](2026-12-trabucador/after-whe-544.png)). Ben found it still
+wrong on the phone: OSM follows the salt-marsh zigzags, while the satellite shows a straight bay edge along the bar.
+Final: two-sided spots (11, sandbars and spits) draw a plain half disc on each side, no traced shore:
+[app-half-disc-whe-544.png](2026-12-trabucador/app-half-disc-whe-544.png).
+Kept: the corner fix in the map's ray start, which gives Imperia, Mar Menor (Los Nietos) and Calonge their real shore
+instead of the plain wedge ([other-spots-whe-544.png](2026-12-trabucador/other-spots-whe-544.png); Trabucador's row there is obsolete).

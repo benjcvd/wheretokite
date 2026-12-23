@@ -231,7 +231,8 @@ final class MapWindTests: XCTestCase {
         XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: nil)!))
         spot.waterSectorDeg = nil
         spot.sides = [SpotSide(name: "sea", seaFacingDeg: 90), SpotSide(name: "lagoon", seaFacingDeg: 270)]
-        XCTAssertNotNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "sea")!))
+        // WHE-544: two-sided spots draw plain half discs on both sides.
+        XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "sea")!))
         XCTAssertNil(MapWind.shore(spot, side: MapWind.waterSide(spot, side: "lagoon")!))
         spot.sides = nil
         spot.shore = nil
