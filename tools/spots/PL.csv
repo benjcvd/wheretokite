@@ -4,8 +4,10 @@ country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_g
 PL,Pomorskie,Rewa,sea,osm:n4403306847,E,"Puck Bay at the Rewa spit: shallow flat water, schools on site. Also: Puck town beach (Puck Bay flat water, schools).",,,,
 PL,Pomorskie,Chałupy (Hel Peninsula),sea,"q:Chałupy, Władysławowo",SW,"Puck Bay side: shallow flat water, the main kite area of the peninsula with many schools and campsites. Busy in summer. Also: Kuźnica, between Chałupy and Jastarnia (same flat water, schools).",,,,
 PL,Pomorskie,Jastarnia (Hel Peninsula),sea,osm:w353879346,SW,"Puck Bay side: shallow flat water, kite schools.",,,,
-PL,Pomorskie,Dębki,sea,q:Plaża Dębki,N,"Open Baltic beach: waves in N–NW winds, for confident riders.",,,,
-PL,Pomorskie,Łeba,sea,q:Plaża Łeba,N,"Open Baltic beach: waves in onshore winds, for confident riders.",,,,
+# sources (WHE-26, 19 Dec 2026): kite-and-windsurfing-guide Dębki page, Unplug Dębki page
+PL,Pomorskie,Dębki,sea,q:Plaża Dębki,N,"Wide sandy beach on the open Baltic backed by forest: small to medium waves, best in strong W wind (sideshore); no school on the spot. Paid parking in the woods about 100 m away; tight in July–August. Bukowa lake behind the dunes is flat in S–SSW wind.",,,,
+# sources (WHE-26, 19 Dec 2026): kite-and-windsurfing-guide Łeba page, Baltic Dreams (University of Gdańsk) Łeba hotspot page
+PL,Pomorskie,Łeba,sea,q:Plaża Łeba,N,"Open Baltic beach west of the Łeba river mouth and harbour breakwaters: waves of 50–100 cm, strong current, best in strong W–NW wind; cold water. Sarbsko lake nearby is calmer and shallower for beginners.",,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: near a kept spot — ~10 km from Rewa (kept), mentioned in its notes

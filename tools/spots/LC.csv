@@ -1,0 +1,4 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Saint Lucia (WHE-479) — format: tools/spots/README.md. Season Nov–Jul (NE-E trades 18-25 kn), best Dec–Apr. Sources: kitejungle, isleblue, iksurfmag school page, Coconut Bay Surf Shack (IKO), The Reef Kite + Surf (windsurf.co.uk micro guide), Windfinder.
+LC,Vieux Fort,Anse de Sables,sea,osm:r14987749,SE,"The island's main kite spot: about a mile of sand on the south tip, side-on trades, flat water with chop and small waves, no tide dependence. Schools on the beach (The Reef Kite + Surf, Coconut Bay Surf Shack IKO). Designated riding zones, respect them.",,,,,
+LC,Gros Islet,Cas en Bas,sea,osm:w673894054,E,"North-east beach with a kite school (Aquaholics) and a protected bay suited to learners; Atlantic swell and onshore NE trades. Secondary to Anse de Sables.",,,pro,,
