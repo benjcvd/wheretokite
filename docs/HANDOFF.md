@@ -3,7 +3,14 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 21 Dec (resume here)
+## Lead, 23 Dec evening (resume here)
+- Ben asked for three critical reviews on Opus 5.6: code (WHE-566), features (WHE-567) and spots (WHE-568), high-impact changes only, "don't invent some". All three were in doing at 21:56 with the App reviewer, chosen because it didn't build any of it. Each report is one page, at most 5 recommendations, in `docs/review/2026-12-23-*.md` on its ticket branch.
+- Promised to Ben: once the reports are in, merge the three into one short ranked list for him to pick from.
+- I advised him to hold the 1.4 submission (WHE-565) until the code review is in. He hasn't answered on that.
+- Models: I pinned the App reviewer to `claude-opus-5-6` in Atlas's agent settings (it was the generic `opus`). Atlas's setting is passed as `--model` on each run. To change it: POST `/api/agent-config` on 127.0.0.1:4747 with project `wheretokite`, header `x-atlas: 1`.
+- Gotcha: a card set to ready starts by itself with its note as the instruction, so no dispatch is needed. Atlas runs at most 4 tickets at once.
+
+## Lead, 21 Dec
 - I deployed the Worker from atlas/t/whe-563 with Ben's OK (version 4fdc72f6). It allows `temperature_2m` and `sea_surface_temperature`, and the scan's mf and waves jobs now carry them. A 100-spot live check returned 200, with 0/100 scan hits until the next cron slice. The live server now runs WHE-563's code, which isn't on main yet, so merge that branch before any other Worker deploy or the next deploy will undo it. Rollback: `npx wrangler rollback`.
 - WHE-562 (App Store badge on /support and /privacy) is still not deployed.
 - Direction from Ben (21 Dec): focus on the free app and on traffic. Pro (WHE-317) is parked as an open discussion. The idea he liked is one-week trip planning with the odds of each spot working. He rejected ads and search limits, and dropped the in-app rating prompt (he'll ask his contacts for reviews himself).
