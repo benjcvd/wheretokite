@@ -1,0 +1,31 @@
+## 2026-12-24 afternoon, max drive 60 min, from Barcelona
+(app screenshot barcelona-tomorrow-1h.png: No kiteable spot, 7 spots)
+## 2026-12-24 afternoon, max drive 120 min, from Barcelona
+(26 spots ranked in 16.4s · 33 in reach · 33 forecast · 6/6 real ETAs)
+ 1.  69 Worth a try Pals                              13:00–16:00 · 12–13 kn (gusts 22) N cross-shore · 12 m · 1h39 · wind uncertain (61 %) · models' best 13 kn ±2 vs 11 kn needed (grade 95 → 69)
+ 2.  35 Long shot   L'Escala (Platja dels Riells)     too light · 11–12 kn (gusts 19) N · 1h31 · wind unlikely (38 %) · models' best 12 kn ±2 vs 11 kn needed
+ 3.  23 Long shot   Sant Martí d'Empúries             too light · 11 kn (gusts 23) N · 1h34 · wind unlikely (35 %) · models' best 11 kn ±1 vs 11 kn needed
+ 4.  23 Long shot   Sant Pere Pescador                offshore · 13–14 kn (gusts 26) N · 1h35 · wind unlikely (25 %) · models' best 8 kn ±6 vs 11 kn needed
+ 5.   2 No go       L'Estartit – Gola del Ter         offshore · 13–14 kn (gusts 23) N · 1h42 · wind unlikely (11 %) · models' best 6 kn ±5 vs 11 kn needed
+## 2026-12-24 afternoon, max drive 180 min, from Barcelona
+(44 spots ranked in 16.4s · 52 in reach · 52 forecast · 11/11 real ETAs)
+ 1.  69 Worth a try Pals                              13:00–16:00 · 12–13 kn (gusts 22) N cross-shore · 12 m · 1h39 · wind uncertain (61 %) · models' best 13 kn ±2 vs 11 kn needed (grade 95 → 69)
+ 2.  69 Worth a try Riumar (Ebro delta)               13:00–15:00 · 12 kn (gusts 19) NW side-onshore · 12 m · 2h01 · wind uncertain (47 %) · models' best 12 kn ±3 vs 11 kn needed (grade 94 → 69)
+ 3.  69 Worth a try Agde – La Tamarissière            13:00–15:00 · 12–13 kn (gusts 20) WNW cross-shore · 12 m · 3h00 · wind uncertain (44 %) · models' best 12 kn ±0 vs 11 kn needed (grade 83 → 69)
+ 4.  68 Worth a try Le Barcarès – Parc des Dosses (…  13:00–17:00 · 21 kn (gusts 30) NW onshore · 9 m · 2h19 · wind likely (100 %) · models' best 22 kn ±1 vs 11 kn needed
+ 5.  67 Worth a try Étang de La Palme                 13:00–17:00 · 23 kn (gusts 33) NW onshore · 9 m · 2h27 · wind likely (100 %) · models' best 24 kn ±2 vs 11 kn needed
+## 2026-12-25 afternoon, max drive 60 min, from Barcelona
+(7 spots ranked in 14.4s · 11 in reach · 11 forecast · 0/0 real ETAs)
+No kiteable spot found. Use --all to see why each spot fails.
+## 2026-12-25 afternoon, max drive 180 min, from Barcelona
+(44 spots ranked in 16.4s · 52 in reach · 52 forecast · 6/6 real ETAs)
+ 1.  69 Worth a try Riumar (Ebro delta)               14:00–18:00 · 13 kn (gusts 21) NW side-onshore · 12 m · 2h01 · wind uncertain (62 %) · models' best 14 kn ±6 vs 11 kn needed (grade 100 → 69)
+ 2.  69 Worth a try Agde – La Tamarissière            14:00–17:00 · 13–14 kn (gusts 21) WNW cross-shore · 12 m · 3h00 · wind uncertain (65 %) · models' best 13 kn ±2 vs 11 kn needed (grade 96 → 69)
+ 3.  60 Worth a try Le Barcarès – Parc des Dosses (…  13:00–16:00 · 22–25 kn (gusts 34) NW onshore · 9 m · 2h19 · ⚠︎ overpowered in gusts · wind likely (100 %) · models' best 26 kn ±1 vs 11 kn needed
+ 4.  48 Long shot   Étang de La Palme                 13:00–15:00 · 23–25 kn (gusts 36) WNW onshore · 9 m · 2h27 · ⚠︎ overpowered in gusts · wind likely (100 %) · models' best 26 kn ±3 vs 11 kn needed
+## 2026-12-26 afternoon, max drive 60 min, from Barcelona
+(7 spots ranked in 14.6s · 11 in reach · 11 forecast · 0/0 real ETAs)
+No kiteable spot found. Use --all to see why each spot fails.
+## 2026-12-26 afternoon, max drive 180 min
+(first try failed: Too many concurrent requests, six searches of mine at once; rerun alone:)
+ 1.  38 Long shot   L'Estartit – Gola del Ter  too light · 10–12 kn · 1h42
