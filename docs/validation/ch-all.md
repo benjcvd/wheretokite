@@ -1,21 +1,36 @@
-# Switzerland check (WHE-501)
+# Switzerland check (WHE-501, second pass WHE-576)
 
-Date: 2026-12-11. Scope: the 3 rows of `tools/spots/CH.csv` (free 1, Pro 1, archived 2). No CSV change in this pass.
+Dates: 2026-12-11 (first pass), 2026-12-23 (second pass). Scope: `tools/spots/CH.csv`.
+Live spots 2 → 4 (free 1 → 2, Pro 1 → 2), archived 2 → 1 (Yvonand revived).
+Past work: [central-lakes.md](central-lakes.md) (WHE-199). 10 web searches this pass.
 
-Past work: [central-lakes.md](central-lakes.md) (WHE-199, 21 Nov) already sourced all three rows; not redone.
+## Rows
 
-| Spot | Verdict | Checks today |
+| Spot | Verdict | What was checked |
 |---|---|---|
-| Silvaplana (free) | ok | Build: pin = OSM kite-school element 30 m from the shore, shore faces SSE (157°), Apple Maps agrees. Sources agree on a SW thermal (Maloja) wind from about noon ([kiteforum](https://se.kiteforum.com/kitesurf/spot/silvaplana_see): best SSW/SW; [Engadin](https://engadin.ch/en/kitesurfing)); launch is a grass shore, no beach. The SSE-facing pin makes SW side-shore, which matches. Rules stay in notes (zone plan, membership), no dated season |
-| Urnersee – Isleten (Pro) | ok | Pin is the OSM parking at the Seegarten Isleten, 13 m from the shore, faces E, Apple Maps agrees. Ban 15 Jun–31 Aug from the Uri regulation, already encoded |
+| Silvaplana (free) | ok, note updated | Commune page [silvaplana.ch](https://silvaplana.ch/en/aktivitaten/kitesurfen): Swiss Kitesurf dues, IKO/VDWS card, insurance, official entry/exit points only, windsurf zone closed to kites, summer 2026 hours 15 May–15 Sept. Another guide says end of May to early October. No dated ban encoded (hours of the kite zone, not a ban text) |
+| Urnersee – Isleten (Pro) | ok, note updated | Canton Uri text dated 1 Nov 2023 ([ur.ch](https://www.ur.ch/publikationen/7719)): launch delta unusable 15 Jun–31 Aug, otherwise water-start 150 m out. Ban `06-15..08-31` stays. Pin is still a car park |
+| Lac de Neuchâtel – Yvonand | **revived, free** | Archive reason was wrong. The Association Romande de Kitesurf runs a beach plan ([kitesurf.ch/yvonand](https://www.kitesurf.ch/yvonand)): open 16 Aug–14 June, beach sign in the PDF says kite ban 15 Jun–15 Aug, bird reserve and swimmers' zone inside yellow buoys. Second source: [Let's Kite](https://letskite.ch/spots/10/kitesurf/yvonand), the guide the association endorses. Pin `osm:w156002725` is a beach tagged `sport=kitesurfing`, faces NNW, Apple Maps agrees. Ban `06-15..08-15` encoded |
+| Lac de Neuchâtel – Portalban | **added, Pro** | Fribourg ordinance 2015_135 allows kiting on Lake Neuchâtel outside bird zones ([canton press release](https://www.fr.ch/dsjs/actualites/la-pratique-du-kitesurf-est-desormais-autorisee-sur-quatre-lacs-fribourgeois-moyennant-certaines-zones-dinterdiction-pour-preserver-lavifaune)). Swisskite-Club Portalban at the harbour ([club](https://www.swisskite.club/event-list), [Estavayer-Payerne tourism](https://www.estavayer-payerne.ch/fr/P12745/swisskite-club-portalban)), King of the Lake race yearly, [Let's Kite](https://letskite.ch/en/spots/15/kitesurf/portalban). Pin = OSM beach `w462831205`, faces NW, Apple Maps agrees. Official launch is a small beach by the harbour, not the swimming beach |
 | Urnersee – Flüelen | archived (unchanged) | Ban zone in the Uri regulation |
-| Lac de Neuchâtel – Yvonand | archived (unchanged) | See below |
 
-## Missing spots
-Searched (4 web searches): Swiss kite guides, Lake Geneva, Lake Neuchâtel, Walensee, Maggiore.
-- **Lake Neuchâtel (La Tène, Yvonand):** the 2003 [Neuchâtel order](https://www.ne.ch:443/legislation-jurisprudence/pubfo/ArrRegCE/Documents/2003/Kite_surfing.pdf) allows kite-surfing on the lake under the navigation rules, [Fribourg](https://www.fr.ch/dsjs/actualites/la-pratique-du-kitesurf-est-desormais-autorisee-sur-quatre-lacs-fribourgeois-moyennant-certaines-zones-dinterdiction-pour-preserver-lavifaune) allows it on four lakes and Vaud has a [kite regulation](https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2023_fevrier_actus/230223_r%C3%A8glement_rkite.pdf). But only one aggregator names La Tène and Yvonand as spots; no school or club page, no launch point. Not added (worst-case rule); Yvonand stays archived.
-- **Lake Geneva, Walensee, Maggiore:** no school, club or official page found naming a kite launch. Not added.
+## Vaud 2023 regulation (read)
+The file linked from vd.ch is a *draft* amending the 2016 kite rule (the CE decision page says "no change to current use"). Kiting is allowed on Lake Geneva, Neuchâtel and Joux except inside yellow-buoy zones, within 100 m of harbours and landing stages, and in OROEM bird reserves; every other Vaud lake and any water under 2 km² is banned. **Communes** now set the authorised start and arrival corridors on their shores. So Lake Geneva is legal on the water, but a rider needs a commune corridor, and I found none published.
 
-## Not done (said plainly)
-- No Windy comparison in Chrome this pass, and no satellite check of the two pins (they are unchanged OSM elements already checked by the build).
-- The Vaud 2023 regulation PDF was not read: it may open a legal Lake Neuchâtel or Lake Geneva launch. Worth a follow-up card.
+## Left out, with reasons
+- **Lake Geneva, Vaud (Promenthoux, Tannay, Morges, Boiron, St-Prex…):** only spot-guide pages. A 20 Minutes article says Promenthoux point is an OROEM reserve where kiting is prohibited. No commune corridor found. Worst case: not added.
+- **Lake Geneva, Geneva:** kiting banned on the lake downstream of the Vengeron–Tour-Carrée line and near landing stages; riders from the shore are only tolerated; a petition asks for corridors ([TdG](https://www.tdg.ch/tolere-sans-letre-le-kitesurf-defend-sa-place-sur-les-rives-du-leman-918564604220)). Not added.
+- **La Tène / Nid-du-Crô, Cudrefin, Estavayer, Chez-le-Bart:** guide pages only, tiny or unclear launch zones, no school or club page. Not added.
+- **Lake Constance, Romanshorn (TG):** Thurgau decision of 3 Feb 2020 allows kiting 15 Mar–15 Nov on the Obersee from Güttingen to Romanshorn Schlossberg, entries Surfwiese and Hundewiese ([kapo.tg.ch](https://kapo.tg.ch/public/upload/assets/95580/Merkblatt%20Kitesurfen%202020.pdf), Tagblatt). The decision was appealed and extended by two years; I could not confirm it holds in 2026, and a spot guide says kiting is not allowed. Not added until confirmed. Closest legal-looking spot for Zurich riders: worth a follow-up card.
+- **Maggiore (Ticino):** Ticino law 781.110 art. 7 bans kites in the Locarno gulf (Maggia mouth–Minusio) and Ascona gulf, on boat routes and within 150 m of jetties. No school or authorised launch found. Not added.
+- **Walensee:** not researched this pass (10-search cap used on Vaud, Fribourg, Uri, Thurgau, Ticino). Still open.
+
+## Windy and satellite
+- **Windy: not done.** The kite layer did not display in Chrome this session (flight-tracker layer showed instead). Per method I did not fiddle with its layer menu.
+- **Satellite: not done.** Pins checked by the build only (distance to shore 10–30 m, Apple Maps agrees 4/4).
+
+## Searches from Geneva, Lausanne, Zurich, Bern
+Not run in the app (no simulator session here). By catalogue: Geneva and Lausanne now reach Yvonand (about 1 h) and Portalban; Bern reaches both within about 1 h; Zurich reaches Isleten (closed in summer) and Silvaplana only. France across the border (Annecy and Bourget lakes) belongs to the France cards.
+
+## Build
+`build_spots.py --curated tools/spots/CH.csv`: exit 0, no PROBLEMS, Apple Maps agrees 4, Silvaplana snapped to the SSE shore (expected).

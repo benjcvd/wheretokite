@@ -14,13 +14,14 @@ a lagoon or an isthmus. Fix a wrong one in `tools/curated_spots.csv` (pin it wit
 | Rügen – Schaprode | uncertain | N 9° | Apple water at 320° vs OSM 9° (49° apart) | [map](https://www.openstreetmap.org/?mlat=54.51244&mlon=13.16249#map=16/54.51244/13.16249) |
 | Bassin d'Arcachon – La Hume | uncertain | NW 305° | Apple water at 354° vs OSM 305° (48° apart) | [map](https://www.openstreetmap.org/?mlat=44.64541&mlon=-1.11429#map=16/44.64541/-1.11429) |
 | Cherrueix | disagrees | N 355° | 0% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=48.60647&mlon=-1.70918#map=16/48.60647/-1.70918) |
-| Gâvres | uncertain | WSW 258°, NE 34° | 86% water on the claimed side; 42% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=47.68907&mlon=-3.35968#map=16/47.68907/-3.35968) |
-| Gravelines – Petit-Fort-Philippe | uncertain | NNW 334° | Apple water at 299° vs OSM 334° (36° apart) | [map](https://www.openstreetmap.org/?mlat=51.00662&mlon=2.11002#map=16/51.00662/2.11002) |
+| Gâvres – Petite Mer | disagrees | N 357° | Apple water at 61° vs OSM 357° (64° apart) | [map](https://www.openstreetmap.org/?mlat=47.69585&mlon=-3.34663#map=16/47.69585/-3.34663) |
+| Gravelines – Petit-Fort-Philippe | uncertain | NNW 337° | Apple water at 296° vs OSM 337° (41° apart) | [map](https://www.openstreetmap.org/?mlat=51.00618&mlon=2.11102#map=16/51.00618/2.11102) |
 | Les Hemmes de Marck | disagrees | N 357° | Apple water at 271° vs OSM 357° (86° apart) | [map](https://www.openstreetmap.org/?mlat=50.98668&mlon=1.96195#map=16/50.98668/1.96195) |
 | Weymouth – Portland Harbour | uncertain | NNE 29° | Apple water at 348° vs OSM 29° (41° apart) | [map](https://www.openstreetmap.org/?mlat=50.57048&mlon=-2.45698#map=16/50.57048/-2.45698) |
 | Neretva delta | uncertain | S 185° | 59% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=43.01946&mlon=17.44707#map=16/43.01946/17.44707) |
+| Galway – Silverstrand (Barna) | uncertain | SSW 197° | Apple water at 144° vs OSM 197° (53° apart) | [map](https://www.openstreetmap.org/?mlat=53.25128&mlon=-9.12581#map=16/53.25128/-9.12581) |
 | Tramore | uncertain | SW 225° | Apple water at 183° vs OSM 225° (42° apart) | [map](https://www.openstreetmap.org/?mlat=52.17069&mlon=-7.13298#map=16/52.17069/-7.13298) |
-| Imperia (Spiaggia d'Oro) | uncertain | SSE 163° | Apple water at 126° vs OSM 163° (37° apart) | [map](https://www.openstreetmap.org/?mlat=43.87539&mlon=8.02019#map=16/43.87539/8.02019) |
+| Imperia (Spiaggia d'Oro) | uncertain | SSE 164° | Apple water at 122° vs OSM 164° (42° apart) | [map](https://www.openstreetmap.org/?mlat=43.87573&mlon=8.01949#map=16/43.87573/8.01949) |
 | Kep Thmey (Kampot) | uncertain | SE 141° | Apple water at 180° vs OSM 141° (39° apart) | [map](https://www.openstreetmap.org/?mlat=10.57027&mlon=104.21379#map=16/10.57027/104.21379) |
 | Oualidia | uncertain | N 7° | Apple water at 325° vs OSM 7° (43° apart) | [map](https://www.openstreetmap.org/?mlat=32.73721&mlon=-9.03385#map=16/32.73721/-9.03385) |
 | Plage de Poé | disagrees | W 270° | Apple water at 208° vs OSM 270° (61° apart) | [map](https://www.openstreetmap.org/?mlat=-21.60632&mlon=165.38087#map=16/-21.60632/165.38087) |

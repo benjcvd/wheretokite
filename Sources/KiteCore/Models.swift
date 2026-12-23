@@ -407,6 +407,12 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     /// Convective available potential energy, J/kg: high values mean storm risk.
     public var capeJkg: Double?
     public var precipitationMm: Double?
+    /// Air temperature at 2 m, °C, from Météo-France only (WHE-563): it rides along in that
+    /// request for free, so it stops after Météo-France's ~4 days. Shown, never scored.
+    public var airTempC: Double?
+    /// Sea surface temperature, °C (Open-Meteo Marine), fetched with the wave height (WHE-563).
+    /// Shown, never scored.
+    public var waterTempC: Double?
     /// The middle of the hour is between sunrise and sunset. nil = unknown (treated as light).
     public var isDaylight: Bool?
     /// Open-Meteo models this hour's wind comes from, in blend order, Météo-France seamless
@@ -541,6 +547,8 @@ public struct HourlyWind: Codable, Hashable, Sendable {
         Self.isPlausible(speedKn: speedKn, gustKn: gustKn, directionDeg: directionDeg)
             && (seaLevelM.map { (-30...30).contains($0) } ?? true)
             && (waveHeightM.map { (0...30).contains($0) } ?? true)
+            && (airTempC.map { (-60...60).contains($0) } ?? true)
+            && (waterTempC.map { (-5...40).contains($0) } ?? true)
     }
 
     public init(localTime: String, speedKn: Double, gustKn: Double, directionDeg: Double) {
@@ -570,6 +578,9 @@ public struct DayForecast: Codable, Equatable, Sendable {
     /// The Open-Meteo models requested for these hours (`modelReadings`' keys can only be these),
     /// with the cell each was read on ("ecmwf_ifs" -> "sea"). nil for a single model and in old caches.
     public var modelCells: [String: String]?
+    /// When this copy was fetched. Set only when an old cached copy stands in for a fetch that
+    /// failed (offline on the beach, server down): the app says how old it is (WHE-147).
+    public var staleSince: Date?
 
     public init(day: String, hours: [HourlyWind], utcOffsetSeconds: Int? = nil) {
         self.day = day

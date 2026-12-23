@@ -50,12 +50,15 @@ struct ResultsSection: View {
         let allGood = result.recommendations.filter { $0.finalScore > 0 }
         // Free plan with Pro visible: the top spots only, the rest is a Pro line.
         // While Pro is hidden (v1) every kiteable spot shows, in the list and on the map.
-        let good = plan.resultCap.map { Array(allGood.prefix($0)) } ?? allGood
+        // Launches of the same beach fold under the best one (WHE-27); a group counts as one row.
+        let allGroups = NearbyGroups.group(allGood)
+        let groups = plan.resultCap.map { Array(allGroups.prefix($0)) } ?? allGroups
+        let good = groups.flatMap { [$0.lead] + $0.nearby }
         let hiddenCount = allGood.count - good.count
         let noGo = result.recommendations.filter { $0.finalScore == 0 }
         // Only a real session earns the big "go" card; below that the options are marginal.
         let hasVerdict = (good.first?.finalScore ?? 0) >= Self.verdictMinimum
-        let listed = hasVerdict ? Array(good.dropFirst()) : good
+        let listed = hasVerdict ? Array(groups.dropFirst()) : groups
 
         // No summary sentence above the answer: it repeated the tiles and pushed the wind under
         // the tab bar on small iPhones (WHE-274). The "updating" spinner lives in the nav bar.
@@ -70,6 +73,10 @@ struct ResultsSection: View {
                 FeedbackCard(visit: visit, answer: { feedback.answer($0) })
             }
 
+            if let since = result.stats.staleSince {
+                OfflineNotice(since: since)
+            }
+
             if result.stats.forecastMissing > 0 {
                 Label("\(result.stats.forecastMissing) spots couldn't be checked right now (forecast service busy). Pull to refresh in a minute.",
                       systemImage: "exclamationmark.icloud")
@@ -78,12 +85,18 @@ struct ResultsSection: View {
                     .accessibilityIdentifier("forecastMissing")
             }
 
-            if hasVerdict, let top = good.first {
-                Button { open(top.id) } label: { VerdictCard(rec: top) }
-                    .buttonStyle(PressableStyle())
-                    .zoomSource(top.id, in: zoom)
-                    .accessibilityIdentifier("topSpot")
-                    .accessibilityHint("Shows the hourly forecast and directions")
+            if hasVerdict, let topGroup = groups.first {
+                let top = topGroup.lead
+                VStack(spacing: 8) {
+                    Button { open(top.id) } label: { VerdictCard(rec: top) }
+                        .buttonStyle(PressableStyle())
+                        .zoomSource(top.id, in: zoom)
+                        .accessibilityIdentifier("topSpot")
+                        .accessibilityHint("Shows the hourly forecast and directions")
+                    if !topGroup.nearby.isEmpty {
+                        NearbyRow(nearby: topGroup.nearby, open: open)
+                    }
+                }
             } else if result.sessionOver {
                 NoSpotCard(title: String(localized: "This session is over"),
                            message: String(localized: "No spot can be reached before the end of this session. Try a later session or tomorrow."))
@@ -139,11 +152,16 @@ struct ResultsSection: View {
                 switch !listed.isEmpty ? mode : .map {
                 case .list:
                     VStack(spacing: 10) {
-                        ForEach(listed) { rec in
+                        ForEach(listed) { group in
+                            let rec = group.lead
                             Button { open(rec.id) } label: { SpotCard(rec: rec) }
                                 .buttonStyle(PressableStyle())
                                 .zoomSource(rec.id, in: zoom)
                                 .accessibilityIdentifier("spotRow")
+                            if !group.nearby.isEmpty {
+                                NearbyRow(nearby: group.nearby, open: open)
+                                    .padding(.top, -4)
+                            }
                         }
                     }
                     .transition(.opacity)
@@ -397,6 +415,68 @@ private struct LoadingCard: View {
         .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: pulse)
         .onAppear { pulse = true }
         .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Nearby launches (WHE-27)
+
+/// "+2 nearby: Gwithian 6 · …" under a spot: other launches of the same beach, tap to list them.
+struct NearbyRow: View {
+    let nearby: [SpotRecommendation]
+    let open: (String) -> Void
+    @State private var expanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button { withAnimation(.snappy) { expanded.toggle() } } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "mappin.and.ellipse").foregroundStyle(.secondary)
+                    Text(summary)
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(expanded ? 180 : 0))
+                }
+                .font(.subheadline)
+                .padding(.vertical, 10)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("nearbyToggle")
+            .accessibilityHint("Other launches on the same beach")
+
+            if expanded {
+                ForEach(nearby) { rec in
+                    Divider()
+                    Button { open(rec.id) } label: {
+                        HStack(spacing: 10) {
+                            ScoreBadge(score: rec.finalScore, size: 34, showsCaption: false)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(rec.spot.name).font(.subheadline.weight(.medium)).lineLimit(1)
+                                Text(rec.windSummary ?? rec.verdict)
+                                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                        }
+                        .padding(.vertical, 8)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("nearbySpot")
+                }
+            }
+        }
+        .padding(.horizontal, 14)
+        .card()
+    }
+
+    private var summary: String {
+        let names = nearby.prefix(2).map { "\($0.spot.name) \($0.finalScore)" }.joined(separator: " · ")
+        let more = nearby.count > 2 ? " …" : ""
+        return String(localized: "+\(nearby.count) nearby: \(names)\(more)")
     }
 }
 

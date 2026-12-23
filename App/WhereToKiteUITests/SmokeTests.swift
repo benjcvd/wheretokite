@@ -206,6 +206,48 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "score-info-2")
     }
 
+    /// WHE-142: with a flat / wavy choice the search already has wave height, and the spot
+    /// page shows it as a Waves tile under the window and drive.
+    @MainActor
+    func testWavesTile() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchOrigin", "41.3874,2.1686"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        app.buttons["conditionsChip"].tap()
+        let water = app.segmentedControls["waterPicker"]
+        if !water.isHittable { app.swipeUp() }
+        XCTAssertTrue(water.waitForExistence(timeout: 3))
+        water.buttons["Wavy"].tap()
+        app.buttons["Done"].tap()
+
+        // Castelldefels: a sea spot, so the search fetched its waves.
+        let spot = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Castelldefels'")).firstMatch
+        let notKiteable = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Not kiteable'")).firstMatch
+        let deadline = Date().addingTimeInterval(90)
+        while !spot.exists && !notKiteable.exists && Date() < deadline { _ = spot.waitForExistence(timeout: 1) }
+        if !spot.exists && notKiteable.exists {   // a calm day folds it away
+            for _ in 0..<6 where !notKiteable.isHittable { app.swipeUp() }
+            notKiteable.tap()
+            _ = spot.waitForExistence(timeout: 3)
+        }
+        for _ in 0..<8 where !spot.isHittable { app.swipeUp() }
+        spot.tap()
+        XCTAssertTrue(app.buttons["Directions"].waitForExistence(timeout: 5))
+        let tile = app.descendants(matching: .any)["wavesFact"].firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 3), "Waves tile missing")
+        XCTAssertTrue(tile.label.contains(" m · "), tile.label)
+        // WHE-554: the sky beside it, from the codes every search already has.
+        XCTAssertTrue(app.descendants(matching: .any)["weatherFact"].firstMatch.exists, "Weather tile missing")
+        sleep(1)
+        snapshot(app, "waves-tile")
+    }
+
     /// WHE-302: the "Before you go" box, from debug sample lines on Castelldefels (never in the
     /// real catalogue until Spot improvement's sourced lines land).
     @MainActor
@@ -359,6 +401,36 @@ final class SmokeTests: XCTestCase {
     }
 
     /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
+    /// WHE-557: Me → Go alerts switch asks for notifications, stays on, and the check runs.
+    @MainActor
+    func testGoAlertsSwitch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allowLocation = springboard.buttons["Allow While Using App"]
+        if allowLocation.waitForExistence(timeout: 4) { allowLocation.tap() }
+
+        app.tabBars.buttons["Me"].tap()
+        let toggle = app.switches["goAlertsToggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.value as? String, "0", "alerts start off")
+        toggle.switches.firstMatch.tap()
+        let allow = springboard.buttons["Allow"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+        let on = NSPredicate(format: "value == '1'")
+        expectation(for: on, evaluatedWith: toggle)
+        waitForExpectations(timeout: 5)
+        snapshot(app, "go-alerts-on")
+
+        app.buttons["debugGoCheck"].tap()
+        let done = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Sent:' OR label == 'No Go today or tomorrow'")).firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 90), "the Go check never finished")
+        snapshot(app, "go-alerts-checked")
+    }
+
     @MainActor
     func testFavorites() throws {
         let app = XCUIApplication()
@@ -399,6 +471,39 @@ final class SmokeTests: XCTestCase {
         star.tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.staticTexts["No favorites yet"].waitForExistence(timeout: 5))
+    }
+
+    /// Pull the Kite tab down, type a spot's name, open it (WHE-555). Tarifa is far beyond a
+    /// 1 h drive from Barcelona, so its page is scored on its own.
+    @MainActor
+    func testSpotSearch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetProfile", "-unlockPro", "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
+        app.launch()
+        acceptTerms(app)
+        app.buttons["Start"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = springboard.buttons["Allow While Using App"]
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+
+        let row = app.buttons["spotRow"].firstMatch, topSpot = app.buttons["topSpot"]
+        let deadline = Date().addingTimeInterval(60)
+        while !topSpot.exists && !row.exists && Date() < deadline { _ = row.waitForExistence(timeout: 1) }
+        snapshot(app, "search-hidden")
+        let field = app.searchFields["Find a spot"]
+        if !field.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "no search field after pulling down")
+        snapshot(app, "search-pulled")
+        field.tap()
+        field.typeText("tarifa")
+        let found = app.buttons["spotSearchRow"].firstMatch
+        XCTAssertTrue(found.waitForExistence(timeout: 5), "no spot found for 'tarifa'")
+        snapshot(app, "search-typed")
+        found.tap()
+        let star = app.buttons["favoriteButton"]
+        XCTAssertTrue(star.waitForExistence(timeout: 60), "the found spot's page didn't open")
+        sleep(1)
+        snapshot(app, "search-spot-page")
     }
 
     /// Each not-kiteable row ends with a one-word reason (WHE-219). 24 Aug 2026 had storms
