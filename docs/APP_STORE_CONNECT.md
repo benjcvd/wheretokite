@@ -17,8 +17,8 @@ version page. Every length and keyword rule is checked by `python3 tools/check_s
 the 1.0 setup reference; their older texts are superseded by this one.
 
 Facts checked against the code on 23 Dec 2026: free plan looks **4 days** ahead and up to **3 h**
-of driving (`Entitlements.free` in `Plan.swift`); **944 spots**, most of them in Europe and
-Morocco (kept as "over 900"; `testStoreTextSpotCountStaysTrue` fails if that stops being true);
+of driving (`Entitlements.free` in `Plan.swift`); **944 spots** worldwide
+(kept as "over 900"; `testStoreTextSpotCountStaysTrue` fails if that stops being true);
 directions in Apple Maps, Google Maps or Waze; app languages English, Spanish, French, German,
 Dutch and (Brazilian) Portuguese. Only free features are described: no Pro, no paywall.
 
@@ -73,7 +73,7 @@ Paste into whichever English page is your primary (U.K. or U.S.).
 **Promotional text**
 
 ```
-Tell it where you start, how far you'll drive and when you ride. Where To Kite checks over 900 kite spots, most in Europe and Morocco, and tells you where to go.
+Tell it where you start, how far you'll drive and when you ride. Where To Kite checks over 900 kite spots worldwide and tells you where to go.
 ```
 
 **Description**
@@ -90,7 +90,7 @@ Enter your weight, level and kites once. Every hour is scored on what matters on
 • Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
 
 OVER 900 KITE SPOTS
-Most of them in Europe and Morocco, from Tarifa to Sylt, Leucate to Dakhla. Each beach's direction is measured from map data and checked. Tide-dependent spots get the tide forecast. Seasonal bans and summer bathing zones are built in.
+All over the world, from Tarifa to Cape Town, Leucate to Cumbuco. Each beach's direction is measured from map data and checked. Tide-dependent spots get the tide forecast. Seasonal bans and summer bathing zones are built in.
 
 EVERY SPOT AT A GLANCE
 • Hour-by-hour wind and gust chart.
@@ -145,7 +145,7 @@ Weather data by Open-Meteo.com. Spots © OpenStreetMap contributors.
 **Promotional text**
 
 ```
-Dinos desde dónde sales, cuánto quieres conducir y cuándo navegas. Where To Kite mira más de 900 spots de kite, la mayoría en Europa y Marruecos, y te dice adónde ir.
+Dinos desde dónde sales, cuánto quieres conducir y cuándo navegas. Where To Kite mira más de 900 spots de kite en todo el mundo y te dice adónde ir.
 ```
 
 **Description**
@@ -162,7 +162,7 @@ Indica una vez tu peso, tu nivel y tus cometas. Cada hora se puntúa según lo q
 • Dirección: el viento frente a la orientación de cada playa. El side-onshore es lo mejor; el offshore puntúa cero.
 
 MÁS DE 900 SPOTS
-La mayoría en Europa y Marruecos, de Tarifa a Sylt, de Leucate a Dajla. La orientación de cada playa se mide con datos de mapas y se comprueba. Los spots que dependen de la marea tienen la previsión de mareas. Se tienen en cuenta las prohibiciones de temporada y las zonas de baño de verano.
+En todo el mundo, de Tarifa a Ciudad del Cabo, de Leucate a Cumbuco. La orientación de cada playa se mide con datos de mapas y se comprueba. Los spots que dependen de la marea tienen la previsión de mareas. Se tienen en cuenta las prohibiciones de temporada y las zonas de baño de verano.
 
 CADA SPOT DE UN VISTAZO
 • Gráfico de viento y rachas hora a hora.
@@ -217,7 +217,7 @@ Datos meteorológicos de Open-Meteo.com. Spots © colaboradores de OpenStreetMap
 **Promotional text**
 
 ```
-Dis d'où tu pars, combien de route tu acceptes et quand tu rides. Where To Kite regarde plus de 900 spots de kite, surtout en Europe et au Maroc, et te dit où aller.
+Dis d'où tu pars, combien de route tu acceptes et quand tu rides. Where To Kite regarde plus de 900 spots de kite dans le monde entier et te dit où aller.
 ```
 
 **Description**
@@ -234,7 +234,7 @@ Indique une fois ton poids, ton niveau et ton quiver. Chaque heure est notée su
 • Direction : le vent face à l'orientation de chaque plage. Le side-on est idéal, l'offshore vaut zéro.
 
 PLUS DE 900 SPOTS
-Pour la plupart en Europe et au Maroc, de Tarifa à Sylt, de Leucate à Dakhla. L'orientation de chaque plage est mesurée à partir de données cartographiques, puis vérifiée. Les spots à marée ont la prévision des marées. Les interdictions saisonnières et les zones de baignade d'été sont prises en compte.
+Dans le monde entier, de Tarifa au Cap, de Leucate à Cumbuco. L'orientation de chaque plage est mesurée à partir de données cartographiques, puis vérifiée. Les spots à marée ont la prévision des marées. Les interdictions saisonnières et les zones de baignade d'été sont prises en compte.
 
 CHAQUE SPOT EN UN COUP D'ŒIL
 • Le vent et les rafales heure par heure.
@@ -293,7 +293,7 @@ it before pasting**: it wasn't written by a native speaker.
 **Promotional text**
 
 ```
-Diz de onde partes, quanto queres conduzir e quando vais para a água. O Where To Kite vê mais de 900 spots de kite, a maioria na Europa e em Marrocos, e diz-te onde ir.
+Diz de onde partes, quanto queres conduzir e quando vais para a água. O Where To Kite vê mais de 900 spots de kite em todo o mundo e diz-te onde ir.
 ```
 
 **Description**
@@ -310,7 +310,7 @@ Indica uma vez o teu peso, o teu nível e os teus kites. Cada hora é avaliada p
 • Direção: o vento face à orientação de cada praia. Side-onshore é o ideal; offshore vale zero.
 
 MAIS DE 900 SPOTS
-A maioria na Europa e em Marrocos. Em Portugal: Guincho, Peniche, Fonte da Telha, Lagoa de Óbidos, Viana do Castelo, Alvor, Ria Formosa e mais. A orientação de cada praia é medida a partir de dados de mapas e verificada. Os spots que dependem da maré têm a previsão de marés. As proibições sazonais e as zonas balneares de verão são tidas em conta.
+Em todo o mundo. Em Portugal: Guincho, Peniche, Fonte da Telha, Lagoa de Óbidos, Viana do Castelo, Alvor, Ria Formosa e mais. A orientação de cada praia é medida a partir de dados de mapas e verificada. Os spots que dependem da maré têm a previsão de marés. As proibições sazonais e as zonas balneares de verão são tidas em conta.
 
 CADA SPOT NUM RELANCE
 • Vento e rajadas hora a hora.
@@ -356,8 +356,7 @@ Dados meteorológicos: Open-Meteo.com. Spots © colaboradores do OpenStreetMap.
 
 ### Portuguese (Brazil)
 
-Brazil has 12 spots (Cumbuco, Jericoacoara…) since 1.3.2, so this page can go live now; it still
-says most spots are in Europe and Morocco. The app's own button labels are quoted as they appear.
+Brazil has 12 spots (Cumbuco, Jericoacoara…) since 1.3.2, so this page can go live now. The app's own button labels are quoted as they appear.
 
 | Field | Text |
 |---|---|
@@ -368,7 +367,7 @@ says most spots are in Europe and Morocco. The app's own button labels are quote
 **Promotional text**
 
 ```
-Diga de onde você sai, quanto quer dirigir e quando vai velejar. O Where To Kite olha mais de 900 spots de kite, a maioria na Europa e no Marrocos, e diz aonde ir.
+Diga de onde você sai, quanto quer dirigir e quando vai velejar. O Where To Kite olha mais de 900 spots de kite no mundo todo e diz aonde ir.
 ```
 
 **Description**
@@ -385,7 +384,7 @@ Informe uma vez seu peso, seu nível e seus kites. Cada hora recebe uma nota pel
 • Direção: o vento em relação à orientação de cada praia. Side-onshore é o ideal; offshore (terral) vale zero.
 
 MAIS DE 900 SPOTS
-A maioria na Europa e no Marrocos, de Tarifa a Sylt, de Leucate a Dakhla, e também no Brasil, de Cumbuco a Jericoacoara. A orientação de cada praia é medida com dados de mapa e conferida. Os spots que dependem da maré têm a previsão de maré. Proibições sazonais e áreas de banho no verão entram na conta.
+No mundo todo, de Tarifa à Cidade do Cabo, e no Brasil, de Cumbuco a Jericoacoara. A orientação de cada praia é medida com dados de mapa e conferida. Os spots que dependem da maré têm a previsão de maré. Proibições sazonais e áreas de banho no verão entram na conta.
 
 CADA SPOT NUM PISCAR DE OLHOS
 • Vento e rajadas hora a hora.
@@ -442,7 +441,7 @@ One German page covers Germany, Austria and Switzerland.
 **Promotional text**
 
 ```
-Sag, wo du startest, wie weit du fährst und wann du aufs Wasser willst. Where To Kite prüft über 900 Kitespots, die meisten in Europa und Marokko, und sagt dir, wohin.
+Sag, wo du startest, wie weit du fährst und wann du aufs Wasser willst. Where To Kite prüft über 900 Kitespots weltweit und sagt dir, wohin.
 ```
 
 **Description**
@@ -459,7 +458,7 @@ Gib einmal dein Gewicht, dein Level und deine Kites an. Jede Stunde wird danach 
 • Richtung: der Wind im Verhältnis zur Ausrichtung des Strandes. Side-onshore ist am besten, ablandiger Wind (offshore) bekommt null Punkte.
 
 ÜBER 900 KITESPOTS
-Die meisten in Europa und Marokko, von Tarifa bis Sylt, von Leucate bis Dakhla. Die Ausrichtung jedes Strandes wird aus Kartendaten berechnet und geprüft. Spots, die vom Wasserstand abhängen, bekommen die Gezeitenvorhersage. Saisonale Verbote und Badezonen im Sommer sind eingerechnet.
+Auf der ganzen Welt, von Tarifa bis Kapstadt, von Sylt bis Cumbuco. Die Ausrichtung jedes Strandes wird aus Kartendaten berechnet und geprüft. Spots, die vom Wasserstand abhängen, bekommen die Gezeitenvorhersage. Saisonale Verbote und Badezonen im Sommer sind eingerechnet.
 
 JEDER SPOT AUF EINEN BLICK
 • Wind und Böen Stunde für Stunde.
@@ -516,7 +515,7 @@ One Dutch page covers the Netherlands and Flanders.
 **Promotional text**
 
 ```
-Zeg waar je vertrekt, hoe ver je rijdt en wanneer je het water op gaat. Where To Kite bekijkt meer dan 900 kitespots, de meeste in Europa en Marokko, en zegt waarheen.
+Zeg waar je vertrekt, hoe ver je rijdt en wanneer je het water op gaat. Where To Kite bekijkt meer dan 900 kitespots wereldwijd en zegt waarheen.
 ```
 
 **Description**
@@ -533,7 +532,7 @@ Vul één keer je gewicht, je niveau en je kites in. Elk uur krijgt een score op
 • Richting: de wind ten opzichte van de ligging van elk strand. Side-onshore is het best, aflandige wind (offshore) scoort nul.
 
 MEER DAN 900 KITESPOTS
-De meeste in Europa en Marokko, van Tarifa tot Sylt, van Leucate tot Dakhla. De ligging van elk strand wordt berekend uit kaartgegevens en gecontroleerd. Spots die van het getij afhangen, krijgen de getijdenverwachting. Seizoensverboden en zwemzones in de zomer zijn meegerekend.
+Over de hele wereld, van Tarifa tot Kaapstad, van Zandvoort tot Cumbuco. De ligging van elk strand wordt berekend uit kaartgegevens en gecontroleerd. Spots die van het getij afhangen, krijgen de getijdenverwachting. Seizoensverboden en zwemzones in de zomer zijn meegerekend.
 
 ELKE SPOT IN ÉÉN OOGOPSLAG
 • Wind en vlagen per uur.
@@ -584,7 +583,7 @@ Weergegevens: Open-Meteo.com. Spots: © OpenStreetMap-bijdragers.
 | Apple Developer Program (€99/yr) | done? | developer.apple.com |
 | Name + contact email on `/privacy` and `/support` (GDPR) | **missing** | give them to Claude: `OPERATOR_NAME`, `CONTACT_EMAIL` in `server/wrangler.toml`, then redeploy |
 | EU trader status (Digital Services Act) | **to decide** | App Store Connect → Business. See below |
-| `main` pushed (Morocco fix in the bundled catalogue) | **waiting** | say "push" |
+| `main` pushed | **waiting** | say "push" |
 | Agreements, tax, banking | not needed for a free app | Business → Agreements: accept the Free Apps agreement |
 
 **EU trader status.** Required to be distributed in the 27 EU countries. Declaring yourself a
@@ -607,7 +606,7 @@ sale. Your call.
 |---|---|
 | Platform | iOS |
 | Name | `WhereToKite` |
-| Primary language | English (U.K.). The app UI is English; Europe is the market |
+| Primary language | English (U.K.). |
 | Bundle ID | `com.benjcvd.wheretokite` (register it first under Certificates, IDs & Profiles if it isn't listed; Xcode's automatic signing usually did it) |
 | SKU | `wheretokite-ios` (internal, anything unique) |
 | User access | Full access |
@@ -646,7 +645,7 @@ Enter your weight, your level and the kites in your quiver once. Each hour is sc
 • Direction: the wind against the way each beach faces. Side-onshore is best, offshore scores zero.
 
 THE SPOTS
-Over 900 famous kitesurf spots, most of them in Europe and Morocco, from Tarifa to Sylt and from Leucate to Dakhla. Each beach's direction is measured from map data and checked, so onshore, side-shore and offshore are told apart. Spots that only work at a certain tide get the tide forecast. Seasonal bans and summer bathing zones are taken into account.
+Over 900 famous kitesurf spots, all over the world. Each beach's direction is measured from map data and checked, so onshore, side-shore and offshore are told apart. Spots that only work at a certain tide get the tide forecast. Seasonal bans and summer bathing zones are taken into account.
 
 SAFETY FIRST
 Thunderstorms, darkness and banned hours score zero. A confidence rating tells you how far the weather models agree for your day.
@@ -680,8 +679,8 @@ Don't name competitors (Windy, Windguru…) in keywords or text: App Review reje
 The app is in English and Spanish, so the store page can be too. Add the language once:
 
 1. **App Information** (left column) → language menu at the top right (it shows
-   "English (U.S.)") → **Add language** → **Spanish (Spain)**. Coverage is Europe and
-   Morocco, so Spain is enough: no need for Spanish (Mexico).
+   "English (U.S.)") → **Add language** → **Spanish (Spain)**. Spanish (Mexico) can be
+   added later for Latin America.
 2. Still in Spanish (Spain), fill in **Name** `WhereToKite` and **Subtitle** below, then **Save**.
 3. **iOS App → 1.0 Prepare for Submission** → the same language menu → **Spanish (Spain)** →
    paste the promotional text, description and keywords below, then **Save**.
@@ -698,7 +697,7 @@ the same Privacy Policy URL on App Privacy, or Add for Review fails with "This f
 **Promotional text**:
 
 ```
-Clasificación de los spots de kitesurf a tu alcance según la previsión de viento, para el día y la franja horaria que elijas. Europa y Marruecos.
+Clasificación de los spots de kitesurf a tu alcance según la previsión de viento, para el día y la franja horaria que elijas. En todo el mundo.
 ```
 
 **Description**:
@@ -715,7 +714,7 @@ Indicas una vez tu peso, tu nivel y tus cometas. Cada hora se puntúa según:
 • la dirección del viento respecto a la orientación de la playa. El viento offshore puntúa cero.
 
 SPOTS
-Más de 900 spots de kitesurf conocidos, la mayoría en Europa y Marruecos. La orientación de cada playa se calcula a partir de los datos cartográficos de OpenStreetMap y se comprueba. En los spots que dependen de la marea se tiene en cuenta la previsión de mareas, así como las prohibiciones de temporada y las zonas de baño de verano.
+Más de 900 spots de kitesurf conocidos en todo el mundo. La orientación de cada playa se calcula a partir de los datos cartográficos de OpenStreetMap y se comprueba. En los spots que dependen de la marea se tiene en cuenta la previsión de mareas, así como las prohibiciones de temporada y las zonas de baño de verano.
 
 SEGURIDAD
 Las horas con riesgo de tormenta, las horas nocturnas y los periodos de prohibición puntúan cero. Un índice de fiabilidad indica en qué medida coinciden los modelos meteorológicos para el día elegido.
@@ -743,7 +742,7 @@ kitesurf,kite,viento,previsión,playa,marea,rachas,nudos,tiempo,agua plana,comet
 ## 3c. Store listing in French
 
 Same steps as [Spanish](#3b-store-listing-in-spanish), with **French (France)** as the
-language. It also covers Belgium, Switzerland and Morocco, so no French (Canada) needed.
+language. It also serves the other French-speaking stores.
 
 | Field | Value |
 |---|---|
@@ -752,7 +751,7 @@ language. It also covers Belgium, Switzerland and Morocco, so no French (Canada)
 **Promotional text**:
 
 ```
-Classement des spots de kitesurf à portée de route selon la prévision de vent, pour le jour et le créneau de votre choix. Europe et Maroc.
+Classement des spots de kitesurf à portée de route selon la prévision de vent, pour le jour et le créneau de votre choix. Dans le monde entier.
 ```
 
 **Description**:
@@ -769,7 +768,7 @@ Vous renseignez une fois votre poids, votre niveau et vos ailes. Chaque heure es
 • la direction du vent par rapport à l'orientation de la plage. Un vent offshore donne une note nulle.
 
 SPOTS
-Plus de 900 spots de kitesurf connus, pour la plupart en Europe et au Maroc. L'orientation de chaque plage est calculée à partir des données cartographiques d'OpenStreetMap, puis vérifiée. Pour les spots qui dépendent de la marée, la prévision de marée est prise en compte, ainsi que les interdictions saisonnières et les zones de baignade estivales.
+Plus de 900 spots de kitesurf connus dans le monde entier. L'orientation de chaque plage est calculée à partir des données cartographiques d'OpenStreetMap, puis vérifiée. Pour les spots qui dépendent de la marée, la prévision de marée est prise en compte, ainsi que les interdictions saisonnières et les zones de baignade estivales.
 
 SÉCURITÉ
 Les heures avec risque d'orage, les heures de nuit et les périodes d'interdiction reçoivent une note nulle. Un indice de confiance indique dans quelle mesure les modèles météo concordent pour le jour choisi.
@@ -811,7 +810,7 @@ in Portugal shows the English one.
 **Promotional text**:
 
 ```
-Ranking dos spots de kitesurf ao seu alcance conforme a previsão de vento, para o dia e o horário que você escolher. Brasil, Europa e Marrocos.
+Ranking dos spots de kitesurf ao seu alcance conforme a previsão de vento, para o dia e o horário que você escolher. No mundo todo.
 ```
 
 **Description**:
@@ -828,7 +827,7 @@ Você informa uma vez seu peso, seu nível e seus kites. Cada hora recebe uma no
 • a direção do vento em relação à orientação da praia. Vento offshore (terral) recebe nota zero.
 
 SPOTS
-Mais de 900 spots de kitesurf conhecidos, a maioria na Europa e no Marrocos, além do Brasil. A orientação de cada praia é calculada a partir dos dados de mapa do OpenStreetMap e conferida. Nos spots que dependem da maré, a previsão de maré entra na conta, assim como as proibições sazonais e as áreas de banho.
+Mais de 900 spots de kitesurf conhecidos no mundo todo. A orientação de cada praia é calculada a partir dos dados de mapa do OpenStreetMap e conferida. Nos spots que dependem da maré, a previsão de maré entra na conta, assim como as proibições sazonais e as áreas de banho.
 
 SEGURANÇA
 Horas com risco de tempestade, horas noturnas e períodos de proibição recebem nota zero. Um índice de confiança mostra o quanto os modelos meteorológicos concordam para o dia escolhido.
@@ -866,7 +865,7 @@ Switzerland.
 **Promotional text**:
 
 ```
-Die Kitespots in deiner Reichweite, sortiert nach der Windvorhersage für den Tag und die Uhrzeit, die du wählst. Europa und Marokko.
+Die Kitespots in deiner Reichweite, sortiert nach der Windvorhersage für den Tag und die Uhrzeit, die du wählst. Weltweit.
 ```
 
 **Description**:
@@ -883,7 +882,7 @@ Du gibst einmal dein Gewicht, dein Level und deine Kites an. Jede Stunde wird be
 • der Windrichtung im Verhältnis zur Ausrichtung des Strandes. Side-onshore ist am besten, ablandiger Wind (offshore) bekommt null Punkte.
 
 DIE SPOTS
-Über 900 bekannte Kitespots, die meisten in Europa und Marokko, von Tarifa bis Sylt und von Leucate bis Dakhla. Die Ausrichtung jedes Strandes wird aus OpenStreetMap-Kartendaten berechnet und geprüft. An Spots, die nur bei bestimmtem Wasserstand funktionieren, fließt die Gezeitenvorhersage ein, ebenso saisonale Verbote und Badezonen im Sommer.
+Über 900 bekannte Kitespots auf der ganzen Welt. Die Ausrichtung jedes Strandes wird aus OpenStreetMap-Kartendaten berechnet und geprüft. An Spots, die nur bei bestimmtem Wasserstand funktionieren, fließt die Gezeitenvorhersage ein, ebenso saisonale Verbote und Badezonen im Sommer.
 
 SICHERHEIT ZUERST
 Gewitter, Dunkelheit und Sperrzeiten bekommen null Punkte. Eine Verlässlichkeitsangabe zeigt, wie sehr sich die Wettermodelle für deinen Tag einig sind.
@@ -920,7 +919,7 @@ itself is in Dutch from this version on. One Dutch page covers the Netherlands a
 **Promotional text**:
 
 ```
-De kitespots binnen je bereik, gerangschikt op de windverwachting voor de dag en het tijdvak dat jij kiest. Europa en Marokko.
+De kitespots binnen je bereik, gerangschikt op de windverwachting voor de dag en het tijdvak dat jij kiest. Wereldwijd.
 ```
 
 **Description**:
@@ -937,7 +936,7 @@ Je vult één keer je gewicht, je niveau en je kites in. Elk uur krijgt een scor
 • de windrichting ten opzichte van de ligging van het strand. Side-onshore is het best, aflandige wind (offshore) scoort nul.
 
 DE SPOTS
-Meer dan 900 bekende kitespots, de meeste in Europa en Marokko, van Tarifa tot Sylt en van Leucate tot Dakhla. De ligging van elk strand wordt berekend uit kaartgegevens van OpenStreetMap en gecontroleerd. Spots die alleen bij een bepaald getij werken, krijgen de getijdenverwachting mee, net als seizoensverboden en zwemzones in de zomer.
+Meer dan 900 bekende kitespots over de hele wereld. De ligging van elk strand wordt berekend uit kaartgegevens van OpenStreetMap en gecontroleerd. Spots die alleen bij een bepaald getij werken, krijgen de getijdenverwachting mee, net als seizoensverboden en zwemzones in de zomer.
 
 VEILIGHEID VOOROP
 Onweer, duisternis en verboden uren scoren nul. Een betrouwbaarheidsindicatie laat zien hoe goed de weermodellen het eens zijn voor jouw dag.
@@ -1023,7 +1022,7 @@ HTTPS only), so App Store Connect won't ask.
 |---|---|
 | Price | **Free** (USD 0, tier 0) |
 | In-app purchases | none in v1 (Pro is hidden: `PaywallMode.freeOnly`) |
-| Availability | Recommended: the countries the catalogue covers, i.e. the EU + United Kingdom, Switzerland, Norway, Montenegro, Morocco. Elsewhere the app finds no spots, which brings 1-star reviews |
+| Availability | All countries: the spot list is worldwide |
 | Pre-order | No |
 | Distribution | Public (App Store) |
 
@@ -1042,18 +1041,17 @@ WhereToKite ranks kite spots within driving distance for a chosen day and sessio
 
 To test:
 1. On first launch, accept the safety terms and fill in the rider profile (any values, e.g. 75 kg, intermediate, 9 m and 12 m kites).
-2. On the Kite tab ("Where to kite?"), tap the start point and type "Tarifa" (or use Current location if you are in Europe). Pick a day and a session.
+2. On the Kite tab ("Where to kite?"), tap the start point and type "Tarifa" (Tarifa has several spots in reach). Pick a day and a session.
 3. The ranked list of spots updates by itself. Tap a spot to see the hourly wind chart and directions.
 
-Location is used only as the start point and is optional: any town can be typed instead. Most spots are in Europe and Morocco, so many other start points (most of the United States, for example) return no spots.
+Location is used only as the start point and is optional: any town can be typed instead. The catalogue is worldwide but limited to well-known kite spots, so a start point far from any of them returns no spots.
 
 "Report an issue" sends a short anonymous report that is published as an issue on our public GitHub repository; the app says so before sending. Weather data comes from Open-Meteo through our server (directly from Open-Meteo if our server can't be reached).
 ```
 
 ## 9. Build and submission, in order
 
-1. Push `main`, wait for the catalogue build on GitHub (the bundled `Data/spots.json` then
-   has the Morocco fix).
+1. Push `main`, wait for the catalogue build on GitHub (it updates the bundled `Data/spots.json`).
 2. Xcode: scheme WhereToKite, destination "Any iOS Device (arm64)" → **Product → Archive**.
 3. Organizer → **Distribute App → App Store Connect → Upload**. Tick "Automatically manage
    version and build number". Wait for the "processing complete" email (10–30 min).
