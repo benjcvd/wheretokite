@@ -144,12 +144,12 @@ def main():
     for store_lang, raw_lang in LANGS.items():
         for n, (shot, captions) in enumerate(SET, 1):
             src = os.path.join(args.raw, raw_lang, shot + ".png")
-            name = f"{n:02d}-{shot.split('-', 1)[1]}.jpg"
+            name = f"{n:02d}-{shot.split('-', 1)[1]}.png"
             big = compose(src, captions[store_lang])
             for folder, img in (("6.9", big), ("6.3", big.resize(SMALL, Image.LANCZOS))):
                 d = os.path.join(args.out, folder, store_lang)
                 os.makedirs(d, exist_ok=True)
-                img.save(os.path.join(d, name), quality=92, optimize=True)
+                img.save(os.path.join(d, name), optimize=True)   # PNG, RGB, no alpha: ASC refused our JPEGs
         print(store_lang, "done")
 
 
