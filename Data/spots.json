@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T20:29:30Z",
+  "generatedAt": "2026-12-23T22:13:34Z",
   "region": "europe",
   "attribution": "Spot locations and shoreline geometry © OpenStreetMap contributors (ODbL); spot selection curated by WhereToKite",
   "spots": [
@@ -979,6 +979,28 @@
       "directionCheck": "agrees"
     },
     {
+      "id": "ch-lac-de-neuchatel-yvonand",
+      "name": "Lac de Neuchâtel – Yvonand",
+      "latitude": 46.80556,
+      "longitude": 6.73621,
+      "seaFacingDeg": 348.3,
+      "orientationSource": "osm-water",
+      "distanceToShoreM": 10.1,
+      "source": "curated",
+      "country": "CH",
+      "region": "Vaud",
+      "waterType": "lake",
+      "shore": [[46.80602, 6.74274], [46.8063, 6.74232], [46.80677, 6.74238], [46.80771, 6.74174], [46.80805, 6.74105], [46.80773, 6.74027], [46.80705, 6.7399], [46.8058, 6.73844], [46.80555, 6.73733], [46.80644, 6.73077], [46.80702, 6.72898], [46.80795, 6.72823], [46.80797, 6.72741]],
+      "bans": [
+        {
+          "from": "06-15",
+          "to": "08-15"
+        }
+      ],
+      "directionCheck": "agrees",
+      "beachLengthM": 420
+    },
+    {
       "id": "ch-urnersee-isleten",
       "name": "Urnersee – Isleten",
       "latitude": 46.91723,
@@ -1000,6 +1022,23 @@
       ],
       "directionCheck": "agrees",
       "beachLengthM": 60
+    },
+    {
+      "id": "ch-lac-de-neuchatel-portalban",
+      "name": "Lac de Neuchâtel – Portalban",
+      "latitude": 46.92255,
+      "longitude": 6.95359,
+      "seaFacingDeg": 319.2,
+      "orientationSource": "osm-water",
+      "distanceToShoreM": 19.3,
+      "source": "curated",
+      "country": "CH",
+      "region": "Fribourg",
+      "waterType": "lake",
+      "shore": [[46.92655, 6.95373], [46.92674, 6.95383], [46.92566, 6.95286], [46.92364, 6.95389], [46.92249, 6.95329], [46.9231, 6.95245], [46.9226, 6.95193], [46.92192, 6.95297], [46.92167, 6.9528], [46.92183, 6.95232], [46.92056, 6.95063], [46.92049, 6.94999], [46.92031, 6.94992], [46.92057, 6.94956], [46.91984, 6.94851]],
+      "tier": "pro",
+      "directionCheck": "agrees",
+      "beachLengthM": 300
     },
     {
       "id": "cl-infiernillo-pichilemu",
@@ -3410,6 +3449,22 @@
       "region": "Canarias",
       "waterType": "sea",
       "shore": [[28.11086, -14.25957], [28.11205, -14.25712], [28.11642, -14.25242], [28.11842, -14.25087], [28.12144, -14.24923]],
+      "beforeYouGo": [
+        "Lagoon side: rideable only around high tide, check the tide table",
+        "Trade wind is gusty and cross-offshore"
+      ],
+      "sides": [
+        {
+          "name": "ocean side",
+          "seaFacingDeg": 131.3,
+          "waterType": "sea"
+        },
+        {
+          "name": "lagoon side",
+          "seaFacingDeg": 309.5,
+          "waterType": "lagoon"
+        }
+      ],
       "directionCheck": "agrees",
       "access": "ferry",
       "island": "r2214682",
@@ -7808,16 +7863,16 @@
     {
       "id": "fr-gavres",
       "name": "Gâvres",
-      "latitude": 47.69505,
-      "longitude": -3.33401,
-      "seaFacingDeg": 186.6,
+      "latitude": 47.69198,
+      "longitude": -3.35361,
+      "seaFacingDeg": 120.2,
       "orientationSource": "osm-coastline",
-      "distanceToShoreM": 29.7,
+      "distanceToShoreM": 57.4,
       "source": "curated",
       "country": "FR",
       "region": "Bretagne",
       "waterType": "sea",
-      "shore": [[47.69505, -3.34455], [47.69505, -3.34364], [47.69531, -3.3429], [47.69528, -3.33815], [47.69479, -3.33409], [47.69443, -3.32749], [47.69388, -3.32346]],
+      "shore": [[47.68674, -3.35659], [47.68692, -3.35618], [47.68767, -3.3563], [47.6882, -3.35503], [47.6887, -3.35468], [47.68922, -3.35337], [47.6911, -3.35315], [47.69118, -3.35356], [47.69389, -3.35041], [47.69501, -3.34654], [47.69505, -3.34432]],
       "directionCheck": "agrees"
     },
     {
@@ -14526,20 +14581,19 @@
     {
       "id": "mu-le-morne-lagoon",
       "name": "Le Morne Lagoon",
-      "latitude": -20.45869,
-      "longitude": 57.31044,
-      "seaFacingDeg": 290.4,
+      "latitude": -20.46241,
+      "longitude": 57.31887,
+      "seaFacingDeg": 120.3,
       "orientationSource": "osm-coastline",
       "distanceToShoreM": 30.0,
       "source": "curated",
       "country": "MU",
       "region": "South-west",
       "waterType": "lagoon",
-      "shore": [[-20.45183, 57.31281], [-20.45314, 57.31214], [-20.45853, 57.31021], [-20.45919, 57.30983], [-20.45991, 57.30894], [-20.4626, 57.30883], [-20.46524, 57.30837]],
+      "shore": [[-20.46838, 57.31493], [-20.46517, 57.31801], [-20.46298, 57.31884], [-20.46035, 57.32053], [-20.45978, 57.32112], [-20.45963, 57.32138], [-20.46, 57.32206], [-20.46025, 57.32371], [-20.46017, 57.32493]],
       "directionCheck": "agrees",
       "access": "ferry",
-      "island": "r1569926",
-      "beachLengthM": 3870
+      "island": "r1569926"
     },
     {
       "id": "mu-pointe-d-esny",
@@ -14701,19 +14755,20 @@
     {
       "id": "nc-plage-de-poe",
       "name": "Plage de Poé",
-      "latitude": -21.60632,
-      "longitude": 165.38087,
-      "seaFacingDeg": 269.6,
-      "orientationSource": "osm-water",
+      "latitude": -21.61014,
+      "longitude": 165.38622,
+      "seaFacingDeg": 197.8,
+      "orientationSource": "osm-coastline",
       "distanceToShoreM": 30.0,
       "source": "curated",
       "country": "NC",
       "region": "Bourail",
-      "waterType": "lagoon",
-      "shore": [[-21.60366, 165.37369], [-21.60481, 165.37574], [-21.60654, 165.3807], [-21.60521, 165.37752], [-21.60493, 165.37707], [-21.60462, 165.37702], [-21.60473, 165.37634], [-21.60422, 165.37527]],
-      "directionCheck": "disagrees",
+      "waterType": "sea",
+      "shore": [[-21.60786, 165.37891], [-21.60978, 165.38396], [-21.61254, 165.39352]],
+      "directionCheck": "agrees",
       "access": "ferry",
-      "island": "r1903511"
+      "island": "r1903511",
+      "beachLengthM": 3810
     },
     {
       "id": "ni-playa-santa-cruz-ometepe",
@@ -16171,19 +16226,19 @@
     {
       "id": "pa-punta-chame",
       "name": "Punta Chame",
-      "latitude": 8.63614,
-      "longitude": -79.71275,
-      "seaFacingDeg": 140.8,
+      "latitude": 8.64115,
+      "longitude": -79.71577,
+      "seaFacingDeg": 335.2,
       "orientationSource": "osm-coastline",
       "distanceToShoreM": 30.0,
       "source": "curated",
       "country": "PA",
       "region": "Panamá Oeste",
       "waterType": "sea",
-      "shore": [[8.63141, -79.71824], [8.64041, -79.70688]],
+      "shore": [[8.64451, -79.71237], [8.64279, -79.7149], [8.64259, -79.71501], [8.64261, -79.71412], [8.64182, -79.71388], [8.64173, -79.71454], [8.64188, -79.71463], [8.64169, -79.71481], [8.64025, -79.72003], [8.63866, -79.72246]],
       "directionCheck": "agrees",
       "access": "ferry",
-      "beachLengthM": 9270
+      "beachLengthM": 3030
     },
     {
       "id": "pe-paracas-bay",
@@ -17241,19 +17296,20 @@
     {
       "id": "tc-long-bay-beach",
       "name": "Long Bay Beach",
-      "latitude": 21.78169,
-      "longitude": -72.17575,
-      "seaFacingDeg": 238.0,
-      "orientationSource": "osm-water",
-      "distanceToShoreM": 30.0,
+      "latitude": 21.78113,
+      "longitude": -72.15766,
+      "seaFacingDeg": 117.8,
+      "orientationSource": "osm-coastline",
+      "distanceToShoreM": 68.8,
       "source": "curated",
       "country": "TC",
       "region": "Providenciales",
-      "waterType": "lagoon",
-      "shore": [[21.78229, -72.18079], [21.7814, -72.1794], [21.78127, -72.17883], [21.78146, -72.17842], [21.78279, -72.17742], [21.78308, -72.17654], [21.78246, -72.17696], [21.78152, -72.17602], [21.77901, -72.17797], [21.77842, -72.17828], [21.77785, -72.17794]],
+      "waterType": "sea",
+      "shore": [[21.77458, -72.16088], [21.78208, -72.15635], [21.78728, -72.15363]],
       "directionCheck": "agrees",
       "access": "ferry",
-      "island": "r7162570"
+      "island": "r7162570",
+      "beachLengthM": 4780
     },
     {
       "id": "th-nai-yang",

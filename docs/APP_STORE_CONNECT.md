@@ -2,7 +2,7 @@
 
 **Next version: [Version 1.4: paste this](#version-14-paste-this)**, one ready-to-paste block per
 language. Everything below it is the 1.0 setup, in the order App Store Connect asks for it; its
-store texts are superseded by the 1.4 blocks. Last updated 2026-12-21.
+store texts are superseded by the 1.4 blocks. Last updated 2026-12-23.
 
 Server base URL used below: `https://wheretokite-api.wheretokite-api.workers.dev` (replace it
 everywhere once the custom domain is live).
@@ -16,8 +16,8 @@ version page. Every length and keyword rule is checked by `python3 tools/check_s
 ≤ 170, description and What's New ≤ 4,000, no double full stop). The sections further down are
 the 1.0 setup reference; their older texts are superseded by this one.
 
-Facts checked against the code on 21 Dec 2026: free plan looks **4 days** ahead and up to **3 h**
-of driving (`Entitlements.free` in `Plan.swift`); **913 spots**, most of them in Europe and
+Facts checked against the code on 23 Dec 2026: free plan looks **4 days** ahead and up to **3 h**
+of driving (`Entitlements.free` in `Plan.swift`); **944 spots**, most of them in Europe and
 Morocco (kept as "over 900"; `testStoreTextSpotCountStaysTrue` fails if that stops being true);
 directions in Apple Maps, Google Maps or Waze; app languages English, Spanish, French, German,
 Dutch and (Brazilian) Portuguese. Only free features are described: no Pro, no paywall.
@@ -26,29 +26,38 @@ Dutch and (Brazilian) Portuguese. Only free features are described: no Pro, no p
 
 | What riders get | Card |
 |---|---|
-| Wave height on sea spots when the rider picks Flat or Wavy water: a Waves tile on the spot page and the height under each hour of the wind chart | WHE-142 |
+| Find a spot: pull down on Kite or Favorites to search the whole list by name, region or country | WHE-555 |
+| Weather tile on the spot page: sky, rain and air temperature | WHE-554, WHE-563 |
+| Waves tile on sea spots when the rider picks Flat or Wavy water: wave height and water temperature | WHE-142, WHE-563 |
+| Launches on the same beach fold under the best one, "+N nearby" | WHE-27 |
 | A strip on the spot page with the spot's grade for each of the next 4 days, same hours; tap a day to see it | WHE-310 |
 | When nothing works on the chosen day, results show the next day that does, within the 4 days | WHE-311 |
 | No signal: the last forecasts stay up to 3 h, marked "Offline" | WHE-147 |
 | App in German and Dutch | WHE-144 |
 | VoiceOver plays the wind chart as an audio graph | WHE-149 |
+| Spot fixes: Le Morne, Long Bay, Punta Chame, Poé (wrong shore), Gâvres, Penthièvre; lagoon side at Sotavento; Yvonand and Portalban on Lake Neuchâtel | WHE-564, WHE-571, WHE-576, WHE-578 |
 
-Not in 1.4 unless merged before the build: **beach groups** (WHE-27, in review) and **water and
-air temperatures / swell** (WHE-142 built wave height only; temperatures were a study). If WHE-27
-is merged before the archive, add its line from [the table at the end](#if-beach-groups-ship-in-14)
-to each What's New.
+**Not in 1.4: Go alerts.** Removed on 23 Dec at Ben's request, so no text or screenshot may mention
+alerts or notifications. The wave height under each hour of the chart was removed too (WHE-554).
 
 **Steps**
 
+0. **Upload:** Xcode → Window → Organizer → Archives → WhereToKite **1.4 (4)** → **Distribute App** →
+   **App Store Connect** → **Upload**. Wait for Apple's email (10–30 min).
 1. **App Information** → language menu (top right) → for each language below: **Name** and
    **Subtitle** → **Save**. Portuguese (Portugal) is new: **Add language** → **Portuguese
    (Portugal)** first. German and Dutch too, if they aren't listed yet.
-2. **iOS App** → **+** → version `1.4` → build **1.4 (3)** (never 1.4 (1), a dead TestFlight build, or 1.4 (2), which still has Go alerts).
+2. **iOS App** → **+** → version `1.4` → build **1.4 (4)** (never an older 1.4: (1) is a dead
+   TestFlight build, (2) still has Go alerts, (3) has the old spot list).
 3. On the 1.4 page, same language menu, for each language: promotional text, description,
    keywords, What's New → **Save**. Support URL and copyright carry over; a new language needs the
    Support URL again (`https://wheretokite-api.wheretokite-api.workers.dev/support`) and, on **App
    Privacy**, the Privacy Policy URL (`…/privacy`).
-4. **Add for Review** → **Submit**. Apple may question the new name: if so, fall back to
+4. Screenshots: under each language, delete the old ones and drag in the files from
+   `docs/store/6.9/` (`en`, `es`, `fr`, `pt`) in file order. German and Dutch show the English set.
+5. **App Review Information** → Notes: replace the text with [the reviewer notes](#8-app-review-information)
+   (the coverage sentence changed).
+6. **Add for Review** → **Submit**. Apple may question the new name: if so, fall back to
    `Where To Kite` alone (ratings and search history stay, the app id doesn't change).
 
 ### English (U.K.)
@@ -85,7 +94,8 @@ Most of them in Europe and Morocco, from Tarifa to Sylt, Leucate to Dakhla. Each
 
 EVERY SPOT AT A GLANCE
 • Hour-by-hour wind and gust chart.
-• Wave height, when you ask for flat or wavy water.
+• The weather and the air temperature.
+• Wave height and water temperature, when you ask for flat or wavy water.
 • The spot's grade for each of the next four days, at your hours.
 • Nothing works on your day? It shows the next day that does.
 
@@ -94,6 +104,7 @@ Thunderstorms, darkness and banned hours score zero. A confidence rating shows h
 
 ALSO
 • Real drive times and directions (Apple Maps, Google Maps, Waze).
+• Find any spot by name.
 • Favourites in their own tab.
 • Add your own secret spot: it's ranked like the others.
 • No signal? Your last forecasts stay on screen for up to three hours.
@@ -111,12 +122,16 @@ Weather data by Open-Meteo.com. Spots © OpenStreetMap contributors.
 **What's New**
 
 ```
-• Waves: pick Flat or Wavy under Water & weather, and sea spots show the wave height on their page and under every hour of the wind chart.
+• Find a spot: pull down on Kite or Favorites and search every spot by name, region or country.
+• Weather on each spot page: the sky and the air temperature for your session.
+• Waves: pick Flat or Wavy under Water & weather, and sea spots show the wave height and the water temperature.
+• Launches on the same beach fold under the best one, with "+N nearby".
 • Four days at a glance: each spot page shows its grade for the next four days at your hours. Tap a day to see it.
 • Nothing works on your day? The results show the next day that does.
 • No signal? Your last forecasts stay on screen for up to three hours, clearly marked.
 • Now in German and Dutch.
 • VoiceOver can play the wind chart as an audio graph.
+• Spot fixes: Le Morne, Long Bay, Punta Chame, Poé and Gâvres corrected, the lagoon side added at Sotavento, and Yvonand and Portalban added on Lake Neuchâtel.
 ```
 
 ### Spanish (Spain)
@@ -151,7 +166,8 @@ La mayoría en Europa y Marruecos, de Tarifa a Sylt, de Leucate a Dajla. La orie
 
 CADA SPOT DE UN VISTAZO
 • Gráfico de viento y rachas hora a hora.
-• Altura de las olas, si buscas agua plana o con olas.
+• El tiempo y la temperatura del aire.
+• Altura de las olas y temperatura del agua, si buscas agua plana o con olas.
 • La nota del spot para cada uno de los próximos cuatro días, en tu horario.
 • ¿Nada funciona ese día? Te muestra el siguiente día que sí.
 
@@ -160,6 +176,7 @@ Las tormentas, la noche y las horas prohibidas puntúan cero. Un indicador de fi
 
 ADEMÁS
 • Tiempos de trayecto reales y cómo llegar (Apple Maps, Google Maps, Waze).
+• Busca cualquier spot por su nombre.
 • Tus favoritos en su propia pestaña.
 • Añade tu spot secreto: se clasifica como los demás.
 • ¿Sin cobertura? Tus últimas previsiones siguen en pantalla hasta tres horas.
@@ -177,12 +194,16 @@ Datos meteorológicos de Open-Meteo.com. Spots © colaboradores de OpenStreetMap
 **What's New**
 
 ```
-• Olas: elige Plana o Con olas en Agua y tiempo, y los spots de mar muestran la altura de las olas en su página y bajo cada hora del gráfico de viento.
+• Buscar un spot: desliza hacia abajo en Kite o en Favoritos y busca cualquier spot por nombre, región o país.
+• El tiempo en la página de cada spot: el cielo y la temperatura del aire para tu sesión.
+• Olas: elige Plana o Con olas en Agua y tiempo, y los spots de mar muestran la altura de las olas y la temperatura del agua.
+• Los puntos de salida de una misma playa se agrupan bajo el mejor, con «+N cerca».
 • Cuatro días de un vistazo: la página de cada spot muestra su nota para los próximos cuatro días en tu horario. Toca un día para verlo.
 • ¿Nada funciona ese día? Los resultados te muestran el siguiente día que sí.
 • ¿Sin cobertura? Tus últimas previsiones siguen en pantalla hasta tres horas, bien señaladas.
 • Ahora también en alemán y neerlandés.
 • VoiceOver puede reproducir el gráfico de viento como un gráfico de audio.
+• Spots corregidos: Le Morne, Long Bay, Punta Chame, Poé y Gâvres; el lado de la laguna en Sotavento; y Yvonand y Portalban, nuevos en el lago de Neuchâtel.
 ```
 
 ### French (France)
@@ -217,7 +238,8 @@ Pour la plupart en Europe et au Maroc, de Tarifa à Sylt, de Leucate à Dakhla. 
 
 CHAQUE SPOT EN UN COUP D'ŒIL
 • Le vent et les rafales heure par heure.
-• La hauteur des vagues, si tu cherches de l'eau plate ou des vagues.
+• La météo et la température de l'air.
+• La hauteur des vagues et la température de l'eau, si tu cherches de l'eau plate ou des vagues.
 • La note du spot pour chacun des quatre prochains jours, à tes heures.
 • Rien ne marche ce jour-là ? Le prochain jour qui marche.
 
@@ -226,6 +248,7 @@ Les orages, la nuit et les heures interdites valent zéro. Un indice de confianc
 
 AUSSI
 • De vrais temps de trajet et l'itinéraire (Apple Plans, Google Maps, Waze).
+• Trouve n'importe quel spot par son nom.
 • Tes favoris dans leur propre onglet.
 • Ajoute ton spot secret : il est classé comme les autres.
 • Pas de réseau ? Tes dernières prévisions restent affichées jusqu'à trois heures.
@@ -243,12 +266,16 @@ Données météo Open-Meteo.com. Spots © contributeurs OpenStreetMap.
 **What's New**
 
 ```
-• Vagues : choisis Plat ou Vagues dans Eau et météo, et les spots en mer affichent la hauteur des vagues sur leur page et sous chaque heure du graphique de vent.
+• Trouver un spot : tire vers le bas dans Kite ou Favoris et cherche n'importe quel spot par nom, région ou pays.
+• La météo sur la page de chaque spot : le ciel et la température de l'air pour ta session.
+• Vagues : choisis Plat ou Vagues dans Eau et météo, et les spots en mer affichent la hauteur des vagues et la température de l'eau.
+• Les mises à l'eau d'une même plage sont rangées sous la meilleure, avec « +N à côté ».
 • Quatre jours d'un coup d'œil : la page de chaque spot donne sa note pour les quatre prochains jours, à tes heures. Touche un jour pour le voir.
 • Rien ne marche ce jour-là ? Les résultats te montrent le prochain jour qui marche.
 • Pas de réseau ? Tes dernières prévisions restent affichées jusqu'à trois heures, bien signalées.
 • L'app parle maintenant allemand et néerlandais.
 • VoiceOver peut lire le graphique de vent sous forme de graphique audio.
+• Spots corrigés : Le Morne, Long Bay, Punta Chame, Poé et Gâvres ; le côté lagon ajouté à Sotavento ; Yvonand et Portalban ajoutés sur le lac de Neuchâtel.
 ```
 
 ### Portuguese (Portugal)
@@ -287,7 +314,8 @@ A maioria na Europa e em Marrocos. Em Portugal: Guincho, Peniche, Fonte da Telha
 
 CADA SPOT NUM RELANCE
 • Vento e rajadas hora a hora.
-• Altura das ondas, se procuras água lisa ou com ondas.
+• O tempo e a temperatura do ar.
+• Altura das ondas e temperatura da água, se procuras água lisa ou com ondas.
 • A nota do spot para cada um dos próximos quatro dias, no teu horário.
 • Nada dá nesse dia? Mostra-te o próximo dia que dá.
 
@@ -296,6 +324,7 @@ Trovoada, noite e horas proibidas valem zero. Um índice de confiança mostra at
 
 E AINDA
 • Tempos de viagem reais e caminho até lá (Apple Maps, Google Maps, Waze).
+• Encontra qualquer spot pelo nome.
 • Os teus favoritos num separador próprio.
 • Adiciona o teu spot secreto: entra no ranking como os outros.
 • Sem rede? As tuas últimas previsões ficam no ecrã até três horas.
@@ -313,12 +342,16 @@ Dados meteorológicos: Open-Meteo.com. Spots © colaboradores do OpenStreetMap.
 **What's New**
 
 ```
-• Ondas: escolhe Flat ou Com ondas em Água e tempo, e os spots de mar mostram a altura das ondas na sua página e por baixo de cada hora do gráfico de vento.
+• Encontrar um spot: puxa para baixo em Kite ou nos Favoritos e procura qualquer spot por nome, região ou país.
+• O tempo na página de cada spot: o céu e a temperatura do ar para a tua sessão.
+• Ondas: escolhe Flat ou Com ondas em Água e tempo, e os spots de mar mostram a altura das ondas e a temperatura da água.
+• Os pontos de entrada da mesma praia ficam sob o melhor, com «+N perto».
 • Quatro dias num relance: a página de cada spot mostra a nota para os próximos quatro dias, no teu horário. Toca num dia para o ver.
 • Nada dá no teu dia? Os resultados mostram o próximo dia que dá.
 • Sem rede? As tuas últimas previsões ficam no ecrã até três horas, bem assinaladas.
 • Agora também em alemão e neerlandês.
 • O VoiceOver pode ler o gráfico de vento como gráfico áudio.
+• Spots corrigidos: Le Morne, Long Bay, Punta Chame, Poé e Gâvres; o lado da lagoa em Sotavento; e Yvonand e Portalban, novos no lago de Neuchâtel.
 ```
 
 ### Portuguese (Brazil)
@@ -356,7 +389,8 @@ A maioria na Europa e no Marrocos, de Tarifa a Sylt, de Leucate a Dakhla, e tamb
 
 CADA SPOT NUM PISCAR DE OLHOS
 • Vento e rajadas hora a hora.
-• Altura das ondas, se você procura água flat ou com ondas.
+• O tempo e a temperatura do ar.
+• Altura das ondas e temperatura da água, se você procura água flat ou com ondas.
 • A nota do spot para cada um dos próximos quatro dias, no seu horário.
 • Nada funciona no seu dia? Ele mostra o próximo dia que funciona.
 
@@ -365,6 +399,7 @@ Tempestades, noite e horas proibidas valem zero. Um índice de confiança mostra
 
 E MAIS
 • Tempos de trajeto reais e rotas (Apple Maps, Google Maps, Waze).
+• Busque qualquer spot pelo nome.
 • Seus favoritos numa aba própria.
 • Adicione seu spot secreto: ele entra no ranking como os outros.
 • Sem sinal? Suas últimas previsões ficam na tela por até três horas.
@@ -382,12 +417,16 @@ Dados meteorológicos: Open-Meteo.com. Spots © colaboradores do OpenStreetMap.
 **What's New**
 
 ```
-• Ondas: escolha Flat ou Com ondas em Água e tempo, e os spots de mar mostram a altura das ondas na página e embaixo de cada hora do gráfico de vento.
+• Buscar um spot: puxe para baixo em Kite ou nos Favoritos e busque qualquer spot por nome, região ou país.
+• O tempo na página de cada spot: o céu e a temperatura do ar para a sua sessão.
+• Ondas: escolha Flat ou Com ondas em Água e tempo, e os spots de mar mostram a altura das ondas e a temperatura da água.
+• Os pontos de entrada da mesma praia ficam sob o melhor, com "+N perto".
 • Quatro dias num piscar de olhos: a página de cada spot mostra a nota para os próximos quatro dias, no seu horário. Toque num dia para ver.
 • Nada funciona no seu dia? Os resultados mostram o próximo dia que funciona.
 • Sem sinal? Suas últimas previsões ficam na tela por até três horas, bem sinalizadas.
 • Agora também em alemão e holandês.
 • O VoiceOver pode tocar o gráfico de vento como um gráfico de áudio.
+• Spots corrigidos: Le Morne, Long Bay, Punta Chame, Poé e Gâvres; o lado da lagoa em Sotavento; e Yvonand e Portalban, novos no lago de Neuchâtel.
 ```
 
 ### German
@@ -424,7 +463,8 @@ Die meisten in Europa und Marokko, von Tarifa bis Sylt, von Leucate bis Dakhla. 
 
 JEDER SPOT AUF EINEN BLICK
 • Wind und Böen Stunde für Stunde.
-• Wellenhöhe, wenn du Flachwasser oder Welle suchst.
+• Das Wetter und die Lufttemperatur.
+• Wellenhöhe und Wassertemperatur, wenn du Flachwasser oder Welle suchst.
 • Die Bewertung des Spots für jeden der nächsten vier Tage, zu deinen Uhrzeiten.
 • Passt an deinem Tag nichts? Dann siehst du den nächsten Tag, der passt.
 
@@ -433,6 +473,7 @@ Gewitter, Dunkelheit und Sperrzeiten bekommen null Punkte. Eine Verlässlichkeit
 
 AUSSERDEM
 • Echte Fahrzeiten und Route (Apple Karten, Google Maps, Waze).
+• Finde jeden Spot über seinen Namen.
 • Deine Favoriten in einem eigenen Tab.
 • Füge deinen geheimen Spot hinzu: Er wird wie die anderen bewertet.
 • Kein Netz? Deine letzten Vorhersagen bleiben bis zu drei Stunden sichtbar.
@@ -450,12 +491,16 @@ Wetterdaten: Open-Meteo.com. Spots: © OpenStreetMap-Mitwirkende.
 **What's New**
 
 ```
-• Wellen: Wähle unter Wasser & Wetter „Flach“ oder „Welle“, dann zeigen Spots am Meer die Wellenhöhe auf ihrer Seite und unter jeder Stunde im Winddiagramm.
+• Spot suchen: In Kite oder Favoriten nach unten ziehen und jeden Spot nach Name, Region oder Land finden.
+• Wetter auf jeder Spot-Seite: Himmel und Lufttemperatur für deine Session.
+• Wellen: Wähle unter Wasser & Wetter „Flach“ oder „Welle“, dann zeigen Spots am Meer die Wellenhöhe und die Wassertemperatur.
+• Einstiege am selben Strand stehen unter dem besten, mit „+N in der Nähe“.
 • Vier Tage auf einen Blick: Jede Spot-Seite zeigt die Bewertung für die nächsten vier Tage zu deinen Uhrzeiten. Tippe auf einen Tag, um ihn zu sehen.
 • Passt an deinem Tag nichts? Die Ergebnisse zeigen den nächsten Tag, der passt.
 • Kein Netz? Deine letzten Vorhersagen bleiben bis zu drei Stunden sichtbar, deutlich markiert.
 • Jetzt auf Deutsch und Niederländisch.
 • VoiceOver kann das Winddiagramm als Audiodiagramm abspielen.
+• Spots korrigiert: Le Morne, Long Bay, Punta Chame, Poé und Gâvres; die Lagunenseite in Sotavento ergänzt; Yvonand und Portalban am Neuenburgersee sind neu dabei.
 ```
 
 ### Dutch
@@ -492,7 +537,8 @@ De meeste in Europa en Marokko, van Tarifa tot Sylt, van Leucate tot Dakhla. De 
 
 ELKE SPOT IN ÉÉN OOGOPSLAG
 • Wind en vlagen per uur.
-• Golfhoogte, als je vlak water of golven zoekt.
+• Het weer en de luchttemperatuur.
+• Golfhoogte en watertemperatuur, als je vlak water of golven zoekt.
 • De score van de spot voor elk van de komende vier dagen, op jouw uren.
 • Werkt er niets op jouw dag? Dan zie je de volgende dag die wel werkt.
 
@@ -501,6 +547,7 @@ Onweer, duisternis en verboden uren scoren nul. Een betrouwbaarheidsindicatie la
 
 VERDER
 • Echte reistijden en de route (Apple Kaarten, Google Maps, Waze).
+• Vind elke spot op naam.
 • Je favorieten in een eigen tabblad.
 • Voeg je geheime spot toe: die wordt net zo gerangschikt als de rest.
 • Geen bereik? Je laatste verwachtingen blijven tot drie uur in beeld.
@@ -518,30 +565,17 @@ Weergegevens: Open-Meteo.com. Spots: © OpenStreetMap-bijdragers.
 **What's New**
 
 ```
-• Golven: kies Vlak of Golven onder Water & weer, en spots aan zee tonen de golfhoogte op hun pagina en onder elk uur van de windgrafiek.
+• Spot zoeken: trek omlaag in Kite of Favorieten en zoek elke spot op naam, regio of land.
+• Het weer op elke spotpagina: de lucht en de luchttemperatuur voor jouw sessie.
+• Golven: kies Vlak of Golven onder Water & weer, en spots aan zee tonen de golfhoogte en de watertemperatuur.
+• Instapplekken op hetzelfde strand staan onder de beste, met "+N in de buurt".
 • Vier dagen in één oogopslag: elke spotpagina toont de score voor de komende vier dagen op jouw uren. Tik op een dag om die te zien.
 • Werkt er niets op jouw dag? De resultaten tonen de volgende dag die wel werkt.
 • Geen bereik? Je laatste verwachtingen blijven tot drie uur in beeld, duidelijk gemarkeerd.
 • Nu ook in het Duits en het Nederlands.
 • VoiceOver kan de windgrafiek afspelen als audiografiek.
+• Spots gecorrigeerd: Le Morne, Long Bay, Punta Chame, Poé en Gâvres; de lagunekant toegevoegd bij Sotavento; Yvonand en Portalban aan het Meer van Neuchâtel zijn nieuw.
 ```
-
-### If beach groups ship in 1.4
-
-Only if WHE-27 is merged before the 1.4 archive: add this line to each What's New, after the
-first one.
-
-| Language | Line |
-|---|---|
-| English | `• Beach groups: launches on the same beach fold under the best one, with "+N nearby".` |
-| Spanish | `• Playas agrupadas: los puntos de salida de una misma playa se agrupan bajo el mejor, con «+N cerca».` |
-| French | `• Plages regroupées : les mises à l'eau d'une même plage sont rangées sous la meilleure, avec « +N à côté ».` |
-| Portuguese (Portugal) | `• Praias agrupadas: os pontos de entrada da mesma praia ficam sob o melhor, com «+N perto».` |
-| Portuguese (Brazil) | `• Praias agrupadas: os pontos de entrada da mesma praia ficam sob o melhor, com "+N perto".` |
-| German | `• Strände gruppiert: Einstiege am selben Strand stehen unter dem besten, mit „+N in der Nähe“.` |
-| Dutch | `• Stranden gegroepeerd: instapplekken op hetzelfde strand staan onder de beste, met "+N in de buurt".` |
-
-The "+N nearby" wording must match WHE-27's strings once merged.
 
 ## 0. Before you start
 
@@ -1011,7 +1045,7 @@ To test:
 2. On the Kite tab ("Where to kite?"), tap the start point and type "Tarifa" (or use Current location if you are in Europe). Pick a day and a session.
 3. The ranked list of spots updates by itself. Tap a spot to see the hourly wind chart and directions.
 
-Location is used only as the start point and is optional: any town can be typed instead. The catalogue covers Europe and Morocco only, so a start point in the United States returns no spots.
+Location is used only as the start point and is optional: any town can be typed instead. Most spots are in Europe and Morocco, so many other start points (most of the United States, for example) return no spots.
 
 "Report an issue" sends a short anonymous report that is published as an issue on our public GitHub repository; the app says so before sending. Weather data comes from Open-Meteo through our server (directly from Open-Meteo if our server can't be reached).
 ```

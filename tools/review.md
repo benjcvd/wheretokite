@@ -24,7 +24,6 @@ a lagoon or an isthmus. Fix a wrong one in `tools/curated_spots.csv` (pin it wit
 | Imperia (Spiaggia d'Oro) | uncertain | SSE 164° | Apple water at 122° vs OSM 164° (42° apart) | [map](https://www.openstreetmap.org/?mlat=43.87573&mlon=8.01949#map=16/43.87573/8.01949) |
 | Kep Thmey (Kampot) | uncertain | SE 141° | Apple water at 180° vs OSM 141° (39° apart) | [map](https://www.openstreetmap.org/?mlat=10.57027&mlon=104.21379#map=16/10.57027/104.21379) |
 | Oualidia | uncertain | N 7° | Apple water at 325° vs OSM 7° (43° apart) | [map](https://www.openstreetmap.org/?mlat=32.73721&mlon=-9.03385#map=16/32.73721/-9.03385) |
-| Plage de Poé | disagrees | W 270° | Apple water at 208° vs OSM 270° (61° apart) | [map](https://www.openstreetmap.org/?mlat=-21.60632&mlon=165.38087#map=16/-21.60632/165.38087) |
 | IJmuiden | uncertain | WSW 248° | Apple water at 283° vs OSM 248° (35° apart) | [map](https://www.openstreetmap.org/?mlat=52.45767&mlon=4.55474#map=16/52.45767/4.55474) |
 | Vrouwenpolder | disagrees | N 350° | Apple water at 268° vs OSM 350° (82° apart) | [map](https://www.openstreetmap.org/?mlat=51.59042&mlon=3.64551#map=16/51.59042/3.64551) |
 | Zandmotor | uncertain | NW 307° | Apple water at 347° vs OSM 307° (40° apart) | [map](https://www.openstreetmap.org/?mlat=52.05489&mlon=4.18895#map=16/52.05489/4.18895) |
