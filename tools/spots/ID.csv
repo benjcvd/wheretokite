@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Indonesia — format: tools/spots/README.md. Only Sanur (Bali) added: IKO-listed Rip Curl school and Bali Kitesurfing School both run a kite arena on the beach. Dry season May-Sep, SE trades. Sources: ikointl.com Rip Curl School of Surf, villa-bali.com kitesurfing guide, unplug-kitesurf.com Sanur. Ekas Bay (Lombok) skipped: one IKO centre, no second source of a usable beach pin.
+ID,Bali,Sanur Beach,sea,osm:n1572432793,E,"Flat, reef-sheltered water off Sanur beach; beginner spot with schools running a kite arena on the beach. Season May-September (SE trades), typically 10-15 kn, no guarantee of wind. Reef at low tide.",,,,,

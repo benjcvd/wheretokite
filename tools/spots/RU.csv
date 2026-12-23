@@ -1,0 +1,3 @@
+country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
+# Russia — format: tools/spots/README.md. Season May-Oct. Sources: iksurfmag.com Anapa guide, tonkosti.ru (Bugaz spit, about 10 kite schools), t-j.ru (IKO instructor school on the Bugaz liman since 2013), sputnik8.com, Yandex Maps kite station TOP SPOT. Spit is in the Blagoveshchenskaya nature reserve (fragile): keep to the school zones. Crimea (Ukraine) deliberately not listed.
+RU,Anapa,Blagoveshchenskaya (Bugaz spit),lagoon,osm:w73413742,NE,"Bugaz liman side of the 12 km spit: shallow, butter-flat water, many schools. Entry to intermediate. Protected landscape reserve: stay near school zones; park at the start of the spit.",,,,,

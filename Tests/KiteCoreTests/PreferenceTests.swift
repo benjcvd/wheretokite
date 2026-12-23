@@ -124,14 +124,16 @@ final class PreferenceTests: XCTestCase {
     // MARK: Fetch
 
     func testWaveHeightsAreReadFromTheMarineAPI() async throws {
-        WaveStub.body = Data(#"{"hourly":{"time":["2026-10-06T13:00","2026-10-06T14:00"],"wave_height":[0.8,null]}}"#.utf8)
+        WaveStub.body = Data(#"{"hourly":{"time":["2026-10-06T13:00","2026-10-06T14:00"],"wave_height":[0.8,null],"sea_surface_temperature":[15.6,99]}}"#.utf8)
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [WaveStub.self]
         var p = OpenMeteoProvider()
         p.session = URLSession(configuration: config)
-        let out = try await p.fetchWaveHeights([spot("sea", water: "sea")], from: "2026-10-06", to: "2026-10-06")
-        XCTAssertEqual(out["sea"], ["2026-10-06T13:00": 0.8])
-        XCTAssertEqual(WaveStub.lastURL?.contains("hourly=wave_height"), true)
+        let out = try await p.fetchWaves([spot("sea", water: "sea")], from: "2026-10-06", to: "2026-10-06")
+        XCTAssertEqual(out["sea"]?["wave_height"], ["2026-10-06T13:00": 0.8])
+        // Water temperature rides along (WHE-563); an implausible value is dropped.
+        XCTAssertEqual(out["sea"]?["sea_surface_temperature"], ["2026-10-06T13:00": 15.6])
+        XCTAssertEqual(WaveStub.lastURL?.contains("hourly=wave_height,sea_surface_temperature"), true)
         XCTAssertFalse(OpenMeteoProvider.wantsWaves(spot("l", water: "lagoon")))
         XCTAssertTrue(OpenMeteoProvider.wantsWaves(spot("u", water: nil)))
     }

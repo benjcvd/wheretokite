@@ -11,7 +11,7 @@ ES,Comunitat Valenciana,Valencia – El Perellonet,sea,osm:w168406914,E,"Municip
 ES,Comunitat Valenciana,Oliva,sea,osm:r21201264,ENE,Oliva Nova; in summer kiting only in the authorised zone (club rescue boat). Also: Dénia – Les Deveses (marked kite zone just south).,,,,
 ES,Comunitat Valenciana,Santa Pola – Tamarit,sea,osm:w71365123,SE,"Town kite channel 120 m wide (council decree 9 Jul 2024, renewed yearly): Oct–May free; June and September free on weekdays, weekends 14–17 h only; Holy Week, July and August weekdays 14–17 h only, weekends banned. La Gola (south) is not open to kites. Also: Elche – Arenales del Sol (north).",,,,07-01..08-31 00:00-14:00;07-01..08-31 17:00-24:00
 # Murcia
-ES,Murcia,Mar Menor – Los Narejos,lagoon,osm:w107723436,SE,"Flat-water lagoon, kite zone and school; E and SW (lebeche) most common. Also: Los Nietos (south shore, onshore in NE/E), La Manga – Isla del Ciervo.",,,,
+ES,Murcia,Mar Menor – Los Narejos,lagoon,osm:n1493331430,SE,"Flat-water lagoon, kite zone and school; E and SW (lebeche) most common. Also: Los Nietos (south shore, onshore in NE/E), La Manga – Isla del Ciervo.",,,,
 # Andalucía — Mediterranean
 ES,Andalucía,Almerimar,sea,osm:w1474402756,S,"Poniente (W) spot by the marina: flat between the breakwaters, waves further out. Also: Roquetas de Mar – Las Salinas (levante).",,,,
 ES,Andalucía,Málaga – Los Álamos,sea,osm:w1555163983,SE,"Málaga's kite zone (Guadalmar–Los Álamos), with schools. Afternoon poniente plus SW sea breeze, 15–20 kn in spring and summer; gusty and offshore towards evening. Crowded (up to 40 kites). Aena (airport) restricted kiting here in 2015 after a plane accident; check the current zone with a school.",,,,
@@ -107,7 +107,7 @@ ES,Comunitat Valenciana,Santa Pola – La Gola,sea,q:Playa de La Gola Santa Pola
 # archived: single source and no rules found
 ES,Comunitat Valenciana,Guardamar – Els Tossals,sea,osm:w54057854,E,"Beach by the dunes (protected area); Centro Náutico Zoak runs kite lessons in Guardamar. No official kite zone found: ask the school.",,,archived,
 # pro: cluster duplicate — Mar Menor, Los Narejos kept
-ES,Murcia,Mar Menor – Los Nietos,lagoon,osm:w294026685,N,"Shallow flat water on the lagoon's south shore, onshore in N–NE–E; beginner-friendly. In summer the buoyed bathing areas are off limits: ask the local schools where to launch.",,,pro,
+ES,Murcia,Mar Menor – Los Nietos,lagoon,osm:n30661048,N,"Shallow flat water on the lagoon's south shore, onshore in N–NE–E; beginner-friendly. In summer the buoyed bathing areas are off limits: ask the local schools where to launch.",,,pro,
 # pro: cluster duplicate — Mar Menor, Los Narejos kept
 # archived: secondary Mar Menor launch, summer jellyfish nets and bathing zones, covered by Los Nietos
 ES,Murcia,La Manga – Isla del Ciervo,lagoon,osm:r3974793,SW,Mar Menor side at km 3; summer jellyfish nets close the bathing areas (no riding inside).,,,archived,

@@ -1,6 +1,8 @@
 // Public pages the App Store needs: privacy policy and support. Plain HTML, no cookies, no
 // scripts. The operator's name and contact come from vars (wrangler.toml).
 
+import { APP_STORE_BADGE_SVG } from "./appStoreBadge";
+
 export interface PageEnv {
   /** Who runs the app (GDPR controller), e.g. "Jane Doe". */
   OPERATOR_NAME?: string;
@@ -11,6 +13,10 @@ export interface PageEnv {
 
 const UPDATED = "11 November 2026";
 
+/** WhereToKite's App Store id. The id-only link survives a change of the store name. */
+export const APP_STORE_ID = "6826693245";
+export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -18,6 +24,8 @@ function page(title: string, body: string): Response {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}">
+<meta name="description" content="WhereToKite: the best kite spots within your drive today, ranked from the wind forecast. Free on the App Store.">
 <title>${esc(title)} · WhereToKite</title>
 <style>
 :root { --bg: #fff; --fg: #1c1c1e; --muted: #6e6e73; --accent: #0a84ff; }
@@ -27,10 +35,12 @@ body { background: var(--bg); color: var(--fg); font: 17px/1.55 -apple-system, s
 h1 { font-size: 1.8rem; margin-bottom: .2rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
 .muted { color: var(--muted); font-size: .9rem; } a { color: var(--accent); }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.store { margin-top: 2.5rem; } .store a { display: inline-block; line-height: 0; } .store svg { height: 48px; width: auto; }
 td, th { text-align: left; vertical-align: top; padding: .45rem .5rem .45rem 0; border-bottom: 1px solid #8884; }
 </style></head><body>
 ${body}
-<p class="muted" style="margin-top:3rem"><a href="/privacy">Privacy</a> · <a href="/support">Support</a></p>
+<p class="store"><a href="${APP_STORE_URL}">${APP_STORE_BADGE_SVG}</a></p>
+<p class="muted" style="margin-top:2rem"><a href="/privacy">Privacy</a> · <a href="/support">Support</a></p>
 </body></html>`;
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" },

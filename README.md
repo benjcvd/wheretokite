@@ -1,5 +1,8 @@
 # WhereToKite
 
+**The best kite spots within your drive, ranked from the wind forecast.** Free for iPhone:
+[Download on the App Store](https://apps.apple.com/app/id6826693245).
+
 > New here (or a new Claude session)? Start with `docs/HANDOFF.md`, then `docs/TODO.md`.
 
 Tells a kiter where to go on a given day: give a location, max drive time, day and session slot, get a ranked list of spots.

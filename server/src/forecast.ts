@@ -149,7 +149,8 @@ export function parseParams(params: URLSearchParams, endpoint: Endpoint): Parsed
 // What the app and the CLI send (KiteCore `Forecast.swift`, `Confidence.swift`), nothing more:
 // every other parameter costs Open-Meteo calls nobody here needs. A new variable or model in
 // the app needs this list (and a server deploy) first; older app versions keep working.
-const FORECAST_HOURLY = ["wind_speed_10m", "wind_gusts_10m", "wind_direction_10m", "weather_code", "cape", "precipitation"];
+// temperature_2m: the Météo-France request only, for the spot page (WHE-563).
+const FORECAST_HOURLY = ["wind_speed_10m", "wind_gusts_10m", "wind_direction_10m", "weather_code", "cape", "precipitation", "temperature_2m"];
 const MODELS = ["best_match", "meteofrance_seamless", "ecmwf_ifs", "ecmwf_ifs025", "gfs_seamless", "icon_seamless"];
 
 type Rule = { oneOf: string[]; list?: boolean } | "date";
@@ -168,7 +169,8 @@ const RULES: Record<Endpoint, Record<string, Rule>> = {
   forecast: FORECAST_RULES,
   archive: FORECAST_RULES,
   // Tides, and wave height for the flat / wavy choice (WHE-221): two separate app requests.
-  marine: { hourly: { oneOf: ["sea_level_height_msl", "wave_height"], list: true }, start_date: "date", end_date: "date" },
+  // Water temperature rides with the wave height (WHE-563).
+  marine: { hourly: { oneOf: ["sea_level_height_msl", "wave_height", "sea_surface_temperature"], list: true }, start_date: "date", end_date: "date" },
 };
 
 /** Days a request may span (end - start), and how far ahead it may reach: Open-Meteo's 16. */

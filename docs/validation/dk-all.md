@@ -43,3 +43,17 @@ Gap: none shown by Windguru, but Denmark has many more kite spots than our 14 (U
 - **Added**: Blokhus Strand (Pro): Unplug and a spot guide list it (W to NW, drive-on beach); no school or official text. Counts: free 8, Pro 5 → 6, archived 2 (unchanged); 15 → 16 rows.
 - **Not added**: Thorsminde (Nissum Fjord; Kite-School-Tours school and Visit Denmark page, day pass via the campsite, fjord closed to water sports 1 Nov – 1 Apr as a bird sanctuary): no OSM beach on the fjord side, only the campsite, so no honest pin. Oddesund, Rågeleje, Udsholt, Hundested (DM kitesurfing school), Feddet, Læsø: local pages exist but not researched in this pass.
 - **Gap**: Windy shows far more Danish markers than we carry. A second pass per region (Zealand north coast, Limfjord, Funen) is worth separate cards.
+
+## WHE-550 pass (20 Dec 2026): north Zealand
+
+Three searches, one region. Windy not re-browsed in this pass (the 11 Dec visit already found the map too dense to hover marker by marker); the three names below came from the local kite pages, not from Windy's positions.
+
+| Spot | Verdict | Sources | Notes |
+|---|---|---|---|
+| Lynæs | added (Pro) | [Kiteforum](https://se.kiteforum.com/kitesurf/spot/sjaelland___lynaes); [IKO, DM Kitesurfing School, Hundested](https://www.ikointl.com/school/denmark/shelters/dm-kitesurfing-school); [Visit Denmark, Lynæs Surfcenter](https://www.visitdenmark.com/denmark/plan-your-trip/lynaes-surfcenter-gdk731921) | Pinned on the OSM beach tagged `sport=windsurfing;kitesurf`. Flat, shallow, school on site; best in SW. Pro only because it is a regional spot, not national |
+| Rågeleje | added (Pro) | [Kite and windsurfing guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/rageleje-sjaelland-denmark.html); [Unplug](https://www.unplug-kitesurf.com/spots/sjaelland-rageleje-denmark); [Kiteforum](https://se.kiteforum.com/kitesurf/spot/sjaelland___rageleje) | No school or official kite zone found; lifeguarded bathing beach in summer |
+| Udsholt Strand | added (Pro) | [Kite and windsurfing guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/udsholt-sjaelland-denmark.html); [Unplug](https://www.unplug-kitesurf.com/spots/sjaelland-udsholt-denmark) | Wave spot, SW to WSW, experienced only; about 3 km from Rågeleje but different conditions |
+| Hundested harbour | not added | IKO school page | Same water as Lynæs, 3 km away; mentioned in Lynæs notes |
+| Strandbjerggaard | not added | Kiteforum, Unplug | One launch among many on the same coast; skipped |
+
+Still open for other cards: Limfjord (Oddesund, Thorsminde-side), Funen, Læsø, Feddet.

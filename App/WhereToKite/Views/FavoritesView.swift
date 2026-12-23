@@ -16,6 +16,8 @@ struct FavoritesView: View {
     /// Pages on the stack as last shown, so an open page survives a failed refresh or an unstar.
     @State private var shown: [String: SearchView.ShownSpot] = [:]
     @State private var refresh = 0
+    /// The pull-down spot search (WHE-555), over the whole catalogue, not just the favourites.
+    @State private var query = ""
     @Namespace private var zoom
 
     private var spots: [Spot] { model.favoriteSpots(favorites.ids, userSpots: userSpots.spots) }
@@ -36,7 +38,14 @@ struct FavoritesView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Group {
-                if spots.isEmpty {
+                if !query.isEmpty {
+                    ScrollView {
+                        SpotSearchList(matches: model.findSpots(query, userSpots: userSpots.spots, proSpots: plan.entitlements.proSpots),
+                                       open: open)
+                            .padding(.horizontal)
+                            .padding(.bottom, 24)
+                    }
+                } else if spots.isEmpty {
                     emptyState
                 } else {
                     ScrollView {
@@ -53,6 +62,8 @@ struct FavoritesView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Favorites")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),
+                        prompt: Text("Find a spot"))
             .toolbar {
                 if model.progress != nil && model.result != nil {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -65,6 +76,8 @@ struct FavoritesView: View {
                 guard phase == .active else { return }
                 if DayOption.isPast(options.day) {
                     options.day = DayOption.today.id
+                } else if model.result?.stats.staleSince != nil {
+                    refresh += 1   // shown offline: try for a fresh forecast (WHE-147)
                 } else if let at = model.finishedAt, Date().timeIntervalSince(at) > 3600 {
                     refresh += 1
                 }
@@ -81,8 +94,13 @@ struct FavoritesView: View {
             }
             .navigationDestination(for: String.self) { id in
                 if let s = spot(id), let profile = profiles.profile {
-                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile)
+                    SpotDetailView(rec: s.rec, day: DayOption.with(id: s.day), profile: profile,
+                                   outlook: { [model, days = plan.entitlements.forecastDays] in
+                                       await model.outlook(for: s.rec, days: days)
+                                   })
                         .zoomDestination(id, in: zoom)
+                } else {
+                    LookedUpSpotPage(spotID: id, options: options)
                 }
             }
             .onChange(of: model.generation) {
@@ -131,6 +149,9 @@ struct FavoritesView: View {
                     Label(error, systemImage: ResultsSection.errorSymbol(model.errorIsLocation))
                         .font(.footnote)
                         .foregroundStyle(.orange)
+                }
+                if let since = result.stats.staleSince {
+                    OfflineNotice(since: since)
                 }
                 ForEach(recs) { rec in
                     Button { open(rec.id) } label: { SpotCard(rec: rec) }
