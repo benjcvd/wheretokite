@@ -1,6 +1,6 @@
 country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_go
 # Mauritius — format: tools/spots/README.md. Season May–October (SE trade wind, strongest at Le Morne); lagoons are protected by a reef.
-MU,South-west,Le Morne Lagoon,lagoon,osm:n2657475591,W,"Mauritius' best-known kite area under Le Morne Brabant: big flat lagoon for every level, wind 5-10 kn stronger than elsewhere on the island, many schools. Reef and rocks at the edge of the lagoon; the One Eye wave on the outer reef is for experienced riders. Best May-October.",,,,,
+MU,South-west,Le Morne Lagoon,lagoon,osm:n2657475591,ESE,"Mauritius' best-known kite area under Le Morne Brabant: big flat lagoon for every level, wind 5-10 kn stronger than elsewhere on the island, many schools. Reef and rocks at the edge of the lagoon; the One Eye wave on the outer reef is for experienced riders. Best May-October.",,,,,
 MU,South,Bel Ombre,lagoon,osm:w401216742,S,"South-coast lagoon with conditions close to Le Morne but quieter; flat water inside, a wave spot behind the reef. Kite school in Bel Ombre, downwinders to Le Morne. May-October.",,,pro,,
 MU,North,Anse la Raie,lagoon,osm:n5623646901,NE,"North-coast shallow flat-water lagoon, the usual beginner and learner spot, with schools; waves of 1-2 m on the outer reef for freeriders. Wind lighter than the south-west.",,,pro,,
 MU,South-east,Pointe d'Esny,lagoon,osm:w417388538,E,"Very flat, uncrowded lagoon near the airport, onshore trade wind; kite and wing school on site. Good for short stays.",,,pro,,

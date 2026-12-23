@@ -65,6 +65,11 @@ Maps cross-check (`agrees` / `corrected` / `uncertain` / `disagrees`), whether a
 needed, and PROBLEMS (exit code 1). Network responses are cached in `tools/.osm_cache/` and the
 public services are rate-limited across all running builds, so several checks can run at once.
 
+The build also stops (PROBLEM) when a pin ends up more than 400 m outside the OSM element in
+`locate`: it usually means the pin landed on another shore. Check it on satellite, fix the row
+(hint, water type, element), or, if the move is intended, add the id and the reason to
+`tools/spots/PIN_MOVES_OK.txt`.
+
 A country may be split into several files (`FR-atlantic.csv`, `FR-mediterranean.csv`) so
 regions can be curated independently; each spot must appear in exactly one file.
 
