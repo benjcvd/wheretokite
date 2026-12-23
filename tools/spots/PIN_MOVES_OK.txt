@@ -1,0 +1,35 @@
+# Spots whose pin may sit more than 400 m outside the OSM element in the `locate` column.
+# One id per line, `# reason` after it. Added by WHE-571 with the far-pin check in build_spots.py.
+# Add a line only after checking the pin on satellite and against the usual wind.
+
+it-porto-pollo  # intended: the element is on the other side of the point; the pin is on the W-facing beach (Lead, 23 Dec)
+
+# Grandfathered on 23 Dec 2026 (WHE-571): facing agrees with the CSV hint and Apple Maps, pin not re-checked on satellite one by one.
+ar-punta-rasa
+au-safety-bay
+de-sylt-list-konigshafen
+de-heiligenhafen
+de-saal-saaler-bodden
+de-born-saaler-bodden
+dk-fan-rindby
+dk-rm-snderstrand
+do-playa-buen-hombre
+es-corrubedo-a-ladeira
+fr-cayeux-sur-mer-la-molliere
+fr-port-saint-louis-carteau
+gb-beadnell-bay
+gb-st-annes
+gr-korfos
+it-punta-trettu
+lt-svencele-curonian-lagoon
+lv-lilaste
+nl-terschelling-noordzee
+nl-oostvoornse-meer
+nl-amstelmeer
+pt-lagoa-de-obidos
+
+# Grandfathered but doubtful: the direction check is not clean. Needs a look (see the board card).
+fr-les-hemmes-de-marck  # Apple Maps disagrees
+kh-kep-thmey-kampot  # Apple Maps uncertain
+ma-oualidia  # Apple Maps uncertain, facing 7° vs hint NW
+pt-murtosa-ria-de-aveiro  # Apple Maps uncertain

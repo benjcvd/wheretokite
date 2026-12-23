@@ -91,6 +91,8 @@ DUP_FACING_DEG = 45.0  # beaches facing this much apart are different spots, eve
 SNAP_IF_FARTHER = 300.0    # move located points this far from the shore onto it
 SNAP_CLOSE = 100.0         # ...or this far, if that keeps the facing and the pin nearby (WHE-245)
 SNAP_CLOSE_MAX_TURN = 10.0   # degrees the facing may turn when the closer snap applies
+PIN_MOVE_MAX = 400.0         # a pin further than this from its osm: element is a PROBLEM (WHE-571)
+PIN_MOVES_OK = os.path.join(HERE, "spots", "PIN_MOVES_OK.txt")   # reviewed exceptions: `id  # why`
 SNAP_CLOSE_MAX_MOVE = 500.0  # metres the pin may move when the closer snap applies
 LOCAL_WINDOW = 150.0        # a bent shore: the facing of the straight bit at the pin (WHE-304)
 LOCAL_STRAIGHT_R = 0.97     # ...only if the shore is this straight within LOCAL_WINDOW
@@ -302,6 +304,33 @@ def osm_element(ref):
             c = el if "lat" in el else el.get("center")
             return c["lat"], c["lon"], el.get("tags", {})
     return None
+
+
+def osm_bboxes():
+    """ref ('w123') -> (south, west, north, east) of every osm: element in the CSVs (a point
+    for a node), from one Overpass query. Used by the far-pin check (WHE-571)."""
+    refs = sorted(set(_OSM_REFS))
+    kinds = {"n": "node", "w": "way", "r": "relation"}
+    parts = []
+    for k, t in kinds.items():
+        ids = [r[1:] for r in refs if r[0] == k]
+        if ids:
+            parts.append("%s(id:%s);" % (t, ",".join(ids)))
+    out = {}
+    for el in overpass("[out:json][timeout:60];(%s);out bb;" % "".join(parts), "osm-bbox").get("elements", []):
+        b = el.get("bounds")
+        if b:
+            out[el["type"][0] + str(el["id"])] = (b["minlat"], b["minlon"], b["maxlat"], b["maxlon"])
+        elif "lat" in el:
+            out[el["type"][0] + str(el["id"])] = (el["lat"], el["lon"], el["lat"], el["lon"])
+    return out
+
+
+def dist_to_bbox(lat, lon, bb):
+    """Metres from a point to the nearest edge of a box (0 inside)."""
+    la = min(max(lat, bb[0]), bb[2])
+    lo = min(max(lon, bb[1]), bb[3])
+    return haversine(lat, lon, la, lo)
 
 
 # ---------------------------------------------------------------- geometry
@@ -1445,6 +1474,18 @@ def write_review(review, path):
         f.write("\n".join(lines) + "\n")
 
 
+def reviewed_pin_moves():
+    """Spot ids whose pin may sit more than PIN_MOVE_MAX from its osm: element."""
+    ok = set()
+    if os.path.exists(PIN_MOVES_OK):
+        with open(PIN_MOVES_OK, encoding="utf-8") as f:
+            for line in f:
+                line = line.split("#", 1)[0].strip()
+                if line:
+                    ok.add(line)
+    return ok
+
+
 def main():
     global CACHE_DIR
     ap = argparse.ArgumentParser()
@@ -1463,6 +1504,12 @@ def main():
     prefetch(rows)
     kite_objs = load_kite_objects()
     problems, warnings = [], []
+    pin_ok = reviewed_pin_moves()
+    try:
+        bboxes = osm_bboxes()
+    except RuntimeError as e:   # Overpass down: skip the far-pin check rather than fail the build
+        bboxes = {}
+        warnings.append("far-pin check skipped, no element boxes: %s" % str(e)[:100])
     spots = []
     for r in rows:
         sid = "%s-%s" % (r["country"].lower(), slugify(r["name"]))
@@ -1509,6 +1556,15 @@ def main():
         spot["_how"] = how
         spot["_hint"] = r["hint"]
         spot["_snapped"] = o["snapped"]
+        # The build can silently put the pin on another shore of the element (a lagoon
+        # polygon, the far side of a spit). Far moves must be reviewed (WHE-571).
+        bb = bboxes.get(r["locate"][4:])
+        pin_moved = dist_to_bbox(o["lat"], o["lon"], bb) if bb else 0.0
+        if pin_moved > PIN_MOVE_MAX and sid not in pin_ok:
+            problems.append("%s: pin is %.0f m outside its map element %s (limit %.0f m): check on "
+                            "satellite that it is the right shore, then fix the row or list the id "
+                            "in tools/spots/PIN_MOVES_OK.txt with the reason" % (
+                                sid, pin_moved, r["locate"], PIN_MOVE_MAX))
         if o.get("pulled"):
             warnings.append("%s: pin sat in the sea, moved %.0f m back onto the beach" % (
                 sid, o["pulled"]))
