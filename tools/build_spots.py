@@ -1337,6 +1337,26 @@ ANCHORS_BY_COUNTRY = {
     "US": [(36.851, -76.286), (25.762, -80.192), (27.801, -97.396),        # Norfolk, Miami, Corpus Christi
            (37.775, -122.419), (34.052, -118.244), (45.523, -122.676),     # San Francisco, Los Angeles, Portland
            (40.713, -74.006), (41.878, -87.630)],                          # New York, Chicago
+    # Mainland spots read as ferry spots without a road city of their own (WHE-573).
+    "AE": [(25.205, 55.271), (24.454, 54.377)],                            # Dubai, Abu Dhabi
+    "AR": [(-34.604, -58.382), (-38.718, -62.266)],                        # Buenos Aires, Bahía Blanca
+    "CA": [(49.283, -123.121), (43.653, -79.383), (45.502, -73.567),       # Vancouver, Toronto, Montréal
+           (44.649, -63.575)],                                             # Halifax
+    "CL": [(-33.449, -70.669)],                                            # Santiago
+    "CO": [(4.711, -74.072), (10.391, -75.479), (10.969, -74.781)],        # Bogotá, Cartagena, Barranquilla
+    "CR": [(9.928, -84.091)],                                              # San José
+    "EC": [(-0.181, -78.468), (-2.170, -79.922)],                          # Quito, Guayaquil
+    "IN": [(19.076, 72.878), (15.491, 73.828)],                            # Mumbai, Panaji
+    "KE": [(-1.292, 36.822), (-4.044, 39.668)],                            # Nairobi, Mombasa
+    "NA": [(-22.561, 17.066), (-22.958, 14.505)],                          # Windhoek, Walvis Bay
+    "PA": [(8.982, -79.520)],                                              # Panama City
+    "PE": [(-12.046, -77.043), (-5.195, -80.633)],                         # Lima, Piura
+    "QA": [(25.285, 51.531)],                                              # Doha
+    "SA": [(21.486, 39.193), (24.714, 46.675)],                            # Jeddah, Riyadh
+    "TH": [(13.756, 100.502)],                                             # Bangkok
+    "UY": [(-34.901, -56.164)],                                            # Montevideo
+    "VE": [(10.481, -66.904), (10.643, -71.613)],                          # Caracas, Maracaibo
+    "VN": [(10.823, 106.630), (21.028, 105.834)],                          # Ho Chi Minh City, Hanoi
 }
 
 
@@ -1404,17 +1424,19 @@ def _real_island(isl):
     return span >= 5.0
 
 
-def island_of(lat, lon, strict=False):
+def island_of(lat, lon, strict=False, radius=2000):
     """The OSM place=island/islet containing the point -> (id, name, outline) or None.
     Candidates are islands whose outline passes within 2 km (cheap Overpass query; spots
     are on the shore); containment is tested here on Nominatim's simplified polygon
     (~500 m), outer ring of the largest part. An island strictly containing the point beats
     one within 800 m of it; then the largest wins. Beaches still left out are matched
     afterwards against the islands found for other spots (see main)."""
-    q = ('[out:json][timeout:120];(way["place"~"^(island|islet)$"](around:2000,%.5f,%.5f);'
-         'relation["place"~"^(island|islet)$"](around:2000,%.5f,%.5f););out ids tags;' % (lat, lon, lat, lon))
+    q = ('[out:json][timeout:120];(way["place"~"^(island|islet)$"](around:%d,%.5f,%.5f);'
+         'relation["place"~"^(island|islet)$"](around:%d,%.5f,%.5f););out ids tags;' % (
+             radius, lat, lon, radius, lat, lon))
     best = None
-    for el in overpass(q, "island@%.3f,%.3f" % (lat, lon)).get("elements", []):
+    key = "island@%.3f,%.3f" % (lat, lon) + ("" if radius == 2000 else "/%d" % radius)
+    for el in overpass(q, key).get("elements", []):
         ref = el["type"][0].upper() + str(el["id"])
         res = _nominatim_get("/lookup", {"osm_ids": ref, "format": "json", "polygon_geojson": "1",
                                          "polygon_threshold": "0.005"})
@@ -1429,7 +1451,7 @@ def island_of(lat, lon, strict=False):
         # Beaches are often just outside the simplified outline; allow 800 m for real
         # islands, never for islets (rocks next to a beach).
         inside = point_in_ring(ring, lat, lon)
-        if not inside and (strict or not (el.get("tags", {}).get("place") == "island"
+        if not inside and (strict or radius != 2000 or not (el.get("tags", {}).get("place") == "island"
                                           and near_ring(ring, lat, lon, 800.0))):
             continue
         size = (max(c[0] for c in ring) - min(c[0] for c in ring)) * (max(c[1] for c in ring) - min(c[1] for c in ring))
@@ -1439,6 +1461,27 @@ def island_of(lat, lon, strict=False):
         if best is None or cand[0] > best[0]:
             best = cand
     return best[1:] if best else None
+
+
+# Islands OSM maps without a place=island outline: the spot's id -> the admin boundary that
+# covers exactly that island (Sal, Cabo Verde, is a municipality of its own).
+ISLAND_OUTLINE_REFS = {"cv-sal-kite-beach-costa-da-fragata": "r3830198"}
+
+
+def outline_from_ref(ref):
+    """(id, name, outline) from an OSM relation's simplified outline (Nominatim)."""
+    res = _nominatim_get("/lookup", {"osm_ids": ref.upper(), "format": "json", "polygon_geojson": "1",
+                                     "polygon_threshold": "0.005"})
+    if not res or "geojson" not in res[0]:
+        return None
+    g = res[0]["geojson"]
+    polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"] if g["type"] == "MultiPolygon" else []
+    rings = [p[0] for p in polys if p]
+    if not rings:
+        return None
+    ring = max(rings, key=len)
+    return (ref.lower(), res[0].get("name") or res[0].get("display_name", ref).split(",")[0],
+            [[round(c[1], 4), round(c[0], 4)] for c in ring])
 
 
 _NUM = r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
@@ -1679,6 +1722,12 @@ def main():
                 [(c[0], c[1]) for c in i["outline"]], s_["latitude"], s_["longitude"])), None)
             isl = (known["id"], known["name"], known["outline"]) if known else island_of(
                 s_["latitude"], s_["longitude"])
+            if not isl and s_["id"] not in ISLAND_OUTLINE_REFS:
+                # A lake or sandbar far from the coastline of its island (Nitinat Lake): look
+                # wider, but only accept an island that strictly contains the point.
+                isl = island_of(s_["latitude"], s_["longitude"], radius=15000)
+            if not isl and s_["id"] in ISLAND_OUTLINE_REFS:
+                isl = outline_from_ref(ISLAND_OUTLINE_REFS[s_["id"]])
             if isl:
                 islands[isl[0]] = {"id": isl[0], "name": isl[1], "outline": isl[2]}
                 s_["island"] = isl[0]
@@ -1687,7 +1736,7 @@ def main():
     for s_ in spots:
         if s_.get("access") == "ferry" and not s_.get("island"):
             near = next((i for i in islands.values() if near_ring(
-                [(c[0], c[1]) for c in i["outline"]], s_["latitude"], s_["longitude"])), None)
+                [(c[0], c[1]) for c in i["outline"]], s_["latitude"], s_["longitude"], 4000.0)), None)
             if near:
                 s_["island"] = near["id"]
 
@@ -1799,6 +1848,12 @@ def main():
     print("\n%d spots: %s" % (len(spots), ", ".join("%s %d" % kv for kv in sorted(counts.items()))))
     print("of which Pro-only: %d" % sum(1 for s_ in spots if s_.get("tier") == "pro"))
     ferry = [s_ for s_ in spots if s_.get("access") == "ferry"]
+    # A ferry spot with no island outline is hidden from every search (WHE-573): either the
+    # country lacks road cities in ANCHORS_BY_COUNTRY or the island has no usable outline.
+    for s_ in ferry:
+        if not s_.get("island"):
+            problems.append("%s: needs a ferry but has no island outline: add road cities for %s to "
+                            "ANCHORS_BY_COUNTRY, or an outline for the island" % (s_["id"], s_["country"]))
     print("\nNeed a ferry from the mainland (%d): %s" % (len(ferry), ", ".join(
         "%s%s" % (s_["id"], "" if s_.get("island") else " (no island outline)") for s_ in ferry)))
     print("\nDirection check vs Apple Maps: %s" % ", ".join(
