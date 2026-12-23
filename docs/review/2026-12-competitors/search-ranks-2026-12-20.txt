@@ -1,0 +1,27 @@
+App Store search position, 20 Dec 2026, via Apple's public search endpoint
+itunes.apple.com/search?term=<term>&entity=software&country=<cc>&limit=200
+"-" = not in the results returned (n = how many came back).
+Ids: MySpots 1629321357 · KiteSpot 6447624587 · WhereToKite 6826693245
+
+term                 store  n    MySpots  KiteSpot  WhereToKite
+kitesurf             fr     149  5        23        47
+kitesurf             es     144  25       14        34
+kitesurf             gb     164  -        17        -
+kitesurf             de     151  10       6         -
+kite spots           fr     94   -        13        4
+kite spots           es     92   -        5         3
+kite spots           gb     156  -        9         89
+kite spots           de     199  -        1         -
+kitesurf spots       fr     103  1        5         24
+kitesurf spots       es     104  3        5         20
+kitesurf spots       gb     172  109      10        -
+kitesurf spots       de     102  4        8         83
+wind forecast kite   fr     94   -        -         24
+wind forecast kite   es     96   -        -         27
+wind forecast kite   gb     180  -        -         -
+wind forecast kite   de     95   -        -         83
+
+Subtitles (apps.apple.com page, "subtitle" field):
+MySpots   us/gb "Where the wind blows." · fr "Là où le vent souffle." · es "Donde sopla el viento."
+KiteSpot  us/gb "The #1 Kite and Wing App" · fr/es none (shows the category)
+WhereToKite is live in gb, de, us, fr, es, pt, it, nl, ma: version 1.3.1 (10 Dec 2026), 0 ratings, languages EN FR PT ES.

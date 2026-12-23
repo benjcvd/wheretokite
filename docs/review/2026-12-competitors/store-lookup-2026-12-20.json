@@ -1,0 +1,130 @@
+[
+ {
+  "store": "fr",
+  "name": "MySpots",
+  "seller": "Eric Chareyron",
+  "price": "Gratuit",
+  "rating": 4.83,
+  "ratings": 23,
+  "version": "2.9.1",
+  "updated": "2026-07-02T23:57:36Z",
+  "released": "2022-12-28T08:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "15.0",
+  "url": "https://apps.apple.com/fr/app/myspots/id1629321357"
+ },
+ {
+  "store": "fr",
+  "name": "KiteSpot - Find your spot",
+  "seller": "CMC Development GmbH",
+  "price": "Gratuit",
+  "rating": 4.27,
+  "ratings": 22,
+  "version": "3.4.3",
+  "updated": "2026-08-07T14:40:20Z",
+  "released": "2023-06-10T07:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "17",
+  "url": "https://apps.apple.com/fr/app/kitespot-find-your-spot/id6447624587"
+ },
+ {
+  "store": "es",
+  "name": "MySpots",
+  "seller": "Eric Chareyron",
+  "price": "Gratis",
+  "rating": 0,
+  "ratings": 0,
+  "version": "2.9.1",
+  "updated": "2026-07-02T23:57:36Z",
+  "released": "2022-12-28T08:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "15.0",
+  "url": "https://apps.apple.com/es/app/myspots/id1629321357"
+ },
+ {
+  "store": "es",
+  "name": "KiteSpot - Find your spot",
+  "seller": "CMC Development GmbH",
+  "price": "Gratis",
+  "rating": 5,
+  "ratings": 2,
+  "version": "3.4.3",
+  "updated": "2026-08-07T14:40:20Z",
+  "released": "2023-06-10T07:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "17",
+  "url": "https://apps.apple.com/es/app/kitespot-find-your-spot/id6447624587"
+ },
+ {
+  "store": "us",
+  "name": "MySpots",
+  "seller": "Eric Chareyron",
+  "price": "Free",
+  "rating": 0,
+  "ratings": 0,
+  "version": "2.9.1",
+  "updated": "2026-07-02T23:57:36Z",
+  "released": "2022-12-28T08:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "15.0",
+  "url": "https://apps.apple.com/us/app/myspots/id1629321357"
+ },
+ {
+  "store": "us",
+  "name": "KiteSpot - Find your spot",
+  "seller": "CMC Development GmbH",
+  "price": "Free",
+  "rating": 4.89,
+  "ratings": 18,
+  "version": "3.4.3",
+  "updated": "2026-08-07T14:40:20Z",
+  "released": "2023-06-10T07:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "17",
+  "url": "https://apps.apple.com/us/app/kitespot-find-your-spot/id6447624587"
+ },
+ {
+  "store": "de",
+  "name": "MySpots",
+  "seller": "Eric Chareyron",
+  "price": "Gratis",
+  "rating": 0,
+  "ratings": 0,
+  "version": "2.9.1",
+  "updated": "2026-07-02T23:57:36Z",
+  "released": "2022-12-28T08:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "15.0",
+  "url": "https://apps.apple.com/de/app/myspots/id1629321357"
+ },
+ {
+  "store": "de",
+  "name": "KiteSpot - Find your spot",
+  "seller": "CMC Development GmbH",
+  "price": "Gratis",
+  "rating": 4.76,
+  "ratings": 92,
+  "version": "3.4.3",
+  "updated": "2026-08-07T14:40:20Z",
+  "released": "2023-06-10T07:00:00Z",
+  "languages": [
+   "EN"
+  ],
+  "minOS": "17",
+  "url": "https://apps.apple.com/de/app/kitespot-find-your-spot/id6447624587"
+ }
+]
