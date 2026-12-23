@@ -861,3 +861,8 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Landlocked country, crocodile/hippo lakes: worst-case rule applies, not added. Revisit if a Kariba or Chivero kite operator appears.
 
 - WHE-509 Trinidad and Tobago: added Pigeon Point (Tobago, lagoon, Radical Sports school; kitesurfingmag, Unplug, IKO, vvanat, sportif.travel). Lambeau / Little Rockley (wave spot, no school found) and Trinidad island (Manzanilla, Mayaro: name list only) not added. Windy/Chrome step not done. Build flags ferry (island): Lead to check routing and Caribbean forecast coverage.
+
+## Switzerland (WHE-576, 2026-12-23, settled without Ben)
+- Yvonand revived (free, ban 15 Jun–15 Aug) and Portalban added (Pro): sources in docs/validation/ch-all.md. Yvonand's tier is your call (free vs Pro).
+- Lake Geneva (Vaud and Geneva), La Tène, Cudrefin, Estavayer, Maggiore stay out: commune corridors unpublished, Promenthoux is a bird reserve, Geneva tolerates only. Worst case applied.
+- Open: Romanshorn (Thurgau decision 2020, appealed, 2026 status unknown) and Walensee need a second look.
