@@ -125,7 +125,7 @@ struct MeView: View {
                 } footer: {
                     Text("Changes are saved automatically and used for your next search.")
                 }
-                GoAlertsSection()
+                if GoAlerts.isAvailable { GoAlertsSection() }
                 Section {
                     LanguageRow()
                     NavigationLink {
@@ -145,16 +145,18 @@ struct MeView: View {
                            isOn: Binding(get: { plan.isPro }, set: { plan.isPro = $0 }))
                         .font(.footnote)
                         .accessibilityIdentifier("debugUnlockPro")
-                    Button {
-                        Task { debugAlertResult = await GoAlerts.check(force: true).map(\.spotName).joined(separator: ", ") }
-                    } label: {
-                        Text(verbatim: "Run the Go check now (development builds only)")
-                    }
-                    .font(.footnote)
-                    .accessibilityIdentifier("debugGoCheck")
-                    if let debugAlertResult {
-                        Text(verbatim: debugAlertResult.isEmpty ? "No Go today or tomorrow" : "Sent: \(debugAlertResult)")
-                            .font(.footnote).foregroundStyle(.secondary)
+                    if GoAlerts.isAvailable {
+                        Button {
+                            Task { debugAlertResult = await GoAlerts.check(force: true).map(\.spotName).joined(separator: ", ") }
+                        } label: {
+                            Text(verbatim: "Run the Go check now (development builds only)")
+                        }
+                        .font(.footnote)
+                        .accessibilityIdentifier("debugGoCheck")
+                        if let debugAlertResult {
+                            Text(verbatim: debugAlertResult.isEmpty ? "No Go today or tomorrow" : "Sent: \(debugAlertResult)")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
                     }
                 }
                 #endif

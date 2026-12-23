@@ -7,7 +7,6 @@ struct WhereToKiteApp: App {
     @State private var plan = PlanStore()
     @State private var feedback = FeedbackStore()
     @State private var favorites = FavoriteStore()
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -21,17 +20,10 @@ struct WhereToKiteApp: App {
                 .environment(feedback)
                 .environment(favorites)
                 .task {
+                    GoAlerts.retire()
                     Diagnostics.shared.start()
                     await CatalogStore.refresh()
                 }
-        }
-        // Go alerts (WHE-557): book the next background check whenever the rider leaves the app.
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background { GoAlerts.schedule() }
-        }
-        .backgroundTask(.appRefresh(GoAlerts.taskId)) {
-            await GoAlerts.schedule()
-            await GoAlerts.check()
         }
     }
 }

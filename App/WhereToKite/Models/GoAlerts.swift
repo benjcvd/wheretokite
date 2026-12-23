@@ -14,8 +14,22 @@ import UserNotifications
 /// iOS decides when the check runs (typically a few times a day for an app in use, never after
 /// the rider force-quits it), so an alert can come late or not at all: the app never promises
 /// one.
+///
+/// Withdrawn from the app for now (Ben, 23 Dec 2026): nothing shows, runs or is stored while
+/// `isAvailable` is false. To bring it back: set it to true, drop `retire()`, restore the
+/// `.backgroundTask` and `scenePhase` hooks in WhereToKiteApp, and the UIBackgroundModes and
+/// BGTaskSchedulerPermittedIdentifiers keys in project.yml and Info.plist.
 @MainActor
 enum GoAlerts {
+    nonisolated static let isAvailable = false
+
+    /// Cleans up phones that ran a test build with alerts on.
+    static func retire() {
+        guard !isAvailable else { return }
+        BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskId)
+        for key in [enabledKey, ledgerKey, "lastSearchOrigin"] { UserDefaults.standard.removeObject(forKey: key) }
+    }
+
     /// Also listed under BGTaskSchedulerPermittedIdentifiers in Info.plist.
     static let taskId = "com.benjcvd.wheretokite.go-check"
     private static let enabledKey = "goAlertsEnabled"
@@ -24,7 +38,7 @@ enum GoAlerts {
     static let checkEvery: TimeInterval = 2 * 3600
 
     static var isEnabled: Bool {
-        get { UserDefaults.standard.bool(forKey: enabledKey) }
+        get { isAvailable && UserDefaults.standard.bool(forKey: enabledKey) }
         set {
             UserDefaults.standard.set(newValue, forKey: enabledKey)
             schedule()

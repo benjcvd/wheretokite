@@ -400,10 +400,9 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(hero.waitForExistence(timeout: 3))
     }
 
-    /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
-    /// WHE-557: Me → Go alerts switch asks for notifications, stays on, and the check runs.
+    /// Go alerts (WHE-557) are withdrawn for now: Me shows no trace of them.
     @MainActor
-    func testGoAlertsSwitch() throws {
+    func testGoAlertsHidden() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-resetProfile", "-searchOrigin", "41.3874,2.1686", "-AppleLanguages", "(en)"]
         app.launch()
@@ -414,23 +413,13 @@ final class SmokeTests: XCTestCase {
         if allowLocation.waitForExistence(timeout: 4) { allowLocation.tap() }
 
         app.tabBars.buttons["Me"].tap()
-        let toggle = app.switches["goAlertsToggle"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        XCTAssertEqual(toggle.value as? String, "0", "alerts start off")
-        toggle.switches.firstMatch.tap()
-        let allow = springboard.buttons["Allow"]
-        if allow.waitForExistence(timeout: 4) { allow.tap() }
-        let on = NSPredicate(format: "value == '1'")
-        expectation(for: on, evaluatedWith: toggle)
-        waitForExpectations(timeout: 5)
-        snapshot(app, "go-alerts-on")
-
-        app.buttons["debugGoCheck"].tap()
-        let done = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Sent:' OR label == 'No Go today or tomorrow'")).firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 90), "the Go check never finished")
-        snapshot(app, "go-alerts-checked")
+        XCTAssertTrue(app.buttons["about"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.switches["goAlertsToggle"].exists)
+        XCTAssertFalse(app.buttons["debugGoCheck"].exists)
+        snapshot(app, "me-no-go-alerts")
     }
 
+    /// WHE-306: star a spot on its page, find it in the Favorites tab, unstar it there.
     @MainActor
     func testFavorites() throws {
         let app = XCUIApplication()

@@ -4,6 +4,8 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
 ## Lead, 23 Dec evening (resume here)
+- Ben withdrew Go alerts from the app ("we're not ready for it"). `GoAlerts.isAvailable` is false: no switch, no background check, no stored search origin, and the background keys are gone from Info.plist. The code stays for WHE-557; the comment in `GoAlerts.swift` says how to bring it back. The build to ship is now 1.4 (3); the 1.4 (2) archive still has alerts, never upload it.
+- Spot work order agreed with Ben: WHE-571 (wrong shores) and WHE-576 (Switzerland) first; WHE-575 (Mauritius) and WHE-573 after WHE-571 is merged; WHE-574 last.
 - Ben asked for three critical reviews on Opus 5.6: code (WHE-566), features (WHE-567) and spots (WHE-568), high-impact changes only, "don't invent some". All three were in doing at 21:56 with the App reviewer, chosen because it didn't build any of it. Each report is one page, at most 5 recommendations, in `docs/review/2026-12-23-*.md` on its ticket branch.
 - Promised to Ben: once the reports are in, merge the three into one short ranked list for him to pick from.
 - I advised him to hold the 1.4 submission (WHE-565) until the code review is in. He hasn't answered on that.

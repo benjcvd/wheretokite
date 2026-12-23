@@ -362,7 +362,7 @@ final class SearchModel {
             }
             try Task.checkCancellation()
             guard isLatest else { return }
-            if favorites == nil, start.coordinate == nil { Self.lastOrigin = origin }
+            if GoAlerts.isAvailable, favorites == nil, start.coordinate == nil { Self.lastOrigin = origin }
             self.result = result
             self.resultProfile = profile
             self.resultStart = start
