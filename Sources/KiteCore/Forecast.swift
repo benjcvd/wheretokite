@@ -326,8 +326,8 @@ public struct OpenMeteoProvider: ForecastProvider {
         // Tides only where a spot depends on them; a failed tide request leaves them out, and the
         // grade is capped (`DayForecast.isMissingTide`).
         let tideSpots = batch.filter(\.needsSeaLevel)
-        async let tideFetch = tideSpots.isEmpty ? [:]
-            : ((try? await fetchSeaLevels(tideSpots, from: from, to: to)) ?? [:])
+        async let tideFetch: [String: [String: Double]] = tideSpots.isEmpty ? [:]
+            : await fetchTides(tideSpots, from: from, to: to)
         // Waves for the flat / wavy choice (WHE-221): a request of their own, so a server that
         // doesn't know `wave_height` yet can't cost the tides.
         let waveSpots = fetchWaves ? batch.filter(Self.wantsWaves) : []
@@ -426,6 +426,63 @@ public struct OpenMeteoProvider: ForecastProvider {
             }
         }
         var hourly: Hourly
+    }
+
+    /// Sea levels of every spot, at the spot or at its `tidePoint`. Two requests, so the usual one
+    /// stays exactly what the server's scan has stored, and one failing doesn't cost the other.
+    func fetchTides(_ spots: [Spot], from: String, to: String) async -> [String: [String: Double]] {
+        let own = spots.filter { $0.tidePoint == nil }
+        let remote = spots.filter { $0.tidePoint != nil }
+        async let ownFetch = own.isEmpty ? [:] : ((try? await fetchSeaLevels(own, from: from, to: to)) ?? [:])
+        async let remoteFetch = remote.isEmpty ? [:] : ((try? await fetchDelayedSeaLevels(remote, from: from, to: to)) ?? [:])
+        let (a, b) = await (ownFetch, remoteFetch)
+        return a.merging(b) { x, _ in x }
+    }
+
+    /// Sea levels at each spot's `tidePoint`, moved later by its delay. Starts a day early: the
+    /// first hours of `from` come from the evening before.
+    private func fetchDelayedSeaLevels(_ spots: [Spot], from: String, to: String) async throws -> [String: [String: Double]] {
+        let moved = spots.map { spot in
+            var s = spot
+            s.latitude = spot.tidePoint?.latitude ?? spot.latitude
+            s.longitude = spot.tidePoint?.longitude ?? spot.longitude
+            return s
+        }
+        let levels = try await fetchSeaLevels(moved, from: Self.dayBefore(from) ?? from, to: to)
+        let delays = Dictionary(spots.map { ($0.id, $0.tidePoint?.delayMinutes ?? 0) }, uniquingKeysWith: { a, _ in a })
+        return Dictionary(uniqueKeysWithValues: levels.map { ($0.key, Self.delayed($0.value, minutes: delays[$0.key] ?? 0)) })
+    }
+
+    /// Hourly levels (local time -> metres) as they are `minutes` later, linear between hours.
+    /// An hour whose source hours are missing is left out.
+    static func delayed(_ levels: [String: Double], minutes: Int) -> [String: Double] {
+        guard minutes != 0 else { return levels }
+        var byMinute: [Int: Double] = [:]
+        for (time, v) in levels { if let m = absoluteMinute(time) { byMinute[m] = v } }
+        var out: [String: Double] = [:]
+        for time in levels.keys {
+            guard let m = absoluteMinute(time) else { continue }
+            let source = m - minutes
+            let part = ((source % 60) + 60) % 60
+            guard let a = byMinute[source - part] else { continue }
+            if part == 0 { out[time] = a; continue }
+            guard let b = byMinute[source - part + 60] else { continue }
+            out[time] = a + (b - a) * Double(part) / 60
+        }
+        return out
+    }
+
+    /// Minutes since 1970 of a local time, as if it were UTC: only for differences.
+    private static func absoluteMinute(_ localTime: String) -> Int? {
+        guard let day = daysBetween("1970-01-01", String(localTime.prefix(10))),
+              let minute = minuteOfDay(localTime) else { return nil }
+        return day * 1440 + minute
+    }
+
+    static func dayBefore(_ day: String) -> String? {
+        daysBetween("1970-01-01", day).map {
+            localDate(Date(timeIntervalSince1970: Double($0 - 1) * 86400), offsetSeconds: 0)
+        }
     }
 
     /// Hourly sea level incl. tide (Open-Meteo Marine, ~8 km grid: good for the timing of high
@@ -704,6 +761,7 @@ public struct CachedForecastProvider: ForecastProvider {
         // "v6": each model's own wind kept per hour, for the model check (WHE-285).
         let key = String(format: "v6_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
             + (spot.needsSeaLevel ? "_tide" : "")
+            + (spot.tidePoint.map { String(format: "_%.4f_%.4f_%d", $0.latitude, $0.longitude, $0.delayMinutes) } ?? "")
             + (waves && OpenMeteoProvider.wantsWaves(spot) ? "_waves" : "")
         return directory.appendingPathComponent(key + ".json")
     }

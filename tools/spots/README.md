@@ -58,6 +58,10 @@ spots in the app.
   high water), `low` (around low water), `mid`, `not-low` (anything but low water),
   `not-high`. Leave empty when any tide works or there is no tide. The app fetches the
   tide forecast for these spots and scores hours outside the window as 0.
+  Where the tide model has no water at the spot (estuaries), add the point at sea to read
+  instead and the delay in minutes until the same tide reaches the spot: `rule:lat:lon:minutes`,
+  e.g. `not-low:38.70:-9.21:60` (Alcochete). It is published as `tidePoint`. Measure the delay
+  against official tide tables, as in `docs/review/whe-582/alcochete-tide.md`; never guess it.
 
 ## Checking a file
 
