@@ -271,14 +271,20 @@ public struct Scorer: Sendable {
     }
 
     /// Scores the hour on each side and keeps the best one. Ties (e.g. too light everywhere)
-    /// go to the side where the wind is most onshore, the safest one.
+    /// go to the side where the wind is most onshore, the safest one. A side that dries out
+    /// (`minSeaLevelM`) scores 0 below its level and is left out when the level is unknown.
     public func score(_ w: HourlyWind, sides: [SpotSide]) -> HourScore {
-        guard sides.count > 1 else {
+        guard sides.count > 1 || sides.first?.minSeaLevelM != nil else {
             return sides.first.map { score(w, side: $0) } ?? score(w, relativeAngle: nil)
         }
-        return Self.best(sides.map { side -> HourScore in
+        let known = sides.filter { $0.minSeaLevelM == nil || w.seaLevelM != nil }
+        return Self.best((known.isEmpty ? sides : known).map { side -> HourScore in
             var h = score(w, side: side)
             h.side = side.name
+            if let min = side.minSeaLevelM, (w.seaLevelM ?? -.infinity) < min {
+                if h.score > 0 { h.flags.append("tide too low") }
+                h.score = 0
+            }
             return h
         })
     }
@@ -326,7 +332,9 @@ public struct Scorer: Sendable {
     /// only whether the direction works (the map's wedges, the chance, `isOffshore`).
     public func directionProbe(_ directionDeg: Double) -> HourlyWind {
         let kn = kiteRanges.first?.optimalKn ?? 15
-        return HourlyWind(localTime: "", speedKn: kn, gustKn: kn, directionDeg: directionDeg)
+        var w = HourlyWind(localTime: "", speedKn: kn, gustKn: kn, directionDeg: directionDeg)
+        w.seaLevelM = .infinity   // direction only: a side that dries out counts as full
+        return w
     }
 
     /// Flags for the spot's measured shape (WHE-266).

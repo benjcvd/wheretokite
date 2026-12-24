@@ -1043,20 +1043,28 @@ def _read_csv(path):
 
 
 def parse_sides(hint, water):
-    """'W' -> [('W', None, water)]; 'W:sea side|E:lagoon:lagoon' -> one tuple per side.
-    None if malformed."""
+    """'W' -> [('W', None, water, None)]; 'W:sea side|E:lagoon:lagoon' -> one tuple per side.
+    'NW:lagoon:lagoon:0.55' = water only when the sea level is at least 0.55 m (never the
+    first side). None if malformed."""
     if not hint:
-        return [("", None, water)]
+        return [("", None, water, None)]
     sides = []
     for part in hint.split("|"):
         bits = [b.strip() for b in part.split(":")]
-        if bits[0] not in COMPASS16 or len(bits) > 3:
+        if bits[0] not in COMPASS16 or len(bits) > 4:
             return None
-        w = bits[2] if len(bits) == 3 else water
+        w = bits[2] if len(bits) >= 3 else water
         if w not in ("sea", "lagoon", "lake", "bay"):   # bay = sheltered sea water, oriented as sea
             return None
-        sides.append((bits[0], (bits[1] or None) if len(bits) > 1 else None, w))
-    if len(sides) > 1 and any(name is None for _, name, _ in sides):
+        level = None
+        if len(bits) == 4:
+            if not re.fullmatch(r"-?[0-9](\.[0-9]+)?", bits[3]):
+                return None
+            level = float(bits[3])
+        sides.append((bits[0], (bits[1] or None) if len(bits) > 1 else None, w, level))
+    if len(sides) > 1 and any(s[1] is None for s in sides):
+        return None
+    if sides[0][3] is not None:   # the main side always has water
         return None
     if ("sea" if sides[0][2] == "bay" else sides[0][2]) != water:   # the row's water type is the first side's
         return None
@@ -1585,7 +1593,7 @@ def main():
         if len(r["sides"]) > 1 or r["sides"][0][1] or r["sides"][0][2] != r["water"]:
             # several shores, or one labelled / bay shore: publish the sides
             sides = []
-            for h, name, w in r["sides"]:
+            for h, name, w, level in r["sides"]:
                 ow = "sea" if w == "bay" else w   # a bay is oriented from the coastline
                 so = o if (h, w) == (r["sides"][0][0], r["sides"][0][2]) else orient(lat, lon, ow, hint_deg(h))
                 if so is None or so["dist"] > MAX_SHORE_DIST + HINT_SNAP_RADIUS:
@@ -1594,9 +1602,14 @@ def main():
                 if angdiff(so["facing"], hint_deg(h)) > 45:
                     problems.append("%s: side '%s' faces %.0f° (%s) but hint %s" % (
                         sid, name, so["facing"], compass(so["facing"]), h))
-                sides.append({"name": name, "seaFacingDeg": round(so["facing"], 1), "waterType": w})
+                side = {"name": name, "seaFacingDeg": round(so["facing"], 1), "waterType": w}
                 if r["sector"] != 180:
-                    sides[-1]["waterSectorDeg"] = r["sector"]
+                    side["waterSectorDeg"] = r["sector"]
+                if level is None:
+                    sides.append(side)
+                else:   # apart from `sides`: older app versions would score it at any tide
+                    side["minSeaLevelM"] = level
+                    spot.setdefault("tidalSides", []).append(side)
                 spot.setdefault("_side_pts", []).append((so["lat"], so["lon"], so["facing"]))
                 warnings.append("%s: side '%s' faces %.0f° (%s, %s, %.0f m from the located point)" % (
                     sid, name, so["facing"], compass(so["facing"]), so["src"],
