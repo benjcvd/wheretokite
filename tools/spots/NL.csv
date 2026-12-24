@@ -46,7 +46,7 @@ NL,Zeeland,Borssele – De Kaloot,sea,osm:w702126930,SW,"Westerschelde beach, sh
 # pro: local spot — Westerschelde beach, local
 NL,Zeeland,Baarland,sea,osm:w491657989,S,"Westerschelde: strong current and deep mud at low water; kite between the buoys and never enter the inlet on the left. Free parking at the dike.",,,pro,
 # pro: local spot — Westerschelde, high tide only, local
-NL,Zeeland,Paulinapolder,sea,osm:w491657962,N,"Westerschelde: only around high tide, inside the official area along the high-water line. Kiting in the channel is forbidden.",,high,pro,
+NL,Zeeland,Paulinapolder,sea,osm:w491657962,N,"Westerschelde: only around high tide, inside the official area along the high-water line. Kiting in the channel is forbidden.",,high:51.35:3.74:20,pro,
 # archived: no designated Westerschelde kite zone found for Terneuzen (kiting there is only allowed in designated zones); only a general guide mentions it
 NL,Zeeland,Terneuzen – Put van Terneuzen,sea,osm:w702126929,N,"Westerschelde, shallow; stay out of the shipping channel.",,,archived,
 # pro: local spot — Oosterschelde, Kamperland kept
@@ -97,7 +97,7 @@ NL,Noord-Holland,Den Helder – Huisduinen,sea,osm:n8303186060,W,"Kite spot by t
 # pro: cluster duplicate — second Texel North Sea zone, Paal 17 kept
 NL,Wadden Islands,Texel – Paal 28,sea,osm:n3140565781,NW,"Official kite beach between poles 28.20 and 32 (De Cocksdorp), North Sea waves. Kiting is banned between poles 32 and 33.02.",,,pro,
 # pro: seasonal/minor — Wadden side, April–September, high tide only
-NL,Wadden Islands,Texel – Dijkmanshuizen,sea,osm:w109266468,E,"Wadden Sea side, shallow. April–September only; around high tide.",,high,pro,10-01..03-31
+NL,Wadden Islands,Texel – Dijkmanshuizen,sea,osm:w109266468,E,"Wadden Sea side, shallow. April–September only; around high tide.",,high:53.06:4.87:70,pro,10-01..03-31
 # pro: cluster duplicate — IJmeer, Muiderberg kept
 # archived: no source recorded, deep water, advanced riders only (WHE-214, 16 Nov 2026)
 NL,Flevoland,Almere – Muiderzand,lake,osm:w391436028,NW,"IJmeer, deep water; advanced riders.",,,archived,
@@ -131,17 +131,17 @@ NL,Friesland,Mirns,lake,osm:n4299090273,S,"Below the Mirnser Klif; shallow, begi
 # archived: kiting allowed October–April only (WHE-214, 16 Nov 2026)
 NL,Friesland,Lemmer,lake,osm:w84485291,SW,Shallow. Kiting allowed October–April only.,,,archived,05-01..09-30
 # pro: local spot — Wadden Sea, high tide only, local
-NL,Friesland,Harlingen,sea,osm:w522018972,W,"Wadden Sea beach at Westerzeedijk, advanced; best around high tide (mud at low water). Kiting inside yellow buoys 1 April–31 August; schools on site.",,high,pro,
+NL,Friesland,Harlingen,sea,osm:w522018972,W,"Wadden Sea beach at Westerzeedijk, advanced; best around high tide (mud at low water). Kiting inside yellow buoys 1 April–31 August; schools on site.",,high:53.16:5.41:150,pro,
 # pro: local spot — island beach, Terschelling/Ameland kept
 NL,Wadden Islands,Vlieland,sea,osm:n4586179268,NW,"North Sea beach west of the Badhuys only (vlieland.nl); the beach east of it up to the harbour and the Wadden Sea are closed to kiters.",,,pro,
 # pro: cluster duplicate — second Terschelling spot
-NL,Wadden Islands,Terschelling – Groene Strand,sea,osm:r16919978,S,"Own designated kite zone at West-Terschelling, shallow and flat, beginner-friendly. Around high water only (3 h either side). Stay out of the shipping channel and in the buoyed zone; no launching on the grass by the beach pavilion.",,high,pro,
+NL,Wadden Islands,Terschelling – Groene Strand,sea,osm:r16919978,S,"Own designated kite zone at West-Terschelling, shallow and flat, beginner-friendly. Around high water only (3 h either side). Stay out of the shipping channel and in the buoyed zone; no launching on the grass by the beach pavilion.",,high:53.36:5.21:70,pro,
 # pro: cluster duplicate — second Ameland spot, high tide only
-NL,Wadden Islands,Ameland – Waddenzee,sea,osm:w655410097,S,"West of the Nes ferry dam, in the designated area: shallow, 3 h either side of high tide. Mind the dam and the ferry channel.",,high,pro,
+NL,Wadden Islands,Ameland – Waddenzee,sea,osm:w655410097,S,"West of the Nes ferry dam, in the designated area: shallow, 3 h either side of high tide. Mind the dam and the ferry channel.",,high:53.44:5.77:55,pro,
 # pro: local spot — island beach, Lauwersoog/Ameland kept
 NL,Wadden Islands,Schiermonnikoog,sea,osm:n503478243,N,"Official activity beach between the Badweg access (east of pavilion Paal 3) and pole 5; kiting is not allowed elsewhere on the beach. Big lagoon at high tide. Wadden side closed.",,,pro,
 # pro: local spot — Eems-Dollard, high tide only, local
-NL,Groningen,Delfzijl,sea,osm:w878065974,NE,"Eems-Dollard beach, shallow; rideable about 2 h either side of high water; NKV open all year, beginners to advanced.",,high,pro,
+NL,Groningen,Delfzijl,sea,osm:w878065974,NE,"Eems-Dollard beach, shallow; rideable about 2 h either side of high water; NKV open all year, beginners to advanced.",,high:53.33:6.93:100,pro,
 # pro: minor lake — winter-only lake
 # archived: kiting allowed October–April only, minor lake (WHE-214, 16 Nov 2026)
 NL,Groningen,Oldambtmeer,lake,osm:w114468010,SE,Midwolda. Kiting allowed October–April only.,,,archived,05-01..09-30
