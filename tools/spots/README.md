@@ -60,7 +60,8 @@ spots in the app.
   tide forecast for these spots and scores hours outside the window as 0.
   Where the tide model has no water at the spot (estuaries), add the point at sea to read
   instead and the delay in minutes until the same tide reaches the spot: `rule:lat:lon:minutes`,
-  e.g. `not-low:38.70:-9.21:60` (Alcochete). It is published as `tidePoint`. Measure the delay
+  e.g. `not-low:38.70:-9.21:30` (Alcochete). It is published as `tidePoint`. The app
+  already corrects the 30 minutes the source runs early everywhere, so leave them out. Measure the delay
   against official tide tables, as in `docs/review/whe-582/alcochete-tide.md`; never guess it.
 
 ## Checking a file
