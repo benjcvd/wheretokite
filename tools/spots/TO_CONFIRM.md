@@ -118,6 +118,8 @@ second pass with web research is worth doing.
     ban dates? Santa Cruz: launch pinned at Praia do Mirante, right? Windy also lists Figueira
     da Foz, Carcavelos, Sesimbra, Tróia, Vila Nova de Milfontes (mostly surf; left out).
 
+- **Portugal third pass (WHE-591, 24 Dec, settled without Ben)**: details in docs/validation/pt-pass3.md. Tróia added as Pro (Bico das Lulas, Atlantic side; two guides, no named school). Ponta dos Corvos and Figueira da Foz final no (one guide each; Figueira is a surf break). Óbidos: only official text is Peniche edital 301/2011 (open-sea navigation banned, season editais promised); no kite ban text, no `banned`. Murtosa re-pinned on Cais do Bico marina.
+
 - **Portugal north and centre validation (WHE-166, 12 Nov, settled without Ben)**: details in docs/validation/pt-north-centro.md.
   Aveiro – Praia da Barra archived (no kite source). Matosinhos and Óbidos summer bans stay in notes only: two guides each, no
   Capitania or câmara text found. Baleal: guides' "Baleal Bay" is the south bay, our pin is the north side; kept, no source says it
