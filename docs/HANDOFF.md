@@ -3,7 +3,14 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 24 Dec, later (resume here)
+## Lead, 24 Dec evening: pushed (resume here)
+- **Pushed with Ben's OK (WHE-585):** main is at cd5b718, with Product and Spot improvement merged and the 947-spot list built on the Mac. This replaces every "nothing is pushed" line below. The CI catalogue build it triggered may hit its 2 h limit again; that's harmless, the list is already in the commit.
+- **1.4 (4) is submitted to Apple** (Ben, 24 Dec). It doesn't have the tide work (WHE-570, 579, 582) or the short no-spot line (WHE-581): those go in the next version. On 1.4 (4), Sotavento gets only its ocean side from the pushed list, because old apps ignore `tidalSides`.
+- **Scan deploy (WHE-586) still waits for Ben's yes.** He asked for the 15 countries and got the list; Italy is my choice.
+- **Not merged:** atlas/forecast-accuracy (changes gusts on days 0-3 in Forecast.swift) and atlas/france-atlantic-spots (Les Hemmes de Marck pin, WHE-543). They weren't in what Ben approved.
+- Ben's PNG copies of the store screenshots are in `git stash` ("Ben's PNG copies..."); Product's set took their place.
+
+## Lead, 24 Dec, later
 - **Where I stopped:** three questions asked twice, still unanswered: deploy the 15-country scan list (WHE-586)? merge, test and push the spot and tide fixes (WHE-585)? was 1.4 (4) submitted to Apple? Nothing is pushed or deployed. He asked for the list, but hasn't said yes to the deploy.
 - **After the scan deploy:** follow the `deploy-worker` skill, then look for `scan_slice` lines and the day's call total after the next scan (UTC 01, 04, ... 22), and an `X-Scan-Hits` above 0 on a Mauritius search. New countries are only served once their first scan has run.
 - **Italy is my choice, not Ben's:** he had dropped it, I put it back (1,019 calls a day, in reach of Swiss and French riders) and told him. If he objects, take IT out of `SCAN_COUNTRIES`.
