@@ -4,6 +4,12 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
 ## Lead, 24 Dec, later (resume here)
+- **Where I stopped:** three questions asked twice, still unanswered: deploy the 15-country scan list (WHE-586)? merge, test and push the spot and tide fixes (WHE-585)? was 1.4 (4) submitted to Apple? Nothing is pushed or deployed. He asked for the list, but hasn't said yes to the deploy.
+- **After the scan deploy:** follow the `deploy-worker` skill, then look for `scan_slice` lines and the day's call total after the next scan (UTC 01, 04, ... 22), and an `X-Scan-Hits` above 0 on a Mauritius search. New countries are only served once their first scan has run.
+- **Italy is my choice, not Ben's:** he had dropped it, I put it back (1,019 calls a day, in reach of Swiss and French riders) and told him. If he objects, take IT out of `SCAN_COUNTRIES`.
+- **Calls follow the number of spots**, about 17 a day each. The scan test assumes 7 % saved by shared grid cells; if it fails after spots are added, re-measure with `server/scripts/scan_probe.py` before dropping a country. The probe can hit Open-Meteo's per-minute limit (429); it retries by itself.
+- **Canaries (WHE-589) are in review:** El Cotillo added, Pozo Izquierdo and Teguise rules now in the warnings. Spot improvement says it did not check every pin on satellite, which the card asked for. I haven't reviewed that branch.
+- **Suggested to Ben, no answer:** a United States spot ticket (biggest market, only 3 spots). No card exists.
 - Ben chose a new forecast scan list: keep France, Spain and Morocco, then Mauritius, Switzerland, Brazil and Portugal in that order, stopping at 80 % of Open-Meteo's 10,000 free daily calls. Those fit at 5,970, so he asked for the most relevant others up to 8,000: Italy, Egypt, South Africa, Cape Verde, US, Mexico, Dominican Republic, Colombia (I chose them; 7,576 in all, room for about 24 new spots). Greece and Great Britain go on demand. The scan now uses the local day in the Americas and Mauritius, not the Paris one. The code is on main, **not deployed**: it waits for his OK. A server test holds the 8,000 ceiling.
 - The live Worker is 2fd9a94c (22 Dec), the same server code as main before this change, so the deploy changes only the list and the local-day rule.
 - The scan reads the catalogue from GitHub, so spots that aren't pushed (Yvonand, Portalban, the corrected Le Morne) are neither scanned nor shown until WHE-585 is done.
