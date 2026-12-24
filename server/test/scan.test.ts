@@ -18,12 +18,16 @@ import {
   queryId,
   runScheduled,
   runSlice,
+  SCAN_COUNTRIES,
+  SCAN_DAILY_CALLS_MAX,
+  SCAN_EVERY_HOURS,
   SCAN_MAX_AGE_S,
   scanJobs,
   scanStart,
   ScanReader,
   type ScanStore,
   SLICES,
+  tileStart,
   tileKvKey,
 } from "../src/scan";
 import { MemoryCache } from "../src/util";
@@ -122,16 +126,26 @@ describe("plan and slices", () => {
   const spots = Object.values(plan.tiles).flat();
 
   it("takes every live spot of the scanned countries, once; same rhythm everywhere by default", () => {
-    const expected = CATALOG.spots.filter((s) => ["FR", "ES", "PT", "MA", "GR", "IT", "GB"].includes(s.country) && s.tier !== "archived");
-    expect(spots.length).toBeGreaterThan(450);
+    const expected = CATALOG.spots.filter((s) => SCAN_COUNTRIES.has(s.country) && s.tier !== "archived");
+    expect(spots.length).toBeGreaterThan(330);
     expect(plan.slow).toBeUndefined();
-    const gbSlow = buildPlan(CATALOG, undefined, new Set(["GB"]));
+    const gbSlow = buildPlan(CATALOG, new Set(["FR", "GB"]), new Set(["GB"]));
     expect(gbSlow.slow?.length).toBeGreaterThan(5);
     for (const t of gbSlow.slow!) for (const s of gbSlow.tiles[t]) expect(s.lat).toBeGreaterThan(49); // British Isles
     expect(spots.length).toBeLessThanOrEqual(expected.length);
     expect(new Set(spots.map((s) => `${s.lat},${s.lon}`)).size).toBe(spots.length);
     expect(buildPlan({ spots: [{ latitude: 1, longitude: 2, country: "DE" }, { latitude: 1, longitude: 2, country: "FR", tier: "archived" }] }).tiles).toEqual({});
     expect(Object.values(buildPlan({ spots: [{ latitude: 51, longitude: 1, country: "GB" }] }, new Set(["GB"])).tiles).flat()).toHaveLength(1);
+  });
+
+  it("leaves 20 % of the free daily calls to on-demand searches", () => {
+    const perScan = scanJobs(false).reduce((sum, job) => sum + spots.filter(job.wants).length * jobWeight(job), 0);
+    const grouping = 0.93; // measured 24 Dec 2026: spots sharing a grid cell save 7 to 8 %
+    expect((perScan * grouping * 24) / SCAN_EVERY_HOURS).toBeLessThanOrEqual(SCAN_DAILY_CALLS_MAX);
+  });
+
+  it("stays under the 1,000 free KV writes a day", () => {
+    expect(((Object.keys(plan.tiles).length + 1) * 24) / SCAN_EVERY_HOURS).toBeLessThan(1000);
   });
 
   it("gives every tile to exactly one slice, slice 0 to the plan, loads balanced", () => {
@@ -248,8 +262,53 @@ describe("a full scan", () => {
   it("fetches waves too when asked", async () => {
     const kv = new FakeKV();
     await scanAll(plan, kv, fakeGrid(), T0, true);
-    const t = decodeScanTile(kv.data.get(tileKvKey(Object.keys(plan.tiles)[0])) ?? null)!;
+    const t = decodeScanTile(kv.data.get(tileKvKey(Object.keys(plan.tiles).find((name) => plan.tiles[name].some((s) => s.sea))!)) ?? null)!;
     expect(Object.keys(t.meta.items).some((k) => k.startsWith("waves|"))).toBe(true);
+  });
+});
+
+describe("local days", () => {
+  const paris = { lat: 41.3, lon: 2.1, sea: true, tide: false };
+  const baja = { lat: 24.05, lon: -109.99, sea: true, tide: false };
+  const night = Date.UTC(2026, 11, 6, 1, 0); // 02:00 on the 6th in Paris, 18:00 on the 5th in Baja
+
+  it("scans the day the rider's phone is on", () => {
+    expect(tileStart("20_1", night)).toBe("2026-12-06"); // Barcelona
+    expect(tileStart("12_-55", night)).toBe("2026-12-05"); // La Ventana
+    expect(tileStart("-11_28", Date.UTC(2026, 11, 5, 21, 0))).toBe("2026-12-06"); // Mauritius, 01:00
+    expect(tileStart("-17_9", night)).toBe("2026-12-06"); // Cape Town
+  });
+
+  it("answers each region for its own dates only", async () => {
+    const plan: Plan = { v: 1, tiles: {} };
+    for (const s of [paris, baja]) plan.tiles[`${Math.floor(s.lat / 2)}_${Math.floor(s.lon / 2)}`] = [s];
+    const kv = new FakeKV();
+    kv.data.set(PLAN_KEY, JSON.stringify(plan));
+    const up = fakeGrid();
+    for (let slice = 1; slice < SLICES; slice++) await runSlice(plan, slice, { store: kv, fetch: up.fetch, now: () => night }, scanJobs(false));
+    const reader = new ScanReader(kv);
+    for (const [s, day, other] of [[paris, "2026-12-06", "2026-12-05"], [baja, "2026-12-05", "2026-12-06"]] as const) {
+      const hit = jobRequest(JOBS[0], [s], day);
+      expect((await reader.lookup("forecast", hit.shared, hit.locations, night)).size).toBe(1);
+      const miss = jobRequest(JOBS[0], [s], other);
+      expect((await reader.lookup("forecast", miss.shared, miss.locations, night)).size).toBe(0);
+    }
+  });
+
+  it("serves every spot for its own day when Europe and the Americas are on different dates", async () => {
+    const plan = buildPlan(CATALOG);
+    const mixed = assignSlices(plan).filter((ts) => new Set(ts.map((n) => tileStart(n, night))).size > 1);
+    expect(mixed.length).toBeGreaterThan(0); // some slices hold both dates
+    const kv = new FakeKV();
+    const { perSlice } = await scanAll(plan, kv, fakeGrid(), night);
+    expect(Math.max(...perSlice)).toBeLessThanOrEqual(50);
+    const reader = new ScanReader(kv);
+    for (const [tile, list] of Object.entries(plan.tiles)) {
+      for (const job of JOBS.slice(0, 2)) {
+        const req = jobRequest(job, list, tileStart(tile, night));
+        expect((await reader.lookup("forecast", req.shared, req.locations, night)).size).toBe(req.locations.length);
+      }
+    }
   });
 });
 
@@ -333,7 +392,7 @@ describe("6 h tiles (optional, e.g. Great Britain)", () => {
   });
 
   it("a tile shared with a 3 h country stays at 3 h", () => {
-    const p = buildPlan({ spots: [{ latitude: 51.1, longitude: 1.3, country: "GB" }, { latitude: 50.9, longitude: 1.7, country: "FR" }, { latitude: 54, longitude: -3, country: "GB" }] }, undefined, new Set(["GB"]));
+    const p = buildPlan({ spots: [{ latitude: 51.1, longitude: 1.3, country: "GB" }, { latitude: 50.9, longitude: 1.7, country: "FR" }, { latitude: 54, longitude: -3, country: "GB" }] }, new Set(["FR", "GB"]), new Set(["GB"]));
     expect(Object.keys(p.tiles)).toHaveLength(2);
     expect(p.slow).toEqual(["27_-2"]);
   });
