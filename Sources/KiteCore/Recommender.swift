@@ -36,6 +36,11 @@ public struct SpotRecommendation: Sendable, Identifiable {
     /// The model check couldn't run here (offline, server down, quota hit): the grade is capped
     /// at Worth a try, since a Go can't be promised without comparing the models (WHE-271).
     public var chanceUnchecked = false
+    /// The spot has a tide rule but its sea levels are missing (failed request, or none for that
+    /// spot): the grade is capped at Worth a try, since the water may be gone (WHE-570).
+    public var tideUnchecked = false
+    /// The grade before the missing tide capped it (nil = not capped).
+    public var scoreBeforeTide: Int? = nil
     /// Go / Worth a try / Long shot / No go, read off the final grade.
     public var kiteVerdict: KiteVerdict { KiteVerdict(grade: finalScore) }
     /// Set when this spot would be a Go but the day is too far ahead to promise one: the grade
@@ -221,6 +226,7 @@ public struct Recommender: Sendable {
         var hours: [HourScore] = []
         var rec: SpotRecommendation?
         var tideSummary: String?
+        var tideUnchecked = false
         var utcOffset: Int?
     }
 
@@ -322,6 +328,8 @@ public struct Recommender: Sendable {
                               weights: profile.scoreWeights, utcOffset: c.utcOffset)
             if c.spot.tide != nil { c.rec?.tideSummary = Self.tideSummary(day.hours, rules: rules) }
             c.tideSummary = c.rec?.tideSummary
+            c.tideUnchecked = c.spot.tide != nil && day.isMissingTide
+            if c.tideUnchecked { c.rec?.capForUncheckedTide(rules) }
             c.rec?.utcOffsetSeconds = c.utcOffset
             if let rec = c.rec { c.rec?.stormFrom = Self.stormStart(rec, day: day.hours, searched: request.hours, rules: rules) }
             cands[c.spot.id] = c
@@ -352,6 +360,7 @@ public struct Recommender: Sendable {
                                                    driveIsEstimate: false, weights: profile.scoreWeights,
                                                    utcOffset: c.utcOffset)
                         cands[id]?.rec?.tideSummary = c.tideSummary
+                        if c.tideUnchecked { cands[id]?.rec?.capForUncheckedTide(rules) }
                         cands[id]?.rec?.utcOffsetSeconds = c.utcOffset
                         cands[id]?.rec?.stormFrom = c.rec?.stormFrom
                     }
@@ -702,7 +711,8 @@ public struct Recommender: Sendable {
         return out
     }
 
-    /// Scales each hour by the spot's tide window; hours outside it score 0 with a flag.
+    /// Scales each hour by the spot's tide window; hours outside it score 0 with a flag. Without
+    /// sea levels the hours stay as they are and `capForUncheckedTide` holds the grade.
     static func applyTide(_ rule: String?, to hours: [HourScore], day: [HourlyWind], rules: ScoringRules) -> [HourScore] {
         guard let rule, let states = tideStates(day, rules: rules) else { return hours }
         return hours.map { h in
@@ -754,6 +764,16 @@ public struct Recommender: Sendable {
         case ..<130: "side-offshore"
         default: "offshore"
         }
+    }
+}
+
+extension SpotRecommendation {
+    /// No Go at a tide spot whose tide is unknown: at best Worth a try, and flagged (WHE-570).
+    mutating func capForUncheckedTide(_ rules: ScoringRules) {
+        tideUnchecked = true
+        guard finalScore > rules.uncheckedTideMaxScore else { return }
+        scoreBeforeTide = finalScore
+        finalScore = rules.uncheckedTideMaxScore
     }
 }
 

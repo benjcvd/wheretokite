@@ -602,6 +602,11 @@ public struct DayForecast: Codable, Equatable, Sendable {
         self.utcOffsetSeconds = utcOffsetSeconds
     }
 
+    /// True when any hour has no sea level: a tide rule can't be trusted that day, as the day's
+    /// high and low water may be in the gap (WHE-570). Always true for spots without a tide
+    /// rule (never asked), so only read it for the others.
+    var isMissingTide: Bool { hours.contains { $0.seaLevelM == nil } }
+
     /// Every hour's wind from the rider's model where it has one (`HourlyWind.pinned`).
     public func pinned(to choice: WindModel) -> DayForecast {
         guard choice != .mix else { return self }

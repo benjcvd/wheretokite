@@ -3,6 +3,10 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Product, 24 Dec: tide unknown (WHE-570)
+- A tide spot with no tide data is now Worth a try at best (69) and says "Tide not checked", where it used to skip the tide rule and could show Go 100 at low water. Waiting for Ben's OK on the rule. Not in 1.4 (4).
+- Alcochete never gets tide data (the only one of 88), so it stays capped until its tide is read from another point.
+
 ## Lead, 23 Dec evening (resume here)
 - WHE-580 (Mauritius hidden from searches) was a false alarm: `access: ferry` plus an `island` outline is the normal, working state for an island country. Only ferry spots with no island are hidden (WHE-573), so Mauritius needs no road anchor. Checked with real searches from five places on Mauritius and one on Rodrigues.
 - Ben: coverage is worldwide now, so no store text says "Europe and Morocco" any more, and `check_store_texts.py` flags it if it returns. Ben has uploaded 1.4 (4).
