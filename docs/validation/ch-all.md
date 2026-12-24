@@ -1,5 +1,7 @@
 # Switzerland check (WHE-501, second pass WHE-576)
 
+**Superseded by [complete-switzerland.md](complete-switzerland.md) (WHE-593, 24 Dec 2026).**
+
 Dates: 2026-12-11 (first pass), 2026-12-23 (second pass). Scope: `tools/spots/CH.csv`.
 Live spots 2 → 4 (free 1 → 2, Pro 1 → 2), archived 2 → 1 (Yvonand revived).
 Past work: [central-lakes.md](central-lakes.md) (WHE-199). 10 web searches this pass.
