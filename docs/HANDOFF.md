@@ -4,6 +4,8 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
 ## Lead, 23 Dec evening (resume here)
+- WHE-580 (Mauritius hidden from searches) was a false alarm: `access: ferry` plus an `island` outline is the normal, working state for an island country. Only ferry spots with no island are hidden (WHE-573), so Mauritius needs no road anchor. Checked with real searches from five places on Mauritius and one on Rodrigues.
+- Ben: coverage is worldwide now, so no store text says "Europe and Morocco" any more, and `check_store_texts.py` flags it if it returns. Ben has uploaded 1.4 (4).
 - **1.4 (4) is the build to submit.** It has no alerts and the new spot list: 944 spots, built on the Mac, with Le Morne, Long Bay, Punta Chame, Poé, Gâvres and Sotavento changed, and Yvonand and Portalban added. Spot improvement and App reviewer branches are merged; `ReviewTabsTests.swift` was left off main on purpose.
 - The store texts had gone stale: they promised wave height under each hour (removed in WHE-554) and missed spot search, the Weather tile, temperatures and beach groups. All seven languages are fixed.
 - Screenshots were not reshot: no clean Go day near Barcelona before 27 Dec. The spot page shot predates the Weather tile, so it shows two tiles where the app now shows three.

@@ -7,7 +7,8 @@ Apple's limits and our own rules (WHE-560):
   description and What's New <= 4,000;
 - keywords: commas without spaces, no duplicate, no word already in the name or subtitle
   (Apple indexes them together, a repeat wastes characters);
-- promotional text and description say "900" and name Europe and Morocco;
+- promotional text and description say "900"; no text limits us to Europe and Morocco (the
+  list is worldwide: Ben, 23 Dec 2026);
 - no double full stop, no stray non-Latin letters, no competitor names, no Pro / paywall.
 
 Prints one line per language and exits 1 on any problem.
@@ -74,8 +75,6 @@ def problems(fields: dict[str, str]) -> list[str]:
         low = fields.get(label, "").lower()
         if "900" not in low:
             out.append(f"{label}: no '900'")
-        if not any(e in low for e in EUROPE) or not any(m in low for m in MOROCCO):
-            out.append(f"{label}: doesn't say Europe and Morocco")
     for label, text in fields.items():
         if re.search(r"(?<!\.)\.\.(?!\.)", text):
             out.append(f"{label}: double full stop")
@@ -83,6 +82,8 @@ def problems(fields: dict[str, str]) -> list[str]:
             if ch.isalpha() and not unicodedata.name(ch, "").startswith("LATIN"):
                 out.append(f"{label}: non-Latin letter {ch!r} ({unicodedata.name(ch, '?')})")
         low = text.lower()
+        if words(text) & set(EUROPE + MOROCCO):
+            out.append(f"{label}: names Europe or Morocco (coverage is worldwide)")
         for c in COMPETITORS:
             if re.search(r"\b" + c + r"\b", low):
                 out.append(f"{label}: names a competitor ({c})")
