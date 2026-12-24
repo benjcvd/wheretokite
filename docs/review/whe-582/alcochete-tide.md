@@ -1,7 +1,8 @@
 # Alcochete tide times (WHE-582)
 
 The tide model (Open-Meteo Marine) has no water at Alcochete, 20 km up the Tagus estuary. The app
-now reads it off Belém (38.70, -9.21) and moves it **60 minutes later**.
+now reads it off Belém (38.70, -9.21) and moves it **60 minutes later** (since WHE-583: 30 for the
+source's clock, applied everywhere, plus 30 of its own).
 
 ## Official source
 

@@ -127,7 +127,8 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
 public struct TidePoint: Codable, Hashable, Sendable {
     public var latitude: Double
     public var longitude: Double
-    /// Minutes the spot runs behind the model at this point.
+    /// Minutes the spot runs behind the tide at this point (the source's own clock error, which
+    /// `OpenMeteoProvider.seaLevelEarlyMinutes` corrects, not included).
     public var delayMinutes: Int
 
     public init(latitude: Double, longitude: Double, delayMinutes: Int) {
