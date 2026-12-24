@@ -6,7 +6,7 @@
 //   the plan from the catalogue; each later minute is one slice of the 2-degree tiles. Slices keep
 //   every invocation under the free plan's 50 subrequests and 10 ms of CPU (~9 spots each), with no shared state.
 // - What: exactly what the app asks for (`OpenMeteoProvider.formBody`, `fetchMarine`), today to +6
-//   in Paris time, so a search's request matches the stored answers key for key.
+//   (Paris day, or the local one far from Europe: `tileStart`), so a search's request matches the stored answers key for key.
 // - Cheaper: spots of one tile whose answers were identical at the last calibration share one
 //   fetch (same grid cell of every model). Identical means same timezone and hourly series, plus
 //   sunrise / sunset for Météo-France (the app reads them from that request only). Groups are
@@ -23,11 +23,13 @@ import { ENDPOINTS, type Endpoint, fetchUpstreamObjects, type Location, parsePar
 import type { CachedEntry } from "./util";
 
 /**
- * Default countries (Ben, 8 Dec: add Greece, Italy, Great Britain, Netherlands in that order, as
- * many as fit): ~8,700 Open-Meteo calls a day. The Netherlands would bring it to ~9,900, too close
- * to the 10,000 free limit with on-demand searches on top. Var SCAN_COUNTRIES overrides them.
+ * Default countries (Ben, 24 Dec: keep France, Spain and Morocco, then Mauritius, Switzerland,
+ * Brazil and Portugal, and stop there: no calls spent where riders are unlikely, so the quota is
+ * free if another country takes off). ~6,000 Open-Meteo calls a day. Var SCAN_COUNTRIES overrides them.
  */
-export const SCAN_COUNTRIES = new Set(["FR", "ES", "PT", "MA", "GR", "IT", "GB"]);
+export const SCAN_COUNTRIES = new Set(["FR", "ES", "MA", "MU", "CH", "BR", "PT"]);
+/** The scan's ceiling: 20 % of the 10,000 free daily calls stay for on-demand searches (Ben, 24 Dec). */
+export const SCAN_DAILY_CALLS_MAX = 8_000;
 /**
  * Countries scanned only every other scan (6 h, at UTC 01, 07, 13, 19: the scans with fresh ECMWF
  * and GFS runs). None by default: Ben wants the same rule everywhere (8 Dec), and the whole week
@@ -70,7 +72,7 @@ export interface PlanSpot {
   lon: number;
   /** Wants wave height (sea, not lake or lagoon). */
   sea: boolean;
-  /** Has a tide rule: wants sea level. */
+  /** Has a tide rule or a side that dries out: wants sea level. */
   tide: boolean;
 }
 
@@ -120,9 +122,20 @@ export function jobWeight(job: Job): number {
   return Math.max(1, (vars * models) / 10);
 }
 
-/** Today in Paris (yyyy-mm-dd): what a rider's phone in these countries asks for, near enough. */
+/** Today in Paris (yyyy-mm-dd): what a rider's phone in Europe and Africa asks for, near enough. */
 export function scanStart(now: number): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now));
+}
+
+/**
+ * First day scanned for a tile: today in Paris from the Atlantic islands to the Red Sea, elsewhere
+ * today by the sun (longitude / 15 h). Close enough to the phone's own day: with Paris dates, an
+ * evening search in Mexico would find nothing stored.
+ */
+export function tileStart(tile: string, now: number): string {
+  const lon = (Number(tile.split("_")[1]) + 0.5) * 2; // middle of the 2-degree tile
+  if (lon > -30 && lon < 50) return scanStart(now);
+  return new Date(now + Math.round(lon / 15) * 3_600_000).toISOString().slice(0, 10);
 }
 
 function addDays(day: string, n: number): string {
@@ -162,6 +175,8 @@ interface CatalogSpot {
   tier?: unknown;
   waterType?: unknown;
   tide?: unknown;
+  /** Sides that dry out below a sea level (WHE-579). */
+  tidalSides?: unknown;
 }
 
 export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<string> = SCAN_COUNTRIES, slowCountries: Set<string> = SLOW_COUNTRIES): Plan {
@@ -175,7 +190,7 @@ export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<str
       lat: s.latitude,
       lon: s.longitude,
       sea: s.waterType !== "lake" && s.waterType !== "lagoon",
-      tide: s.tide !== undefined && s.tide !== null,
+      tide: (s.tide !== undefined && s.tide !== null) || (Array.isArray(s.tidalSides) && s.tidalSides.length > 0),
     };
     const id = `${spot.lat.toFixed(4)},${spot.lon.toFixed(4)}`;
     if (seen.has(id)) continue;
@@ -308,7 +323,6 @@ interface TileWork {
 /** Scans the slice's tiles: one KV read and one write per tile, one upstream request per job and 100 locations. */
 export async function runSlice(plan: Plan, slice: number, deps: ScanDeps, jobs: Job[]): Promise<SliceReport> {
   const now = deps.now();
-  const start = scanStart(now);
   const slowDue = slowScanDue(now);
   const tiles = (assignSlices(plan)[slice] ?? []).filter((t) => slowDue || !plan.slow?.includes(t));
   const report: SliceReport = { slice, tiles: tiles.length, spots: 0, fetched: {}, calls: 0, calibrated: 0, failed: [] };
@@ -322,7 +336,7 @@ export async function runSlice(plan: Plan, slice: number, deps: ScanDeps, jobs: 
       for (const job of jobs) {
         const spots = plan.tiles[tile].filter(job.wants);
         if (spots.length === 0) continue;
-        const req = jobRequest(job, spots, start);
+        const req = jobRequest(job, spots, tileStart(tile, now));
         const groups = calibrate ? {} : (prev?.meta.groups[job.id] ?? {});
         const keys = new Set(req.locations.map(tileItemKey));
         // A grouped spot is skipped only while the spot fetched for it is still in the tile.
@@ -338,22 +352,25 @@ export async function runSlice(plan: Plan, slice: number, deps: ScanDeps, jobs: 
     }),
   );
 
-  // Upstream: per job, all the slice's tiles together, <= 100 locations a request.
+  // Upstream: per job, all the slice's tiles of the same dates together, <= 100 locations a request.
   const answers = new Map<string, Map<string, Record<string, unknown>>>(); // job → tile|itemKey → answer
   await Promise.all(
     jobs.map(async (job) => {
       const todo = work.flatMap((w) => (w.jobs.get(job.id)?.fetch ?? []).map((loc) => ({ tile: w.tile, loc })));
       if (todo.length === 0) return;
-      const shared = work.find((w) => w.jobs.has(job.id))!.jobs.get(job.id)!.shared.filter(([k]) => !job.dropUpstream?.includes(k));
       const got = new Map<string, Record<string, unknown>>();
-      for (let i = 0; i < todo.length; i += UPSTREAM_CHUNK) {
-        const part = todo.slice(i, i + UPSTREAM_CHUNK);
-        const r = await fetchUpstreamObjects(ENDPOINTS[job.endpoint], shared, part.map((p) => p.loc), deps);
-        if (r instanceof Response) {
-          report.failed.push(`${job.id}:${r.status}`);
-          return; // the whole job keeps last scan's answers for these tiles
+      for (const start of new Set(todo.map((t) => tileStart(t.tile, now)))) {
+        const sameDates = todo.filter((t) => tileStart(t.tile, now) === start);
+        const shared = work.find((w) => w.tile === sameDates[0].tile)!.jobs.get(job.id)!.shared.filter(([k]) => !job.dropUpstream?.includes(k));
+        for (let i = 0; i < sameDates.length; i += UPSTREAM_CHUNK) {
+          const part = sameDates.slice(i, i + UPSTREAM_CHUNK);
+          const r = await fetchUpstreamObjects(ENDPOINTS[job.endpoint], shared, part.map((p) => p.loc), deps);
+          if (r instanceof Response) {
+            report.failed.push(`${job.id}:${r.status}`);
+            return; // the whole job keeps last scan's answers for these tiles
+          }
+          part.forEach((p, k) => got.set(`${p.tile}|${tileItemKey(p.loc)}`, r[k]));
         }
-        part.forEach((p, k) => got.set(`${p.tile}|${tileItemKey(p.loc)}`, r[k]));
       }
       answers.set(job.id, got);
       report.fetched[job.id] = todo.length;

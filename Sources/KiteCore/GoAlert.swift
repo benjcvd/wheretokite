@@ -20,9 +20,10 @@ public enum GoAlert {
     }
 
     /// The spot to announce: the best-ranked Go. A grade capped because the models couldn't be
-    /// compared is never a Go, so the alert keeps the results' promise (WHE-271).
+    /// compared, or the tide is unknown, is never a Go, so the alert keeps the results' promise
+    /// (WHE-271, WHE-570).
     public static func pick(_ recommendations: [SpotRecommendation]) -> SpotRecommendation? {
-        recommendations.first { $0.kiteVerdict == .go && !$0.chanceUnchecked && $0.window != nil }
+        recommendations.first { $0.kiteVerdict == .go && !$0.chanceUnchecked && !$0.tideUnchecked && $0.window != nil }
     }
 
     /// What the notification says, from the picked spot.

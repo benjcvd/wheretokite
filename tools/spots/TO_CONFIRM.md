@@ -452,7 +452,7 @@ Questions:
 - Jæren (Sola, Borestranda, Brusand, Hellestø): `11-01..03-31` encoded from Statsforvalteren i Rogaland (bird-protection areas, 1 Nov–31 Mar). Beach list and Byberg come from a tourism page; read the Lovdata regulation (2003-12-12-16750) to confirm. Orrestranda archived: not on the list of kite beaches.
 
 ## Leucate deep check (WHE-298), settled 3 Dec 2026
-- Parc des Dosses: Ben's 23 Nov pin kept (SurfOne shore, `w739431500`, hint NW, Apple Maps agrees). My south-shore re-pin was reverted; the south-shore launch from guides is unverified.
+- Parc des Dosses (WHE-572, confirmed by Ben 24 Dec): re-pinned on the south shore (`w63248394`, 192°), where SurfOne and the parking are; tramontane offshore. Replaces the 23 Nov pin. Why: docs/validation/fr-leucate.md.
 - Added Port-Leucate – Aqualand (Pro, Windy ★4, Leucate OT map 2026-27). La Corrège (Port-Leucate lagoon) closed to kites per the same map.
 - Cap Coudalère (Windy ★4, UCPA base) not added: windsurf-first, no wind direction or public kite launch sourced. Worst case. Revive if a school page or UCPA kite page gives the launch and winds.
 - Étang de La Palme: pin kept, hint WNW (Ben, 23 Nov); marin offshore.
