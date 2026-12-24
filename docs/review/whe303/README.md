@@ -139,7 +139,11 @@ every 3 h, without waves:
 | Brazil | 203 | 5,498 |
 | Portugal | 469 | **5,967** |
 
-All four fit, so Ben asked for the most relevant others up to 8,000 a day:
+**Final choice (Ben, 24 Dec evening): these seven, and stop at Portugal.** Riders are unlikely in the
+others, and the spare calls stay free in case another country takes off. About 6,000 to 6,200 a day
+with the 362 spots of the evening's catalogue.
+
+The wider list below was measured, then dropped before it went live:
 
 | Added | Calls a day | Why |
 |---|---|---|

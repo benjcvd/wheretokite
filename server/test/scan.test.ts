@@ -296,7 +296,8 @@ describe("local days", () => {
   });
 
   it("serves every spot for its own day when Europe and the Americas are on different dates", async () => {
-    const plan = buildPlan(CATALOG);
+    // Wider than the default list, so that some slices hold both dates.
+    const plan = buildPlan(CATALOG, new Set([...SCAN_COUNTRIES, "US", "MX", "DO", "CO"]));
     const mixed = assignSlices(plan).filter((ts) => new Set(ts.map((n) => tileStart(n, night))).size > 1);
     expect(mixed.length).toBeGreaterThan(0); // some slices hold both dates
     const kv = new FakeKV();

@@ -24,11 +24,10 @@ import type { CachedEntry } from "./util";
 
 /**
  * Default countries (Ben, 24 Dec: keep France, Spain and Morocco, then Mauritius, Switzerland,
- * Brazil and Portugal in that order; then the most relevant others up to SCAN_DAILY_CALLS_MAX:
- * Italy, Egypt, South Africa, Cape Verde, United States, Mexico, Dominican Republic, Colombia).
- * ~7,580 Open-Meteo calls a day; the rest is room for new spots. Var SCAN_COUNTRIES overrides them.
+ * Brazil and Portugal, and stop there: no calls spent where riders are unlikely, so the quota is
+ * free if another country takes off). ~6,000 Open-Meteo calls a day. Var SCAN_COUNTRIES overrides them.
  */
-export const SCAN_COUNTRIES = new Set(["FR", "ES", "MA", "MU", "CH", "BR", "PT", "IT", "EG", "ZA", "CV", "US", "MX", "DO", "CO"]);
+export const SCAN_COUNTRIES = new Set(["FR", "ES", "MA", "MU", "CH", "BR", "PT"]);
 /** The scan's ceiling: 20 % of the 10,000 free daily calls stay for on-demand searches (Ben, 24 Dec). */
 export const SCAN_DAILY_CALLS_MAX = 8_000;
 /**
