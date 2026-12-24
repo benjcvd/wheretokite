@@ -93,10 +93,11 @@ Limits and errors. Errors use Open-Meteo's shape, `{"error":true,"reason":"..."}
 
 ### Scheduled scan (WHE-303)
 
-Every catalogue spot of France, Spain, Morocco, Mauritius, Switzerland, Brazil and Portugal (359
-spots, 56 two-degree tiles) is fetched every 3 h, the whole week each time, by a cron and stored in KV (binding `SCAN`, one value per tile). The forecast
+Every catalogue spot of France, Spain, Morocco, Mauritius, Switzerland, Brazil, Portugal, Italy, Egypt,
+South Africa, Cape Verde, the United States, Mexico, the Dominican Republic and Colombia (452
+spots) is fetched every 3 h, the whole week each time, by a cron and stored in KV (binding `SCAN`, one value per tile). The forecast
 route reads it before the caches: a search whose request matches what the app sends for today
-to +6 (Paris date) is answered from the scan, `X-Scan-Hits: n/N`. Everything else (other
+to +6 (Paris date; the local day in the Americas and Mauritius) is answered from the scan, `X-Scan-Hits: n/N`. Everything else (other
 countries, user spots, other dates, the archive, waves unless `SCAN_WAVES=1`) goes on demand as
 before. A scanned answer is served for 4 h at most.
 
@@ -110,7 +111,7 @@ before. A scanned answer is served for 4 h at most.
 - **ECMWF + GFS request without `daily`**: the app reads sunrise / sunset from the Météo-France
   request, so the scan drops them there (12 variables, 1.2 calls a location instead of 1.6).
 - **Cost, measured on 24 Dec 2026** ([probe](scripts/scan_probe.py), [numbers](../docs/review/whe303/README.md)):
-  about 5,970 Open-Meteo calls a day. Ceiling: 8,000, so 20 % of the free quota stays for
+  about 7,580 Open-Meteo calls a day. Ceiling: 8,000, so 20 % of the free quota stays for
   on-demand searches (a test checks it against the catalogue).
 - Setup and switching off: see the comments at the end of `wrangler.toml`.
 

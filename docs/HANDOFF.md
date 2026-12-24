@@ -4,8 +4,8 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
 ## Lead, 24 Dec, later (resume here)
-- Ben chose a new forecast scan list: keep France, Spain and Morocco, then Mauritius, Switzerland, Brazil and Portugal in that order, stopping at 80 % of Open-Meteo's 10,000 free daily calls. All fit at about 5,970 a day (measured). Greece, Italy and Great Britain go on demand. The code is on main, **not deployed**: it waits for his OK. A server test holds the 8,000 ceiling.
-- The live Worker is 2fd9a94c (22 Dec), the same server code as main before this change, so the deploy changes only the list.
+- Ben chose a new forecast scan list: keep France, Spain and Morocco, then Mauritius, Switzerland, Brazil and Portugal in that order, stopping at 80 % of Open-Meteo's 10,000 free daily calls. Those fit at 5,970, so he asked for the most relevant others up to 8,000: Italy, Egypt, South Africa, Cape Verde, US, Mexico, Dominican Republic, Colombia (I chose them; 7,576 in all, room for about 24 new spots). Greece and Great Britain go on demand. The scan now uses the local day in the Americas and Mauritius, not the Paris one. The code is on main, **not deployed**: it waits for his OK. A server test holds the 8,000 ceiling.
+- The live Worker is 2fd9a94c (22 Dec), the same server code as main before this change, so the deploy changes only the list and the local-day rule.
 - The scan reads the catalogue from GitHub, so spots that aren't pushed (Yvonand, Portalban, the corrected Le Morne) are neither scanned nor shown until WHE-585 is done.
 - Ben expects traffic from Switzerland and Mauritius soon: their spot cards come first, then the Canaries, Brazil and Portugal.
 

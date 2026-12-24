@@ -139,4 +139,20 @@ every 3 h, without waves:
 | Brazil | 203 | 5,498 |
 | Portugal | 469 | **5,967** |
 
-All four fit: 40 % of the quota stays free. Greece, Italy and Great Britain go back on demand.
+All four fit, so Ben asked for the most relevant others up to 8,000 a day:
+
+| Added | Calls a day | Why |
+|---|---|---|
+| Italy | 1,019 | 59 spots, and within a drive for Swiss and French riders |
+| Egypt | 141 | Europe's winter trip |
+| South Africa | 115 | Cape Town season now |
+| Mexico | 88 | expansion ranking, winter season |
+| Cape Verde | 70 | winter trip from Europe |
+| Colombia | 70 | winter trade-wind season |
+| Dominican Republic | 53 | Cabarete, all year |
+| United States | 53 | largest rider base, only 3 spots so far |
+| **Total, 15 countries** | **7,576** | room for about 24 new spots before 8,000 |
+
+Left out: Australia (+254, would leave room for only 9 new spots), Greece (+608), Great Britain,
+the Netherlands and Germany (over 1,000 each). Cost follows the number of spots (about 17 calls a
+spot a day), not the size of the country.
