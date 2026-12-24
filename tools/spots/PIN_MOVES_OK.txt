@@ -33,3 +33,4 @@ fr-les-hemmes-de-marck  # Apple Maps disagrees
 kh-kep-thmey-kampot  # Apple Maps uncertain
 ma-oualidia  # Apple Maps uncertain, facing 7° vs hint NW
 pt-murtosa-ria-de-aveiro  # Apple Maps uncertain
+br-atins  # WHE-590: school node is on the Preguiças river side; pin goes to the open-sea shore 900 m north, same village kite area. Apple Maps uncertain (dunes/lagoons drawn as land), not checked on satellite
