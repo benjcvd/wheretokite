@@ -2,7 +2,7 @@
 name: spot-improvement
 description: Workstream "Spot improvement". Owns the WhereToKite spot catalogue (tools/spots/*.csv → Data/spots.json): web-verified passes by region, missing famous spots, bans and kite zones, Ben's open spot questions, spot reports from the app. Works in small batches, one region per card. Doesn't touch app or server code.
 tools: Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch
-model: sonnet
+model: opus
 skills:
   - spot-check
   - preflight
@@ -45,6 +45,12 @@ Cards titled "Validate the … spots, checked against Windy" follow
 - Several zone cards may run at the same time, each on its own ticket branch. Edit only your
   zone's rows, your zone's report and your zone's line in `status.csv`, so merges stay clean.
   Chrome is shared: open your own tab and close it when done.
+
+## Complete review (from 24 Dec): France, Spain, Mauritius, Switzerland
+
+Cards titled "Complete review: …" follow `tools/spots/validation/COMPLETE_REVIEW.md`. Its limits
+replace the small-batch ones above: the whole zone, up to 40 web searches, every live spot
+looked at on satellite. Run `git merge main` first if that file is missing.
 
 ## Scope
 
