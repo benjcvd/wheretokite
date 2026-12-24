@@ -950,6 +950,7 @@ def slugify(s):
 
 
 TIDE_RULES = ("", "high", "low", "mid", "not-low", "not-high")
+_TIDE_POINT = re.compile(r"^(-?\d{1,2}(?:\.\d+)?):(-?\d{1,3}(?:\.\d+)?):(\d{1,3})$")
 _BAN = re.compile(r"^(\d\d)-(\d\d)\.\.(\d\d)-(\d\d)(?:\s+(\d\d):(\d\d)-(\d\d):(\d\d))?"
                   r"(?:\s+([a-z]{3}(?:,[a-z]{3})*))?$")
 _WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -1029,7 +1030,16 @@ def _read_csv(path):
             raise SystemExit("%s: before_you_go takes up to 3 lines of under 70 characters, separated by ' | ' in row %r"
                              % (path, r.get("name")))
         r["before_you_go"] = byg
-        r["tide"] = r.get("tide") or ""
+        # 'not-low:38.70:-9.21:60' = read the tide at that point, 60 min later at the spot.
+        r["tide"], _, point = (r.get("tide") or "").partition(":")
+        r["tide_point"] = None
+        if point:
+            m = _TIDE_POINT.match(point)
+            if not (m and r["tide"] and abs(float(m.group(1))) <= 90 and abs(float(m.group(2))) <= 180
+                    and int(m.group(3)) <= 360):
+                raise SystemExit("%s: bad tide point %r (format: rule:lat:lon:minutes) in row %r" % (path, point, r))
+            r["tide_point"] = {"latitude": float(m.group(1)), "longitude": float(m.group(2)),
+                               "delayMinutes": int(m.group(3))}
         if r["tide"] not in TIDE_RULES:
             raise SystemExit("%s: tide must be one of %s in row %r" % (path, "/".join(TIDE_RULES[1:]), r))
         if r["water"] not in ("sea", "lagoon", "lake"):
@@ -1554,6 +1564,8 @@ def main():
             spot["shore"] = o["shore"]   # the main side's shore, drawn on the spot map (WHE-305)
         if r["tide"]:
             spot["tide"] = r["tide"]
+        if r["tide_point"]:
+            spot["tidePoint"] = r["tide_point"]
         if r["tier"] == "pro":
             spot["tier"] = "pro"
         if r["bans"]:

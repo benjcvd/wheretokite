@@ -5,7 +5,8 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 
 ## Product, 24 Dec: tide unknown (WHE-570)
 - A tide spot with no tide data is now Worth a try at best (69) and says "Tide not checked", where it used to skip the tide rule and could show Go 100 at low water. Waiting for Ben's OK on the rule. Not in 1.4 (4).
-- Alcochete never gets tide data (the only one of 88), so it stays capped until its tide is read from another point.
+- Alcochete had no tide data (the only one of 88). WHE-582 reads it off Belém, 60 min later (`tidePoint` in the catalogue), measured on the official 2026 table: see `docs/review/whe-582/alcochete-tide.md`. It needs both a new build and a rebuilt `Data/spots.json`; no Worker deploy. Older apps ignore the field and stay capped.
+- Found on the way: the tide model runs about 30 min early at every open-coast Portuguese port. Not corrected. If it is one day, take the same minutes off Alcochete's 60.
 
 ## Lead, 23 Dec evening (resume here)
 - WHE-580 (Mauritius hidden from searches) was a false alarm: `access: ferry` plus an `island` outline is the normal, working state for an island country. Only ferry spots with no island are hidden (WHE-573), so Mauritius needs no road anchor. Checked with real searches from five places on Mauritius and one on Rodrigues.
