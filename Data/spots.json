@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:13:34Z",
+  "generatedAt": "2026-12-24T08:32:35Z",
   "region": "europe",
   "attribution": "Spot locations and shoreline geometry © OpenStreetMap contributors (ODbL); spot selection curated by WhereToKite",
   "spots": [
@@ -3450,19 +3450,22 @@
       "waterType": "sea",
       "shore": [[28.11086, -14.25957], [28.11205, -14.25712], [28.11642, -14.25242], [28.11842, -14.25087], [28.12144, -14.24923]],
       "beforeYouGo": [
-        "Lagoon side: rideable only around high tide, check the tide table",
+        "Lagoon side: dry except around full and new moon, near high tide",
         "Trade wind is gusty and cross-offshore"
+      ],
+      "tidalSides": [
+        {
+          "name": "lagoon side",
+          "seaFacingDeg": 309.5,
+          "waterType": "lagoon",
+          "minSeaLevelM": 0.55
+        }
       ],
       "sides": [
         {
           "name": "ocean side",
           "seaFacingDeg": 131.3,
           "waterType": "sea"
-        },
-        {
-          "name": "lagoon side",
-          "seaFacingDeg": 309.5,
-          "waterType": "lagoon"
         }
       ],
       "directionCheck": "agrees",

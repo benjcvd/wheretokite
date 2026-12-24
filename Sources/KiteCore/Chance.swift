@@ -113,9 +113,10 @@ public struct ChanceTuning: Sendable, Equatable {
 
 extension Scorer {
     /// Chance from each model's hourly wind. `hours`: the local hours that may count (searched
-    /// hours that safety didn't close). nil when fewer than two models have the hours.
+    /// hours that safety didn't close). `seaLevels`: sea level by hour, for sides that dry out
+    /// (without it they don't count). nil when fewer than two models have the hours.
     public func kiteChance(models: [String: [ModelWind]], sides: [SpotSide], hours: Set<Int>,
-                           leadDays: Int, policy: GoPolicy = .init()) -> KiteChance? {
+                           seaLevels: [Int: Double] = [:], leadDays: Int, policy: GoPolicy = .init()) -> KiteChance? {
         guard let minWind = kiteRanges.map(\.minKn).min(), let probe = kiteRanges.first?.optimalKn else { return nil }
         let n = max(1, rules.sessionHours)
         var best: [String: Double] = [:]
@@ -127,9 +128,10 @@ extension Scorer {
                 guard run.count == n, run.allSatisfy({ hours.contains($0.hour) }) else { continue }
                 let usable = run.map { w -> Double in
                     // Direction only: is this wind one the rider can ride here (not offshore)?
-                    let h = score(HourlyWind(localTime: "", speedKn: probe, gustKn: probe, directionDeg: w.directionDeg),
-                                  sides: sides)
-                    return (h.directionFactor ?? 0) > 0 ? w.speedKn : 0
+                    var wind = HourlyWind(localTime: "", speedKn: probe, gustKn: probe, directionDeg: w.directionDeg)
+                    wind.seaLevelM = seaLevels[w.hour]
+                    let h = score(wind, sides: sides)
+                    return (h.directionFactor ?? 0) > 0 && !h.flags.contains("tide too low") ? w.speedKn : 0
                 }
                 let mean = usable.reduce(0, +) / Double(n)
                 top = max(top ?? mean, mean)

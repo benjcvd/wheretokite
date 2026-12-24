@@ -423,8 +423,10 @@ public struct Recommender: Sendable {
                 let open = Set(rec.hours.filter { h in
                     !["too late", "thunderstorm risk", "kiting banned", "dark"].contains(h.flags.first ?? "")
                 }.map(\.wind.hour))
+                let levels = Dictionary(rec.hours.compactMap { h in h.wind.seaLevelM.map { (h.wind.hour, $0) } },
+                                        uniquingKeysWith: { a, _ in a })
                 guard let chance = scorer.kiteChance(models: c.modelHours, sides: rec.spot.allSides,
-                                                     hours: open, leadDays: c.leadDays,
+                                                     hours: open, seaLevels: levels, leadDays: c.leadDays,
                                                      policy: goPolicy) else { continue }
                 out[i].chance = chance
                 let cap = switch chance.outlook {

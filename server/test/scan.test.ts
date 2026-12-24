@@ -158,6 +158,14 @@ describe("plan and slices", () => {
     }
   });
 
+  it("asks tides for a side that dries out, even without a spot-wide rule (WHE-579)", () => {
+    const at = { latitude: 28.1156, longitude: -14.2538, country: "ES", waterType: "sea" };
+    const tides = (extra: object) => Object.values(buildPlan({ spots: [{ ...at, ...extra }] }).tiles).flat().map((s) => s.tide);
+    expect(tides({ tidalSides: [{ name: "lagoon side", minSeaLevelM: 0.55 }] })).toEqual([true]);
+    expect(tides({ tidalSides: [] })).toEqual([false]);
+    expect(tides({ tide: "high" })).toEqual([true]);
+  });
+
   it("counts Open-Meteo calls like Open-Meteo: variables x models / 10", () => {
     expect(JOBS.map((j) => [j.id, jobWeight(j)])).toEqual([["mf", 1], ["sea", 1.2], ["tides", 1], ["waves", 1]]);
   });

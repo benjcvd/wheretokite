@@ -324,7 +324,7 @@ public struct OpenMeteoProvider: ForecastProvider {
     private func fetchBatch(_ batch: [Spot], from: String, to: String) async throws -> [(String, [DayForecast])] {
         let responses = try await fetch(batch, from: from, to: to)
         // Tides only where a spot depends on them; a failed tide request just leaves them out.
-        let tideSpots = batch.filter { $0.tide != nil }
+        let tideSpots = batch.filter(\.needsSeaLevel)
         async let tideFetch = tideSpots.isEmpty ? [:]
             : ((try? await fetchSeaLevels(tideSpots, from: from, to: to)) ?? [:])
         // Waves for the flat / wavy choice (WHE-221): a request of their own, so a server that
@@ -695,12 +695,12 @@ public struct CachedForecastProvider: ForecastProvider {
     }
 
     private func file(for spot: Spot, day: String, waves: Bool) -> URL {
-        // Tides are only fetched for spots with a tide rule: keep those entries apart, or a
+        // Tides are only fetched for spots that need them: keep those entries apart, or a
         // spot that just got a rule (user spot edited) would reuse a tideless entry. "v3":
         // AROME + ICON on the beach cell, ECMWF on its sea cell (v3 had ECMWF on land).
         // "v6": each model's own wind kept per hour, for the model check (WHE-285).
         let key = String(format: "v6_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
-            + (spot.tide == nil ? "" : "_tide")
+            + (spot.needsSeaLevel ? "_tide" : "")
             + (waves && OpenMeteoProvider.wantsWaves(spot) ? "_waves" : "")
         return directory.appendingPathComponent(key + ".json")
     }
