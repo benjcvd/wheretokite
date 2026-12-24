@@ -26,6 +26,10 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// Every side the spot can be kited from, when there is more than one (isthmus, sandbar,
     /// sea + lagoon). nil = a single side, `seaFacingDeg`.
     public var sides: [SpotSide]?
+    /// Sides with water only above a sea level (`SpotSide.minSeaLevelM`), e.g. Sotavento's
+    /// lagoon. Kept out of `sides` so app versions that don't know the rule never score them
+    /// (WHE-579).
+    public var tidalSides: [SpotSide]?
     public var orientationSource: String?
     public var distanceToShoreM: Double?
     public var source: String?
@@ -50,6 +54,9 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// When the spot works with the tide: "high" | "low" | "mid" | "not-low" | "not-high".
     /// nil = any tide (or no tide).
     public var tide: String?
+    /// Where to read the tide when the marine model has no water at the spot (an estuary, WHE-582).
+    /// nil = at the spot itself.
+    public var tidePoint: TidePoint?
     /// "ferry" when a boat is needed to get there by car from the mainland; nil = by road.
     public var access: String?
     /// For ferry spots on an island: `SpotCatalog.islands` id. Shown only to someone there.
@@ -98,7 +105,12 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     }
 
     /// The sides to score: `sides` if set, else the single `seaFacingDeg` (if known).
-    public var allSides: [SpotSide] {
+    public var allSides: [SpotSide] { mainSides + (tidalSides ?? []) }
+
+    /// The forecast must carry sea levels: a tide rule, or a side that dries out.
+    public var needsSeaLevel: Bool { tide != nil || !(tidalSides ?? []).isEmpty }
+
+    private var mainSides: [SpotSide] {
         if let sides, !sides.isEmpty { return sides }
         return seaFacingDeg.map {
             var side = SpotSide(name: nil, seaFacingDeg: $0, waterSectorDeg: waterSectorDeg)
@@ -106,6 +118,22 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
             side.overLandWindsDeg = overLandWindsDeg
             return [side]
         } ?? []
+    }
+}
+
+/// A place at sea whose modelled tide stands in for a spot's own, and how much later the same
+/// water reaches the spot. Measured against official tide tables, see
+/// `docs/review/whe-582/alcochete-tide.md`. Must be in the spot's time zone.
+public struct TidePoint: Codable, Hashable, Sendable {
+    public var latitude: Double
+    public var longitude: Double
+    /// Minutes the spot runs behind the model at this point.
+    public var delayMinutes: Int
+
+    public init(latitude: Double, longitude: Double, delayMinutes: Int) {
+        self.latitude = latitude
+        self.longitude = longitude
+        self.delayMinutes = delayMinutes
     }
 }
 
@@ -120,16 +148,21 @@ public struct SpotSide: Codable, Hashable, Sendable {
     /// The spot's measured shape, for a single-sided spot (see `Spot.openSeaWindsDeg`).
     public var openSeaWindsDeg: [Int]?
     public var overLandWindsDeg: [Int]?
+    /// The side has water only when the sea level (`HourlyWind.seaLevelM`) is at least this, m:
+    /// a lagoon that fills on spring tides. An absolute level, unlike `Spot.tide`, which
+    /// compares with the day's own high and low water (WHE-579). nil = always water.
+    public var minSeaLevelM: Double?
 
     /// The 5° step a wind direction falls in, as the shape lists store it.
     public static func shapeStep(_ directionDeg: Double) -> Int {
         (Int((directionDeg / 5).rounded()) * 5 % 360 + 360) % 360
     }
 
-    public init(name: String?, seaFacingDeg: Double, waterSectorDeg: Double? = nil) {
+    public init(name: String?, seaFacingDeg: Double, waterSectorDeg: Double? = nil, minSeaLevelM: Double? = nil) {
         self.name = name
         self.seaFacingDeg = seaFacingDeg
         self.waterSectorDeg = waterSectorDeg
+        self.minSeaLevelM = minSeaLevelM
     }
 }
 
@@ -392,8 +425,8 @@ public struct HourlyWind: Codable, Hashable, Sendable {
     public var gustKn: Double
     /// Direction the wind is coming FROM, compass degrees.
     public var directionDeg: Double
-    /// Sea level incl. tide (m, relative to mean sea level). Only fetched for spots with a
-    /// tide rule.
+    /// Sea level incl. tide (m, relative to mean sea level). Only fetched for spots that
+    /// need it (`Spot.needsSeaLevel`).
     public var seaLevelM: Double?
     /// Significant wave height (m, Open-Meteo Marine). Only fetched for sea spots; nil when
     /// unknown (lakes, lagoons, old caches, failed request).
@@ -587,6 +620,11 @@ public struct DayForecast: Codable, Equatable, Sendable {
         self.hours = hours
         self.utcOffsetSeconds = utcOffsetSeconds
     }
+
+    /// True when any hour has no sea level: a tide rule can't be trusted that day, as the day's
+    /// high and low water may be in the gap (WHE-570). Always true for spots without a tide
+    /// rule (never asked), so only read it for the others.
+    var isMissingTide: Bool { hours.contains { $0.seaLevelM == nil } }
 
     /// Every hour's wind from the rider's model where it has one (`HourlyWind.pinned`).
     public func pinned(to choice: WindModel) -> DayForecast {

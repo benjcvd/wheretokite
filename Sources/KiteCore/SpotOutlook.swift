@@ -64,7 +64,10 @@ extension Recommender {
         hours = Self.applyPreferences(spot, to: hours, request: request, rules: rules)
         var rec = recommend(spot, hours: hours, drive: drive, request: request, driveIsEstimate: driveIsEstimate,
                             weights: weights, utcOffset: f.utcOffsetSeconds)
-        if spot.tide != nil { rec.tideSummary = Self.tideSummary(f.hours, rules: rules) }
+        if spot.tide != nil {
+            rec.tideSummary = Self.tideSummary(f.hours, rules: rules)
+            if f.isMissingTide { rec.capForUncheckedTide(rules) }
+        }
         rec.utcOffsetSeconds = f.utcOffsetSeconds
         rec.stormFrom = Self.stormStart(rec, day: f.hours, searched: request.hours, rules: rules)
         return rec

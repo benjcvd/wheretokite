@@ -1,40 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Europe" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europe"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        }
-      }
-    },
     "No kite spot near this start point yet. Pick another start point to see where to ride." : {
       "localizations" : {
         "de" : {
@@ -12064,6 +12030,114 @@
         }
       }
     },
+    "Tide not checked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gezeiten nicht geprüft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marea sin comprobar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marée non vérifiée"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getij niet gecontroleerd"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maré não verificada"
+          }
+        }
+      }
+    },
+    "The tide couldn't be checked: the grade is held at %lld (was %lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gezeiten konnten nicht geprüft werden: Die Note bleibt bei %1$lld (war %2$lld)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tide couldn't be checked: the grade is held at %1$lld (was %2$lld)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo comprobar la marea: la nota se queda en %1$lld (era %2$lld)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La marée n'a pas pu être vérifiée : la note est plafonnée à %1$lld (au lieu de %2$lld)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het getij kon niet worden gecontroleerd: het cijfer blijft op %1$lld (was %2$lld)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar a maré: a nota fica em %1$lld (era %2$lld)"
+          }
+        }
+      }
+    },
+    "We have no tide times for this day, so this spot can't be a Go. Check a tide table before you drive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Tag haben wir keine Gezeiten, deshalb kann dieser Spot kein Go sein. Schau vor der Fahrt in eine Gezeitentabelle."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tenemos los horarios de marea de este día, así que este spot no puede ser un Go. Consulta una tabla de mareas antes de salir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous n'avons pas les horaires de marée pour ce jour : ce spot ne peut donc pas être un Go. Consulte un horaire des marées avant de prendre la route."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We hebben geen getijden voor deze dag, dus deze spot kan geen Go zijn. Bekijk een getijdentabel voordat je vertrekt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não temos os horários da maré para este dia, então este spot não pode ser um Go. Consulte uma tábua de marés antes de sair."
+          }
+        }
+      }
+    },
     "The weather models couldn't be compared for this spot, so it can't be a Go." : {
       "localizations" : {
         "de" : {
@@ -14326,40 +14400,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onde velejar?"
-          }
-        }
-      }
-    },
-    "WhereToKite covers kite spots in %@. Pick a start point there to see where to ride." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WhereToKite deckt Kitespots in %@ ab. Wähl dort einen Startpunkt, um zu sehen, wo du kiten kannst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WhereToKite cubre los spots de kite de %@. Elige un punto de salida allí para ver dónde navegar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zones couvertes par WhereToKite : %@. Choisis un point de départ dans cette zone pour voir où rider."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WhereToKite dekt kitespots in %@. Kies daar een startpunt om te zien waar je kunt kiten."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O WhereToKite cobre spots de kite em: %@. Escolha um ponto de partida nessa área para ver onde velejar."
           }
         }
       }

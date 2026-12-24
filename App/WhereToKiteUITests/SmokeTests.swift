@@ -281,7 +281,7 @@ final class SmokeTests: XCTestCase {
         snapshot(app, "before-you-go")
     }
 
-    /// WHE-151: a start point in the US (where App Review tests) says what the app covers
+    /// WHE-151: a start point in the US (where App Review tests) says there is no spot nearby
     /// instead of "allow a longer drive".
     @MainActor
     func testOutsideCoverageExplains() throws {
@@ -295,11 +295,10 @@ final class SmokeTests: XCTestCase {
         if allow.waitForExistence(timeout: 4) { allow.tap() }
         let noSpot = app.descendants(matching: .any)["noSpot"]
         XCTAssertTrue(noSpot.waitForExistence(timeout: 30), "no empty-state card")
-        // WHE-255: the covered areas now come from the catalogue ("Europe, Australia, Morocco, …").
         XCTAssertTrue(noSpot.label.contains("Outside the area we cover"), noSpot.label)
-        XCTAssertTrue(noSpot.label.contains("Europe") && noSpot.label.contains("Morocco"), noSpot.label)
-        // WHE-315: the US is only partly covered, so the message says where.
-        XCTAssertTrue(noSpot.label.contains("Outer Banks"), noSpot.label)
+        // WHE-581: one short line, not the list of covered countries (worldwide by now).
+        XCTAssertTrue(noSpot.label.contains("No kite spot near this start point yet"), noSpot.label)
+        XCTAssertFalse(noSpot.label.contains("Europe"), noSpot.label)
         snapshot(app, "outside-coverage")
     }
 

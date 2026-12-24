@@ -24,43 +24,6 @@ final class CoverageTests: XCTestCase {
         XCTAssertTrue(result.recommendations.isEmpty)
         XCTAssertTrue(result.outsideCoverage)
         XCTAssertGreaterThan(result.nearestSpotKm ?? 0, 9000)
-        XCTAssertEqual(result.coverage, [.europe])
-    }
-
-    /// WHE-255: the message lists what the catalogue covers, so a new country shows up in it
-    /// with the catalogue, not with an app release. Europe first, then countries by size.
-    func testCoverageAreasFollowTheCatalogue() {
-        func s(_ id: String, _ country: String?) -> Spot {
-            var spot = Spot(id: id, name: id, latitude: 0, longitude: 0, seaFacingDeg: 0)
-            spot.country = country
-            return spot
-        }
-        XCTAssertEqual(CoverageArea.areas(of: [s("a", "FR"), s("b", "ES"), s("c", "MA"), s("d", "tr")]),
-                       [.europe, .country("MA")])
-        XCTAssertEqual(CoverageArea.areas(of: [s("a", "FR"), s("b", "MA"), s("c", "US"), s("d", "US"), s("e", nil)]),
-                       [.europe, .country("US"), .country("MA")])
-        XCTAssertEqual(CoverageArea.areas(of: [s("a", "BR")]), [.country("BR")])
-        XCTAssertEqual(CoverageArea.areas(of: []), [])
-    }
-
-    /// WHE-315: outside Europe a country is named with its regions when there are few, so a
-    /// Californian isn't told "United States" is covered when only the Outer Banks are.
-    func testCoverageNamesTheRegionsOfAPartlyCoveredCountry() {
-        func s(_ country: String, _ region: String?) -> Spot {
-            var spot = Spot(id: UUID().uuidString, name: "x", latitude: 0, longitude: 0, seaFacingDeg: 0)
-            spot.country = country
-            spot.region = region
-            return spot
-        }
-        let au = ["Queensland", "Queensland", "Perth", "Melbourne", "Sydney"].map { s("AU", $0) }
-        let areas = CoverageArea.areas(of: [s("FR", "Bretagne"), s("FR", "Var")] + au
-            + [s("US", "Outer Banks NC"), s("US", "Outer Banks NC"), s("EG", "Red Sea"), s("EG", "Red Sea"),
-               s("EG", "Sinai"), s("MX", "Yucatán"), s("MX", nil)])
-        XCTAssertEqual(areas, [.europe,
-                               .country("AU"),                                  // 4 regions: name the country
-                               .country("EG", regions: ["Red Sea", "Sinai"]),   // most spots first
-                               .country("MX"),                                  // a spot without a region
-                               .country("US", regions: ["Outer Banks NC"])])
     }
 
     /// A rider on the Outer Banks with US spots in the catalogue gets results, not the coverage message.

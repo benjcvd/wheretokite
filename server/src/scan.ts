@@ -73,7 +73,7 @@ export interface PlanSpot {
   lon: number;
   /** Wants wave height (sea, not lake or lagoon). */
   sea: boolean;
-  /** Has a tide rule: wants sea level. */
+  /** Has a tide rule or a side that dries out: wants sea level. */
   tide: boolean;
 }
 
@@ -176,6 +176,8 @@ interface CatalogSpot {
   tier?: unknown;
   waterType?: unknown;
   tide?: unknown;
+  /** Sides that dry out below a sea level (WHE-579). */
+  tidalSides?: unknown;
 }
 
 export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<string> = SCAN_COUNTRIES, slowCountries: Set<string> = SLOW_COUNTRIES): Plan {
@@ -189,7 +191,7 @@ export function buildPlan(catalog: { spots?: CatalogSpot[] }, countries: Set<str
       lat: s.latitude,
       lon: s.longitude,
       sea: s.waterType !== "lake" && s.waterType !== "lagoon",
-      tide: s.tide !== undefined && s.tide !== null,
+      tide: (s.tide !== undefined && s.tide !== null) || (Array.isArray(s.tidalSides) && s.tidalSides.length > 0),
     };
     const id = `${spot.lat.toFixed(4)},${spot.lon.toFixed(4)}`;
     if (seen.has(id)) continue;

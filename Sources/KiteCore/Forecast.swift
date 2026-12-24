@@ -323,10 +323,11 @@ public struct OpenMeteoProvider: ForecastProvider {
 
     private func fetchBatch(_ batch: [Spot], from: String, to: String) async throws -> [(String, [DayForecast])] {
         let responses = try await fetch(batch, from: from, to: to)
-        // Tides only where a spot depends on them; a failed tide request just leaves them out.
-        let tideSpots = batch.filter { $0.tide != nil }
-        async let tideFetch = tideSpots.isEmpty ? [:]
-            : ((try? await fetchSeaLevels(tideSpots, from: from, to: to)) ?? [:])
+        // Tides only where a spot depends on them; a failed tide request leaves them out, and the
+        // grade is capped (`DayForecast.isMissingTide`).
+        let tideSpots = batch.filter(\.needsSeaLevel)
+        async let tideFetch: [String: [String: Double]] = tideSpots.isEmpty ? [:]
+            : await fetchTides(tideSpots, from: from, to: to)
         // Waves for the flat / wavy choice (WHE-221): a request of their own, so a server that
         // doesn't know `wave_height` yet can't cost the tides.
         let waveSpots = fetchWaves ? batch.filter(Self.wantsWaves) : []
@@ -425,6 +426,63 @@ public struct OpenMeteoProvider: ForecastProvider {
             }
         }
         var hourly: Hourly
+    }
+
+    /// Sea levels of every spot, at the spot or at its `tidePoint`. Two requests, so the usual one
+    /// stays exactly what the server's scan has stored, and one failing doesn't cost the other.
+    func fetchTides(_ spots: [Spot], from: String, to: String) async -> [String: [String: Double]] {
+        let own = spots.filter { $0.tidePoint == nil }
+        let remote = spots.filter { $0.tidePoint != nil }
+        async let ownFetch = own.isEmpty ? [:] : ((try? await fetchSeaLevels(own, from: from, to: to)) ?? [:])
+        async let remoteFetch = remote.isEmpty ? [:] : ((try? await fetchDelayedSeaLevels(remote, from: from, to: to)) ?? [:])
+        let (a, b) = await (ownFetch, remoteFetch)
+        return a.merging(b) { x, _ in x }
+    }
+
+    /// Sea levels at each spot's `tidePoint`, moved later by its delay. Starts a day early: the
+    /// first hours of `from` come from the evening before.
+    private func fetchDelayedSeaLevels(_ spots: [Spot], from: String, to: String) async throws -> [String: [String: Double]] {
+        let moved = spots.map { spot in
+            var s = spot
+            s.latitude = spot.tidePoint?.latitude ?? spot.latitude
+            s.longitude = spot.tidePoint?.longitude ?? spot.longitude
+            return s
+        }
+        let levels = try await fetchSeaLevels(moved, from: Self.dayBefore(from) ?? from, to: to)
+        let delays = Dictionary(spots.map { ($0.id, $0.tidePoint?.delayMinutes ?? 0) }, uniquingKeysWith: { a, _ in a })
+        return Dictionary(uniqueKeysWithValues: levels.map { ($0.key, Self.delayed($0.value, minutes: delays[$0.key] ?? 0)) })
+    }
+
+    /// Hourly levels (local time -> metres) as they are `minutes` later, linear between hours.
+    /// An hour whose source hours are missing is left out.
+    static func delayed(_ levels: [String: Double], minutes: Int) -> [String: Double] {
+        guard minutes != 0 else { return levels }
+        var byMinute: [Int: Double] = [:]
+        for (time, v) in levels { if let m = absoluteMinute(time) { byMinute[m] = v } }
+        var out: [String: Double] = [:]
+        for time in levels.keys {
+            guard let m = absoluteMinute(time) else { continue }
+            let source = m - minutes
+            let part = ((source % 60) + 60) % 60
+            guard let a = byMinute[source - part] else { continue }
+            if part == 0 { out[time] = a; continue }
+            guard let b = byMinute[source - part + 60] else { continue }
+            out[time] = a + (b - a) * Double(part) / 60
+        }
+        return out
+    }
+
+    /// Minutes since 1970 of a local time, as if it were UTC: only for differences.
+    private static func absoluteMinute(_ localTime: String) -> Int? {
+        guard let day = daysBetween("1970-01-01", String(localTime.prefix(10))),
+              let minute = minuteOfDay(localTime) else { return nil }
+        return day * 1440 + minute
+    }
+
+    static func dayBefore(_ day: String) -> String? {
+        daysBetween("1970-01-01", day).map {
+            localDate(Date(timeIntervalSince1970: Double($0 - 1) * 86400), offsetSeconds: 0)
+        }
     }
 
     /// Hourly sea level incl. tide (Open-Meteo Marine, ~8 km grid: good for the timing of high
@@ -676,6 +734,8 @@ public struct CachedForecastProvider: ForecastProvider {
     /// missing spots, marked `staleSince` so the app can say "forecast from 3 h ago" (WHE-147).
     /// 3 h: older than that the forecast isn't reliable and the search fails instead (Ben).
     public var offlineMaxAge: TimeInterval = 3 * 3600
+    /// A tide spot whose tide failed to load is asked again after this, not after `ttl` (WHE-570).
+    public var missingTideTTL: TimeInterval = 10 * 60
 
     public init(upstream: ForecastProvider, directory: URL = CachedForecastProvider.defaultDirectory,
                 ttl: TimeInterval = 2 * 3600) {
@@ -695,26 +755,31 @@ public struct CachedForecastProvider: ForecastProvider {
     }
 
     private func file(for spot: Spot, day: String, waves: Bool) -> URL {
-        // Tides are only fetched for spots with a tide rule: keep those entries apart, or a
+        // Tides are only fetched for spots that need them: keep those entries apart, or a
         // spot that just got a rule (user spot edited) would reuse a tideless entry. "v3":
         // AROME + ICON on the beach cell, ECMWF on its sea cell (v3 had ECMWF on land).
         // "v6": each model's own wind kept per hour, for the model check (WHE-285).
         let key = String(format: "v6_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
-            + (spot.tide == nil ? "" : "_tide")
+            + (spot.needsSeaLevel ? "_tide" : "")
+            + (spot.tidePoint.map { String(format: "_%.4f_%.4f_%d", $0.latitude, $0.longitude, $0.delayMinutes) } ?? "")
             + (waves && OpenMeteoProvider.wantsWaves(spot) ? "_waves" : "")
         return directory.appendingPathComponent(key + ".json")
     }
 
     /// An entry fetched with waves also serves a search without them, not the other way round.
     private func cached(_ spot: Spot, day: String, waves: Bool) -> DayForecast? {
-        if !waves, let f = cached(file(for: spot, day: day, waves: false)) { return f }
-        return cached(file(for: spot, day: day, waves: true))
+        func fresh(_ file: URL) -> DayForecast? {
+            guard let f = cached(file) else { return nil }
+            return spot.tide != nil && f.isMissingTide ? cached(file, freshFor: missingTideTTL) : f
+        }
+        if !waves, let f = fresh(file(for: spot, day: day, waves: false)) { return f }
+        return fresh(file(for: spot, day: day, waves: true))
     }
 
-    private func cached(_ file: URL, maxAge: TimeInterval? = nil) -> DayForecast? {
+    private func cached(_ file: URL, maxAge: TimeInterval? = nil, freshFor: TimeInterval? = nil) -> DayForecast? {
         guard let data = try? Data(contentsOf: file),
               let entry = try? JSONDecoder().decode(Entry.self, from: data),
-              (0..<(maxAge ?? ttl)).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
+              (0..<(maxAge ?? min(ttl, freshFor ?? ttl))).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
               entry.forecast.hours.allSatisfy(\.isPlausible) else { return nil }
         var forecast = entry.forecast
         forecast.staleSince = maxAge == nil ? nil : entry.fetchedAt
