@@ -79,6 +79,24 @@ struct SpotDetailView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("sideOffshoreAlertDetail")
                 }
+                if let tide = rec.tideUncheckedLabel {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(tide).font(.subheadline.weight(.bold))
+                            Text("Rides \(Self.tideRuleLabel(rec.spot.tide))").font(.footnote)
+                            Text("We have no tide times for this day, so this spot can't be a Go. Check a tide table before you drive.")
+                                .font(.footnote)
+                        }
+                    } icon: {
+                        Image(systemName: "water.waves").font(.title3)
+                    }
+                    .foregroundStyle(.orange)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("tideUncheckedDetail")
+                }
                 if let doubt = rec.modelDoubt, let chance = rec.chance {
                     modelDoubtNote(doubt, chance: chance)
                 }
@@ -915,6 +933,11 @@ struct ScoreInfoSheet: View {
                         if let tide = mean(\.tideFactor) {
                             FactorRow(title: String(localized: "Tide"), value: tide, weight: nil,
                                       detail: String(localized: "Rides \(SpotDetailView.tideRuleLabel(rec.spot.tide))"))
+                        }
+                        if let before = rec.scoreBeforeTide, before > 0 {
+                            FactorRow(title: String(localized: "Tide"),
+                                      value: Double(ScoringRules().uncheckedTideMaxScore) / Double(before), weight: nil,
+                                      detail: String(localized: "The tide couldn't be checked: the grade is held at \(ScoringRules().uncheckedTideMaxScore) (was \(before))"))
                         }
                         if let water = mean(\.waterFactor) {
                             FactorRow(title: String(localized: "Water"), value: water, weight: nil, detail: waterDetail)

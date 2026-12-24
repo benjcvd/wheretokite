@@ -228,10 +228,12 @@ for (i, r) in shown.enumerated() {
     let models = r.chance.map { c in
         " · \(c.summary)" + (r.scoreBeforeChance.map { " (grade \($0) → \(r.finalScore))" } ?? "")
     } ?? ""
+    let tide = !r.tideUnchecked ? "" : " · tide not checked"
+        + (r.scoreBeforeTide.map { " (grade \($0) → \(ScoringRules().uncheckedTideMaxScore))" } ?? "")
     print(String(format: "%2d. %3d %@ %@  %@", i + 1, r.finalScore,
                  r.kiteVerdict.rawValue.padding(toLength: 11, withPad: " ", startingAt: 0),
                  name.padding(toLength: 32, withPad: " ", startingAt: 0),
-                 r.reason + (r.stormFrom.map { String(format: " · ⚡ storm from %02d:00", $0) } ?? "") + models))
+                 r.reason + tide + (r.stormFrom.map { String(format: " · ⚡ storm from %02d:00", $0) } ?? "") + models))
 }
 
 let hourlyCount = Int(args["hourly"] ?? "0") ?? 0

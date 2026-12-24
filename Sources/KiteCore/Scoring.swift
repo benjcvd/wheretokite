@@ -49,6 +49,9 @@ public struct ScoringRules: Sendable {
     public var uncertainWindMaxScore = 69
     public var unlikelyWindMaxScore = 39
 
+    /// Highest grade of a tide spot when the tide is unknown: at best "Worth a try" (WHE-570).
+    public var uncheckedTideMaxScore = 69
+
     /// Lowest final grade of each verdict (Ben, 2 Nov); "No go" below `longShot`.
     public var verdictFromGrade = (go: 70, worthATry: 50, longShot: 20)
 

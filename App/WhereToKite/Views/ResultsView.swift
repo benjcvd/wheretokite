@@ -304,6 +304,15 @@ struct VerdictCard: View {
                     .accessibilityIdentifier("sideOffshoreAlert")
             }
 
+            if let tide = rec.tideUncheckedLabel {
+                Label(tide, systemImage: "water.waves")
+                    .font(.subheadline.weight(.bold))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.black.opacity(0.25), in: Capsule())
+                    .accessibilityIdentifier("tideUncheckedAlert")
+            }
+
             if !rec.warnings.isEmpty {
                 Label(rec.warnings.map(Vocab.term).joined(separator: ", "), systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.semibold))
@@ -501,6 +510,12 @@ struct SpotCard: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.orange)
                         .accessibilityIdentifier("sideOffshoreAlert")
+                }
+                if let tide = rec.tideUncheckedLabel {
+                    Label(tide, systemImage: "water.waves")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .accessibilityIdentifier("tideUncheckedAlert")
                 }
                 if !rec.warnings.isEmpty {
                     Label(rec.warnings.map(Vocab.term).joined(separator: ", "), systemImage: "exclamationmark.triangle")
@@ -705,6 +720,12 @@ extension SpotRecommendation {
     var sideOffshoreLabel: String? {
         hasSideOffshore ? String(localized: "Side-offshore: stay upwind",
                                  comment: "Warning: the wind blows slightly from the land and drifts you out") : nil
+    }
+
+    /// A tide spot that scores without its tide known: the grade is held at Worth a try (WHE-570).
+    var tideUncheckedLabel: String? {
+        tideUnchecked && finalScore > 0
+            ? String(localized: "Tide not checked", comment: "Warning: this spot depends on the tide and the tide data is missing") : nil
     }
 
     /// "Storm from 4 pm" (spot time, the phone's hour format) when a thunderstorm is forecast

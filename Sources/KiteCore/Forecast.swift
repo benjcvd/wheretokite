@@ -323,7 +323,8 @@ public struct OpenMeteoProvider: ForecastProvider {
 
     private func fetchBatch(_ batch: [Spot], from: String, to: String) async throws -> [(String, [DayForecast])] {
         let responses = try await fetch(batch, from: from, to: to)
-        // Tides only where a spot depends on them; a failed tide request just leaves them out.
+        // Tides only where a spot depends on them; a failed tide request leaves them out, and the
+        // grade is capped (`DayForecast.isMissingTide`).
         let tideSpots = batch.filter { $0.tide != nil }
         async let tideFetch = tideSpots.isEmpty ? [:]
             : ((try? await fetchSeaLevels(tideSpots, from: from, to: to)) ?? [:])
@@ -676,6 +677,8 @@ public struct CachedForecastProvider: ForecastProvider {
     /// missing spots, marked `staleSince` so the app can say "forecast from 3 h ago" (WHE-147).
     /// 3 h: older than that the forecast isn't reliable and the search fails instead (Ben).
     public var offlineMaxAge: TimeInterval = 3 * 3600
+    /// A tide spot whose tide failed to load is asked again after this, not after `ttl` (WHE-570).
+    public var missingTideTTL: TimeInterval = 10 * 60
 
     public init(upstream: ForecastProvider, directory: URL = CachedForecastProvider.defaultDirectory,
                 ttl: TimeInterval = 2 * 3600) {
@@ -707,14 +710,18 @@ public struct CachedForecastProvider: ForecastProvider {
 
     /// An entry fetched with waves also serves a search without them, not the other way round.
     private func cached(_ spot: Spot, day: String, waves: Bool) -> DayForecast? {
-        if !waves, let f = cached(file(for: spot, day: day, waves: false)) { return f }
-        return cached(file(for: spot, day: day, waves: true))
+        func fresh(_ file: URL) -> DayForecast? {
+            guard let f = cached(file) else { return nil }
+            return spot.tide != nil && f.isMissingTide ? cached(file, freshFor: missingTideTTL) : f
+        }
+        if !waves, let f = fresh(file(for: spot, day: day, waves: false)) { return f }
+        return fresh(file(for: spot, day: day, waves: true))
     }
 
-    private func cached(_ file: URL, maxAge: TimeInterval? = nil) -> DayForecast? {
+    private func cached(_ file: URL, maxAge: TimeInterval? = nil, freshFor: TimeInterval? = nil) -> DayForecast? {
         guard let data = try? Data(contentsOf: file),
               let entry = try? JSONDecoder().decode(Entry.self, from: data),
-              (0..<(maxAge ?? ttl)).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
+              (0..<(maxAge ?? min(ttl, freshFor ?? ttl))).contains(Date().timeIntervalSince(entry.fetchedAt)),   // no future-dated entries
               entry.forecast.hours.allSatisfy(\.isPlausible) else { return nil }
         var forecast = entry.forecast
         forecast.staleSince = maxAge == nil ? nil : entry.fetchedAt
