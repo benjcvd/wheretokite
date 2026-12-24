@@ -34,3 +34,18 @@ Not run in the app (no simulator session here). By catalogue: Geneva and Lausann
 
 ## Build
 `build_spots.py --curated tools/spots/CH.csv`: exit 0, no PROBLEMS, Apple Maps agrees 4, Silvaplana snapped to the SSE shore (expected).
+
+## Third pass (WHE-587, 2026-12-24)
+Live spots 4 → 5 (Pro 2 → 3). Swiss government sites (kapo.tg.ch, sg.ch) did not load from curl or Chrome this session; Ben said to carry on and lean on Windy, so some rules come from search summaries and are marked.
+
+| Spot | Verdict | Sources |
+|---|---|---|
+| Zugersee – Brüggli | **added, Pro** | Zug ordinance 753.5 and the [Schwyz navigation page](https://www.sz.ch/verwaltung/baudepartement/verkehrsamt/schifffahrt/wassersport.html/8756-8758-8802-9276-9293-12546-12560) (read in Chrome): the only start and landing place on Lake Zug is the Brüggli bathing area; 150 m rule from piers, baths, harbour entrances. Windy shows a kite marker at Zug. Pin `osm:w179045687` (Brüggli beach resort). No school or club found, hours and season unverified in the current text. Apple Maps agrees |
+| Romanshorn | not added | Only the 2020 Thurgau notice found, no 2026 version. Stays out |
+| Walensee (Walenstadt) | not added | St. Gallen says kiting allowed outside closed zones (search summary, page not read). [Kite Jungle](https://kitejungle.com/kite-places/switzerland/walenstadt-walensee): empty guide, average wind 2–3 kt, no school; no Windy marker on the lake. Unclear harbour rule |
+| Lake Geneva | not added | Geneva navigation page (updated 30 Mar 2026): kites banned downstream of the Vengeron line. No Vaud commune corridor found |
+| Zürichsee | not added | Zurich canton allows kiting outside closed zones, but the Windy markers (Zurich city, Rapperswil) sit in the banned lower lake or the banned St. Gallen/Obersee parts ([Schwyz page](https://www.sz.ch/verwaltung/baudepartement/verkehrsamt/schifffahrt/wassersport.html/8756-8758-8802-9276-9293-12546-12560)); no launch named. Open for a later pass |
+
+**Windy (visitor):** the kite layer only partly loaded; markers seen at Zurich, Zug, Rapperswil. Nothing on Walensee. **Satellite:** not done.
+
+**Reach by catalogue (not run in the app):** Zurich now reaches Zug (about 30 min), Isleten (1 h, closed in summer), Silvaplana (about 2.5 h); Lausanne and Geneva reach Yvonand and Portalban (1–1.5 h); Bern reaches both within 1 h; Basel only Zug and Isleten (1.5 h) among Swiss spots. Gaps: Geneva and Lausanne have no legal lake spot on Léman (Annecy and Bourget belong to the French cards); Zurich has no Zürichsee or Bodensee spot; Basel has nothing close (Germany/France cards).
