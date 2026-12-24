@@ -70,6 +70,39 @@ Ketchup, Güímar, La Santa, La Garita, Maspalomas and El Cotillo re-checked wit
 - Maspalomas (Faro / Punta): same guide says police have stopped kiters there, only windsurf is clearly allowed; no ordinance found. Worst case applies: stays out.
 - El Cotillo: unchanged (WHE-92: no safe pin).
 
+## Third pass (WHE-589, 24 Dec)
+
+Done: rules read from official texts where they exist, final yes/no on the six left-out names, Windy on the three western islands, archived pair rechecked.
+**Not done, said plainly:** a satellite look at every pin. OpenStreetMap's satellite layer would not load in Chrome; pins were checked against OSM elements and the Apple Maps direction check (`agrees` on all 13 live spots), and the Pozo Izquierdo area was looked at on the OSM map. A satellite pass of the live pins is still open.
+
+### Official rules found
+| Where | What the text says | Source | Effect |
+|---|---|---|---|
+| Pozo Izquierdo | Bay (campo de regatas): windsurf only in 10 kt or more. **Salinas zone: windsurf and kitesurf allowed**, kiters to leeward of windsurfers. Bahía de Formas: kite allowed if clear of learners | Santa Lucía de Tirajana beach ordinance (PDF on santaluciagc.com, art. 5); Turismo de Canarias lists Salinas de Pozo as a kite spot (high difficulty, lava floor) | Confirms the old "bay closed to kiters" hearsay for the bay only. Pin stays on the bay beach (no OSM beach on the Salinas coast, only capes); note and "Before you go" now say launch at Salinas. Not `banned` (a windsurf priority rule, not a ban) |
+| Costa Teguise | Teguise beach ordinance (approved Dec 2012): nautical corridors at Las Cucharas and Los Charcos; kitesurf "not allowed" at Los Charcos | La Voz de Lanzarote, 17 Dec 2012 (press summary, BOP text not found) | Not `banned` (not an official text we could read). Los Charcos stays out; Before-you-go lines added |
+| Famara | Whole beach open to bathers; delimited areas for surf schools and kite; fines up to 3,000 EUR | same article | Before-you-go line added |
+| El Médano | Cabildo buoy plan: kite zone 4 next to Montaña Roja; MITECO 2022-25 services project says kite and windsurf are practised at Montaña Roja | Diario de Avisos 2016 and 2018; miteco.gob.es PDF | Note updated; pin unchanged |
+| Flag Beach | Inside the Corralejo natural park (Plan Rector, BOC 2006/235); kite provisions not in the text excerpts; about 3 km kite area per schools | BOC; yumping school listing | Nothing encoded |
+| Sotavento | Left alone (tide rule settled in WHE-579) | | |
+
+### Final yes/no on the six names
+| Name | Verdict | Why |
+|---|---|---|
+| El Cotillo | **Yes, added (Pro)**: La Concha / Los Lagos, OSM w180137658 | kitejungle, kite-and-windsurfing-guide, fuerteventuraplayas (flat lagoon at high and mid tide, rocks); IKO schools FuerteActive and Line Up teach there; Windy 5 stars |
+| Maspalomas | **No** | Faro: "not really allowed" and only W-SW wind (unplug, kite-and-windsurfing-guide); Punta works in trade wind but it is a protected dune reserve, no kite-zone text found; schools exist but no official rule. Worst case applies |
+| Güímar | **No** | Fallback for northerly wind only, no school there (schools are in El Médano) |
+| La Santa | **No** | Club La Santa lagoon is windsurf, wing and SUP; kite schools are in Famara |
+| La Garita | **No** | no local source |
+| Ketchup | **No** | narrow rocky beach, one guide, no school |
+
+### Windy, western islands (visitor, 24 Dec)
+Kite/WS layer on, La Palma, La Gomera and El Hierro viewed at zoom 10-11: **no kite markers**. Nothing to add. (Markers do show on Fuerteventura and Lanzarote at zoom 9.)
+
+### Archived pair
+Playa del Hombre and Playa del Águila stay archived (WHE-213). Hombre: one guide, no safe downwind exit (Kiteforum itself). Águila: one guide, 1.2 km from Bahía Feliz, same stretch.
+
+Counts: 12 live before (6 free, 6 Pro) plus 2 archived; now 13 live (6 free, 7 Pro) plus 2 archived. El Cotillo is the only addition.
+
 ## Sources
 unplug-kitesurf.com (Arinaga, Costa Calma, Los Charcos), kitejungle.com (Flag Beach, Pozo/Salinas, El Cotillo), se.kiteforum.com spot pages,
 kite-and-windsurfing-guide.com (Majanicho, Playa Honda, Ketchup), thekitespot.com, wannakitesurf.com, surf-magazin.de (Pozo, Vargas), lanzaroteguidebook.com,
