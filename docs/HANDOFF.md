@@ -6,7 +6,7 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 ## Lead, 24 Dec evening: pushed (resume here)
 - **Pushed with Ben's OK (WHE-585):** main is at cd5b718, with Product and Spot improvement merged and the 947-spot list built on the Mac. This replaces every "nothing is pushed" line below. The CI catalogue build it triggered may hit its 2 h limit again; that's harmless, the list is already in the commit.
 - **1.4 (4) is submitted to Apple** (Ben, 24 Dec). It doesn't have the tide work (WHE-570, 579, 582) or the short no-spot line (WHE-581): those go in the next version. On 1.4 (4), Sotavento gets only its ocean side from the pushed list, because old apps ignore `tidalSides`.
-- **Scan deploy (WHE-586) still waits for Ben's yes.** He asked for the 15 countries and got the list; Italy is my choice.
+- **Scan list (WHE-586): deployed 24 Dec 18:31**, version b9365133 (before: 2fd9a94c). Ben chose to stop at Portugal: FR, ES, MA, MU, CH, BR, PT, no Italy, to keep calls free in case another country takes off. I kept France: his reply didn't name it, but he said to stop after Portugal in a list that starts with it. First scan with the new list: 19:00 to 20:00 UTC; check `scan_slice` logs, the call total and `X-Scan-Hits` on a Mauritius search after it. The commit isn't pushed. The scan notes further down about 15 countries are superseded.
 - **Not merged:** atlas/forecast-accuracy (changes gusts on days 0-3 in Forecast.swift) and atlas/france-atlantic-spots (Les Hemmes de Marck pin, WHE-543). They weren't in what Ben approved.
 - Ben's PNG copies of the store screenshots are in `git stash` ("Ben's PNG copies..."); Product's set took their place.
 
