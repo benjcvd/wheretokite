@@ -41,10 +41,10 @@ ES,Illes Balears,Menorca – Cala Tirant,sea,osm:r1591017,N,Waves with the tramu
 # Canarias
 ES,Canarias,Fuerteventura – Flag Beach (Corralejo),sea,osm:w684867252,E,,,,,
 ES,Canarias,Fuerteventura – Sotavento,sea,q:Risco del Paso,"SE:ocean side|NW:lagoon side:lagoon","Two-sided bar: ocean side (SE) and the tidal lagoon behind the sand bar (NW), where schools teach and the World Cup is held. The lagoon fills only around high tide (kite-and-windsurfing-guide.com, sportif.travel); no spot-wide tide rule because the ocean side works at any tide. Cross-offshore trade wind, gusty in summer. Beginner friendly.",,,,,"Lagoon side: rideable only around high tide, check the tide table | Trade wind is gusty and cross-offshore"
-ES,Canarias,Lanzarote – Famara,sea,q:Playa de Famara,NW,"Waves, trade wind; currents.",,,,
-ES,Canarias,Lanzarote – Costa Teguise,sea,osm:w96680017,E,"Las Cucharas bay: calmer inside, chop and swell outside; schools. Gusty close to shore when the wind is too northerly. Los Charcos, 500 m upwind, is the expert-only shallow wave spot.",,,,
-ES,Canarias,Gran Canaria – Pozo Izquierdo,sea,q:Pozo Izquierdo,E,"Very strong trade wind, lava-rock entry (worse at low tide), waves with swell: experts only. Riders launch from the Salinas side, south of the bay; the bay beach itself is reported closed to kiters (no official text found), so ask locally.",,,,
-ES,Canarias,Tenerife – El Médano,sea,osm:w28492650,SE,Trade wind May–Oct; shallow water at the north end.,,,,
+ES,Canarias,Lanzarote – Famara,sea,q:Playa de Famara,NW,"Waves, trade wind; currents. Teguise beach ordinance (La Voz de Lanzarote, 17 Dec 2012): bathers may use the whole beach, with delimited areas for surf schools and kite; fines up to 3,000 EUR (WHE-589).",,,,,Launch from the marked kite areas; bathers may use the whole beach
+ES,Canarias,Lanzarote – Costa Teguise,sea,osm:w96680017,E,"Las Cucharas bay: calmer inside, chop and swell outside; schools. Gusty close to shore when the wind is too northerly. Teguise beach ordinance (La Voz de Lanzarote, 17 Dec 2012; BOP text not found): nautical corridors for boats and athletes at Las Cucharas and Los Charcos, and kitesurf not allowed at Los Charcos, so it is no longer described as a spot here. Nothing found banning kites at Las Cucharas itself (WHE-589).",,,,,"Keep to the nautical corridor at Las Cucharas, clear of swimmers | Los Charcos: kite reported not allowed by the Teguise beach by-law"
+ES,Canarias,Gran Canaria – Pozo Izquierdo,sea,q:Pozo Izquierdo,E,"Very strong trade wind, lava-rock entry (worse at low tide), waves with swell: experts only. Santa Lucía beach ordinance: the bay (campo de regatas) is windsurf-only in 10 kt or more; kitesurf and windsurf are both allowed in the Salinas zone to the south, kiters to leeward. Pin is on the bay beach, the only OSM beach element; riders launch from Salinas, 1.5 km south, same water (WHE-589).",,,,,"Bay is windsurf-only above 10 kt: kite the Salinas zone to the south | Lava rocks, waves, strong wind: experts only"
+ES,Canarias,Tenerife – El Médano,sea,osm:w28492650,SE,"Trade wind May–Oct; shallow water at the north end. Cabildo buoy plan (Diario de Avisos 2016 and 2018): kitesurf zone 4 is the area closest to Montaña Roja, away from the bathing beach; MITECO 2022-25 beach services project also says kite and windsurf are practised at Montaña Roja (WHE-589).",,,,,
 
 # ---- Pro / archived spots (moved here from the trim; reason in the comment above each row)
 # pro: cluster duplicate — 5 km from Sant Pere Pescador
@@ -242,11 +242,13 @@ ES,Canarias,Gran Canaria – Vargas,sea,osm:w473890331,E,Strong trade wind Apr�
 ES,Canarias,Gran Canaria – Bahía Feliz,sea,osm:w133266290,SE,Smaller waves than Pozo / Vargas; school (Club Mistral).,,,pro,
 # pro: from the Windy-only list (WHE-107); kite-and-windsurfing-guide, unplug-kitesurf
 ES,Canarias,Fuerteventura – Majanicho,sea,osm:w188309585,N,"Small north-coast bay, waves; one of the most used wave-kite spots of the north. Experienced riders.",,,pro,
-# archived: secondary Gran Canaria launch near Bahia Feliz / Arinaga, hard exit or duplicate
-ES,Canarias,Gran Canaria – Playa del Hombre,sea,osm:w124154837,NE,"Cliff-backed beach north of Arinaga; downwind exit is difficult, so strong upwind riders only. Waves with swell.",,,archived,
-# archived: secondary Gran Canaria launch near Bahia Feliz / Arinaga, hard exit or duplicate
-ES,Canarias,Gran Canaria – Playa del Águila,sea,osm:w204938457,S,"Next to Bahía Feliz with similar wind but more swell, especially in easterlies; intermediate riders.",,,archived,
-ES,Canarias,Gran Canaria – Arinaga,sea,osm:w289064914,E,"Flat to choppy water, steady trade wind, long pebbly beach; intermediate riders. Best May–September.",,,pro,
+# archived: rechecked WHE-589: one kite guide only (Kiteforum: no safe downwind exit, cliffs, rocks); keep archived
+ES,Canarias,Gran Canaria – Playa del Hombre,sea,osm:w124154837,NE,"Cliff-backed beach north of Arinaga; downwind exit is difficult, so strong upwind riders only. Waves with swell.",,,archived,,
+# archived: rechecked WHE-589: one kite guide only, 1.2 km from Bahía Feliz on the same stretch; keep archived
+ES,Canarias,Gran Canaria – Playa del Águila,sea,osm:w204938457,S,"Next to Bahía Feliz with similar wind but more swell, especially in easterlies; intermediate riders.",,,archived,,
+ES,Canarias,Gran Canaria – Arinaga,sea,osm:w289064914,E,"Flat to choppy water, steady trade wind, long pebbly beach; intermediate riders. Best May–September.",,,pro,,
+# pro: Windy 5 stars, added WHE-589 (kitejungle, kite-and-windsurfing-guide, IKO schools)
+ES,Canarias,Fuerteventura – El Cotillo,sea,osm:w180137658,W,"West-coast village with a small flat lagoon (Los Lagos, La Concha beach) that works best at high and mid tide in N–NE wind; volcanic rocks, crowded in summer, not for beginners. Piedra Playa to the south is the wave spot. Kite guides: kitejungle, kite-and-windsurfing-guide, fuerteventuraplayas; IKO schools (FuerteActive, Line Up) teach here (WHE-589).",,,pro,,"Small lagoon, volcanic rocks, crowded in summer: not for beginners"
 
 # Added 2026-10-22 (Barcelona-area benchmark). Positions from OSM; summer ban = Catalan coast
 # rule until an authorised summer kite zone is confirmed (tools/spots/TO_CONFIRM.md).
