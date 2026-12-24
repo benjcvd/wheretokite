@@ -49,7 +49,7 @@ Gap: Windy has 15 markers against our 6 live; the 9 left out are all 1–3 stars
 - **Rodrigues on Windy (visitor)**: 2 kite markers: La Passe Sud Est (3 stars, the Anse Mourouk area, already ours) and "Rodrigues Island" (1 star, north-west lagoon, no name or source): not added. Guides mention Mourouk, Graviers, Plaine Corail, Ile aux Cocos, but only Mourouk has schools and two sources.
 - **Seasons**: May-October trade wind is what all sources give. December-April is the cyclone summer with weak, unreliable wind; notes and Palmar's "Before you go" say so. No source supports a December-April kite spot on the main island.
 - **Pins**: build agrees with Apple Maps on 6 of 7, Anse Mourouk corrected to 192° (as before). Not eyeballed on satellite (no satellite view in this session): checked on OSM beach and Apple Maps direction only.
-- **Official rules**: no marine park or lagoon kite rule found in this pass's searches (Le Morne, Rodrigues); nothing encoded in `banned`. Blue Bay Marine Park is not near any of our pins.
+- **Official rules**: no marine park or lagoon kite rule surfaced in this pass's searches (Le Morne, Rodrigues, Palmar), but no official source (Ministry, marine park authority) was read directly: still open, nothing encoded in `banned`. Pointe d'Esny is close to Blue Bay Marine Park: not checked.
 
 ## Open
 - Real searches from the airport, Grand Baie and Le Morne: not possible yet, see the ferry line below.
