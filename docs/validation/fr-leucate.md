@@ -60,3 +60,12 @@ Before → after in the area: 6 live (4 free, 2 Pro) + Le Goulet archived → 7 
 
 ## Update 3 Dec: Ben's pins kept
 Ben's 23 Nov choices (WHE-247) stay: Dosses on the SurfOne shore (`w739431500`, hint NW) and La Palme hint WNW. My two re-pins (south shore, 192°) overrode them and looked off to Ben; reverted. Build with these pins: Apple Maps agrees 54/54, no PROBLEMS. Notes no longer claim a south-shore launch or an offshore tramontane for Dosses.
+
+## Update 24 Dec: Dosses launch settled on the south shore (WHE-572), pending Ben's OK
+The page called the tramontane both "onshore" and "off the land". It is **offshore at the launch**:
+- Satellite (Google Maps, 24 Dec): the SurfOne building, the kite school, the parking and the wake park are all on the south shore of the headland, open water to the south (Dins d'Illes basin).
+- The [vvanat guide](https://vvanat.fr/blog/parc-des-dosses-kitesurf/) and [kitesurfing.it](https://www.kitesurfing.it/Kitespot/barcares) (similar text, so not independent) put the launch at that parking and call the wind offshore. The [Kite & Windsurfing Guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/les-dosses-etang-de-leucate-occitanie-pyrenees-mediterranee-france.html) says "onshore" without naming a wind.
+- Cause: the hint NW made the build move the pin about 300 m from SurfOne to the headland's west shore (298°), the main lagoon side that Before you go says not to launch from.
+
+Fix: `osm:w63248394` (wake park, same shore as SurfOne), hint S. OSM reads 271°, Apple Maps 192° overrules it (`corrected`), as the satellite shows. The SurfOne element itself read 238° on 3 Dec, which would still pass a NW wind as side-on.
+This replaces Ben's 23 Nov pin.
