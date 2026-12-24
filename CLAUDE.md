@@ -37,7 +37,7 @@ WhereToKite is an iPhone app that tells a kitesurfer where to ride on a given da
 gives a start point, a maximum drive time, a day and a session slot (morning, afternoon,
 evening, custom hours). The app gets the forecast for every spot in reach and returns a
 ranked list: score, best 2 h window, forecast confidence, wind chart, directions. Coverage is
-Europe plus Morocco. Freemium: v1 ships free only (`PaywallMode.freeOnly` in
+worldwide (about 98 countries and territories, densest in Europe). Freemium: v1 ships free only (`PaywallMode.freeOnly` in
 `App/WhereToKite/Models/Plan.swift`), and Pro is sold later through StoreKit 2.
 
 Ben is the kite domain expert (he rides around Barcelona), the product owner and the only

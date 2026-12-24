@@ -1,40 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Europe" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europe"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Europa"
-          }
-        }
-      }
-    },
     "No kite spot near this start point yet. Pick another start point to see where to ride." : {
       "localizations" : {
         "de" : {
@@ -14326,40 +14292,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onde velejar?"
-          }
-        }
-      }
-    },
-    "WhereToKite covers kite spots in %@. Pick a start point there to see where to ride." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WhereToKite deckt Kitespots in %@ ab. Wähl dort einen Startpunkt, um zu sehen, wo du kiten kannst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WhereToKite cubre los spots de kite de %@. Elige un punto de salida allí para ver dónde navegar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zones couvertes par WhereToKite : %@. Choisis un point de départ dans cette zone pour voir où rider."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WhereToKite dekt kitespots in %@. Kies daar een startpunt om te zien waar je kunt kiten."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O WhereToKite cobre spots de kite em: %@. Escolha um ponto de partida nessa área para ver onde velejar."
           }
         }
       }

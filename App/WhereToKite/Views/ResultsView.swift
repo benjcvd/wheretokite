@@ -110,7 +110,7 @@ struct ResultsSection: View {
                 }
             } else if result.outsideCoverage {
                 NoSpotCard(title: String(localized: "Outside the area we cover"),
-                           message: Self.outsideCoverageMessage(result.coverage))
+                           message: String(localized: "No kite spot near this start point yet. Pick another start point to see where to ride."))
             } else if result.recommendations.isEmpty {
                 NoSpotCard(title: String(localized: "No spot in reach"),
                            message: Self.noSpotMessage(start: model.resultStart ?? options.start,
@@ -343,28 +343,6 @@ struct VerdictCard: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(.white.opacity(0.18), in: Capsule())
-    }
-}
-
-extension ResultsSection {
-    /// "WhereToKite covers kite spots in Europe and Morocco…", the areas read from the
-    /// catalogue (WHE-255), so a new country appears here as soon as its spots ship.
-    static func outsideCoverageMessage(_ areas: [CoverageArea], locale: Locale = .current) -> String {
-        guard !areas.isEmpty else {
-            return String(localized: "No kite spot near this start point yet. Pick another start point to see where to ride.")
-        }
-        let names = areas.map { area -> String in
-            switch area {
-            case .europe: return String(localized: "Europe")
-            case .country(let code, let regions):
-                let country = locale.localizedString(forRegionCode: code) ?? code
-                // "United States (Outer Banks NC)": a partly covered country names where (WHE-315).
-                return regions.isEmpty ? country
-                    : "\(country) (\(ListFormatter.localizedString(byJoining: regions)))"
-            }
-        }
-        let list = ListFormatter.localizedString(byJoining: names)
-        return String(localized: "WhereToKite covers kite spots in \(list). Pick a start point there to see where to ride.")
     }
 }
 
