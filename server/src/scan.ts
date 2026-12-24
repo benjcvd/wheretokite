@@ -23,11 +23,13 @@ import { ENDPOINTS, type Endpoint, fetchUpstreamObjects, type Location, parsePar
 import type { CachedEntry } from "./util";
 
 /**
- * Default countries (Ben, 8 Dec: add Greece, Italy, Great Britain, Netherlands in that order, as
- * many as fit): ~8,700 Open-Meteo calls a day. The Netherlands would bring it to ~9,900, too close
- * to the 10,000 free limit with on-demand searches on top. Var SCAN_COUNTRIES overrides them.
+ * Default countries (Ben, 24 Dec: keep France, Spain and Morocco, then Mauritius, Switzerland,
+ * Brazil and Portugal in that order, as many as fit under SCAN_DAILY_CALLS_MAX): ~5,970 Open-Meteo
+ * calls a day, so all fit. Var SCAN_COUNTRIES overrides them.
  */
-export const SCAN_COUNTRIES = new Set(["FR", "ES", "PT", "MA", "GR", "IT", "GB"]);
+export const SCAN_COUNTRIES = new Set(["FR", "ES", "MA", "MU", "CH", "BR", "PT"]);
+/** The scan's ceiling: 20 % of the 10,000 free daily calls stay for on-demand searches (Ben, 24 Dec). */
+export const SCAN_DAILY_CALLS_MAX = 8_000;
 /**
  * Countries scanned only every other scan (6 h, at UTC 01, 07, 13, 19: the scans with fresh ECMWF
  * and GFS runs). None by default: Ben wants the same rule everywhere (8 Dec), and the whole week
@@ -120,7 +122,10 @@ export function jobWeight(job: Job): number {
   return Math.max(1, (vars * models) / 10);
 }
 
-/** Today in Paris (yyyy-mm-dd): what a rider's phone in these countries asks for, near enough. */
+/**
+ * Today in Paris (yyyy-mm-dd): what a rider's phone in these countries asks for, near enough. Around
+ * midnight local time in Mauritius and Brazil the phone's day differs: those searches go on demand.
+ */
 export function scanStart(now: number): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now));
 }

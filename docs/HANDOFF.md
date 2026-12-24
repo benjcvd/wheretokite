@@ -3,13 +3,19 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
-## Lead, 24 Dec (resume here)
+## Lead, 24 Dec, later (resume here)
+- Ben chose a new forecast scan list: keep France, Spain and Morocco, then Mauritius, Switzerland, Brazil and Portugal in that order, stopping at 80 % of Open-Meteo's 10,000 free daily calls. All fit at about 5,970 a day (measured). Greece, Italy and Great Britain go on demand. The code is on main, **not deployed**: it waits for his OK. A server test holds the 8,000 ceiling.
+- The live Worker is 2fd9a94c (22 Dec), the same server code as main before this change, so the deploy changes only the list.
+- The scan reads the catalogue from GitHub, so spots that aren't pushed (Yvonand, Portalban, the corrected Le Morne) are neither scanned nor shown until WHE-585 is done.
+- Ben expects traffic from Switzerland and Mauritius soon: their spot cards come first, then the Canaries, Brazil and Portugal.
+
+## Lead, 24 Dec
 - **Nothing is pushed.** main is 29+ commits ahead of origin, and riders still get the old spot list (942 spots, Le Morne on the wrong shore). I asked Ben three times whether to push and he hasn't answered; the question is now on the board ("Send the corrected spots to riders").
 - **Finished work waits outside main.** atlas/spot-improvement: 39 hidden spots (WHE-573), two more Mauritius spots (WHE-575), 32 summer-closure lines (WHE-574). atlas/product: PNG screenshots (WHE-561), short "no spot" line (WHE-581), tide unknown capped at Worth a try (WHE-570), Dosses on the south shore (WHE-572), Sotavento lagoon at 0.55 m (WHE-579), Alcochete tides (WHE-582).
 - **1.4 status is unclear.** Ben uploaded 1.4 (4) and WHE-565 is marked done, but nothing I have seen says it was submitted to Apple. Product then advised against submitting (4), because it shows Sotavento's lagoon without the tide rule. Ask him before archiving 1.4 (5). The pushed list matters for (4) as well: once a `sides` lagoon without `tidalSides` is public, old apps can show the dry-lagoon Go; `tidalSides` is ignored by older apps, so push only after merging WHE-579.
 - **When merging:** Localizable.xcstrings by JSON key, never git's text merge (Product's notes). Rebuild the full catalogue on the Mac (about 10 min with a warm cache; the CI build has timed out twice), because Alcochete, Dosses, the closures and the new spots only reach the app through `Data/spots.json`. Leave the review-only UI tests off main. `python3 tools/check_store_texts.py` after any store text edit.
 - **Uncommitted files in docs/store/6.9 are not mine.** PNG copies of screens 1 to 4 and deleted JPEGs 5 and 6, there since the night of 23 Dec. App Store Connect refused the JPEGs, and WHE-561 has the full PNG set on atlas/product. They may block that merge: look at them before replacing anything.
-- **Worker:** any deploy needs Ben's OK. WHE-579 changes the scan plan (tides for `tidalSides`), harmless until deployed. Scanned every 3 h: FR, ES, PT, MA, GR, IT, GB; waves and water temperature on demand. Ben asked for that list on 24 Dec; Switzerland and Mauritius, his next countries with users, are on demand.
+- **Worker:** any deploy needs Ben's OK. WHE-579 changes the scan plan (tides for `tidalSides`), harmless until deployed. Scanned every 3 h until the new list is deployed: FR, ES, PT, MA, GR, IT, GB; waves and water temperature on demand.
 - Reminder of open advice: the feature review's three ideas (WHE-567: nearest working spot on a longer drive, say when all four days are flat, a Share button) have no cards. That card was closed without Ben picking any in this conversation.
 
 ## Lead, 23 Dec evening

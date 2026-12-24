@@ -18,6 +18,8 @@ import {
   queryId,
   runScheduled,
   runSlice,
+  SCAN_DAILY_CALLS_MAX,
+  SCAN_EVERY_HOURS,
   SCAN_MAX_AGE_S,
   scanJobs,
   scanStart,
@@ -122,16 +124,21 @@ describe("plan and slices", () => {
   const spots = Object.values(plan.tiles).flat();
 
   it("takes every live spot of the scanned countries, once; same rhythm everywhere by default", () => {
-    const expected = CATALOG.spots.filter((s) => ["FR", "ES", "PT", "MA", "GR", "IT", "GB"].includes(s.country) && s.tier !== "archived");
-    expect(spots.length).toBeGreaterThan(450);
+    const expected = CATALOG.spots.filter((s) => ["FR", "ES", "MA", "MU", "CH", "BR", "PT"].includes(s.country) && s.tier !== "archived");
+    expect(spots.length).toBeGreaterThan(330);
     expect(plan.slow).toBeUndefined();
-    const gbSlow = buildPlan(CATALOG, undefined, new Set(["GB"]));
+    const gbSlow = buildPlan(CATALOG, new Set(["FR", "GB"]), new Set(["GB"]));
     expect(gbSlow.slow?.length).toBeGreaterThan(5);
     for (const t of gbSlow.slow!) for (const s of gbSlow.tiles[t]) expect(s.lat).toBeGreaterThan(49); // British Isles
     expect(spots.length).toBeLessThanOrEqual(expected.length);
     expect(new Set(spots.map((s) => `${s.lat},${s.lon}`)).size).toBe(spots.length);
     expect(buildPlan({ spots: [{ latitude: 1, longitude: 2, country: "DE" }, { latitude: 1, longitude: 2, country: "FR", tier: "archived" }] }).tiles).toEqual({});
     expect(Object.values(buildPlan({ spots: [{ latitude: 51, longitude: 1, country: "GB" }] }, new Set(["GB"])).tiles).flat()).toHaveLength(1);
+  });
+
+  it("leaves 20 % of the free daily calls to on-demand searches, even with no grouping", () => {
+    const perScan = scanJobs(false).reduce((sum, job) => sum + spots.filter(job.wants).length * jobWeight(job), 0);
+    expect((perScan * 24) / SCAN_EVERY_HOURS).toBeLessThanOrEqual(SCAN_DAILY_CALLS_MAX);
   });
 
   it("gives every tile to exactly one slice, slice 0 to the plan, loads balanced", () => {
@@ -240,7 +247,7 @@ describe("a full scan", () => {
   it("fetches waves too when asked", async () => {
     const kv = new FakeKV();
     await scanAll(plan, kv, fakeGrid(), T0, true);
-    const t = decodeScanTile(kv.data.get(tileKvKey(Object.keys(plan.tiles)[0])) ?? null)!;
+    const t = decodeScanTile(kv.data.get(tileKvKey(Object.keys(plan.tiles).find((name) => plan.tiles[name].some((s) => s.sea))!)) ?? null)!;
     expect(Object.keys(t.meta.items).some((k) => k.startsWith("waves|"))).toBe(true);
   });
 });
@@ -325,7 +332,7 @@ describe("6 h tiles (optional, e.g. Great Britain)", () => {
   });
 
   it("a tile shared with a 3 h country stays at 3 h", () => {
-    const p = buildPlan({ spots: [{ latitude: 51.1, longitude: 1.3, country: "GB" }, { latitude: 50.9, longitude: 1.7, country: "FR" }, { latitude: 54, longitude: -3, country: "GB" }] }, undefined, new Set(["GB"]));
+    const p = buildPlan({ spots: [{ latitude: 51.1, longitude: 1.3, country: "GB" }, { latitude: 50.9, longitude: 1.7, country: "FR" }, { latitude: 54, longitude: -3, country: "GB" }] }, new Set(["FR", "GB"]), new Set(["GB"]));
     expect(Object.keys(p.tiles)).toHaveLength(2);
     expect(p.slow).toEqual(["27_-2"]);
   });

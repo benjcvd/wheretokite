@@ -122,3 +122,21 @@ whole week every 3 h: the same price, and later days come out fresher than asked
 
 KV: 728 writes a day (limit 1,000). If the quota alert fires, `SCAN_SLOW_COUNTRIES="GB"` moves a
 country to every 6 h without a code change (~830 calls a day saved).
+
+## New list, 20 % kept free (Ben, 24 Dec)
+
+Ben's rule: keep France, Spain and Morocco, drop the others, then add Mauritius, Switzerland, Brazil
+and Portugal in that order until 80 % of the 10,000 free daily calls is used. Measured on 24 Dec,
+every 3 h, without waves:
+
+| Country | Calls a day | Running total |
+|---|---|---|
+| France | 3,131 | 3,131 |
+| Spain | 1,858 | 4,989 |
+| Morocco | 166 | 5,155 |
+| Mauritius | 70 | 5,225 |
+| Switzerland | 70 | 5,295 |
+| Brazil | 203 | 5,498 |
+| Portugal | 469 | **5,967** |
+
+All four fit: 40 % of the quota stays free. Greece, Italy and Great Britain go back on demand.
