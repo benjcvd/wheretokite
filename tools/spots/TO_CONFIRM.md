@@ -872,3 +872,9 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Open: Romanshorn (Thurgau decision 2020, appealed, 2026 status unknown) and Walensee need a second look.
 
 - Summer-closure warnings (WHE-574, 2026-12-24): 32 live spots whose private notes say "closed / banned in summer" now carry one hedged "Before you go" line ("Reported closed to kites…: check locally"), worded from the sources already in each note (spot guides, schools, tourist boards). No official text exists for any of them, so no `banned` rule is encoded. Re-searched Le Boucanet, Mellieħa, Poetto and Óbidos on 2026-12-24: still no kite-specific order (Grau-du-Roi beach guide and Transport Malta swimmer-zone notices don't name kites; the 2011 Peniche harbour notice only says special bathing-season notices will follow). Not given a line: spots where the summer limit is only a bathing zone inside a larger open beach (Le Touquet, Deauville, Colleville, Langrune, Courseulles, Ver-sur-Mer, Hardelot, Saint-Malo, Gravelines, Merville: official or already worded as such) and Penthièvre / Erdeven / Lancieux, whose summer rules are already in `banned` or before-you-go text.
+
+## Mauritius and Rodrigues (WHE-592, 24 Dec 2026): settled, worst case applied
+- Grand Gaube: guides also ride the SE trade, but it is 122° off the bay launch, so the app scores it 0. Kept.
+- La Preneuse and Mon Choisy: guides give N to W wind only; `sector` 160 so a southerly is for advanced riders only.
+- La Prairie, Blue Bay, Flic en Flac, One Eye / Chameau / Little Reef / Manawa: not added. Baie du Cap and Rivière des Galets (Cemetery): archived. Reasons in docs/validation/complete-mauritius.md.
+- No ban encoded: the minister said on 31 Jul 2025 that there is no kite zone and no permit for individuals. The Kite Surfing Regulations 2015 text was not found; look again if it turns up.
