@@ -10,12 +10,14 @@ This project is run from Atlas, Ben's cockpit, but these rules apply to every Cl
 | `CLAUDE.md` | Project context: goal, stack, commands, conventions | Ben, or you when something durable changes |
 | `docs/HANDOFF.md` | Resume point, as a short narrative: where things stand, decisions and why, what's tricky. No task lists | You, at the end of every working session |
 | `.atlas/board.json` | The task board: **the only task list** | You, as you work |
+| `.atlas/builds.json` | Builds put on Ben's iPhone, TestFlight or the App Store, with their commit | Atlas (phone installs); you, for uploads |
 | `.atlas/streams/<id>.md` | Each workstream's notes: done / in progress / blocked / ready to merge | That workstream |
 | `.claude/agents/<id>.md` | Role of each agent (Lead and workstreams) | Ben or the Lead |
 | `.claude/skills/<name>/SKILL.md` | Reusable know-how (release checklist, data refresh…) | Anyone, when a procedure repeats |
 
-**Board** (`.atlas/board.json`): `{"cards":[{"id","code","title","status","assignee","priority","blocks","note","updated"}]}`. `code` (e.g. WHE-12) is set by Atlas: never change it; leave it out on new cards. Use it when you mention a card to Ben.
-- status: `todo` backlog · `ready` Atlas auto-starts it with its assignee · `doing` · `review` finished, Ben should check (say what in note) · `waiting` blocked: you can't finish without Ben (say exactly what you need in note) · `done` · `parked` not a priority now (only Ben or the Lead park or unpark cards; never work on a parked card).
+**Board** (`.atlas/board.json`): `{"cards":[{"id","code","title","status","assignee","priority","blocks","note","check","updated"}]}`. `code` (e.g. WHE-12) is set by Atlas: never change it; leave it out on new cards. Use it when you mention a card to Ben.
+- status: `todo` backlog · `ready` Atlas auto-starts it with its assignee · `doing` · `review` finished **and there is something for Ben to look at or decide**: fill `check` · `waiting` blocked: you can't finish without Ben (say exactly what you need in note) · `done` finished work · `parked` not a priority now (only Ben or the Lead park or unpark cards; never work on a parked card) · `cancelled` dropped, replaced or no longer needed: never use `done` for work that wasn't done; say why in the note.
+- check (required in review): `{"where":"phone|simulator|web|doc|image|decision","what":"one line: what to open and what to look at","link":"docs/… or https://…"}`. In an iPhone project, anything he would look at in the app must be **installed on his iPhone before** the card goes to review (`where: phone`): Atlas verifies it from the installed build's commit, so commit with the card's code first. When Ben approves, Atlas merges the work into main. Nothing to see or decide? It goes straight to done.
 - priority: `blocker` (set `blocks`) · `high` · `normal` · `low`. Never change a priority whose `priorityBy` is `ben`.
 - Update the card you're working on as you go, before you end your turn.
 - Titles in plain words, without jargon or file names: the outcome Ben will see ("Show a clear message when tide data is missing"). Notes, in the second person: `Why:` / `Status:` and, when Ben must act, `You:` with exactly what to do or answer (options marked "(recommended)").
