@@ -880,3 +880,9 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - La Preneuse and Mon Choisy: guides give N to W wind only; `sector` 160 so a southerly is for advanced riders only.
 - La Prairie, Blue Bay, Flic en Flac, One Eye / Chameau / Little Reef / Manawa: not added. Baie du Cap and Rivière des Galets (Cemetery): archived. Reasons in docs/validation/complete-mauritius.md.
 - No ban encoded: the minister said on 31 Jul 2025 that there is no kite zone and no permit for individuals. The Kite Surfing Regulations 2015 text was not found; look again if it turns up.
+
+## Northern Spain (WHE-597, 25 Dec 2026): worst case applied
+- Corrubedo – A Ladeira archived: kitesurf banned on the park beaches (Decreto 90/2021). Zarautz stays archived: town by-law.
+- Los Peligros: ban 1 Jun–30 Sep kept, school only. Luanco, Gijón – San Lorenzo: summer bans reported by guides, no by-law read, so a warning and not `banned`.
+- Laida: "kite only north of Sandinderi island" comes from the press and a guesthouse; the Urdaibai reserve text was not readable.
+- Open, Ben's call: nine Windy markers with one guide each (Ponzos, Santa Comba, Ancoradoiro, Lariño, Nerga, Moris, Rostro, Abelleira, Oriñón) are left out. Reasons in docs/validation/complete-es-north.md.
