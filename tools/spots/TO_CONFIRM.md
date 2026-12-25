@@ -887,3 +887,12 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - La Preneuse and Mon Choisy: guides give N to W wind only; `sector` 160 so a southerly is for advanced riders only.
 - La Prairie, Blue Bay, Flic en Flac, One Eye / Chameau / Little Reef / Manawa: not added. Baie du Cap and Rivière des Galets (Cemetery): archived. Reasons in docs/validation/complete-mauritius.md.
 - No ban encoded: the minister said on 31 Jul 2025 that there is no kite zone and no permit for individuals. The Kite Surfing Regulations 2015 text was not found; look again if it turns up.
+
+## Valencia, Murcia, Balearics, eastern Andalusia (WHE-595, 25 Dec 2026): settled, worst case applied
+- Calp: town page allows kites only in S, SSW and SW wind, and from 19:00 (1 Jun-31 Aug) or 10:00 (1 Sep-15 Oct). Hours encoded, `sector` 130; SE can't be excluded with today's columns.
+- Cullera – Racó archived (a guide says kiting is banned), replaced by El Pollo. Valencia – El Saler archived (no authorised channel, Valencia Plaza May 2023).
+- Motril and Carchuna: town ordinance art. 22, no kites on the beach 11:00-20:00 in bathing season. Dates 15 Jun-15 Sep come from the press, not the ordinance.
+- Ibiza closed 1 Jun-31 Oct and Formentera 1 May-31 Oct: wider than the Eivissa ordinance (1 Jul-30 Sep); Ca Marí uses the Illetes dates by analogy.
+- Almerimar and Roquetas: guides report no kiting 15 Jun-15 Sep, no official text. Warning only, no ban.
+- Open: Tamarit decree for 2026 not found (2024 renewal used); Cabo de Gata buoyed zones not confirmed for 2026; Salobreña has no kite rule found.
+- Left out Windy markers and reasons: docs/validation/complete-es-med.md.
