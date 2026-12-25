@@ -49,7 +49,12 @@ second pass with web research is worth doing.
   beaches, Capbreton / Hossegor, Moisson-Lavacourt.
 
 ## France — Mediterranean (FR-mediterranean.csv)
-- Exact launches: Saint-Cyprien – Pont des Basses (Ganguise settled in WHE-95).
+- Settled (WHE-598, 25 Dec, [report](../../docs/validation/complete-fr-med.md)): Pont des Basses now sits by its own car park;
+  Marseillan (Maldormir) moved off the canal; Carteau, Pinarellu and Les Aresquiers re-pinned. Left-out markers of WHE-95, 103
+  and 104 rechecked: most are now Pro. Reported summer closures with no official text (Figari, Pampelonne, Gigaro, Bodri,
+  Plage d'Argent, Richelieu, La Ciotat – Grande Plage) are "Before you go" lines, not bans.
+- Still open: La Nautique (no mapped launch outside the marina) and Lac de Jouarres (build pins it on the canal), both archived;
+  Lac du Der's 2018 police rules not readable, so the red-zone closure stays a warning.
 - Bonifacio – Balistra: still kited since the school closed in 2023? Settled 2026-11-05 (WHE-104): Windy marker (4 stars) and unplug-kitesurf.com page still list it, stays Pro; school closure not confirmed either way.
 - Corsica (WHE-104, 2026-11-05): Figari bay "closed to kites in summer" (vvanat.fr, single blog) and Lozari "no kiting in summer" (kite-and-windsurfing-guide.com) have no official text: kept in notes, no ban encoded. 16 Windy-only Corsica markers (Palombaggia, Tizzano, Propriano, Macinaggio, Saleccia, L'Ostriconi...) not added yet, no kite source found: see docs/validation/fr-corse.md.
 - Weak pins (bus stop / place node): Narbonne – La Nautique and Ganguise re-pinned (WHE-95).
