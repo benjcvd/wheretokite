@@ -1,5 +1,7 @@
 # Validation: Catalonia (es-catalunya)
 
+**Superseded where they differ by the [complete review of 25 Dec](complete-es-catalunya.md) (WHE-594).**
+
 Cards WHE-246 and WHE-247 (same job), 21 Nov 2026. Method: [validation README](../../tools/spots/validation/README.md).
 
 ## Past work (not redone)

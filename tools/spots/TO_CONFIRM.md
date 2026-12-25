@@ -92,7 +92,7 @@ second pass with web research is worth doing.
 - **Fuerteventura – Sotavento (WHE-578, 23 Dec, settled by Ben)**: confirmed on OSM ("Laguna de Sotavento" NW of the bar) and by two sources (kite-and-windsurfing-guide.com: small lagoon fills at high tide, kite teaching area; sportif.travel Risco del Paso guide: sheltered shallow lagoon only at certain times, sandbank divides lagoon and open sea). Row is now two-sided: ocean side (SE, 131°) and lagoon side (NW, 310°). No tide rule: `tide` is per spot, so it would zero the ocean side at low tide; the dry-lagoon case is covered by a "Before you go" line only. Open: per-side tide rule needs code (card for the Lead). Picture: docs/review/whe-578/sotavento-lagoon.jpg.
 - **Dakhla PK25 (WHE-578, 23 Dec)**: left unchanged. The row is on the spit tip; the camps' lagoon is on its west side (W, 266°) and the sources (kite-and-windsurfing-guide.com: lagoon, cross-offshore, Speed Spot offshore at low tide; a second guide calls the lagoon wind side-shore from NE) name no other launch shore. The east side is a small inlet with no source naming it as a launch. Speed Spot warning kept. Picture: docs/review/whe-578/dakhla-pk25.jpg.
 - Mallorca – Pollença: zone at Can Cullerassa? Settled 2026-11-03 (WHE-94): no kite-zone source for it (only a windsurf beach), pin stays on Sa Marina. Details in docs/validation/es-balears.md.
-- Embalse de La Loteta: launch (pinned at the marina, not the club's south spot).
+- Embalse de La Loteta: settled 2026-12-25 (WHE-594). Pin moved to the club's south launch; archived while the reservoir is at 5.8 %. Set the tier back at about half full.
 - Huelva summer zones. Settled 2026-11-05 (WHE-101): no source for any Huelva kite zone or summer dates (the old Casita Azul "restricted from 15 Jun" claim was unsourced and is removed); notes say keep clear of bathers, no `banned`. Details in docs/validation/es-huelva.md.
 - **Spain gap pass vs Windy (WHE-92, settled without Ben)**: El Cotillo stays out (retry 6 Nov: La Concha pin faces SW, so N/NE winds would be offshore; no safe pin for the kite area). Not added, unclear = no: Zahara de los Atunes,
   Conil, Cullera, Zarautz / Basque coast, Formentera (Ses Illetes closed May-Oct per spain.info), Ibiza Cala Martina (Nov-May only),
@@ -167,6 +167,13 @@ second pass with web research is worth doing.
 - **Windy Pro additions** (4 Nov rule): Blanes – s'Abanell and Sant Antoni de Calonge added (one guide each, no school). Premià not added: same beach as Vilassar (884 m).
 - **Archived in bulk on 16 Nov (WHE-213) and now back to Pro** because each has a kite spot page or school listing and a Windy marker: Palamós (Ben, 2 Nov), Sant Martí d'Empúries, L'Escala, Calafell, Creixell, Altafulla, Vilanova, L'Ampolla, L'Almadrava, Salou, La Pineda (the build decides which survive the 2 km rule). Stay archived: Torredembarra, Barceloneta, Punta del Fangar.
 - **Do you know**: Blanes, Sant Antoni and the revived Maresme / Tarragona beaches are off-season only (summer ban). If you'd rather keep thin spots out of the app, say so and I archive them again.
+
+### Complete review (WHE-594, 25 Dec 2026, settled without Ben): docs/validation/complete-es-catalunya.md
+- **Palamós**: La Fosca (a cove with moorings) archived, replaced by Platja Gran (guide, 2021 Formula Kite regatta, lets-kite, Windy). Same summer ban. This follows your 2 Nov call to keep Palamós.
+- **Re-pinned on open sand**: L'Hospitalet, La Pineda, Badalona, Calonge, Sant Martí d'Empúries, La Rubina.
+- **Castelldefels**: also closed 14 Aug and 19-30 Sep (Mojokite's 2026 notice). Dates change every year: re-check each spring.
+- **La Estanca de Alcañiz** added as Pro (cierzo; two sources plus the Ebro water authority's 2026 rules).
+- **Not added, unclear = no**: Roses town, Santa Margarita, El Riuet (nature park), Port Olímpic, Miami Platja, Caspe, Yesa.
 
 ### Checked, for the record
 - Settled (Ben, 2026-11-02): Palamós (La Fosca) moved to pro, not archived. El Trabucador (mid-bar pin) and the
