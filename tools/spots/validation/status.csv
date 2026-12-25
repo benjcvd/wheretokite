@@ -2,13 +2,13 @@ zone,status,card,spots_checked,windy_markers,windy_matched,added,archived,report
 es-catalunya,review,WHE-246 WHE-247,31,33,30,2,3,docs/validation/es-catalunya.md,2026-11-21
 es-valencia,review,WHE-595,15,34,14,6,2,docs/validation/complete-es-med.md,2026-12-25
 es-murcia-almeria,review,WHE-595,24,34,22,16,0,docs/validation/complete-es-med.md,2026-12-25
-es-strait,validated,val-es-strait,12,21,10,5,0,docs/validation/es-strait.md,2026-11-05
-es-cadiz,validated,WHE-100,7,15,7,4,0,docs/validation/es-cadiz.md,2026-11-05
-es-huelva,validated,WHE-101,8,9,7,4,0,docs/validation/es-huelva.md,2026-11-11
+es-strait,review,WHE-596,18,26,21,10,0,docs/validation/complete-es-south.md,2026-12-25
+es-cadiz,review,WHE-596,14,18,14,6,0,docs/validation/complete-es-south.md,2026-12-25
+es-huelva,review,WHE-596,8,9,7,2,0,docs/validation/complete-es-south.md,2026-12-25
 es-balears,review,WHE-595,15,28,13,8,0,docs/validation/complete-es-med.md,2026-12-25
 es-galicia,validated,val-es-galicia,7,30,5,3,0,docs/validation/es-galicia.md,2026-11-05
 es-north,validated,val-es-north,7,25,5,13,0,docs/validation/es-north.md,2026-11-05
-es-canarias,validated,WHE-107,10,24,7,4,0,docs/validation/es-canarias.md,2026-11-05
+es-canarias,review,WHE-596,18,32,17,6,1,docs/validation/complete-es-south.md,2026-12-25
 fr-roussillon,validated,WHE-122,11,11,7,2,3,docs/validation/fr-roussillon.md,2026-11-05
 fr-narbonne,validated,WHE-95,8,9,7,0,2,docs/validation/fr-narbonne.md,2026-11-05
 fr-thau,validated,val-fr-thau,7,6,3,2,1,docs/validation/fr-thau.md,2026-11-05

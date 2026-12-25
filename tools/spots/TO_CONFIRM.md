@@ -905,3 +905,10 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Almerimar and Roquetas: guides report no kiting 15 Jun-15 Sep, no official text. Warning only, no ban.
 - Open: Tamarit decree for 2026 not found (2024 renewal used); Cabo de Gata buoyed zones not confirmed for 2026; Salobreña has no kite rule found.
 - Left out Windy markers and reasons: docs/validation/complete-es-med.md.
+
+## Tarifa to Huelva and the Canaries, complete review (WHE-596), settled 25 Dec 2026
+- One guide is enough for Pro, so the earlier "one guide only" refusals of Güímar, La Garita, Barbate, Sanlúcar, Buzo, Estepona, Sotogrande and Torrox are lifted. This replaces those lines above.
+- Summer closures told by one guide only (Rota, El Palmar, Getares, Torreguadiaro, Torrox, Barbate, Buzo, Cabopino) are "Before you go" lines, `banned` stays empty. Bolonia and Balneario keep their 15 Jun–15 Sep dates as the safe choice.
+- Official texts now used: Málaga harbour master 2026 (airport no-kite area, marked zones only), Chiclana ordinance art. 24, Cádiz ordinance art. 25.
+- Tarifa: a travel site reports a by-law in force since 16 Nov 2026 (level III card, insurance). Official text not found; in the Los Lances note only. Recheck when the town hall text is reachable.
+- Bahía Feliz archived, Playa del Águila live instead. Ketchup stays out (no map element at the launch). Tazacorte (La Palma) stays out: one kite-shop blog only.
