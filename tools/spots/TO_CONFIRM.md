@@ -912,3 +912,9 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Almerimar and Roquetas: guides report no kiting 15 Jun-15 Sep, no official text. Warning only, no ban.
 - Open: Tamarit decree for 2026 not found (2024 renewal used); Cabo de Gata buoyed zones not confirmed for 2026; Salobreña has no kite rule found.
 - Left out Windy markers and reasons: docs/validation/complete-es-med.md.
+
+## Northern Spain (WHE-597, 25 Dec 2026): worst case applied
+- Corrubedo – A Ladeira archived: kitesurf banned on the park beaches (Decreto 90/2021). Zarautz stays archived: town by-law.
+- Los Peligros: ban 1 Jun–30 Sep kept, school only. Luanco, Gijón – San Lorenzo: summer bans reported by guides, no by-law read, so a warning and not `banned`.
+- Laida: "kite only north of Sandinderi island" comes from the press and a guesthouse; the Urdaibai reserve text was not readable.
+- Open, Ben's call: nine Windy markers with one guide each (Ponzos, Santa Comba, Ancoradoiro, Lariño, Nerga, Moris, Rostro, Abelleira, Oriñón) are left out. Reasons in docs/validation/complete-es-north.md.

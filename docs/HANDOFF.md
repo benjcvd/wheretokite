@@ -3,20 +3,21 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Spot improvement, 25 Dec: WHE-595 (Valencia, Murcia, Balearics, eastern Andalusia)
+- Finished on atlas/t/whe-595, waiting for Ben's look: 26 -> 54 live spots. Report: docs/validation/complete-es-med.md.
+- Tricky: Calp's town rules only allow S, SSW and SW wind. The row can't say that, so SE still scores there (see "For the Lead" in the report). Ibiza and Formentera are encoded as closed all summer, wider than the town ordinances, on purpose.
 ## Spot improvement, 25 Dec: French Atlantic south (WHE-599), in review, not merged
 - 44 → 55 live. Riskiest fixes: Les Sables-d'Olonne archived (banned all year), Hendaye closed 1 May-8 Nov, Le Pointeau schools-only in summer, Saint-Jean-de-Monts moved from the pier to La Davière. Hourtin reopened all year. Report: `docs/validation/complete-fr-southwest.md`.
 - **Why Hourtin changed:** the State leaflet reads like a winter-only rule; the order itself opens the marked zone all year. Read the scanned order, not the leaflet.
 - **Before the push:** regenerate the AROME id list, and check the scan budget: WHE-599, 600 and 601 together add 41 French spots, about 700 calls a day.
-## Spot improvement, 25 Dec: WHE-595 (Valencia, Murcia, Balearics, eastern Andalusia)
-- Finished on atlas/t/whe-595, waiting for Ben's look: 26 -> 54 live spots. Report: docs/validation/complete-es-med.md.
-- Tricky: Calp's town rules only allow S, SSW and SW wind. The row can't say that, so SE still scores there (see "For the Lead" in the report). Ibiza and Formentera are encoded as closed all summer, wider than the town ordinances, on purpose.
 
 ## Lead, 24 Dec evening: pushed (resume here)
 ## Lead, 25 Dec night: version 1.5 archived (resume here)
-- Ben asked for the new version (+0.1), texts and build. 1.4 has been live since 24 Dec. **1.5 (1) is archived on this Mac** (Organizer), merged into local main, **not uploaded, not pushed**. In it: every finished complete review (1,083 spots), tide times 30 min later and lagoon delays (WHE-583, 584), Sotavento's shore (WHE-609), refreshed AROME coverage (WHE-605, 606). Left out: northern Spain (WHE-597, half-edited).
+- Ben asked for the new version (+0.1), texts and build. 1.4 has been live since 24 Dec. **1.5 (1) is archived on this Mac** (Organizer), merged into local main, **not uploaded, not pushed**. In it: every finished complete review (1,083 spots), tide times 30 min later and lagoon delays (WHE-583, 584), Sotavento's shore (WHE-609), refreshed AROME coverage (WHE-605, 606). Not in that archive: northern Spain (WHE-597), merged into main right after it.
 - **Store pages: English, Spanish, French, Portuguese (Portugal) only.** Ben never created the German, Dutch or Brazilian pages. The texts start from the live ones because he edits them when pasting (name "Where To Kite", no place names, "On kite où"): fetch them again (itunes.apple.com/lookup) before writing the next version. The app itself keeps German and Dutch: I read his message as being about the store pages.
 - **Push the spot list before 1.5 goes live.** A phone takes the newest list by date: if CI or anyone rebuilds the old one after 25 Dec, it would replace the new spots in 1.5.
-- **Two things block that push (WHE-608).** 1.4 apps refuse a list where the Hourtin ban disappears (`CatalogGate.lostBans`). And the preload would cost 8,516 calls a day against Ben's 8,000 ceiling, so one server test is red on purpose: he chooses, don't relax it.
+- **main is ahead of the 1.5 (1) archive:** northern Spain takes the list to 1,093 spots. Riders get it with the list push, or in a rebuilt 1.5 (2) if Ben wants it bundled.
+- **Two things block that push (WHE-608).** 1.4 apps refuse a list where the Hourtin ban disappears (`CatalogGate.lostBans`). And the preload would cost 8,702 calls a day against Ben's 8,000 ceiling, so one server test is red on purpose: he chooses, don't relax it.
 - FR-atlantic.csv, ES.csv and PT.csv conflict in git because zones share a file: merge them row by row, keyed by country and name. When combining built lists, key islands by id and name (Sardinia, Cuba and Ireland share ids with others).
 
 ## Lead, 24 Dec evening: pushed (resume here)
@@ -899,5 +900,5 @@ The old "merge under 2 km" rule would only touch 6 pairs (the build already reje
 **23 Dec, Lead.** 1.4 is merged (Product + WHE-564 spots), pushed, and archived as **1.4 (2)**. The build number went up because a dead 1.4 (1) already sits in TestFlight. The Worker is deployed with the App Store button (WHE-562). The GitHub catalogue build timed out twice on slow Overpass mirrors (cancelled at 15 min, then again at 2 h), so the 942-spot list was built on the Mac and committed (79d54da). If it keeps timing out, the workflow needs a warm cache (an `osm-cache` refresh is public: ask Ben). Ben uploads from Organizer and pastes texts and screenshots: WHE-565.
 Not done yet: the Product and Spot improvement worktrees haven't been synced with main since the 1.4 merge (`git -C <worktree> merge --ff-only main` or a normal merge), and WHE-560/561/564 are still in review until Ben has submitted the release and checked Gâvres. A phone install of a combined build: temporary detached worktree, merge the branches in, run `tools/build_spots.py` (symlink `tools/.osm_cache` from the main folder so the cache is reused), set `generatedAt` to a future date so the bundled list beats the server's copy, build Release for `id=00008150-00016D4002E8C01C`, `xcrun devicectl device install app`, then remove the worktree.
 
-**25 Dec, Spot improvement (WHE-596).** Complete review of Tarifa, Málaga, Cádiz, Huelva and the Canaries: 35 → 58 live spots, seven pins moved, official Málaga, Chiclana and Cádiz rules added. Tricky bit: Apple Maps "agrees" with pins on the wrong beach, so only the satellite look counts. Report: `docs/validation/complete-es-south.md`.
 **Spot improvement, 25 Dec (WHE-601).** Normandy to Dunkirk reviewed on satellite, 43 → 57 live spots. The clean build and Apple's "agrees" had hidden 11 misplaced pins (Ouistreham sat on the ferry terminal). Summer closures from guides are "Before you go" lines, never `banned`. Tricky: near a river mouth the shore line follows the creek, so pin a few hundred metres away. Report: `docs/validation/complete-fr-channel.md`.
+**25 Dec, Spot improvement (WHE-596).** Complete review of Tarifa, Málaga, Cádiz, Huelva and the Canaries: 35 → 58 live spots, seven pins moved, official Málaga, Chiclana and Cádiz rules added. Tricky bit: Apple Maps "agrees" with pins on the wrong beach, so only the satellite look counts. Report: `docs/validation/complete-es-south.md`.
