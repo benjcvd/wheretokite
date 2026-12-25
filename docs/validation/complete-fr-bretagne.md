@@ -1,9 +1,9 @@
 # Complete review: Brittany (WHE-600)
 
-Done 25 Dec 2026, following [the checklist](../../tools/spots/validation/COMPLETE_REVIEW.md). **Where I stopped:** @@STOP@@
+Done 25 Dec 2026, following [the checklist](../../tools/spots/validation/COMPLETE_REVIEW.md). **Where I stopped:** finished.
 
 Live spots **44 → 60** (13 free, 47 Pro). Added: 12. Brought back from hidden: 4. Forecast calls: about 272 a day more (16 spots at 17).
-@@BUILD@@
+Catalogue check on all 148 French Atlantic spots: exit 0, no problems. Apple Maps agrees with 57 of the 60 Brittany directions. The other three were checked on satellite: Cherrueix (the bay dries far out), Gâvres and Gâvres – Petite Mer (water on both sides of the sandbar).
 Every spot that was live was looked at on satellite with its shore line drawn. About 31 web searches used.
 Pictures: [the 8 moved pins, before and after](../review/whe-600/pins.jpg) and [the 16 spots added or back](../review/whe-600/new-spots.jpg).
 
@@ -78,7 +78,7 @@ No duplicates, and no spot needs a ferry. Names are the ones riders use.
 | Louannec – Nantouar | NW | [Kite guide, Perros-Guirec](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/perros-guirec-bretagne-france.html) |
 | Trébeurden – Goas Treiz | W | [Brittany tourism](https://www.tourismebretagne.com/offres/plage-de-goas-treiz-trebeurden-fr-1971713/) |
 | Trébeurden – Tresmeur | SW | [Kite guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/tresmeur-bretagne-france.html) |
-| Saint-Pabu – Corn ar Gazel | NNE | [Kite guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/saint-pabu-bretagne-france-1.html), [plages.tv](https://www.plages.tv/detail/plage-de-korn-ar-gazel-saint-pabu-29830) |
+| Saint-Pabu – Corn ar Gazel | N | [Kite guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/saint-pabu-bretagne-france-1.html), [plages.tv](https://www.plages.tv/detail/plage-de-korn-ar-gazel-saint-pabu-29830) |
 | Sarzeau – Landrézac | SSW | [Brittany tourism: reserved kite zone](https://www.tourismebretagne.com/offres/plage-de-landrezac-sarzeau-fr-1994387/) |
 | Damgan – Grande Plage | S | [Kite guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/damgan-bretagne-france.html), [Morbihan tourism](https://www.morbihan.com/accueil/le-morbihan-mag/10-spots-de-glisse-en-bretagne-sud) |
 | Binic – La Banche | ENE | [Kite guide](https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/binic-bretagne-france.html), [plages.tv](https://www.plages.tv/detail/plage-de-la-banche-binic-22520) |
