@@ -35,14 +35,13 @@ second pass with web research is worth doing.
 
 - Lac du Der, Lac d'Orient, Lac de Madine: club rules (KDA, AWA / Flysurf10, AKL). Lac du Der checked in WHE-120 (2026-11-05): the 15 Jun-15 Sep red zone comes from a club Facebook snippet only, no RPP or town text found; kept in notes, not encoded.
 - La Baule: main launch at Plage Benoît, or nearer the Le Pouliguen étier?
-- Weak pins (snapped from a village / street): Hemmes de Marck, Wimereux – Pointe aux Oies,
-  Cayeux – La Mollière, Landéda – Sainte-Marguerite, Cherbourg – Collignon, Jullouville,
+- Weak pins (snapped from a village / street): Landéda – Sainte-Marguerite, Cherbourg – Collignon, Jullouville,
   Les Arbousiers (bus stop beside the beach; Navarrosse fixed in WHE-108).
 
 - La Baule: main launch at Plage Benoît, or nearer the Le Pouliguen étier?
-- Weak pins (snapped from a village / street): Hemmes de Marck,
-  Cayeux – La Mollière, Landéda – Sainte-Marguerite, Cherbourg – Collignon, Jullouville,
+- Weak pins (snapped from a village / street): Landéda – Sainte-Marguerite, Cherbourg – Collignon, Jullouville,
   Les Arbousiers.
+- Normandy to Dunkirk (WHE-601, 2026-12-25), all settled, see docs/validation/complete-fr-channel.md. The pins of Hemmes de Marck, Pointe aux Oies, Cayeux and eight others are now on the beach. Worst-case calls: Barfleur, Hatainville, La Mondrée and Audresselles are `archived` (only offshore winds or "bravest only" described); Mers-les-Bains and Mont-Saint-Michel left out. Summer closures at Urville, Cabourg, Houlgate, Asnelles and Trouville come from guides only: a line in `before_you_go`, no `banned`. This replaces the older lines on Wimereux town, Ambleteuse, Audresselles, Jonville and the weak pins of this coast.
 - Côte d'Opale south / Baie de Somme (WHE-118, 2026-11-05): summer kite zones at Berck, Le Touquet, Hardelot, Cayeux come from FFVL sheets and guides only, no arrêté found, so none is encoded in `banned` (docs/validation/fr-opale-s.md). Wimereux town beach, Ambleteuse, Audresselles, Baie de la Canche and Hourdel left out (same shores as spots we have, or no launch).
 - Ouistreham Riva-Bella: separate spot from Merville. Settled 2026-11-06 (WHE-117): 5 km apart, other water, own school (La Clinique de la Planche), low tide only.
 - Left out as uncertain: Les Sables-d'Olonne, Jonville / Réville, Saint-Germain-sur-Ay,
