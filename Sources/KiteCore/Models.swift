@@ -54,8 +54,9 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// When the spot works with the tide: "high" | "low" | "mid" | "not-low" | "not-high".
     /// nil = any tide (or no tide).
     public var tide: String?
-    /// Where to read the tide when the marine model has no water at the spot (an estuary, WHE-582).
-    /// nil = at the spot itself.
+    /// Where to read the tide, and how late it is, when the marine model has no water at the spot
+    /// (an estuary, WHE-582) or runs ahead of it (lagoons, the Wadden Sea, WHE-584).
+    /// nil = at the spot itself, no delay.
     public var tidePoint: TidePoint?
     /// "ferry" when a boat is needed to get there by car from the mainland; nil = by road.
     public var access: String?
@@ -122,12 +123,14 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
 }
 
 /// A place at sea whose modelled tide stands in for a spot's own, and how much later the same
-/// water reaches the spot. Measured against official tide tables, see
-/// `docs/review/whe-582/alcochete-tide.md`. Must be in the spot's time zone.
+/// water reaches the spot. Can be the spot itself when only the timing is off. Measured against
+/// official tide tables and gauges, see `docs/review/whe-584/lagoon-delays.md`. Must be in the
+/// spot's time zone.
 public struct TidePoint: Codable, Hashable, Sendable {
     public var latitude: Double
     public var longitude: Double
-    /// Minutes the spot runs behind the model at this point.
+    /// Minutes the spot runs behind the tide at this point (the source's own clock error, which
+    /// `OpenMeteoProvider.seaLevelEarlyMinutes` corrects, not included).
     public var delayMinutes: Int
 
     public init(latitude: Double, longitude: Double, delayMinutes: Int) {

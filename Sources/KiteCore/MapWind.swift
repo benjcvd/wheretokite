@@ -155,10 +155,11 @@ public enum MapWind {
     /// The shore drawn for this side (WHE-305): the catalogue's `shore` for a one-sided spot,
     /// unless it is a small lake's disc. nil for two-sided spots (a sandbar, a spit): their pin
     /// sits between two waters and OSM's marshy edges cut the water oddly (El Trabucador, Ben,
-    /// WHE-544), so each side draws the plain half disc.
+    /// WHE-544), so each side draws the plain half disc. A side that is dry most of the time
+    /// (`tidalSides`, Sotavento, WHE-609) doesn't count: the sea side keeps its real shore.
     public static func shore(_ spot: Spot, side: SpotSide) -> [Coordinate]? {
         guard let pairs = spot.shore, pairs.count >= 2, (side.waterSectorDeg ?? 180) < 360,
-              spot.allSides.count == 1 else { return nil }
+              spot.mainSides.count == 1, side.seaFacingDeg == spot.mainSides[0].seaFacingDeg else { return nil }
         let pts = pairs.compactMap { $0.count == 2 ? Coordinate(latitude: $0[0], longitude: $0[1]) : nil }
         return pts.count >= 2 ? pts : nil
     }

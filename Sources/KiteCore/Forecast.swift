@@ -428,7 +428,12 @@ public struct OpenMeteoProvider: ForecastProvider {
         var hourly: Hourly
     }
 
-    /// Sea levels of every spot, at the spot or at its `tidePoint`. Two requests, so the usual one
+    /// Open-Meteo's sea levels run this many minutes early, on every coast and in every season
+    /// (a clock error in the source, WHE-583): each level is moved this much later. Measured
+    /// against tide gauges in `docs/review/whe-583/tide-clock.md`, which has the script to redo it.
+    static let seaLevelEarlyMinutes = 30
+
+    /// Sea levels of every spot, on the right clock, at the spot or at its `tidePoint`. Two requests, so the usual one
     /// stays exactly what the server's scan has stored, and one failing doesn't cost the other.
     func fetchTides(_ spots: [Spot], from: String, to: String) async -> [String: [String: Double]] {
         let own = spots.filter { $0.tidePoint == nil }
@@ -436,7 +441,8 @@ public struct OpenMeteoProvider: ForecastProvider {
         async let ownFetch = own.isEmpty ? [:] : ((try? await fetchSeaLevels(own, from: from, to: to)) ?? [:])
         async let remoteFetch = remote.isEmpty ? [:] : ((try? await fetchDelayedSeaLevels(remote, from: from, to: to)) ?? [:])
         let (a, b) = await (ownFetch, remoteFetch)
-        return a.merging(b) { x, _ in x }
+        return a.mapValues { Self.delayed($0, minutes: Self.seaLevelEarlyMinutes, fillsStart: true) }
+            .merging(b) { x, _ in x }
     }
 
     /// Sea levels at each spot's `tidePoint`, moved later by its delay. Starts a day early: the
@@ -450,24 +456,39 @@ public struct OpenMeteoProvider: ForecastProvider {
         }
         let levels = try await fetchSeaLevels(moved, from: Self.dayBefore(from) ?? from, to: to)
         let delays = Dictionary(spots.map { ($0.id, $0.tidePoint?.delayMinutes ?? 0) }, uniquingKeysWith: { a, _ in a })
-        return Dictionary(uniqueKeysWithValues: levels.map { ($0.key, Self.delayed($0.value, minutes: delays[$0.key] ?? 0)) })
+        return Dictionary(uniqueKeysWithValues: levels.map { ($0.key, Self.delayed($0.value, minutes: Self.seaLevelEarlyMinutes + (delays[$0.key] ?? 0))) })
     }
 
-    /// Hourly levels (local time -> metres) as they are `minutes` later, linear between hours.
-    /// An hour whose source hours are missing is left out.
-    static func delayed(_ levels: [String: Double], minutes: Int) -> [String: Double] {
+    /// Hourly levels (local time -> metres) as they are `minutes` later. Between hours: a cubic
+    /// through the four nearest, so high and low water keep their height; linear beside a gap.
+    /// An hour whose source hours are missing is left out, except with `fillsStart`: the hour
+    /// just before the first level then continues the line of the first two (it's midnight, and
+    /// asking for the day before would miss what the server's scan has stored).
+    static func delayed(_ levels: [String: Double], minutes: Int, fillsStart: Bool = false) -> [String: Double] {
         guard minutes != 0 else { return levels }
         var byMinute: [Int: Double] = [:]
         for (time, v) in levels { if let m = absoluteMinute(time) { byMinute[m] = v } }
+        if fillsStart, let first = byMinute.keys.min(), let a = byMinute[first], let b = byMinute[first + 60] {
+            byMinute[first - 60] = 2 * a - b
+        }
         var out: [String: Double] = [:]
         for time in levels.keys {
             guard let m = absoluteMinute(time) else { continue }
             let source = m - minutes
             let part = ((source % 60) + 60) % 60
-            guard let a = byMinute[source - part] else { continue }
+            let hour = source - part
+            guard let a = byMinute[hour] else { continue }
             if part == 0 { out[time] = a; continue }
-            guard let b = byMinute[source - part + 60] else { continue }
-            out[time] = a + (b - a) * Double(part) / 60
+            guard let b = byMinute[hour + 60] else { continue }
+            let u = Double(part) / 60
+            guard let before = byMinute[hour - 60], let after = byMinute[hour + 120] else {
+                out[time] = a + (b - a) * u
+                continue
+            }
+            let c1 = b - before
+            let c2 = 2 * before - 5 * a + 4 * b - after
+            let c3 = 3 * (a - b) + after - before
+            out[time] = a + 0.5 * u * (c1 + u * (c2 + u * c3))
         }
         return out
     }
@@ -759,7 +780,8 @@ public struct CachedForecastProvider: ForecastProvider {
         // spot that just got a rule (user spot edited) would reuse a tideless entry. "v3":
         // AROME + ICON on the beach cell, ECMWF on its sea cell (v3 had ECMWF on land).
         // "v6": each model's own wind kept per hour, for the model check (WHE-285).
-        let key = String(format: "v6_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
+        // "v7": sea levels on the right clock (WHE-583).
+        let key = String(format: "v7_%.4f_%.4f_%@", spot.latitude, spot.longitude, day)
             + (spot.needsSeaLevel ? "_tide" : "")
             + (spot.tidePoint.map { String(format: "_%.4f_%.4f_%d", $0.latitude, $0.longitude, $0.delayMinutes) } ?? "")
             + (waves && OpenMeteoProvider.wantsWaves(spot) ? "_waves" : "")
