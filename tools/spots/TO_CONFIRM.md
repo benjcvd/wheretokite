@@ -403,6 +403,11 @@ Questions:
 - (superseded) Not added because the build rejects spots under 2 km apart (kept the ones we already had): Kerhostin / Port d'Orange (0.6 km from Penthièvre), Sainte-Barbe (1.8 km from Kerhillio), Mané Guen (1.9 km from Les Sables Blancs, but on the ocean side of the isthmus), Saint-Colomban (1.9 km from Les Sables Blancs), Carnac Grande Plage (1.6 km from Men Du, summer ban). Ben may want Mané Guen or Saint-Colomban to replace Les Sables Blancs; that needs a rule decision.
 - Not added, no local source found (worst case): Île d'Arz, Golfe du Morbihan, Saint-Pierre (Locmariaquer), Govelins, Roaliguen, Le Chel, Damgan (beach not identifiable).
 
+## Brittany complete review (WHE-600), settled 25 Dec 2026
+- Report: `docs/validation/complete-fr-bretagne.md`. It supersedes the "not added" lists of WHE-112, 113 and 114: Damgan, Landrézac, Tresmeur (Windy's Trezmeur), Goas Treiz, Trestraou, Trestel, Nantouar, Corn ar Gazel, Val-André, Binic and Bréhec now have a source and are Pro. Les Rosaires, Le Vougot, Blancs Sablons and Fort-Bloqué are back.
+- Still no town text for the summer rules of Carnac, Penthièvre (bay side), Val-André, Saint-Cast and Brest – Moulin Blanc: warnings only, except the Brest closure, kept as the worst case. Re-check Penthièvre before summer 2027.
+- Not added: Île Grande and Cap Fréhel (launch unclear), Le Prat and Béliard (no beach in OSM), Sillon du Talbert (boulders, no launch named).
+
 ## Var and Côte d'Azur (WHE-103, 2026-11-05), settled without Ben (rule of 2 Nov)
 - Six-Fours – Le Brusc: the 1 Jun–30 Sep ban stays (kiteforum: no kite while the lifeguard post runs; another guide: officially banned all year, tolerated off season). No town or préfecture text found, worst case kept.
 - Added as Pro from Windy: Les Lecques (Saint-Cyr tourist office listing, open 16 Oct–14 Mar) and Cabasson (Bormes tourism listing, open 1 Oct–31 May). Both seasonal bans come from those listings only; no wind or level text found for Les Lecques.
