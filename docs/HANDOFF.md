@@ -12,6 +12,14 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 - Tricky: Calp's town rules only allow S, SSW and SW wind. The row can't say that, so SE still scores there (see "For the Lead" in the report). Ibiza and Formentera are encoded as closed all summer, wider than the town ordinances, on purpose.
 
 ## Lead, 24 Dec evening: pushed (resume here)
+## Lead, 25 Dec night: version 1.5 archived (resume here)
+- Ben asked for the new version (+0.1), texts and build. 1.4 has been live since 24 Dec. **1.5 (1) is archived on this Mac** (Organizer), merged into local main, **not uploaded, not pushed**. In it: every finished complete review (1,083 spots), tide times 30 min later and lagoon delays (WHE-583, 584), Sotavento's shore (WHE-609), refreshed AROME coverage (WHE-605, 606). Left out: northern Spain (WHE-597, half-edited).
+- **Store pages: English, Spanish, French, Portuguese (Portugal) only.** Ben never created the German, Dutch or Brazilian pages. The texts start from the live ones because he edits them when pasting (name "Where To Kite", no place names, "On kite où"): fetch them again (itunes.apple.com/lookup) before writing the next version. The app itself keeps German and Dutch: I read his message as being about the store pages.
+- **Push the spot list before 1.5 goes live.** A phone takes the newest list by date: if CI or anyone rebuilds the old one after 25 Dec, it would replace the new spots in 1.5.
+- **Two things block that push (WHE-608).** 1.4 apps refuse a list where the Hourtin ban disappears (`CatalogGate.lostBans`). And the preload would cost 8,516 calls a day against Ben's 8,000 ceiling, so one server test is red on purpose: he chooses, don't relax it.
+- FR-atlantic.csv, ES.csv and PT.csv conflict in git because zones share a file: merge them row by row, keyed by country and name. When combining built lists, key islands by id and name (Sardinia, Cuba and Ireland share ids with others).
+
+## Lead, 24 Dec evening: pushed (resume here)
 ## Lead, 25 Dec: spot preview on Ben's iPhone (resume here)
 - Ben asked for the new spots on his phone. Branch `preview/spots-25dec` (worktree /private/tmp/wtk-phone) merges every finished complete review (WHE-592 to 596, 598 to 601) and carries a rebuilt `Data/spots.json`: 1,083 spots. Debug build installed on his iPhone; the live list is untouched and nothing is merged to main or pushed. WHE-597 is unfinished and left out.
 - FR-atlantic.csv and ES.csv conflict in git because the zones share a file; no row was edited twice, so a row-by-row merge works. Reuse the preview branch when he says merge.
