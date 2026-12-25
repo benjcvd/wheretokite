@@ -1,5 +1,7 @@
 # Mauritius (WHE-444, reviewed again in WHE-575)
 
+> Replaced by the complete review of 24 Dec 2026: [complete-mauritius.md](complete-mauritius.md). Pins and Windy counts below are out of date.
+
 Season May–October (SE trade wind, strongest at Le Morne). Catalogue before WHE-575: 4 spots (1 free, 3 Pro). After: 6 live (1 free, 5 Pro) + 1 archived.
 
 ## Spots
