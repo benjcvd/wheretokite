@@ -898,3 +898,12 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Official texts now used: Málaga harbour master 2026 (airport no-kite area, marked zones only), Chiclana ordinance art. 24, Cádiz ordinance art. 25.
 - Tarifa: a travel site reports a by-law in force since 16 Nov 2026 (level III card, insurance). Official text not found; in the Los Lances note only. Recheck when the town hall text is reachable.
 - Bahía Feliz archived, Playa del Águila live instead. Ketchup stays out (no map element at the launch). Tazacorte (La Palma) stays out: one kite-shop blog only.
+
+## Valencia, Murcia, Balearics, eastern Andalusia (WHE-595, 25 Dec 2026): settled, worst case applied
+- Calp: town page allows kites only in S, SSW and SW wind, and from 19:00 (1 Jun-31 Aug) or 10:00 (1 Sep-15 Oct). Hours encoded, `sector` 130; SE can't be excluded with today's columns.
+- Cullera – Racó archived (a guide says kiting is banned), replaced by El Pollo. Valencia – El Saler archived (no authorised channel, Valencia Plaza May 2023).
+- Motril and Carchuna: town ordinance art. 22, no kites on the beach 11:00-20:00 in bathing season. Dates 15 Jun-15 Sep come from the press, not the ordinance.
+- Ibiza closed 1 Jun-31 Oct and Formentera 1 May-31 Oct: wider than the Eivissa ordinance (1 Jul-30 Sep); Ca Marí uses the Illetes dates by analogy.
+- Almerimar and Roquetas: guides report no kiting 15 Jun-15 Sep, no official text. Warning only, no ban.
+- Open: Tamarit decree for 2026 not found (2024 renewal used); Cabo de Gata buoyed zones not confirmed for 2026; Salobreña has no kite rule found.
+- Left out Windy markers and reasons: docs/validation/complete-es-med.md.
