@@ -5,12 +5,12 @@ country,region,name,water,locate,hint,notes,sector,tide,tier,banned,before_you_g
 # kite-and-windsurfing-guide.com, lifetravellerz.com, auf-nach-mv.de, kite schools.
 # Nordfriesland / Dithmarschen
 DE,Schleswig-Holstein,Sylt – Westerland,sea,osm:w73822988,W,"Buhne 16 / Brandenburger Strand (lifeguarded beach): Germany's main wave spot, strong current between the groynes. Intermediate to expert riders. Also: K4 by Hörnum (flat channels at low tide, waves at high tide); Hörnum Möwennest on the Wadden side for E winds (around low tide).",,,,
-DE,Schleswig-Holstein,Sylt – List (Königshafen),sea,osm:w740019465,N,"Wadden Sea, shallow flat water inside a national-park protection zone. Official rules (national park flyer 2021): set up, launch and land only on the kite beach, ride only inside the buoy chain, kite about 3 h either side of high tide.",,high,,
+DE,Schleswig-Holstein,Sylt – List (Königshafen),sea,osm:w740019465,N,"Wadden Sea, shallow flat water inside a national-park protection zone. Official rules (national park flyer 2021): set up, launch and land only on the kite beach, ride only inside the buoy chain, kite about 3 h either side of high tide.",,high:55.03:8.42:70,,
 DE,Schleswig-Holstein,Sankt Peter-Ording,sea,osm:n9886501949,W,"Ording beach (kite world cup venue): huge beach, flat to small waves, tide-dependent (about 2 h either side of high tide); strong current at times. Kite zones lie north and south of the marked bathing area in front of the main beach car park (pile rows and buoys), which is closed to kites; the middle of the sandbank is a bird area. Böhl, to the south, is the usual beginner side. Also: Büsum – Perlebucht further south (tidal lagoon, around high tide).",,,,
 # Niedersachsen
 DE,Niedersachsen,Cuxhaven – Kugelbake,sea,osm:n605290780,NE,"Elbe mouth: current and shipping lane. National park zone, about 3 h either side of high tide. Also: Sahlenburg west of town (large standing area, about 4 h either side of high tide).",,high,,
 DE,Niedersachsen,Schillig,sea,osm:n6641317345,NE,"Wadden Sea, shallow; ride around high tide. Kite school on site. Also: Hooksiel on the Jade further south (around high tide).",,high,,
-DE,Niedersachsen,Norddeich,sea,osm:w305445041,NW,"Wadden Sea, kite area by the surf school; ride around high tide.",,high,,
+DE,Niedersachsen,Norddeich,sea,osm:w305445041,NW,"Wadden Sea, kite area by the surf school; ride around high tide.",,high:53.62:7.15:20,,
 DE,Niedersachsen,Norderney – Nordstrand,sea,osm:w29347670,N,Marked kite zone on the north beach; island rules limit the hours (not early morning). Also: Borkum and Langeoog north beaches (marked kite zones).,,,,
 # Baltic Sea — Schleswig-Holstein
 DE,Schleswig-Holstein,Flensburger Förde – Holnis,sea,osm:w141637023,,"Fjord beach, shallow for 80–100 m with sandbanks. Kiting is allowed left of the mole (facing the water); south of it is for swimmers only. Best in E–NE; SW–NW is the usual wind. Crowded with tourists in summer. Very low water after a strong E wind followed by W.",,,,
@@ -38,17 +38,17 @@ DE,Bayern,Chiemsee – Übersee (Feldwies),lake,osm:n2019998067,W,"Kite zone at 
 # pro: cluster duplicate — south Sylt west beach, Westerland kept
 DE,Schleswig-Holstein,Sylt – K4 (Hörnum),sea,osm:n1898635794,W,"West beach at crossing 74 (big car park), 4 km north of Hörnum: named an official surf and kite beach by the national park. Flat channels at low tide, waves at high tide; strong coastal current. Ask a local school which tide suits you.",,,pro,
 # pro: seasonal/minor — Wadden side, low tide window only
-DE,Schleswig-Holstein,Sylt – Hörnum Möwennest,sea,osm:w159636121,E,Wadden side behind the Möwennest hostel: flat shallow water for E winds. National park rules (flyer 2021): kite only about 3 h either side of low tide and keep 300 m (kites included) from the Hörnum Nehrung bird area.,,low,pro,
+DE,Schleswig-Holstein,Sylt – Hörnum Möwennest,sea,osm:w159636121,E,Wadden side behind the Möwennest hostel: flat shallow water for E winds. National park rules (flyer 2021): kite only about 3 h either side of low tide and keep 300 m (kites included) from the Hörnum Nehrung bird area.,,low:54.77:8.30:50,pro,
 # pro: local spot — Wadden Sea, high tide only
-DE,Schleswig-Holstein,Dagebüll,sea,osm:w1185945037,W,"Wadden Sea, by the ferry pier; around high tide only.",,high,pro,
+DE,Schleswig-Holstein,Dagebüll,sea,osm:w1185945037,W,"Wadden Sea, by the ferry pier; around high tide only.",,high:54.73:8.69:70,pro,
 # pro: local spot — Wadden Sea, high tide only
-DE,Schleswig-Holstein,Nordstrand – Holmer Siel,sea,osm:w612388781,NW,Wadden Sea: about 5 h around high tide; groyne fields (Lahnungen) at low water.,,high,pro,
+DE,Schleswig-Holstein,Nordstrand – Holmer Siel,sea,osm:w612388781,NW,Wadden Sea: about 5 h around high tide; groyne fields (Lahnungen) at low water.,,high:54.53:8.87:45,pro,
 # pro: local spot — Wadden Sea, high tide only
-DE,Schleswig-Holstein,Husum – Dockkoog,sea,osm:n5004487464,W,"Wadden Sea, around high tide. Busy in summer; no-go channel south of the point.",,high,pro,
+DE,Schleswig-Holstein,Husum – Dockkoog,sea,osm:n5004487464,W,"Wadden Sea, around high tide. Busy in summer; no-go channel south of the point.",,high:54.48:9.00:50,pro,
 # pro: local spot — tidal lagoon, Sankt Peter-Ording kept
 DE,Schleswig-Holstein,Büsum – Perlebucht,sea,osm:w731307804,SW,"Northern part of the Perlebucht only. The lagoon itself is cut off from the sea (flat in any wind) and advanced riders only (VDWS 5 / IKO 3); the shallows in front of it follow the tide, so ride around high tide. Sign in at the kite school; not for E winds (Büsumer Deichhausen then).",,high,pro,
 DE,Schleswig-Holstein,Sylt – Wenningstedt,sea,osm:w830760032,W,"West beach at Wenningstedt, with a kite school based in the village (Südkap Surfing, Hörnum and Wenningstedt). Waves, groynes, current and many marked bathing zones to ride around: experienced riders, mind the bathers in summer. Local rules not checked.",,,pro,
-DE,Schleswig-Holstein,Föhr – Nieblum,sea,osm:w221516977,S,"Wadden Sea beach on the south coast with a local school (Nieblumer Wassersport Schule). Kite beach to the right of the catamarans on the beach, windsurf area to the left up to the stone groyne (hidden at high water); about 2-3 h either side of high tide; avoid the ferry fairway.",,high,pro,
+DE,Schleswig-Holstein,Föhr – Nieblum,sea,osm:w221516977,S,"Wadden Sea beach on the south coast with a local school (Nieblumer Wassersport Schule). Kite beach to the right of the catamarans on the beach, windsurf area to the left up to the stone groyne (hidden at high water); about 2-3 h either side of high tide; avoid the ferry fairway.",,high:54.68:8.48:40,pro,
 DE,Schleswig-Holstein,Amrum – Wittdün Badebucht,sea,osm:w90585466,SE,"Shallow bay at the ferry village, kite school on the spot (Surfclub Amrum). Kiting allowed on the Wittdün bay side per the island news (July 2025); closed in spring and early summer for bird protection (guides say May-June or 15 May-15 July), follow the signs. Shared with bathers in summer.",,,pro,
 DE,Schleswig-Holstein,Sankt Peter-Böhl,sea,osm:w174287224,W,"Southern beach of Sankt Peter-Ording, quieter than Ording and the usual beginner side (flat water, no waves) but a long walk over the sand at low tide; tidal currents, take care 1.5 h either side of low water. No official kite zone found here, kiting only tolerated: follow the national park flyer and the local signs.",,,pro,
 # pro: cluster duplicate — Cuxhaven, Kugelbake kept

@@ -29,6 +29,9 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 - Ben: coverage is worldwide now, so no store text says "Europe and Morocco" any more, and `check_store_texts.py` flags it if it returns. Ben has uploaded 1.4 (4).
 - **1.4 (4) is the last archived build** (uploaded by Ben). It has no alerts and the new spot list: 944 spots, built on the Mac, with Le Morne, Long Bay, Punta Chame, Poé, Gâvres and Sotavento changed, and Yvonand and Portalban added. Spot improvement and App reviewer branches are merged; `ReviewTabsTests.swift` was left off main on purpose.
 - The store texts had gone stale: they promised wave height under each hour (removed in WHE-554) and missed spot search, the Weather tile, temperatures and beach groups. All seven languages are fixed.
+## Product, 24 Dec: tide delays inside lagoons (WHE-584, review)
+16 spots (Wadden Sea, Arcachon, Paulinapolder, Murtosa) got their own tide delay, 20 to 150 min, in the CSV `tide` column. Measured against official gauges and tables; evidence and the spots left alone for lack of an official source: docs/review/whe-584/lagoon-delays.md. Nothing changes in the app until `Data/spots.json` is rebuilt (CI or the Lead). Tricky: near Harlingen the source answers differently a few hundred metres apart, so don't move that point.
+
 ## Product, 24 Dec: tide unknown (WHE-570)
 - A tide spot with no tide data is now Worth a try at best (69) and says "Tide not checked", where it used to skip the tide rule and could show Go 100 at low water. Waiting for Ben's OK on the rule. Not in 1.4 (4).
 - Alcochete had no tide data (the only one of 88). WHE-582 reads it off Belém, 60 min later (`tidePoint` in the catalogue), measured on the official 2026 table: see `docs/review/whe-582/alcochete-tide.md`. It needs both a new build and a rebuilt `Data/spots.json`; no Worker deploy. Older apps ignore the field and stay capped.
