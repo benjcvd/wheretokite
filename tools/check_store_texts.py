@@ -7,7 +7,7 @@ Apple's limits and our own rules (WHE-560):
   description and What's New <= 4,000;
 - keywords: commas without spaces, no duplicate, no word already in the name or subtitle
   (Apple indexes them together, a repeat wastes characters);
-- promotional text and description say "900"; no text limits us to Europe and Morocco (the
+- promotional text and description say "1,000" (any separator); no text limits us to Europe and Morocco (the
   list is worldwide: Ben, 23 Dec 2026);
 - no double full stop, no stray non-Latin letters, no competitor names, no Pro / paywall.
 
@@ -73,8 +73,8 @@ def problems(fields: dict[str, str]) -> list[str]:
         seen.add(w)
     for label in ("Promotional text", "Description"):
         low = fields.get(label, "").lower()
-        if "900" not in low:
-            out.append(f"{label}: no '900'")
+        if not re.search(r"1[,.\s\u00a0\u202f]?000", low):
+            out.append(f"{label}: no '1,000'")
     for label, text in fields.items():
         if re.search(r"(?<!\.)\.\.(?!\.)", text):
             out.append(f"{label}: double full stop")

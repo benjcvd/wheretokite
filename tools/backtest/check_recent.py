@@ -25,7 +25,7 @@ SETUPS = {
 NAMES = {
     "es-pals": "Pals", "es-l-estartit-gola-del-ter": "L'Estartit", "es-sant-pere-pescador": "Sant Pere Pescador",
     "es-sant-marti-d-empuries": "Sant Martí d'Empúries", "es-l-escala-platja-dels-riells": "L'Escala",
-    "es-palamos-la-fosca": "Palamós",
+    "es-palamos-platja-gran": "Palamós",
 }
 
 

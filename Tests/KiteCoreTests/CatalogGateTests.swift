@@ -83,7 +83,7 @@ final class CatalogGateTests: XCTestCase {
         XCTAssertEqual(CatalogGate.problems(noMorocco, reference: real), ["countries missing: MA"])
     }
 
-    /// The store texts promise "over 900 spots, most of them in Europe and Morocco" (WHE-556).
+    /// The store texts promise "over 1,000 spots" (1.5).
     /// If this fails, the catalogue shrank: update the count in docs/APP_STORE_CONNECT.md (every language,
     /// then `python3 tools/check_store_texts.py`) before the next release.
     func testStoreTextSpotCountStaysTrue() throws {
@@ -91,7 +91,7 @@ final class CatalogGateTests: XCTestCase {
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Data/spots.json")
         let real = try SpotCatalog.load(from: url)
-        XCTAssertGreaterThanOrEqual(real.spots.count, 900)
+        XCTAssertGreaterThanOrEqual(real.spots.count, 1000)
         let europeAndMorocco: Set<String> = ["AL", "AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES",
                                              "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IT", "LT", "LV", "MA",
                                              "ME", "MT", "NL", "NO", "PL", "PT", "RO", "SE"]

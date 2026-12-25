@@ -20,7 +20,7 @@ STATIONS = {
     "es-sant-pere-pescador": "U2",         # 1.3 km
     "es-sant-marti-d-empuries": "U2",      # 6 km
     "es-l-escala-platja-dels-riells": "U2",
-    "es-palamos-la-fosca": "YP",           # Palafrugell, 6 km, 35 m up
+    "es-palamos-platja-gran": "YP",           # Palafrugell, 6 km, 35 m up
 }
 HOURS = range(11, 18)   # UTC, the afternoon slot
 
