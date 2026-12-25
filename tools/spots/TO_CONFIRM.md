@@ -880,3 +880,10 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - La Preneuse and Mon Choisy: guides give N to W wind only; `sector` 160 so a southerly is for advanced riders only.
 - La Prairie, Blue Bay, Flic en Flac, One Eye / Chameau / Little Reef / Manawa: not added. Baie du Cap and Rivière des Galets (Cemetery): archived. Reasons in docs/validation/complete-mauritius.md.
 - No ban encoded: the minister said on 31 Jul 2025 that there is no kite zone and no permit for individuals. The Kite Surfing Regulations 2015 text was not found; look again if it turns up.
+
+## Tarifa to Huelva and the Canaries, complete review (WHE-596), settled 25 Dec 2026
+- One guide is enough for Pro, so the earlier "one guide only" refusals of Güímar, La Garita, Barbate, Sanlúcar, Buzo, Estepona, Sotogrande and Torrox are lifted. This replaces those lines above.
+- Summer closures told by one guide only (Rota, El Palmar, Getares, Torreguadiaro, Torrox, Barbate, Buzo, Cabopino) are "Before you go" lines, `banned` stays empty. Bolonia and Balneario keep their 15 Jun–15 Sep dates as the safe choice.
+- Official texts now used: Málaga harbour master 2026 (airport no-kite area, marked zones only), Chiclana ordinance art. 24, Cádiz ordinance art. 25.
+- Tarifa: a travel site reports a by-law in force since 16 Nov 2026 (level III card, insurance). Official text not found; in the Los Lances note only. Recheck when the town hall text is reachable.
+- Bahía Feliz archived, Playa del Águila live instead. Ketchup stays out (no map element at the launch). Tazacorte (La Palma) stays out: one kite-shop blog only.
