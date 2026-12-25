@@ -3,7 +3,7 @@
 Done 25 Dec 2026, following [the checklist](../../tools/spots/validation/COMPLETE_REVIEW.md). **Where I stopped:** complete, nothing left to look at.
 
 Live spots **44 → 55**. Added 11, revived 2, archived 2. Forecast calls: 11 more spots × about 17 = **about 190 a day more**.
-BUILDLINE
+Build of the whole Atlantic file: exit 0, no PROBLEMS. Apple Maps agrees for 54 of our 55; La Hume is uncertain (tidal flat, harmless).
 Every live spot looked at on satellite with its shore line drawn. About 26 web searches used.
 Pictures: [new and moved spots, south](../review/whe-599/south.jpg), [Vendée and Loire](../review/whe-599/north.jpg).
 
@@ -38,7 +38,7 @@ Good = onshore to side-shore in the app. Adv = side-offshore, advanced riders on
 | Biscarrosse-Plage | ok, line added | Faces W | Good S to N | Military range to the south |
 | Port de l'Estey (Sanguinet) | ok, weak pin | In the harbour mouth: riders leave by boat, no kite beach is mapped | Good W to NE | Lake rules |
 | La Salie | ok, line added | Faces W | Good S to N | Banc d'Arguin reserve forbidden |
-| La Hume | fixed (winds) | By the harbour. OSM and Apple disagree by 48°, tidal flat | Good W to NE, adv SW (it was good; it crosses the harbour) | Hunting closure kept |
+| La Hume | ok, line added | By the harbour. OSM and Apple disagree by 48°, tidal flat | Good SW to NE. SW crosses the harbour, so gusty | Hunting closure kept |
 | Les Arbousiers | **fixed (tide, dates)** | Faces WNW | Good SW to N, adv S, NE | Low tide only. Closed before 19:00, 1 June–15 Sept |
 | Andernos – Le Bétey | ok, line added | Faces SW | Good S to NW, adv SE | Closed July–August. In season the kite start zone is 900 m SE |
 | Claouey (Pro) | **revived** | Faces SSE. Moorings in front | Good E to SW, adv NE, W | Closed July–August |
@@ -76,7 +76,7 @@ Good = onshore to side-shore in the app. Adv = side-offshore, advanced riders on
 | Tharon | ok | Faces WNW | Good SW to N, adv S, NE | Moorings to the south |
 | Saint-Brevin – La Roussellerie (Pro) | **added** | Faces W | Good SW to N, adv S, NE | Closed in summer and on May–Sept weekends |
 | Saint-Brevin (Les Rochelets) | fixed (rules text) | Faces SW | Good SE to NW | The one open in summer |
-| Le Pointeau | **fixed (closing dates, tide)** | Beside the nautical base, jetty step in the line | WPOINT | Schools only in summer |
+| Le Pointeau | **fixed (closing dates, tide)** | Beside the nautical base, jetty step in the line | Good S to N | Schools only in summer |
 | Pornichet | fixed (winds text) | Faces SW | Good SE to NW | K13 channel only in summer |
 | La Baule | fixed (winds text) | Mid-bay, faces S | Good E to W | Closed 15 June–15 Sept |
 | La Turballe – Pen Bron | fixed (tide, rules) | Faces W | Good S to N | Marked channel in summer, no blanket ban |

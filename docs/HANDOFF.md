@@ -3,6 +3,11 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Spot improvement, 25 Dec: French Atlantic south (WHE-599), in review, not merged
+- 44 → 55 live. Riskiest fixes: Les Sables-d'Olonne archived (banned all year), Hendaye closed 1 May-8 Nov, Le Pointeau schools-only in summer, Saint-Jean-de-Monts moved from the pier to La Davière. Hourtin reopened all year. Report: `docs/validation/complete-fr-southwest.md`.
+- **Why Hourtin changed:** the State leaflet reads like a winter-only rule; the order itself opens the marked zone all year. Read the scanned order, not the leaflet.
+- **Before the push:** regenerate the AROME id list, and check the scan budget: WHE-599, 600 and 601 together add 41 French spots, about 700 calls a day.
+
 ## Lead, 24 Dec evening: pushed (resume here)
 - **Pushed with Ben's OK (WHE-585):** main is at cd5b718, with Product and Spot improvement merged and the 947-spot list built on the Mac. This replaces every "nothing is pushed" line below. The CI catalogue build it triggered may hit its 2 h limit again; that's harmless, the list is already in the commit.
 - **1.4 (4) is submitted to Apple** (Ben, 24 Dec). It doesn't have the tide work (WHE-570, 579, 582) or the short no-spot line (WHE-581): those go in the next version. On 1.4 (4), Sotavento gets only its ocean side from the pushed list, because old apps ignore `tidalSides`.
