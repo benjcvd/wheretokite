@@ -111,7 +111,7 @@ public struct Spot: Codable, Hashable, Sendable, Identifiable {
     /// The forecast must carry sea levels: a tide rule, or a side that dries out.
     public var needsSeaLevel: Bool { tide != nil || !(tidalSides ?? []).isEmpty }
 
-    private var mainSides: [SpotSide] {
+    var mainSides: [SpotSide] {
         if let sides, !sides.isEmpty { return sides }
         return seaFacingDeg.map {
             var side = SpotSide(name: nil, seaFacingDeg: $0, waterSectorDeg: waterSectorDeg)
