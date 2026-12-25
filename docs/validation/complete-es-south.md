@@ -233,3 +233,4 @@ Ours without a marker: Costa Calma (between two markers), La Casita Azul (school
 
 - The blue area can't leave out a no-kite zone: at Los Álamos its last 150 m enter the airport area.
 - Blue areas still jump lagoon mouths or follow harbour walls at Playa Central, Güímar, Sotogrande and Torreguadiaro. Cosmetic.
+- **Sotavento (seen by Ben on his iPhone, 25 Dec)**: the blue area has a straight edge across the sandbar. `MapWind.shore` returns nil when a spot has more than one side, and the tidal lagoon counts as one. The sea-side `shore` in the catalogue fits the coast: [now and proposed](../review/whe-596/sotavento.jpg). Card `sotavento-blue-area`.
