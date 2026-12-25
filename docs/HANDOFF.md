@@ -12,6 +12,12 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 - Tricky: Calp's town rules only allow S, SSW and SW wind. The row can't say that, so SE still scores there (see "For the Lead" in the report). Ibiza and Formentera are encoded as closed all summer, wider than the town ordinances, on purpose.
 
 ## Lead, 24 Dec evening: pushed (resume here)
+## Lead, 25 Dec: spot preview on Ben's iPhone (resume here)
+- Ben asked for the new spots on his phone. Branch `preview/spots-25dec` (worktree /private/tmp/wtk-phone) merges every finished complete review (WHE-592 to 596, 598 to 601) and carries a rebuilt `Data/spots.json`: 1,083 spots. Debug build installed on his iPhone; the live list is untouched and nothing is merged to main or pushed. WHE-597 is unfinished and left out.
+- FR-atlantic.csv and ES.csv conflict in git because the zones share a file; no row was edited twice, so a row-by-row merge works. Reuse the preview branch when he says merge.
+- Publishing is blocked by two things (card publish-spots-blockers): the app's gate refuses a list that loses the Hourtin ban, and the preload would pass the 8,000-call ceiling.
+
+## Lead, 24 Dec evening: pushed
 - **Pushed with Ben's OK (WHE-585):** main is at cd5b718, with Product and Spot improvement merged and the 947-spot list built on the Mac. This replaces every "nothing is pushed" line below. The CI catalogue build it triggered may hit its 2 h limit again; that's harmless, the list is already in the commit.
 - **1.4 (4) is submitted to Apple** (Ben, 24 Dec). It doesn't have the tide work (WHE-570, 579, 582) or the short no-spot line (WHE-581): those go in the next version. On 1.4 (4), Sotavento gets only its ocean side from the pushed list, because old apps ignore `tidalSides`.
 - **Scan list (WHE-586): deployed 24 Dec 18:31**, version b9365133 (before: 2fd9a94c). Ben chose to stop at Portugal: FR, ES, MA, MU, CH, BR, PT, no Italy, to keep calls free in case another country takes off. I kept France: his reply didn't name it, but he said to stop after Portugal in a list that starts with it. Checked after the first scan (19:00 to 20:00 UTC): 346 of 362 spots fresh, full `X-Scan-Hits` for MU, CH and BR, about 6,020 calls a day computed from the stored tiles. Tile 20_0 (Ebro delta to Castelldefels, 16 spots) missed its Météo-France job at 19:04 UTC, cause not looked up in the logs; it retries at 22:04 UTC and goes on demand meanwhile. The commit isn't pushed. The scan notes further down about 15 countries are superseded.
