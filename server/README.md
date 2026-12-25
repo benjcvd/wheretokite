@@ -93,7 +93,7 @@ Limits and errors. Errors use Open-Meteo's shape, `{"error":true,"reason":"..."}
 
 ### Scheduled scan (WHE-303)
 
-Every catalogue spot of France, Spain, Morocco, Mauritius and Switzerland (467
+Every catalogue spot of France, Spain, Morocco, Mauritius and Switzerland (466
 spots) is fetched every 3 h, the whole week each time, by a cron and stored in KV (binding `SCAN`, one value per tile). The forecast
 route reads it before the caches: a search whose request matches what the app sends for today
 to +6 (Paris date; the local day in the Americas and Mauritius) is answered from the scan, `X-Scan-Hits: n/N`. Everything else (other
