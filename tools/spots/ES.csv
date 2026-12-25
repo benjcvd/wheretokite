@@ -115,7 +115,7 @@ ES,Murcia,Mar Menor – Los Nietos,lagoon,osm:n30661048,N,"Shallow flat water on
 # pro: cluster duplicate — Mar Menor, Los Narejos kept
 # archived: secondary Mar Menor launch, summer jellyfish nets and bathing zones, covered by Los Nietos
 # pro: brought back (WHE-595, 25 Dec 2026) — schools Maskite and Kitecenter; pinned off the palm-tree strip that guides advise against
-ES,Murcia,La Manga – Isla del Ciervo,lagoon,osm:r3974803,SW,Mar Menor side at km 3; summer jellyfish nets close the bathing areas (no riding inside).,,,pro,,Summer: jellyfish nets close the bathing areas
+ES,Murcia,La Manga – Isla del Ciervo,lagoon,osm:r3974803,SW,Mar Menor side at km 3; summer jellyfish nets close the bathing areas (no riding inside).,110,,pro,,Summer: jellyfish nets close the bathing areas
 # pro: local / secondary beach — city beach, summer ban
 ES,Andalucía,Almería – El Zapillo,sea,osm:w1289258387,S,"City beach, poniente (W) side-shore, thermally boosted on summer afternoons; no kiting 15 Jun–15 Sep (ban kept as the safe assumption: no official text found).",,,pro,06-15..09-15,City beach: breakwaters and bathers close by
 # pro: cluster duplicate — Almería poniente coast, Almerimar kept
@@ -131,7 +131,7 @@ ES,Murcia,San Pedro del Pinatar – Torre Derribada,sea,osm:n1459233700,E,"Beach
 # pro: Windy marker (WHE-124, 5 Nov) — sources: Wild Open Water listing (kiteboarding), Cabo de Palos is a marine reserve
 # archived: no independent source confirms regular kiting (single guide or none)
 # pro: brought back (WHE-595, 25 Dec 2026) — Windy marker (5 stars), local guides: strong levante
-ES,Murcia,Cabo de Palos – Playa de Levante,sea,osm:r2115915,E,"Town beach on the Mediterranean side of Cabo de Palos. Only a swim-spot listing mentions kiteboarding and no school or guide describes it: limited information. The coast here is a marine reserve and the beach is small and busy in summer, so check local rules before launching.",,,pro,,Strong levante with waves: experienced riders | Marine reserve and busy town beach in summer: check signs
+ES,Murcia,Cabo de Palos – Playa de Levante,sea,osm:r2115915,E,"Town beach on the Mediterranean side of Cabo de Palos. Only a swim-spot listing mentions kiteboarding and no school or guide describes it: limited information. The coast here is a marine reserve and the beach is small and busy in summer, so check local rules before launching.",110,,pro,,Strong levante with waves: experienced riders | Marine reserve and busy town beach in summer: check signs
 # pro: Windy marker (WHE-124, 5 Nov) — sources: Wannakitesurf Culoperro page, Barceló surf guide (Punta de Culo Perro by Los Baños de Guardias Viejas)
 # archived: single source, rocky bottom, seasonal Oct-May
 # pro: brought back (WHE-595, 25 Dec 2026) — Wannakitesurf page, Windy marker (4 stars)
@@ -289,16 +289,18 @@ ES,Catalunya,Sant Martí d'Empúries,sea,osm:r4018289,E,"Beach in the Gulf of Ro
 ES,Catalunya,L'Escala (Platja dels Riells),sea,osm:r1669340,NE,"Town beach at the south end of the Gulf of Roses; tramuntana and easterlies. KiteExperience school is listed by the L'Escala tourist office. Packed with swimmers in summer, so the summer ban stays.",,,,06-01..09-30
 ES,Catalunya,Platja d'Aro,sea,osm:r8280402,SE,"Town beach; garbí (SW summer thermal) cross-shore. Gregal and levante bring shorebreak and chop, not for beginners. Quieter by the Ridaura mouth; the wind drops south of the harbour wall.",,,,06-01..09-30,East winds bring choppy water and shore waves: not for beginners | The wind drops south of the harbour wall
 # archived: secondary Mallorca bay beach, summer restrictions, generic entry
-ES,Illes Balears,Mallorca – Es Barcarès (Alcúdia),sea,osm:w214618872,N,Bay of Pollença side of Alcúdia; northerlies; summer restrictions.,,,archived,
+# archived: the only OSM beach here (Es Clot) is a small built-up harbour cove on satellite, not a launch; Sa Marina is 3 km away (WHE-595, 25 Dec 2026)
+ES,Illes Balears,Mallorca – Es Barcarès (Alcúdia),sea,osm:w214618872,N,Bay of Pollença side of Alcúdia; northerlies; summer restrictions.,,,archived,,
 # archived: secondary Mallorca bay beach, summer restrictions, generic entry
 ES,Illes Balears,Mallorca – Platja d'Alcúdia,sea,osm:r2175690,E,North end of the Bay of Alcúdia; easterlies and summer thermal; summer restrictions.,,,archived,
 # Windy-only markers added as Pro, Balearics (WHE-123, 2026-11-04). Summer rules are in notes only: no official text found.
 # archived: secondary Mallorca bay beach, summer restrictions, generic entry
-ES,Illes Balears,Mallorca – Ciudad Jardín (Playa de Palma),sea,osm:r2174956,S,"Bay of Palma, south and south-west winds; best in winter. Crowded with bathers in summer, light thermal only; summer restrictions apply. Experienced riders.",,,archived,
-ES,Illes Balears,Mallorca – S'Arenal (Playa de Palma),sea,osm:n13825691266,S,"Bay of Palma, east end of Playa de Palma; best outside the main season, kitable much of the year. Club Náutico S'Arenal; summer restrictions apply.",,,pro,,Launch behind the marina breakwater and keep clear of it | Best in winter; summer restrictions apply
+# pro: brought back (WHE-595, 25 Dec 2026) — Unplug page, mallorca.com guide, Windy marker (5 stars)
+ES,Illes Balears,Mallorca – Ciudad Jardín (Playa de Palma),sea,osm:r2174956,S,"Bay of Palma, south and south-west winds; best in winter. Crowded with bathers in summer, light thermal only; summer restrictions apply. Experienced riders.",,,pro,,"Experienced riders, best in winter | Crowded with bathers in summer; summer restrictions apply"
+ES,Illes Balears,Mallorca – S'Arenal (Playa de Palma),sea,osm:n13825691265,S,"Bay of Palma, east end of Playa de Palma; best outside the main season, kitable much of the year. Club Náutico S'Arenal; summer restrictions apply.",,,pro,,Marina breakwater at the south end: keep clear of it | Best in winter; summer restrictions apply
 # archived: secondary Mallorca bay beach, summer restrictions, generic entry
 # pro: brought back (WHE-595, 25 Dec 2026) — Kite and Windsurfing Guide: W wind, flat shallow bay; Windy marker (5 stars)
-ES,Illes Balears,Mallorca – Santa Ponça,sea,osm:w5257679,SW,"Bay on the south-west coast; a winter spot, in summer almost no room on the water. Summer restrictions apply.",,,pro,,Winter only: in summer there is no room among the bathers
+ES,Illes Balears,Mallorca – Santa Ponça,sea,osm:w5257679,SW,"Bay on the south-west coast; a winter spot, in summer almost no room on the water. Summer restrictions apply.",120,,pro,,Winter only: in summer there is no room among the bathers
 ES,Illes Balears,Mallorca – Sa Ràpita,sea,osm:w57737438,S,"Long sandy beach of Es Trenc on the south coast; shallow flat water, thermal and frontal winds; kite school on site (Cuatro Vientos). Summer restrictions apply.",,,pro,,Rocks downwind: do not drift down the beach | Summer restrictions apply: ask the school
 ES,Illes Balears,Menorca – Punta Prima,sea,osm:r1581445,E,South-east corner of Menorca; a good spot in north-easterly winds after a tramuntana or mistral. Kite station on the beach; practicable only in the low season (Nov–May).,,,pro,,"North-east wind is slightly offshore, over a reef | Low season only, November to May"
 # archived: Ibiza kiting allowed only Nov-May and tolerated, sparse sourcing
@@ -360,7 +362,7 @@ ES,Andalucía,Mojácar – Lance Nuevo,sea,osm:w1244172815,SE,"Beach behind a sm
 # pro: added (WHE-595, 25 Dec 2026) — Kite and Windsurfing Guide
 ES,Andalucía,Cabo de Gata – San Miguel,sea,osm:w444207476,SW,West and SW onshore; levante is slightly offshore. Natural park.,,,pro,,Levante (E) blows slightly offshore and there is no rescue
 # pro: added (WHE-595, 25 Dec 2026) — Kite and Windsurfing Guide, Windy marker (5 stars)
-ES,Andalucía,Cabo de Gata – Los Genoveses,sea,osm:w361840681,E,Levante and waves; natural park beach. Buoyed bathing zones 15 Jul-24 Sep with no sail craft inside (BOJA 138/2024; 2026 renewal not confirmed).,,,pro,,Experienced riders: waves in strong levante | Natural park: keep out of the buoyed bathing zone in summer
+ES,Andalucía,Cabo de Gata – Los Genoveses,sea,osm:w361840681,E,Levante and waves; natural park beach. Buoyed bathing zones 15 Jul-24 Sep with no sail craft inside (BOJA 138/2024; 2026 renewal not confirmed).,110,,pro,,Experienced riders: waves in strong levante | Natural park: keep out of the buoyed bathing zone in summer
 # pro: added (WHE-595, 25 Dec 2026) — Kite and Windsurfing Guide
 ES,Andalucía,Castell de Ferro,sea,osm:w96621420,S,SW thermal.,,,pro,,Gusty close to the beach
 # pro: added (WHE-595, 25 Dec 2026) — Kite and Windsurfing Guide
@@ -373,3 +375,5 @@ ES,Andalucía,La Herradura,sea,osm:n5651758849,SW,Bay beach; launch by the river
 ES,Andalucía,Nerja – El Playazo,sea,osm:w35766779,S,Kilometre-long quiet beach west of town; poniente and levante almost side-shore.,,,pro,,Very few riders here: do not count on help on the water
 # pro: added (WHE-595, 25 Dec 2026) — Kite and Windsurfing Guide, mallorcakiteschool.com
 ES,Illes Balears,Mallorca – Can Pastilla,sea,osm:r2174955,SW,Summer onshore thermal; lessons banned.,,,pro,,Summer: go in and out by the marked channels only
+# pro: added (WHE-595, 25 Dec 2026) — kite school 18 Nudos on this beach (Yumping listing), Unplug, Kitejungle; Windy marker (4 stars)
+ES,Andalucía,Salobreña – Punta del Río,sea,osm:w1126987543,S,"Beach at the Guadalfeo mouth, 1.3 km west of Playa Granada; poniente is the reliable wind, levante also. No summer rule found for Salobreña.",,,pro,,"In poniente (W), stay upwind: Motril harbour is downwind | Summer: ask the school on the beach about the bathing areas"

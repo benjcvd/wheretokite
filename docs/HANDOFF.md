@@ -3,6 +3,10 @@
 Read this first in a new session, then `docs/TODO.md` (what's pending) and
 `tools/spots/TO_CONFIRM.md` (spot questions). Last updated 2026-10-25.
 
+## Spot improvement, 25 Dec: WHE-595 (Valencia, Murcia, Balearics, eastern Andalusia)
+- Finished on atlas/t/whe-595, waiting for Ben's look: 26 -> 54 live spots. Report: docs/validation/complete-es-med.md.
+- Tricky: Calp's town rules only allow S, SSW and SW wind. The row can't say that, so SE still scores there (see "For the Lead" in the report). Ibiza and Formentera are encoded as closed all summer, wider than the town ordinances, on purpose.
+
 ## Lead, 24 Dec evening: pushed (resume here)
 - **Pushed with Ben's OK (WHE-585):** main is at cd5b718, with Product and Spot improvement merged and the 947-spot list built on the Mac. This replaces every "nothing is pushed" line below. The CI catalogue build it triggered may hit its 2 h limit again; that's harmless, the list is already in the commit.
 - **1.4 (4) is submitted to Apple** (Ben, 24 Dec). It doesn't have the tide work (WHE-570, 579, 582) or the short no-spot line (WHE-581): those go in the next version. On 1.4 (4), Sotavento gets only its ocean side from the pushed list, because old apps ignore `tidalSides`.
