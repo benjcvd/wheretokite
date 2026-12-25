@@ -6,6 +6,10 @@ Read this first in a new session, then `docs/TODO.md` (what's pending) and
 ## Spot improvement, 25 Dec: WHE-595 (Valencia, Murcia, Balearics, eastern Andalusia)
 - Finished on atlas/t/whe-595, waiting for Ben's look: 26 -> 54 live spots. Report: docs/validation/complete-es-med.md.
 - Tricky: Calp's town rules only allow S, SSW and SW wind. The row can't say that, so SE still scores there (see "For the Lead" in the report). Ibiza and Formentera are encoded as closed all summer, wider than the town ordinances, on purpose.
+## Spot improvement, 25 Dec: French Atlantic south (WHE-599), in review, not merged
+- 44 → 55 live. Riskiest fixes: Les Sables-d'Olonne archived (banned all year), Hendaye closed 1 May-8 Nov, Le Pointeau schools-only in summer, Saint-Jean-de-Monts moved from the pier to La Davière. Hourtin reopened all year. Report: `docs/validation/complete-fr-southwest.md`.
+- **Why Hourtin changed:** the State leaflet reads like a winter-only rule; the order itself opens the marked zone all year. Read the scanned order, not the leaflet.
+- **Before the push:** regenerate the AROME id list, and check the scan budget: WHE-599, 600 and 601 together add 41 French spots, about 700 calls a day.
 
 ## Lead, 24 Dec evening: pushed (resume here)
 - **Pushed with Ben's OK (WHE-585):** main is at cd5b718, with Product and Spot improvement merged and the 947-spot list built on the Mac. This replaces every "nothing is pushed" line below. The CI catalogue build it triggered may hit its 2 h limit again; that's harmless, the list is already in the commit.
