@@ -62,7 +62,7 @@ Good = onshore to side-shore (up to 90° from the way the beach faces). Advanced
 | Fort-Mahon-Plage | Pro | fixed (safety line) | on the beach, faces 276° | good N, SW, W, NW; advanced S | any | Summer: stay north of the bathing zone (prefect order); Nature reserve to the south: kiting banned |
 | Berck-sur-Mer | Pro | fixed (safety line) | on the beach, faces 284° | good N, SW, W, NW; advanced S | any | Summer: ride in the marked kite zone; Mussel posts show at low tide north of the town |
 | Stella-Plage | Pro | **fixed (pin)** | was at Merlimont, 1 km south; now on the beach, faces 274° | good N, SW, W, NW; advanced S | any | none sourced |
-| Le Touquet | free | **fixed (pin)** | was in the dunes, 700 m south of the beach access; now on the beach, faces 272° | good N, SW, W, NW; advanced S | any | Summer: kite only south of the nautical base; South wind: strong current that carries you downwind |
+| Le Touquet | free | **fixed (pin)** | was in the dunes further south, away from any access; now on the beach, faces 271° | good N, SW, W, NW; advanced S | any | Summer: kite only south of the nautical base; South wind: strong current that carries you downwind |
 | Sainte-Cécile | Pro | ok | on the beach, faces 274° | good N, SW, W, NW; advanced S | any | none sourced |
 | Hardelot | Pro | fixed (safety line) | on the beach, faces 269°; step at the stream mouth | good S, SW, W, NW; advanced N | any | Keep away from the rocks along the channel; The bathing zone is closed to kites |
 | Le Portel | Pro | fixed (safety line) | on the beach, faces 283°; small notch at the harbour | good N, SW, W, NW; advanced S | any | Keep 60 m from Fort de l'Heurt, 100 m from the Digue Carnot |
