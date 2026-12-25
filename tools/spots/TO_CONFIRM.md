@@ -13,13 +13,13 @@ second pass with web research is worth doing.
 - Gironde (WHE-109, settled 4 Nov, worst case): La Hume stays closed Oct–Nov (town order cited
   by the school, text not found); Le Bétey stays closed Jul–Aug (State guide: only the Andernos
   kite channel in season); Les Arbousiers closed before 19:00 in Jul–Aug (State guide, 2020);
-  Claouey archived (no kite channel, school closed, no Windy marker).
-- Lac d'Hourtin-Carcans: State guide says kite only 15 Nov–31 Mar (order of 1 Sept 2014),
-  encoded; the Hourtin 2025 lake map shows a kite zone with no dates. If the school zone is
-  open all year, narrow the ban.
-- Gironde candidates (Windy 5★), not added yet: Grand Crohot / L'Horizon (State kite channel
-  at L'Horizon; guides: kite zone south of the Grand Crohot blockhaus), Montalivet (Carakas
-  kite school). Need a second source each and an OSM pin.
+  Claouey: archived then, back as Pro in WHE-599.
+- French Atlantic, Basque coast to the Loire: re-reviewed 25 Dec 2026 (WHE-599), see
+  [report](../../docs/validation/complete-fr-southwest.md). It replaces the older Hendaye, Hourtin, Claouey,
+  Grand Crohot, Montalivet and Barbâtre lines in this file. Settled: Hourtin's kite zone is open all year (State order 2014, art. 3-8);
+  Hendaye closed 1 May-8 Nov (order 2026-DAGR-0390); Les Sables-d'Olonne banned all year.
+  Assumed, worst case: Les Sableaux closed 15 May-15 Sept (club says "to be confirmed");
+  Châtelaillon closed before 19:00 from 15 June to 15 Sept (order quoted by a guide, text not found).
 
 - Cotentin west (WHE-116): no municipal or préfecture kite order found for any of the 7 spots, so no `banned` rule is encoded; Vauville (dune nature reserve), Utah Beach (shellfish beds) and Agon / Jullouville summer limits are worded in `notes` with "check the town hall". Jonville / Réville, once left out as uncertain, is now in as Pro (Windy marker, 3 stars, one tourist-guide source): the pin is the OSM beach "Plage de la Vierge" (Réville village beach, faces SSW; hint corrected E → S in WHE-542, because the E hint made the build snap the pin 900 m west onto a creek-mouth spit), to be checked by a local. See docs/validation/fr-cotentin.md.
 
@@ -27,7 +27,7 @@ second pass with web research is worth doing.
 - Hillion – Bon Abri: limits of the Baie de Saint-Brieuc nature reserve for kites.
 - Settled (WHE-108, worst case, see [report](../../docs/validation/fr-basque-landes.md#calls-made-under-the-2-nov-rule-look-it-up-else-assume-the-worst)):
   Anglet – La Madrague no kiting during lifeguard hours 13 Jun–15 Sep (kite order 2023/592 not online);
-  Hendaye July–August ban kept (no town order found). Contis archived (one source).
+  Contis archived (one source).
   Soustons lake not added (association says kiting too dangerous).
 - Lac du Der, Lac d'Orient, Lac de Madine: club rules (KDA, AWA / Flysurf10, AKL).
 - La Baule: settled 2026-11-05 (WHE-111): Plage Benoît stays (flat banks at low to mid tide, rideevolve guide); summer access is only the K13 channel at the Pornichet border (Pornichet order ARR2026-212), so the summer ban stays. The La Baule 2016 order was a 404: find the current one if possible.
