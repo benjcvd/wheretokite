@@ -912,3 +912,9 @@ Searched Karachi, Hawksbay, Sandspit, Gwadar, Sonmiani, Churna: no kite school, 
 - Official texts now used: Málaga harbour master 2026 (airport no-kite area, marked zones only), Chiclana ordinance art. 24, Cádiz ordinance art. 25.
 - Tarifa: a travel site reports a by-law in force since 16 Nov 2026 (level III card, insurance). Official text not found; in the Los Lances note only. Recheck when the town hall text is reachable.
 - Bahía Feliz archived, Playa del Águila live instead. Ketchup stays out (no map element at the launch). Tazacorte (La Palma) stays out: one kite-shop blog only.
+
+## Northern Spain (WHE-597, 25 Dec 2026): worst case applied
+- Corrubedo – A Ladeira archived: kitesurf banned on the park beaches (Decreto 90/2021). Zarautz stays archived: town by-law.
+- Los Peligros: ban 1 Jun–30 Sep kept, school only. Luanco, Gijón – San Lorenzo: summer bans reported by guides, no by-law read, so a warning and not `banned`.
+- Laida: "kite only north of Sandinderi island" comes from the press and a guesthouse; the Urdaibai reserve text was not readable.
+- Open, Ben's call: nine Windy markers with one guide each (Ponzos, Santa Comba, Ancoradoiro, Lariño, Nerga, Moris, Rostro, Abelleira, Oriñón) are left out. Reasons in docs/validation/complete-es-north.md.
