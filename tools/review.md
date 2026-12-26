@@ -8,26 +8,27 @@ a lagoon or an isthmus. Fix a wrong one in `tools/curated_spots.csv` (pin it wit
 | Spot | Verdict | Faces | Detail | Map |
 |---|---|---|---|---|
 | Neusiedl am See | uncertain | S 184° | Apple water at 222° vs OSM 184° (38° apart) | [map](https://www.openstreetmap.org/?mlat=47.92852&mlon=16.83501#map=16/47.92852/16.83501) |
-| Cotton Tree (Maroochy River mouth) | uncertain | E 85° | Apple water at 43° vs OSM 85° (41° apart) | [map](https://www.openstreetmap.org/?mlat=-26.65161&mlon=153.10307#map=16/-26.65161/153.10307) |
-| Lago Calima (Darién) | disagrees | ESE 120° | 5% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=3.96505&mlon=-76.45933#map=16/3.96505/-76.45933) |
-| Amrum – Wittdün Badebucht | uncertain | ESE 121° | Apple water at 72° vs OSM 121° (48° apart) | [map](https://www.openstreetmap.org/?mlat=54.62489&mlon=8.39072#map=16/54.62489/8.39072) |
-| Rügen – Schaprode | uncertain | N 9° | Apple water at 320° vs OSM 9° (49° apart) | [map](https://www.openstreetmap.org/?mlat=54.51244&mlon=13.16249#map=16/54.51244/13.16249) |
-| Bassin d'Arcachon – La Hume | uncertain | NW 305° | Apple water at 354° vs OSM 305° (48° apart) | [map](https://www.openstreetmap.org/?mlat=44.64541&mlon=-1.11429#map=16/44.64541/-1.11429) |
+| Cotton Tree (Maroochy River mouth) | uncertain | E 85° | Apple water at 43° vs OSM 85° (42° apart) | [map](https://www.openstreetmap.org/?mlat=-26.65161&mlon=153.10307#map=16/-26.65161/153.10307) |
+| Atins | uncertain | N 1° | 40% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=-2.56185&mlon=-42.75284#map=16/-2.56185/-42.75284) |
+| Lago Calima (Darién) | disagrees | ESE 120° | 6% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=3.96505&mlon=-76.45933#map=16/3.96505/-76.45933) |
+| Amrum – Wittdün Badebucht | uncertain | ESE 121° | Apple water at 74° vs OSM 121° (47° apart) | [map](https://www.openstreetmap.org/?mlat=54.62489&mlon=8.39072#map=16/54.62489/8.39072) |
+| Rügen – Schaprode | uncertain | N 9° | Apple water at 322° vs OSM 9° (47° apart) | [map](https://www.openstreetmap.org/?mlat=54.51244&mlon=13.16249#map=16/54.51244/13.16249) |
+| Bassin d'Arcachon – La Hume | uncertain | NW 305° | Apple water at 354° vs OSM 305° (49° apart) | [map](https://www.openstreetmap.org/?mlat=44.64541&mlon=-1.11429#map=16/44.64541/-1.11429) |
 | Cherrueix | disagrees | N 355° | 0% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=48.60647&mlon=-1.70918#map=16/48.60647/-1.70918) |
+| Gâvres | uncertain | SSE 159° | Apple water at 107° vs OSM 159° (52° apart) | [map](https://www.openstreetmap.org/?mlat=47.69507&mlon=-3.34747#map=16/47.69507/-3.34747) |
 | Gâvres – Petite Mer | disagrees | N 357° | Apple water at 61° vs OSM 357° (64° apart) | [map](https://www.openstreetmap.org/?mlat=47.69585&mlon=-3.34663#map=16/47.69585/-3.34663) |
-| Gravelines – Petit-Fort-Philippe | uncertain | NNW 337° | Apple water at 296° vs OSM 337° (41° apart) | [map](https://www.openstreetmap.org/?mlat=51.00618&mlon=2.11102#map=16/51.00618/2.11102) |
-| Les Hemmes de Marck | disagrees | N 357° | Apple water at 271° vs OSM 357° (86° apart) | [map](https://www.openstreetmap.org/?mlat=50.98668&mlon=1.96195#map=16/50.98668/1.96195) |
+| Lac de Naussac – Mas d'Armand | uncertain | NW 312° | Apple water at 353° vs OSM 312° (41° apart) | [map](https://www.openstreetmap.org/?mlat=44.73070&mlon=3.82859#map=16/44.73070/3.82859) |
 | Weymouth – Portland Harbour | uncertain | NNE 29° | Apple water at 348° vs OSM 29° (41° apart) | [map](https://www.openstreetmap.org/?mlat=50.57048&mlon=-2.45698#map=16/50.57048/-2.45698) |
 | Neretva delta | uncertain | S 185° | 59% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=43.01946&mlon=17.44707#map=16/43.01946/17.44707) |
-| Galway – Silverstrand (Barna) | uncertain | SSW 197° | Apple water at 144° vs OSM 197° (53° apart) | [map](https://www.openstreetmap.org/?mlat=53.25128&mlon=-9.12581#map=16/53.25128/-9.12581) |
+| Galway – Silverstrand (Barna) | uncertain | SSW 197° | Apple water at 148° vs OSM 197° (48° apart) | [map](https://www.openstreetmap.org/?mlat=53.25128&mlon=-9.12581#map=16/53.25128/-9.12581) |
 | Tramore | uncertain | SW 225° | Apple water at 183° vs OSM 225° (42° apart) | [map](https://www.openstreetmap.org/?mlat=52.17069&mlon=-7.13298#map=16/52.17069/-7.13298) |
-| Imperia (Spiaggia d'Oro) | uncertain | SSE 164° | Apple water at 122° vs OSM 164° (42° apart) | [map](https://www.openstreetmap.org/?mlat=43.87573&mlon=8.01949#map=16/43.87573/8.01949) |
-| Kep Thmey (Kampot) | uncertain | SE 141° | Apple water at 180° vs OSM 141° (39° apart) | [map](https://www.openstreetmap.org/?mlat=10.57027&mlon=104.21379#map=16/10.57027/104.21379) |
+| Imperia (Spiaggia d'Oro) | uncertain | SSE 164° | Apple water at 120° vs OSM 164° (44° apart) | [map](https://www.openstreetmap.org/?mlat=43.87573&mlon=8.01949#map=16/43.87573/8.01949) |
+| Punta Trettu | uncertain | E 100° | 56% water on the claimed side | [map](https://www.openstreetmap.org/?mlat=39.10696&mlon=8.42377#map=16/39.10696/8.42377) |
+| Kep Thmey (Kampot) | uncertain | SE 141° | Apple water at 179° vs OSM 141° (38° apart) | [map](https://www.openstreetmap.org/?mlat=10.57027&mlon=104.21379#map=16/10.57027/104.21379) |
 | Oualidia | uncertain | N 7° | Apple water at 325° vs OSM 7° (43° apart) | [map](https://www.openstreetmap.org/?mlat=32.73721&mlon=-9.03385#map=16/32.73721/-9.03385) |
 | IJmuiden | uncertain | WSW 248° | Apple water at 283° vs OSM 248° (35° apart) | [map](https://www.openstreetmap.org/?mlat=52.45767&mlon=4.55474#map=16/52.45767/4.55474) |
 | Vrouwenpolder | disagrees | N 350° | Apple water at 268° vs OSM 350° (82° apart) | [map](https://www.openstreetmap.org/?mlat=51.59042&mlon=3.64551#map=16/51.59042/3.64551) |
 | Zandmotor | uncertain | NW 307° | Apple water at 347° vs OSM 307° (40° apart) | [map](https://www.openstreetmap.org/?mlat=52.05489&mlon=4.18895#map=16/52.05489/4.18895) |
 | Rewa | uncertain | ESE 103° | Apple water at 67° vs OSM 103° (35° apart) | [map](https://www.openstreetmap.org/?mlat=54.63356&mlon=18.51381#map=16/54.63356/18.51381) |
 | Lagoa de Albufeira | uncertain | NE 35° | Apple water at 350° vs OSM 35° (45° apart) | [map](https://www.openstreetmap.org/?mlat=38.50879&mlon=-9.17567#map=16/38.50879/-9.17567) |
-| Murtosa – Ria de Aveiro | uncertain | WSW 241° | Apple water at 294° vs OSM 241° (53° apart) | [map](https://www.openstreetmap.org/?mlat=40.72487&mlon=-8.66417#map=16/40.72487/-8.66417) |
-| Laguna Garzon | disagrees | N 349° | Apple water at 107° vs OSM 349° (117° apart) | [map](https://www.openstreetmap.org/?mlat=-34.80145&mlon=-54.57352#map=16/-34.80145/-54.57352) |
+| Laguna Garzon | disagrees | N 349° | Apple water at 106° vs OSM 349° (117° apart) | [map](https://www.openstreetmap.org/?mlat=-34.80145&mlon=-54.57352#map=16/-34.80145/-54.57352) |
